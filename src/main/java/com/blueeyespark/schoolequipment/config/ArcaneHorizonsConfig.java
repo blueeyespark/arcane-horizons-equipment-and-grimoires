@@ -1,0 +1,208 @@
+package com.blueeyespark.schoolequipment.config;
+
+import java.util.Arrays;
+import java.util.List;
+import net.minecraft.resources.ResourceLocation;
+import io.redspace.ironsspellbooks.api.spells.SpellRarity;
+import net.minecraftforge.common.ForgeConfigSpec;
+
+/** Pack-facing rules for the Master Grimoire. */
+public final class ArcaneHorizonsConfig {
+   private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
+   public static final ForgeConfigSpec.BooleanValue INCLUDE_NON_CRAFTABLE;
+   public static final ForgeConfigSpec.ConfigValue<List<? extends String>> EXCLUDED_NAMESPACES;
+   public static final ForgeConfigSpec.ConfigValue<List<? extends String>> EXCLUDED_SCHOOLS;
+   public static final ForgeConfigSpec.ConfigValue<List<? extends String>> EXCLUDED_SPELLS;
+   public static final ForgeConfigSpec.ConfigValue<List<? extends String>> SCHOOL_COST_PERCENT;
+   public static final ForgeConfigSpec.ConfigValue<List<? extends String>> SPELL_UPGRADE_COST;
+   public static final ForgeConfigSpec.IntValue UPGRADE_BASE_COST;
+   public static final ForgeConfigSpec.IntValue UPGRADE_COST_PER_LEVEL;
+   public static final ForgeConfigSpec.IntValue RESPEC_REFUND_PERCENT;
+   public static final ForgeConfigSpec.IntValue INSIGHT_CRYSTAL_VALUE;
+   public static final ForgeConfigSpec.IntValue CASTS_PER_INSIGHT;
+   public static final ForgeConfigSpec.IntValue INSIGHT_CAST_MIN_TICKS;
+   public static final ForgeConfigSpec.IntValue REPEAT_INSCRIPTION_DIVISOR;
+   public static final ForgeConfigSpec.BooleanValue NORMAL_IRON_CASTING_WITH_SPECS;
+   public static final ForgeConfigSpec.BooleanValue DISABLE_STONES_REAGENT_GATE;
+   public static final ForgeConfigSpec.BooleanValue ADVERSARY_ADAPTATIONS;
+   public static final ForgeConfigSpec.IntValue ADVERSARY_SPAWN_DIVISOR;
+   public static final ForgeConfigSpec.IntValue ADVERSARY_DEFENSE_RADIUS;
+   public static final ForgeConfigSpec.ConfigValue<List<? extends String>> MARKET_INSIGHT_VALUES;
+   public static final ForgeConfigSpec.ConfigValue<List<? extends String>> MARKET_NATIVE_ONLY;
+   private static final ForgeConfigSpec.IntValue[] COST_RARITY;
+   private static final ForgeConfigSpec.IntValue[] REQUIRED_MASTERY;
+   private static final ForgeConfigSpec.IntValue[] UPGRADE_INK;
+   private static final ForgeConfigSpec.IntValue[] CAST_STUDY_WEIGHT;
+   public static final ForgeConfigSpec.IntValue SPELL_MASTERY_DISCOUNT;
+   public static final ForgeConfigSpec.IntValue SPELL_MASTERY_DISCOUNT_CAP;
+   public static final ForgeConfigSpec.IntValue NON_CRAFTABLE_DIFFICULTY;
+   public static final ForgeConfigSpec.IntValue NATIVE_RESEARCH_DIFFICULTY;
+   public static final ForgeConfigSpec.IntValue ELDRITCH_DIFFICULTY;
+   public static final ForgeConfigSpec.IntValue POCKET_DIMENSION_DIFFICULTY;
+   private static final ForgeConfigSpec.IntValue[] MASTERY;
+   public static final ForgeConfigSpec SPEC;
+
+   static {
+      BUILDER.push("master_grimoire");
+      BUILDER.push("bookVillagerMarket");
+      MARKET_INSIGHT_VALUES = BUILDER.comment("Exact item_id=Insight unit values for book trades. Set mod currencies explicitly; unknown items use 8. Native costs never change.")
+         .defineListAllowEmpty("insightUnitValues", List.of("minecraft:emerald=64", "minecraft:emerald_block=576",
+            "minecraft:diamond=96", "minecraft:diamond_block=864", "minecraft:iron_ingot=12", "minecraft:iron_block=108",
+            "minecraft:gold_ingot=24", "minecraft:gold_block=216", "minecraft:netherite_ingot=512"), value -> value instanceof String);
+      MARKET_NATIVE_ONLY = BUILDER.comment("Item IDs whose book trades require native inputs, with no Insight option. Applies to either input or result, useful for progression currencies.")
+         .defineListAllowEmpty("nativeOnlyItems", List.of(), value -> value instanceof String);
+      BUILDER.pop();
+      INCLUDE_NON_CRAFTABLE = BUILDER.comment("Show enabled non-craftable spells as undiscovered inscriptions.")
+         .define("includeNonCraftableSpells", false);
+      BUILDER.push("catalogPolicy");
+      EXCLUDED_NAMESPACES = BUILDER.comment("Mod namespaces hidden from new discovery, for example: example_mod")
+         .defineListAllowEmpty("excludedNamespaces", List.of(), value -> value instanceof String);
+      EXCLUDED_SCHOOLS = BUILDER.comment("School IDs hidden from new discovery, for example: irons_spellbooks:fire")
+         .defineListAllowEmpty("excludedSchools", List.of(), value -> value instanceof String);
+      EXCLUDED_SPELLS = BUILDER.comment("Individual spell IDs hidden from new discovery.")
+         .defineListAllowEmpty("excludedSpells", List.of(), value -> value instanceof String);
+      SCHOOL_COST_PERCENT = BUILDER.comment("School cost percentage overrides as school_id=percent. 100 keeps normal cost.")
+         .defineListAllowEmpty("schoolCostPercent", List.of(), value -> value instanceof String);
+      SPELL_UPGRADE_COST = BUILDER.comment("Exact target-level upgrade overrides as spell_id@level=insight.")
+         .defineListAllowEmpty("spellUpgradeCost", List.of(), value -> value instanceof String);
+      BUILDER.pop();
+      BUILDER.push("arcane_insight");
+      UPGRADE_BASE_COST = BUILDER.comment("Base Insight cost for purchasing a first spell tier or upgrading a known spell by one level.")
+         .defineInRange("upgradeBaseCost", 4, 0, 1000000);
+      UPGRADE_COST_PER_LEVEL = BUILDER.comment("Additional base cost for each target spell level; rarity and acquisition multipliers apply afterward.")
+         .defineInRange("upgradeCostPerTargetLevel", 4, 0, 1000000);
+      RESPEC_REFUND_PERCENT = BUILDER.comment("Percentage of recorded Insight spending returned when a spell is respecced.")
+         .defineInRange("respecRefundPercent", 75, 0, 100);
+      INSIGHT_CRYSTAL_VALUE = BUILDER.comment("Insight granted when an Arcane Insight Crystal is consumed.")
+         .defineInRange("insightCrystalValue", 25, 0, 1000000);
+      CASTS_PER_INSIGHT = BUILDER.comment("Study points required to earn one Insight. Spell rarity controls study points earned per qualifying cast.")
+         .defineInRange("castsPerInsight", 10, 1, 1000000);
+      INSIGHT_CAST_MIN_TICKS = BUILDER.comment("Minimum ticks between casts that advance Insight progress; limits spam exploits.")
+         .defineInRange("insightCastMinimumTicks", 20, 0, 72000);
+      REPEAT_INSCRIPTION_DIVISOR = BUILDER.comment("A repeated spell inscription grants its level/rarity/acquisition value divided by this number. Higher values grant less Insight.")
+         .defineInRange("repeatInscriptionDivisor", 4, 1, 1000);
+      BUILDER.push("optionalAddonCompatibility");
+      NORMAL_IRON_CASTING_WITH_SPECS = BUILDER.comment(
+            "Let ordinary Iron's SPELLBOOK casts (including staffs and the Master Grimoire) enter Specs' normal unlock/tier checks.",
+            "This does not unlock spells or bypass Specs progression; it only removes the actionbar-only input restriction.")
+         .define("normalIronCastingWithSpecs", true);
+      DISABLE_STONES_REAGENT_GATE = BUILDER.comment(
+            "Disable the Stones x Iron's Bridge reagent gate so its generated reagent list cannot block staffs or the Master Grimoire.",
+            "All other Stones bridge features remain active.")
+         .define("disableStonesReagentGate", true);
+      BUILDER.pop();
+      int[] costDefaults = {1, 4, 12, 35, 100};
+      int[] masteryDefaults = {0, 0, 1, 2, 3};
+      COST_RARITY = new ForgeConfigSpec.IntValue[5];
+      REQUIRED_MASTERY = new ForgeConfigSpec.IntValue[5];
+      UPGRADE_INK = new ForgeConfigSpec.IntValue[5];
+      CAST_STUDY_WEIGHT = new ForgeConfigSpec.IntValue[5];
+      BUILDER.push("rarityMultipliers");
+      SpellRarity[] rarities = SpellRarity.values();
+      for (int i = 0; i < 5; i++) {
+         String key = rarities[i].name().toLowerCase(java.util.Locale.ROOT);
+         COST_RARITY[i] = BUILDER.comment("Insight upgrade-cost multiplier for target tiers of " + key + " rarity.")
+            .defineInRange(key + "UnlockV2", costDefaults[i], 0, 10000);
+         REQUIRED_MASTERY[i] = BUILDER.comment("School mastery rank required to purchase a " + key + " target tier.")
+            .defineInRange(key + "RequiredMastery", masteryDefaults[i], 0, 100);
+         int[] inkDefaults = {0, 0, 1, 2, 3};
+         UPGRADE_INK[i] = BUILDER.comment("Matching ink consumed when purchasing an upgrade whose target rarity is " + key + ".")
+            .defineInRange(key + "UpgradeInk", inkDefaults[i], 0, 64);
+         int[] studyDefaults = {1, 1, 2, 3, 5};
+         CAST_STUDY_WEIGHT[i] = BUILDER.comment("Study points gained from a qualifying cast of a " + key + " spell.")
+            .defineInRange(key + "CastStudy", studyDefaults[i], 0, 1000);
+      }
+      BUILDER.pop();
+      BUILDER.push("acquisitionDifficulty");
+      NON_CRAFTABLE_DIFFICULTY = BUILDER.comment("Unlock-cost multiplier for spells that disallow ordinary crafting.")
+         .defineInRange("nonCraftableMultiplier", 3, 1, 10000);
+      NATIVE_RESEARCH_DIFFICULTY = BUILDER.comment("Displayed difficulty multiplier for spells requiring their parent mod's research system.")
+         .defineInRange("nativeResearchMultiplier", 6, 1, 10000);
+      ELDRITCH_DIFFICULTY = BUILDER.comment("Minimum acquisition multiplier for Iron's Eldritch school and its costly manuscript path.")
+         .defineInRange("eldritchSchoolMultiplier", 5, 1, 10000);
+      POCKET_DIMENSION_DIFFICULTY = BUILDER.comment("Specific multiplier for Pocket Dimension's Ancient Knowledge and Echo Shard progression.")
+         .defineInRange("pocketDimensionMultiplier", 10, 1, 10000);
+      BUILDER.pop();
+      BUILDER.pop();
+      BUILDER.push("fieldResearch");
+      BUILDER.push("arcaneAdversaries");
+      ADVERSARY_ADAPTATIONS = BUILDER.comment(
+            "Give Arcane Horizons-promoted adversaries one visible, school-themed vanilla effect.",
+            "This never modifies foreign encounter mobs, attributes, AI, loot tables, or native progression.")
+         .define("enableSchoolAdaptations", true);
+      ADVERSARY_SPAWN_DIVISOR = BUILDER.comment(
+            "Approximately one in this many eligible vanilla hostile spawns becomes an adversary near an active DEFEND site.",
+            "Set to 1 for every eligible spawn or raise it to make encounters rarer.")
+         .defineInRange("promotionSpawnDivisor", 6, 1, 10000);
+      ADVERSARY_DEFENSE_RADIUS = BUILDER.comment("Maximum block radius around an active DEFEND site where promotions can occur.")
+         .defineInRange("defenseSiteRadius", 96, 8, 512);
+      BUILDER.pop(2);
+      BUILDER.push("mastery");
+      SPELL_MASTERY_DISCOUNT = BUILDER.comment("Insight upgrade discount per mastery rank of that exact spell, in percent.")
+         .defineInRange("spellUpgradeDiscountPerRank", 5, 0, 100);
+      SPELL_MASTERY_DISCOUNT_CAP = BUILDER.comment("Maximum Insight upgrade discount earned from exact-spell mastery, in percent.")
+         .defineInRange("spellUpgradeDiscountCap", 25, 0, 100);
+      int[] defaults = {10, 25, 50, 100, 250};
+      MASTERY = new ForgeConfigSpec.IntValue[defaults.length];
+      for (int i = 0; i < defaults.length; i++) {
+         MASTERY[i] = BUILDER.comment("Cast count required for mastery rank " + (i + 1) + ".")
+            .defineInRange("rank" + (i + 1), defaults[i], 1, 1_000_000);
+      }
+      BUILDER.pop(2);
+      SPEC = BUILDER.build();
+   }
+
+   private ArcaneHorizonsConfig() {}
+
+   public static int[] masteryThresholds() {
+      return Arrays.stream(MASTERY).mapToInt(ForgeConfigSpec.IntValue::get).sorted().distinct().toArray();
+   }
+
+   public static int insightCostMultiplier(SpellRarity rarity) {
+      return COST_RARITY[Math.max(0, Math.min(4, rarity.getValue()))].get();
+   }
+
+   public static int requiredMastery(SpellRarity rarity) {
+      return REQUIRED_MASTERY[Math.max(0, Math.min(4, rarity.getValue()))].get();
+   }
+
+   public static int upgradeInkRequired(SpellRarity rarity) {
+      return UPGRADE_INK[Math.max(0, Math.min(4, rarity.getValue()))].get();
+   }
+
+   public static int castStudyWeight(SpellRarity rarity) {
+      return CAST_STUDY_WEIGHT[Math.max(0, Math.min(4, rarity.getValue()))].get();
+   }
+
+   public static boolean catalogAllows(ResourceLocation spell, ResourceLocation school) {
+      if (spell == null || school == null) return false;
+      return !contains(EXCLUDED_NAMESPACES.get(), spell.getNamespace())
+         && !contains(EXCLUDED_SCHOOLS.get(), school.toString())
+         && !contains(EXCLUDED_SPELLS.get(), spell.toString());
+   }
+
+   public static int applyUpgradeOverrides(ResourceLocation spell, ResourceLocation school, int targetLevel, int computed) {
+      Integer exact = lookup(SPELL_UPGRADE_COST.get(), spell + "@" + targetLevel);
+      if (exact != null) return exact;
+      return percent(computed, lookup(SCHOOL_COST_PERCENT.get(), school.toString()));
+   }
+
+   private static boolean contains(List<? extends String> values, String sought) {
+      return values.stream().map(String::trim).anyMatch(value -> value.equalsIgnoreCase(sought));
+   }
+
+   private static Integer lookup(List<? extends String> entries, String sought) {
+      for (String entry : entries) {
+         int split = entry.lastIndexOf('=');
+         if (split < 1 || !entry.substring(0, split).trim().equalsIgnoreCase(sought)) continue;
+         try { return Math.max(0, Integer.parseInt(entry.substring(split + 1).trim())); }
+         catch (NumberFormatException ignored) { return null; }
+      }
+      return null;
+   }
+
+   private static int percent(int value, Integer percentage) {
+      if (percentage == null) return value;
+      return (int)Math.min(Integer.MAX_VALUE, Math.max(0L, ((long)value * percentage + 99L) / 100L));
+   }
+}

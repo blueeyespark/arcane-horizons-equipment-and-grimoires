@@ -1,0 +1,9 @@
+{
+  "title": "Spell Marksman Citation",
+  "description": "Cite your completed Spell Marksman trial. Retained proof is eligible; accept and refresh this board. Claim the 50 Insight award once per player/world.",
+  "objective": "practical_trial",
+  "subject": "school_equipment_complements:spell_marksman",
+  "target": 1,
+  "revision": 1,
+  "insight_reward": 50
+}

@@ -1,0 +1,14 @@
+{
+  "mappings": {
+    "mod/shoulder_surfing/irons_spells_integration/mixin/ScrollMixin": {
+      "use": "Lio/redspace/ironsspellbooks/item/Scroll;m_7203_(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResultHolder;"
+    }
+  },
+  "data": {
+    "searge": {
+      "mod/shoulder_surfing/irons_spells_integration/mixin/ScrollMixin": {
+        "use": "Lio/redspace/ironsspellbooks/item/Scroll;m_7203_(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResultHolder;"
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Preparing the next expedition",
+  "clue": "New inscriptions leave a question in your notes: what equipment would support your next journey? Open Build Planning to compare goals with your owned gear. This is a planning lead, not proof of a spell interaction or a native research unlock.",
+  "requires_contract": "discoveries",
+  "revision": 1,
+  "destination": "build_planning"
+}

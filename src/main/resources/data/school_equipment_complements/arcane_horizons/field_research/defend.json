@@ -1,0 +1,9 @@
+{
+  "objective": "defend",
+  "title": "Site Defense",
+  "description": "Defeat hostile creatures threatening the research site.",
+  "radius": 32.0,
+  "required_progress": 20,
+  "lifetime_ticks": 72000,
+  "insight_reward": 25
+}

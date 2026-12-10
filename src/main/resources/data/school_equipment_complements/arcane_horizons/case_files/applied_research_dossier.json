@@ -1,0 +1,27 @@
+{
+  "title": "Applied Research Dossier",
+  "question": "Can varied casting, equipment preparation, accurate spell outcomes and creature observations support one investigation?",
+  "revision": 1,
+  "steps": [
+    {
+      "kind": "contract",
+      "subject": "school_equipment_complements:casting_repertoire",
+      "instruction": "Complete the accepted Casting Repertoire contract."
+    },
+    {
+      "kind": "contract",
+      "subject": "school_equipment_complements:equipment_study",
+      "instruction": "Complete the accepted Equipment Field Study contract."
+    },
+    {
+      "kind": "contract",
+      "subject": "school_equipment_complements:marksman_citation",
+      "instruction": "Cite completed Spell Marksman proof on the contract board."
+    },
+    {
+      "kind": "creature_types",
+      "target": 3,
+      "instruction": "Study three different creature types in your own Bestiary."
+    }
+  ]
+}

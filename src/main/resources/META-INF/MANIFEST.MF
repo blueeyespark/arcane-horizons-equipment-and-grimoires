@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Specification-Title: school_equipment_complements
+Specification-Vendor: blueeyespark
+Specification-Version: 1
+Implementation-Title: SEC-4.0.0-alpha5-vscode-handoff
+Implementation-Version: 4.0.0-rc.5
+Implementation-Vendor: blueeyespark
+Implementation-Timestamp: 2026-09-18T09:34:53-0600
+MixinConfigs: school_equipment_complements.mixins.json
+

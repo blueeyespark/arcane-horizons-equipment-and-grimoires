@@ -1,0 +1,250 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:6.0.54'
+    }
+}
+
+apply plugin: 'eclipse'
+apply plugin: 'idea'
+apply plugin: 'net.minecraftforge.gradle'
+
+group = 'com.blueeyespark.schoolequipment'
+version = mod_version
+
+base {
+    archivesName = 'arcane_horizons_equipment_and_grimoires'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+// The shared operation adapters must work without another addon donating this
+// library. Use Forge's negotiated Jar-in-Jar identity, never flattened classes.
+jarJar.enable()
+
+// Constructor signatures differ across native Iron API families. Select our own
+// bridge sources at compile time; never package replacements for Iron classes.
+def historicalIron = providers.gradleProperty('ironSpellsVersion').getOrElse('1.20.1-3.16.3').startsWith('1.20.1-3.4.')
+if (historicalIron) {
+    sourceSets.main.java.srcDir 'src/compat/iron34/java'
+    def replacedBridges = ['NativeSpellBook.java', 'NativeImbuableArmorItem.java', 'NativeUpgradeFactory.java'].collect {
+        file('src/main/java/com/blueeyespark/schoolequipment/bridge/iron/' + it).canonicalFile
+    }
+    replacedBridges.addAll(['OrbAnvilMixin.java','OrbAttributesMixin.java','OakskinLessonReductionMixin.java'].collect {
+        file('src/main/java/com/blueeyespark/schoolequipment/mixin/' + it).canonicalFile
+    })
+    sourceSets.main.java.exclude { details -> replacedBridges.contains(details.file.canonicalFile) }
+    // Modern native-signature tests remain in the modern build. The historical
+    // full-mod fixture runs the shared checks and its own actual native hooks.
+    def sharedTests = ['NativeSchoolDefinitionChecks.java','NativeSpellLearningChecks.java',
+        'NativeEquipmentChecks.java','NativeEquipmentFixtures.java','NativeUpgradeStateChecks.java',
+        'PortableUpgradeOperationsChecks.java','GrimoirePersistenceChecks.java','NativeAddonApiChecks.java','NativeInkFixtures.java',
+        'NativeWorkstationFixtures.java','NativeWorkstationChecks.java','NativeBerezkaWorldgenChecks.java','Workshop228Checks.java']
+    sourceSets.main.java.exclude { details ->
+        details.file.canonicalPath.startsWith(file('src/main/java/com/blueeyespark/schoolequipment/gametest').canonicalPath + File.separator) &&
+            !sharedTests.contains(details.file.name)
+    }
+}
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+    copyIdeResources = true
+
+    runs {
+        gameTestServer {
+            // Allow isolated repeat runs without filling prior fixture-world owner limits.
+            workingDirectory project.file(findProperty('gameTestWorkDir') ?: 'run-game-tests')
+            property 'forge.logging.console.level', 'info'
+            property 'forge.enabledGameTestNamespaces', providers.gradleProperty('gameTestNamespaces').getOrElse(mod_id)
+            // Local production dependencies ship SRG-named mixin refmaps. Remap those
+            // refmaps when they are loaded in ForgeGradle's official-mappings runtime.
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', file("${buildDir}/createSrgToMcp/output.srg").absolutePath
+            mods {
+                school_equipment_complements { source sourceSets.main }
+            }
+        }
+    }
+}
+
+repositories {
+    // The broad CurseForge profile is our release-candidate compatibility harness.
+    // Keeping it as a second flat directory avoids copying or redistributing addon jars.
+    flatDir { dirs '../', '../../../magic play test/mods', 'build/compatibility-libs' }
+    mavenCentral()
+}
+
+dependencies {
+    // Optional recipe-browser API only; never bundled or required at runtime.
+    compileOnly files('build/jei-reference-233/jei-1.20.1-common-api-15.20.0.100.jar')
+    compileOnly files('../../../yay/mods/RoughlyEnoughItems-12.1.785-forge.jar', '../../../yay/mods/architectury-9.2.14-forge.jar', '../../../yay/mods/cloth-config-11.1.136-forge.jar')
+    implementation(jarJar('io.github.llamalad7:mixinextras-forge:0.5.5')) {
+        jarJar.ranged(it, '[0.5.5,0.6)')
+    }
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    implementation fg.deobf("local:irons_spellbooks:${providers.gradleProperty('ironSpellsVersion').getOrElse('1.20.1-3.16.3')}")
+    implementation fg.deobf('local:curios-forge:5.14.1+1.20.1')
+    implementation fg.deobf('local:geckolib-forge:1.20.1-4.8.4')
+    if (historicalIron) runtimeOnly fg.deobf('local:caelus-forge:3.1.0+1.20')
+    if (providers.gradleProperty('includeIronLib').map { it.toBoolean() }.orElse(true).get()) {
+        runtimeOnly fg.deobf("local:irons_lib:${providers.gradleProperty('ironLibVersion').getOrElse('1.20.1-2.2.0')}")
+    }
+    runtimeOnly fg.deobf('local:player-animation-lib-forge:1.0.2-rc1+1.20')
+    // Isolated, original-provider workstation trials; never bundled in product artifacts.
+    def workstationProviders=providers.gradleProperty('workstationProviders').getOrElse('none')
+    if (!(workstationProviders in ['none','mundo','more','both'])) throw new GradleException('Unknown workstation provider trial')
+    if (workstationProviders in ['mundo','both']) runtimeOnly fg.deobf('local:MundoMagis:1.20.1-1.0.2')
+    if (workstationProviders in ['more','both']) runtimeOnly fg.deobf('local:more-magic:1.1.1-forge-1.20.1')
+    // Original-provider healing trials are isolated and never packaged as dependencies.
+    def fantaziaProviders=providers.gradleProperty('fantaziaProviders').getOrElse('none')
+    if (!(fantaziaProviders in ['none','fantazia','chrono','both'])) throw new GradleException('Unknown Fantazia provider trial')
+    if (fantaziaProviders in ['fantazia','both']) runtimeOnly fg.deobf('local:fantazia:1.5.0-1.20.1')
+    if (fantaziaProviders in ['chrono','both']) runtimeOnly fg.deobf('local:Chronomancy-forge:1.20.1-1.4')
+    // Core portability runs omit optional addons with higher native Forge floors.
+    if (!providers.gradleProperty('portableRuntime').map { it.toBoolean() }.orElse(false).get()) {
+    // Compatibility matrix: production addon jars are remapped for the userdev GameTest runtime.
+    runtimeOnly fg.deobf('local:wind_spellbooks:1.20.1-1.0.3')
+    runtimeOnly fg.deobf('local:iss_magicfromtheeast:1.20.1-1.1.3')
+    runtimeOnly fg.deobf('local:sarps_spells:0.0.2-beta')
+    runtimeOnly fg.deobf('local:lionfishapi:3.0')
+    runtimeOnly fg.deobf('local:L_Enders_Cataclysm:3.31')
+    runtimeOnly fg.deobf('local:traveloptics:6.3.0-1.20.1')
+    runtimeOnly fg.deobf('local:alexscaves:2.0.2')
+    runtimeOnly fg.deobf('local:citadel:2.6.1-1.20.1')
+    runtimeOnly fg.deobf('local:ApothicAttributes:1.20.1-1.3.7')
+    runtimeOnly fg.deobf('local:Placebo:1.20.1-8.6.3')
+    runtimeOnly fg.deobf('local:architectury:9.2.14-forge')
+    runtimeOnly fg.deobf('local:cloth-config:11.1.136-forge')
+    runtimeOnly fg.deobf("local:spell_atlas:${providers.gradleProperty('spellAtlasVersion').getOrElse('1.20.1-1.91.1')}")
+    // Specs 1.6.10 references LocalPlayer during construction and cannot run on a
+    // dedicated GameTest server. Keep it in normal client runs, but allow the
+    // server compatibility suite to exclude only that client-only addon.
+    if (providers.gradleProperty('includeSpecs').map { it.toBoolean() }.orElse(true).get()) {
+        runtimeOnly fg.deobf('local:specs_irons_spellbooks:1.6.10-forge-1.20.1')
+    }
+    runtimeOnly fg.deobf('local:spell_actionbar:1.1.7-forge-1.20.1')
+    runtimeOnly fg.deobf('local:Botania:1.20.1-456-FORGE')
+    runtimeOnly fg.deobf('local:Patchouli:1.20.1-85-FORGE')
+    runtimeOnly fg.deobf('local:ironsbotany:2.0.1')
+    // Remaining magic providers/adapters from the focused pack. Keeping these
+    // in the integration runtime makes the all-spell round-trip test cover the
+    // same registries the player actually uses.
+    runtimeOnly fg.deobf('local:alexs_caves_spellbooks:1.2.0')
+    runtimeOnly fg.deobf('local:hexcasting-forge:1.20.1-0.11.4')
+    runtimeOnly fg.deobf('local:caelus-forge:3.1.0+1.20')
+    runtimeOnly fg.deobf('local:paucal:0.6.0+1.20.1-forge')
+    runtimeOnly fg.deobf('local:kotlinforforge:4.12.0-all')
+    runtimeOnly fg.deobf('local:inline-forge:1.20.1-1.2.2')
+    runtimeOnly fg.deobf('local:ioticspellbooks:1.1.0')
+    runtimeOnly fg.deobf('local:hyper_n_hieis_shenanigans-forge:1.20.1-1.0.1')
+    // Icy 1.0.1 reads its entity config before Forge loads it in a development
+    // GameTest runtime. Production clients tolerate this today, but isolate it
+    // so it cannot prevent the rest of the server compatibility matrix running.
+    if (providers.gradleProperty('includeIcy').map { it.toBoolean() }.orElse(true).get()) {
+        runtimeOnly fg.deobf('local:icy_iron_spell:1.0.1')
+    }
+    // Echo 1.3.0-experimental registers HumanoidModel during common setup and
+    // therefore cannot enter a dedicated-server GameTest runtime. It remains
+    // enabled for client field tests and can be isolated for the server suite.
+    if (providers.gradleProperty('includeEcho').map { it.toBoolean() }.orElse(true).get()) {
+        runtimeOnly fg.deobf('local:Echo-Spellbooks:1.20.1-1.3.0-experimental')
+    }
+    runtimeOnly fg.deobf('local:tempest_almanac:1.20.1-0.21.5')
+    runtimeOnly fg.deobf('local:cursespells:1.20.1-1.0.0')
+    runtimeOnly fg.deobf('local:eclipse_arcana:1.20.1-1.2.0')
+    runtimeOnly fg.deobf('local:eldritch_arcana:1.0.0')
+    runtimeOnly fg.deobf('local:gtbcs_spell_lib:2.2.0-1.20.1')
+    runtimeOnly fg.deobf('local:covenant_of_the_seven:1.0.3')
+    runtimeOnly fg.deobf('local:Doom-Arsenal-Forge:1.20.1-2.0.1')
+    runtimeOnly fg.deobf('local:Frozen_Dominion_Spells-forge:1.20.1-1.0.4')
+    runtimeOnly fg.deobf('local:refined_mod:1.20.1-1.1.6')
+    runtimeOnly fg.deobf('local:Shadow-Arsenal-Forge:1.20.1-1.8.0-OVERHAUL')
+    runtimeOnly fg.deobf('local:Tensho-Eclipse-Legacy-Forge:1.20.1-3.1.0')
+    // Foreign 7.3.0 loads HumanoidModel during common setup on dedicated servers.
+    // Keep production/client coverage; isolate only the server regression fixture.
+    if (providers.gradleProperty('includeVoidManifest').map { it.toBoolean() }.orElse(true).get()) {
+        runtimeOnly fg.deobf('local:VoidManifestations-Forge:1.20.1-7.3.0-MEAL-GROWTH')
+    }
+    runtimeOnly fg.deobf('local:AttributeFix-Forge:1.20.1-21.0.5')
+    runtimeOnly fg.deobf('local:wangs_spells-halloween_version:1.4')
+    runtimeOnly fg.deobf('local:ws_effect_lib:1.4')
+    // Optional content-validation batch, using installed jars without redistributing them.
+    if (providers.gradleProperty('includeContentBatch').map { it.toBoolean() }.orElse(false).get()) {
+        runtimeOnly fg.deobf('local:gtbcs_geomancy_plus:2.0.0-1.20.1')
+        runtimeOnly fg.deobf('local:mowziesmobs:1.8.2')
+        runtimeOnly fg.deobf('local:ashen_grimoire:0.3.1-forge-1.20.1')
+        runtimeOnly fg.deobf('local:occultism:1.20.1-1.158.0')
+        runtimeOnly fg.deobf('local:modonomicon:1.20.1-forge-1.79.3')
+        runtimeOnly fg.deobf('local:SmartBrainLib-forge:1.20.1-1.15')
+        runtimeOnly fg.deobf('local:hazennstuff-watered-down-edition:1.1.2')
+        runtimeOnly fg.deobf('local:elemental_synergies:1.0.4-free-trial-edition-without-cs')
+        // Elemental Synergies references this native attribute registry in common setup.
+        runtimeOnly fg.deobf('local:familiarslib:1.20.1-1.9')
+    }
+    }
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [mod_version: mod_version,
+        iron_compatibility_range: historicalIron ? '[1.20.1-3.4.0,1.20.1-3.15.0)' : '[1.20.1-3.15.0,)']
+    inputs.properties replaceProperties
+    filesMatching('META-INF/mods.toml') {
+        expand replaceProperties
+    }
+}
+
+// Gradle does not automatically merge src/main/resources/META-INF/MANIFEST.MF
+// into the archive manifest. Without this declaration Forge never discovers
+// our mixin configuration, leaving the orb/anvil and optional-mod guards inert.
+tasks.named('jar', Jar).configure {
+    exclude 'com/blueeyespark/schoolequipment/gametest/**', '**/*GameTests*.class'
+    archiveClassifier = historicalIron ? 'iron34-thin' : 'thin'
+    manifest {
+        attributes(
+            'Specification-Title': mod_id,
+            'Specification-Vendor': 'blueeyespark',
+            'Specification-Version': '1',
+            'Implementation-Title': 'Arcane Horizons: Equipment & Grimoires',
+            'Implementation-Version': project.version,
+            'Implementation-Vendor': 'blueeyespark',
+            'MixinConfigs': 'school_equipment_complements.mixins.json'
+        )
+    }
+}
+
+tasks.named('jarJar', Jar).configure {
+    exclude 'com/blueeyespark/schoolequipment/gametest/**', '**/*GameTests*.class'
+    archiveClassifier = historicalIron ? 'iron34' : ''
+    manifest.from(tasks.named('jar', Jar).get().manifest)
+    finalizedBy 'reobfJarJar'
+}
+reobf { jarJar {} }
+tasks.named('build').configure { dependsOn tasks.named('jarJar') }
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.register('verifyBookVisualContract', Exec) {
+    group = 'verification'
+    description = 'Enforce the shared compact book frame and inventory unfinished migrations.'
+    workingDir projectDir
+    commandLine 'python', 'tools/check_book_visual_contract.py'
+}
+tasks.named('check').configure {
+    dependsOn tasks.named('verifyBookVisualContract')
+}
+
+// A new isolated fixture directory must include the checked-in structure template.
+// Preparing it here prevents fresh-world runs depending on leftovers from an older run.
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    doFirst {
+        copy {
+            from project.file('tools/fixtures/gameteststructures')
+            into project.file("${findProperty('gameTestWorkDir') ?: 'run-game-tests'}/gameteststructures")
+        }
+    }
+}

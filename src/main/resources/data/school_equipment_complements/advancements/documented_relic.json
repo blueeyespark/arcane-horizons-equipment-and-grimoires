@@ -1,0 +1,18 @@
+{
+  "parent": "school_equipment_complements:arcane_horizons",
+  "display": {
+    "icon": { "item": "irons_spellbooks:netherite_mage_helmet" },
+    "title": { "translate": "advancement.school_equipment_complements.documented_relic.title" },
+    "description": { "translate": "advancement.school_equipment_complements.documented_relic.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "documented_relic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "nbt": "{ArcaneHorizonsRelicProvenance:[{}]}" }] }
+    }
+  }
+}

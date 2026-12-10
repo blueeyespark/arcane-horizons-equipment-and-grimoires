@@ -1,0 +1,36 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.blueeyespark.schoolequipment.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "LecternGrimoireMixin",
+    "OakskinLessonCastMixin",
+    "OakskinLessonReductionMixin",
+    "OrbAnvilMixin",
+    "OrbAttributesMixin",
+    "SpecsCurioLoginMixin",
+    "PatchouliReloadPacketMixin",
+    "TConstructExtendedEquipmentSlotMixin",
+    "TConstructModifiableItemSlotMixin",
+    "SimplyEnemyEquipmentSlotMixin",
+    "SporeArmorSyntheticSlotMixin",
+    "AttributeInstanceDuplicateGuardMixin",
+    "MobDropChanceSlotGuardMixin",
+    "BardSoundSchoolRegistryMixin",
+    "BardSoundAttributesMixin",
+    "GalosphereCookingMigrationMixin"
+  ],
+  "client": [
+    "client.CreateAdvancementIconMixin",
+    "client.LegendaryMonstersClientSetupMixin",
+    "client.ItemStackTooltipMixin",
+    "client.BookCombinerScreenMixin",
+    "client.BookCombinerLabelsMixin",
+    "client.BookAnvilFieldMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "plugin": "com.blueeyespark.schoolequipment.compat.SharedAddonBootstrap"
+}

@@ -1,0 +1,15 @@
+{
+  "arcane_horizons_traveloptics_compat": "coremods/arcane_horizons_traveloptics_compat.js",
+  "arcane_horizons_spell_atlas_startup_compat": "coremods/arcane_horizons_spell_atlas_startup_compat.js",
+  "arcane_horizons_casting_composition": "coremods/arcane_horizons_casting_composition.js",
+  "arcane_horizons_iron_addon_api": "coremods/arcane_horizons_iron_addon_api.js",
+  "arcane_horizons_ink_constructor": "coremods/arcane_horizons_ink_constructor.js",
+  "arcane_horizons_shared_workstation": "coremods/arcane_horizons_shared_workstation.js",
+  "arcane_horizons_mundo_server": "coremods/arcane_horizons_mundo_server.js",
+  "arcane_horizons_berezka_worldgen": "coremods/arcane_horizons_berezka_worldgen.js",
+  "arcane_horizons_fantazia_composition": "coremods/arcane_horizons_fantazia_composition.js",
+  "arcane_horizons_legacy_forge_addons": "coremods/arcane_horizons_legacy_forge_addons.js",
+  "arcane_horizons_special_addons": "coremods/arcane_horizons_special_addons.js",
+  "arcane_horizons_remaining_addons": "coremods/arcane_horizons_remaining_addons.js",
+  "arcane_horizons_content_batch": "coremods/arcane_horizons_content_batch.js"
+}

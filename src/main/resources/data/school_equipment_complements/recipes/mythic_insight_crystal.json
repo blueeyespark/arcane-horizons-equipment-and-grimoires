@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless", "category": "misc",
+  "ingredients": [
+    { "item": "school_equipment_complements:ascendant_insight_crystal" },
+    { "item": "school_equipment_complements:arcane_insight_crystal" }
+  ],
+  "result": { "item": "school_equipment_complements:mythic_insight_crystal", "count": 1 }
+}

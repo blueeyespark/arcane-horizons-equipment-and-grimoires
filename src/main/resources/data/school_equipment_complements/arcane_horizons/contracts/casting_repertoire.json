@@ -1,0 +1,8 @@
+{
+  "title": "Casting Repertoire",
+  "description": "Successfully cast 3 different spells through the Master Grimoire after accepting. Supported native casts count; attempts do not. No mastery rank is granted.",
+  "objective": "cast_variety",
+  "target": 3,
+  "insight_reward": 30,
+  "revision": 1
+}

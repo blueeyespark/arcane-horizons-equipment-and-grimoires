@@ -1,0 +1,9 @@
+{
+  "title": "Spell Finisher Citation",
+  "description": "Cite your completed Spell Finisher trial. Retained proof is eligible; accept and refresh this board. Claim the 35 Insight award once per player/world.",
+  "objective": "practical_trial",
+  "subject": "school_equipment_complements:spell_finisher",
+  "target": 1,
+  "revision": 1,
+  "insight_reward": 35
+}

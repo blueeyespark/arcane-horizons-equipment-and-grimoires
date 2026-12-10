@@ -1,0 +1,8 @@
+{
+  "title": "Equipment Research Award",
+  "description": "Observe four distinct worn armor or functional Curio item types after accepting. One-time award per player/world.",
+  "objective": "worn_equipment",
+  "target": 4,
+  "insight_reward": 50,
+  "revision": 1
+}

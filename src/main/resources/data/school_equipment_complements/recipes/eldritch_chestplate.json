@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "tag": "irons_spellbooks:wizard_base_chestplate" },
+    { "item": "irons_spellbooks:eldritch_manuscript" },
+    { "item": "irons_spellbooks:arcane_essence" }
+  ],
+  "result": { "item": "school_equipment_complements:eldritch_chestplate", "count": 1 }
+}

@@ -1,0 +1,4 @@
+{
+  "parent": "school_equipment_complements:item/insight_crystal_base",
+  "textures": { "layer0": "school_equipment_complements:item/transcendent_insight_crystal" }
+}

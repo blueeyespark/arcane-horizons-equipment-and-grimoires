@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "tag": "irons_spellbooks:wizard_base_boots" },
+    { "item": "irons_spellbooks:eldritch_manuscript" },
+    { "item": "irons_spellbooks:arcane_essence" }
+  ],
+  "result": { "item": "school_equipment_complements:eldritch_boots", "count": 1 }
+}

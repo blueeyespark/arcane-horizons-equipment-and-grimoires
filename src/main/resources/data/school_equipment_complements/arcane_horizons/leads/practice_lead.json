@@ -1,0 +1,7 @@
+{
+  "title": "A note in the margins",
+  "clue": "Your completed practice suggests a next step: take your research into the field. Review Field Notes for available research sites. Sites must be created by the server operator; this note does not reveal an undiscovered location.",
+  "requires_contract": "practice",
+  "revision": 1,
+  "destination": "field_notes"
+}

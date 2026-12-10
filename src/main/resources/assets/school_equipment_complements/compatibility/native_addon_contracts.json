@@ -1,0 +1,145 @@
+{
+  "scope": "Version-specific references observed in installed addon bytecode. Missing symbols require review; presence is not gameplay certification.",
+  "contracts": [
+    {
+      "mod": "advs_spells_arts",
+      "version": "1.0.0",
+      "owner": "io/redspace/ironsspellbooks/network/spell/ClientboundParticleShockwave",
+      "name": "",
+      "descriptor": ""
+    },
+    {
+      "mod": "aether_chronicles",
+      "version": "1.0.1",
+      "owner": "io/redspace/ironsspellbooks/item/InkItem",
+      "name": "<init>",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;Ljava/util/function/Supplier;Lnet/minecraft/world/item/Item$Properties;)V"
+    },
+    {
+      "mod": "beyond_legendary",
+      "version": "1.20.1-1.2.2",
+      "owner": "io/redspace/ironsspellbooks/item/InkItem",
+      "name": "<init>",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;Ljava/util/function/Supplier;Lnet/minecraft/world/item/Item$Properties;)V"
+    },
+    {
+      "mod": "dnmmod",
+      "version": "1.1.2-1.20.1",
+      "owner": "io/redspace/ironsspellbooks/particle/SwirlingParticleOptions",
+      "name": "",
+      "descriptor": ""
+    },
+    {
+      "mod": "esoteric_spell",
+      "version": "1.3.71",
+      "owner": "io/redspace/ironsspellbooks/particle/SwirlingParticleOptions",
+      "name": "",
+      "descriptor": ""
+    },
+    {
+      "mod": "ias_spellbooks",
+      "version": "1.1.0-1.20.1",
+      "owner": "io/redspace/ironsspellbooks/entity/mobs/goals/GenericCopyOwnerTargetGoal",
+      "name": "<init>",
+      "descriptor": "(Lnet/minecraft/world/entity/PathfinderMob;Lio/redspace/ironsspellbooks/entity/mobs/goals/OwnerGetter;)V"
+    },
+    {
+      "mod": "ias_spellbooks",
+      "version": "1.1.0-1.20.1",
+      "owner": "io/redspace/ironsspellbooks/entity/mobs/goals/GenericFollowOwnerGoal",
+      "name": "<init>",
+      "descriptor": "(Lnet/minecraft/world/entity/PathfinderMob;Lio/redspace/ironsspellbooks/entity/mobs/goals/OwnerGetter;DFFZF)V"
+    },
+    {
+      "mod": "ias_spellbooks",
+      "version": "1.1.0-1.20.1",
+      "owner": "io/redspace/ironsspellbooks/entity/mobs/goals/GenericOwnerHurtByTargetGoal",
+      "name": "<init>",
+      "descriptor": "(Lnet/minecraft/world/entity/Mob;Lio/redspace/ironsspellbooks/entity/mobs/goals/OwnerGetter;)V"
+    },
+    {
+      "mod": "ias_spellbooks",
+      "version": "1.1.0-1.20.1",
+      "owner": "io/redspace/ironsspellbooks/entity/mobs/goals/GenericOwnerHurtTargetGoal",
+      "name": "<init>",
+      "descriptor": "(Lnet/minecraft/world/entity/Mob;Lio/redspace/ironsspellbooks/entity/mobs/goals/OwnerGetter;)V"
+    },
+    {
+      "mod": "icy_iron_spell",
+      "version": "1.0.1",
+      "owner": "io/redspace/ironsspellbooks/api/util/RaycastBuilder",
+      "name": "",
+      "descriptor": ""
+    },
+    {
+      "mod": "iss_csw",
+      "version": "0.3.7",
+      "owner": "io/redspace/ironsspellbooks/api/util/RaycastBuilder",
+      "name": "",
+      "descriptor": ""
+    },
+    {
+      "mod": "iss_ponder",
+      "version": "1.0.3",
+      "owner": "io/redspace/ironsspellbooks/particle/SoulfireRayParticleOptions",
+      "name": "",
+      "descriptor": ""
+    },
+    {
+      "mod": "iss_ponder",
+      "version": "1.0.3",
+      "owner": "io/redspace/ironsspellbooks/particle/SwirlingParticleOptions",
+      "name": "",
+      "descriptor": ""
+    },
+    {
+      "mod": "iss_ponder",
+      "version": "1.0.3",
+      "owner": "io/redspace/ironsspellbooks/particle/TintedBubblePopParticleOptions",
+      "name": "",
+      "descriptor": ""
+    },
+    {
+      "mod": "legendary_spellbooks",
+      "version": "0.4.1",
+      "owner": "io/redspace/ironsspellbooks/api/util/RaycastBuilder",
+      "name": "",
+      "descriptor": ""
+    },
+    {
+      "mod": "legendary_spellbooks",
+      "version": "0.4.1",
+      "owner": "io/redspace/ironsspellbooks/player/SpinAttackType",
+      "name": "<init>",
+      "descriptor": "(Lnet/minecraft/resources/ResourceLocation;Z)V"
+    },
+    {
+      "mod": "myspellsaddon",
+      "version": "1.0.0",
+      "owner": "io/redspace/ironsspellbooks/render/animation/AnimationHelper",
+      "name": "",
+      "descriptor": ""
+    },
+    {
+      "mod": "power_of_the_void",
+      "version": "0.3.4-BETA",
+      "owner": "io/redspace/ironsspellbooks/network/spell/ClientboundParticleShockwave",
+      "name": "",
+      "descriptor": ""
+    },
+    {
+      "mod": "spell_actionbar",
+      "version": "1.1.7",
+      "owner": "io/redspace/ironsspellbooks/player/ExtendedKeyMapping",
+      "name": "",
+      "descriptor": ""
+    },
+    {
+      "mod": "traveloptics",
+      "version": "6.3.0-1.20.1",
+      "owner": "io/redspace/ironsspellbooks/entity/mobs/dead_king_boss/DeadKingAnimatedWarlockAttackGoal",
+      "name": "",
+      "descriptor": ""
+    }
+  ]
+}

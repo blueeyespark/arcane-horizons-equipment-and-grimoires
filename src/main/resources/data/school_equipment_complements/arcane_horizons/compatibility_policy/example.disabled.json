@@ -1,0 +1,14 @@
+{
+  "domain": "world_encounter",
+  "severity": "notice",
+  "status": "guarded",
+  "subject": "Example provider encounter overlaps Field Research",
+  "owners": [
+    { "mod_id": "example_magic", "display_name": "Example Magic", "authoritative": true },
+    { "mod_id": "school_equipment_complements", "display_name": "Arcane Horizons", "authoritative": false }
+  ],
+  "evidence": ["This template is inactive unless renamed to .json and example_magic is installed"],
+  "decision": "Observe the foreign encounter without changing its actors, rewards, or progression.",
+  "player_impact": "The Observatory explains ownership and prevents duplicate rewards.",
+  "required_mods": ["example_magic"]
+}

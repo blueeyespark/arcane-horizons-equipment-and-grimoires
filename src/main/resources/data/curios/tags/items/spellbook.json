@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "school_equipment_complements:stormbound_codex",
+    "school_equipment_complements:forbidden_grimoire",
+    "school_equipment_complements:master_grimoire"
+  ]
+}

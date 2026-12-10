@@ -1,0 +1,35 @@
+package com.blueeyespark.schoolequipment.gametest;
+import com.blueeyespark.schoolequipment.grimoire.*;
+import com.blueeyespark.schoolequipment.research.*;
+import com.blueeyespark.schoolequipment.storage.*;
+import com.blueeyespark.schoolequipment.network.*;
+import com.blueeyespark.schoolequipment.registry.ModItems;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.*;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.item.*;
+import net.minecraftforge.common.util.FakePlayer;
+import com.mojang.authlib.GameProfile;
+import java.util.*;
+public final class Insight237Checks {
+ private static ItemStack book(int balance){var b=new ItemStack(ModItems.MASTER_GRIMOIRE.get());GrimoireData.persistBookId(b,UUID.randomUUID());GrimoireData.setInsight(b,balance);return b;}
+ private static FakePlayer actor(GameTestHelper h,ItemStack b){var p=new FakePlayer(h.getLevel(),new GameProfile(UUID.randomUUID(),"Insight237"));p.getInventory().setItem(0,b);IndexAccess.get(h.getLevel()).earn(p.getUUID(),new IndexAccess.Progress(10,4));return p;}
+ public static void unsupportedCreditsKeepData(GameTestHelper h){for(int mode=0;mode<3;mode++){var b=book(123);var root=b.getTag().getCompound(GrimoireData.ROOT);if(mode==0)root.putInt("Format",GrimoireData.FORMAT+1);if(mode==1)root.putString("ArcaneInsight","unknown");if(mode==2)root.putString("Pages","unknown");var before=b.save(new CompoundTag());GrimoireData.addInsight(b,50,"Invalid credit");GrimoireData.setInsight(b,999);h.assertTrue(!GrimoireData.tryAddInsightExact(b,50,"Invalid exact credit")&&before.equals(b.save(new CompoundTag())),"Unsupported financial state was changed by a credit/set");}h.succeed();}
+ public static void largeBalancesRoundTripAndSpend(GameTestHelper h){for(int balance:new int[]{820056365,1000063462,Integer.MAX_VALUE}){var b=book(balance);h.assertTrue(GrimoireData.spendInsight(b,400,"Workshop")&&GrimoireData.insight(b)==balance-400,"Large balance could not pay");h.assertTrue(GrimoireData.tryAddInsightExact(b,400,"Refund")&&GrimoireData.insight(b)==balance,"Exact refund failed");var p=new IndexFeatureSnapshotPacket(GrimoireData.bookId(b),UUID.randomUUID(),IndexFeature.APPRAISAL,IndexFeature.RELIC_LEDGER.bit(),1,false,balance,true,Collections.nCopies(IndexFeature.APPRAISAL.costs().size(),0),"Ready");var wire=new FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());try{IndexFeatureSnapshotPacket.encode(p,wire);h.assertTrue(p.equals(IndexFeatureSnapshotPacket.decode(wire)),"Large financial snapshot changed on wire");}finally{wire.release();}}h.succeed();}
+ public static void everyFeatureExplainsReadiness(GameTestHelper h){for(var f:IndexFeature.values()){long parent=f.parent()==null?0:f.parent().bit();var payment=BookUnlockRules.Payment.INSIGHT;var blocked=IndexUnlockStatus.blocked(f,0,false,payment,true,820056365,List.of());if(f.parent()!=null)h.assertTrue(blocked.contains(f.parent().title()),"Missing prerequisite not explained: "+f);if(!f.automatic())h.assertTrue(IndexUnlockStatus.blocked(f,parent,false,payment,true,Integer.MAX_VALUE,List.of()).isEmpty(),"Affordable feature blocked: "+f);h.assertTrue(IndexUnlockStatus.blocked(f,f.bit(),true,payment,false,0,List.of()).isEmpty(),"Owned feature cannot open read-only");}h.succeed();}
+ public static void paymentsNeverSilentlySwitch(GameTestHelper h){var f=IndexFeature.APPRAISAL;long mask=IndexFeature.RELIC_LEDGER.bit();h.assertTrue(IndexUnlockStatus.blocked(f,mask,false,BookUnlockRules.Payment.ITEMS,true,Integer.MAX_VALUE,List.of(0)).contains("Missing materials"),"Wealth silently replaced item payment");h.assertTrue(IndexUnlockStatus.blocked(f,mask,false,BookUnlockRules.Payment.INSIGHT,true,0,List.of(64)).contains("100"),"Items silently replaced Insight payment");h.assertTrue(IndexUnlockStatus.blocked(f,mask,false,BookUnlockRules.Payment.INSIGHT,false,0,List.of(64)).contains("Carry"),"Lectern payment limitation hidden");h.succeed();}
+ public static void screenshotUnlocksChargeOnce(GameTestHelper h){for(var f:List.of(IndexFeature.APPRAISAL,IndexFeature.TROPHIES)){var b=book(820056365);var p=actor(h,b);var data=new IndexFeatureAccess();var before=b.save(new CompoundTag());var id=GrimoireData.bookId(b);h.assertTrue(!IndexFeatureUnlocks.purchase(p,id,f,BookUnlockRules.Payment.INSIGHT,0,data).success()&&before.equals(b.save(new CompoundTag())),"Missing prerequisite consumed money");grant(data,p.getUUID(),f.parent());int rev=data.revision(p.getUUID());h.assertTrue(IndexFeatureUnlocks.purchase(p,id,f,BookUnlockRules.Payment.INSIGHT,rev,data).success()&&GrimoireData.insight(b)==820056365-f.insight(),"Screenshot feature could not pay after prerequisite");int paid=GrimoireData.insight(b);IndexFeatureUnlocks.purchase(p,id,f,BookUnlockRules.Payment.INSIGHT,data.revision(p.getUUID()),data);h.assertTrue(GrimoireData.insight(b)==paid,"Opening owned feature charged twice");}h.succeed();}
+ private static void grant(IndexFeatureAccess data,UUID owner,IndexFeature f){if(f==null)return;grant(data,owner,f.parent());if(!data.owned(owner,f))data.grant(owner,f,data.revision(owner));}
+ public static void allBaseWorkspacesPayLargeBalances(GameTestHelper h){var b=book(Integer.MAX_VALUE);var p=actor(h,b);var data=new BookVaults();int balance=Integer.MAX_VALUE;for(var s:List.of(BookServices.Service.VAULT,BookServices.Service.CRAFTING,BookServices.Service.ANVIL,BookServices.Service.SMITHING)){var result=BookServices.unlockInsight(p,GrimoireData.bookId(b),s,data.view(p.getUUID()).revision(),BookServices.RULE_VERSION,data);balance-=BookServices.insightCost(s);h.assertTrue(result.success()&&GrimoireData.insight(b)==balance,"Workspace rejected valid large balance: "+s+" "+result.notice());}h.succeed();}
+ public static void fieldRewardWaitsForBalanceHeadroom(GameTestHelper h){
+  var b=book(Integer.MAX_VALUE);var p=actor(h,b);var level=h.getLevel();
+  var site=FieldResearchService.create(level,ResearchObjectiveType.CAST,new net.minecraft.resources.ResourceLocation("irons_spellbooks:fire"),h.absolutePos(net.minecraft.core.BlockPos.ZERO),1,0);
+  h.assertTrue(FieldResearchService.contribute(level,site.id(),p.getUUID(),1)==1&&site.status()==ResearchSiteStatus.COMPLETED,"Field fixture did not complete");
+  int reward=FieldResearchDefinitions.INSTANCE.resolve(site.definitionId(),site.objective()).insightReward();h.assertTrue(reward>0,"Field fixture has no reward");
+  p.tickCount=20;var tick=new net.minecraftforge.event.TickEvent.PlayerTickEvent(net.minecraftforge.event.TickEvent.Phase.END,p);
+  FieldResearchEvents.playerTick(tick);h.assertTrue(!site.rewardedPlayers().contains(p.getUUID())&&GrimoireData.insight(b)==Integer.MAX_VALUE,"Full balance lost a field reward");
+  h.assertTrue(GrimoireData.spendInsight(b,reward),"Could not free reward headroom");FieldResearchEvents.playerTick(tick);
+  h.assertTrue(site.rewardedPlayers().contains(p.getUUID())&&GrimoireData.insight(b)==Integer.MAX_VALUE,"Pending reward was not retried");
+  GrimoireData.spendInsight(b,1);FieldResearchEvents.playerTick(tick);h.assertTrue(GrimoireData.insight(b)==Integer.MAX_VALUE-1,"Field reward paid twice");h.succeed();
+ }
+}

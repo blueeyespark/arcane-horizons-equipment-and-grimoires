@@ -1,0 +1,8 @@
+{
+  "title": "Field Research Award",
+  "description": "Complete one Field Research site as a recorded participant after accepting. One-time award per player/world.",
+  "objective": "fieldwork",
+  "target": 1,
+  "insight_reward": 100,
+  "revision": 1
+}

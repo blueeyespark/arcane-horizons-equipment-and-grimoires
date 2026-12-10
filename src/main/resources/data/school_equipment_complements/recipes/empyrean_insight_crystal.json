@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless", "category": "misc",
+  "ingredients": [
+    { "item": "school_equipment_complements:imperial_insight_crystal" },
+    { "item": "school_equipment_complements:arcane_insight_crystal" }
+  ],
+  "result": { "item": "school_equipment_complements:empyrean_insight_crystal", "count": 1 }
+}

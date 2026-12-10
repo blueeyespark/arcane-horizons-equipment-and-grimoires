@@ -1,0 +1,7 @@
+{
+  "title": "Equipment Field Study",
+  "description": "Have 3 distinct armor or functional Curio item types observed worn after acceptance. Cumulative, not simultaneous; hands and cosmetics excluded.",
+  "objective": "worn_equipment",
+  "target": 3,
+  "revision": 1
+}

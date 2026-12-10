@@ -1,0 +1,18 @@
+{
+  "display": {
+    "icon": { "item": "school_equipment_complements:master_grimoire" },
+    "title": { "translate": "advancement.school_equipment_complements.arcane_horizons.title" },
+    "description": { "translate": "advancement.school_equipment_complements.arcane_horizons.description" },
+    "background": "minecraft:textures/block/bookshelf.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "master_grimoire": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": ["school_equipment_complements:master_grimoire"] }] }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "title": "One site, a larger pattern",
+  "clue": "Your completed fieldwork opens a possible next step: review the Field Expedition contract. Its survey, casting and defense stages require participating at suitable operator-created sites after accepting the contract. This note does not create those sites.",
+  "requires_contract": "fieldwork",
+  "revision": 1,
+  "destination": "contracts"
+}

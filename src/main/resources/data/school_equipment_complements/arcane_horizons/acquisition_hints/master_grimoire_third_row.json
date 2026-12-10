@@ -1,0 +1,6 @@
+{
+  "item": "school_equipment_complements:master_grimoire",
+  "kind": "guide",
+  "title": "Attunement: third-row layout",
+  "text": "Third-row pedestals sit two blocks above the inner bases, each on two Wisewood Bookshelves. From center: back x=-7,-5,-3,-1,1,3,5,7 at z=-7; sides x=-7,+7 at z=-5,-3,-1,1,3,5. Whole-pattern rotations work. Use each addon school rune once. Core, repeated, unsupported, ambiguous and already-attuned offerings are rejected."
+}

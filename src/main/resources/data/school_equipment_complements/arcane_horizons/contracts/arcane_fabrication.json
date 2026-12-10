@@ -1,0 +1,7 @@
+{
+  "title": "Arcane Fabrication",
+  "description": "Craft 3 modded or NBT-bearing item outputs after accepting. Only server-recorded crafting counts.",
+  "objective": "crafted_items",
+  "target": 3,
+  "revision": 1
+}

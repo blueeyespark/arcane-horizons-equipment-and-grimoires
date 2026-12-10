@@ -1,0 +1,8 @@
+{
+  "title": "Practical Research Award",
+  "description": "Perform 25 verified Master Grimoire casts after accepting. One-time award per player/world.",
+  "objective": "practice",
+  "target": 25,
+  "insight_reward": 75,
+  "revision": 1
+}

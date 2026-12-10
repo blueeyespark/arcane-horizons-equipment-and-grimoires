@@ -1,0 +1,9 @@
+{
+  "objective": "survey",
+  "title": "Arcane Survey",
+  "description": "Chart distinct locations around the research site.",
+  "radius": 12.0,
+  "required_progress": 25,
+  "lifetime_ticks": 72000,
+  "insight_reward": 25
+}

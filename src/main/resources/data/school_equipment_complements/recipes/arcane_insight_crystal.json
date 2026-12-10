@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "EAE",
+    " X "
+  ],
+  "key": {
+    "E": { "item": "irons_spellbooks:arcane_essence" },
+    "A": { "item": "minecraft:amethyst_block" },
+    "I": { "item": "irons_spellbooks:rare_ink" },
+    "X": { "item": "minecraft:experience_bottle" }
+  },
+  "result": {
+    "item": "school_equipment_complements:arcane_insight_crystal",
+    "count": 1
+  }
+}

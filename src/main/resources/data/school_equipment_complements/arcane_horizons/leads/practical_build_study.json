@@ -1,0 +1,7 @@
+{
+  "title": "From target practice to preparation",
+  "clue": "Your Marksman citation records demonstrated projectile hits. Open Build Planning to compare equipment and upgrade goals for your next journey. A completed trial does not certify a particular build or create an equipment bonus.",
+  "requires_contract": "school_equipment_complements:marksman_citation",
+  "revision": 1,
+  "destination": "build_planning"
+}

@@ -1,0 +1,193 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:barrier",
+      "required": false
+    },
+    {
+      "id": "minecraft:chain_command_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:command_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:debug_stick",
+      "required": false
+    },
+    {
+      "id": "minecraft:jigsaw",
+      "required": false
+    },
+    {
+      "id": "minecraft:light",
+      "required": false
+    },
+    {
+      "id": "minecraft:repeating_command_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:structure_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:structure_void",
+      "required": false
+    },
+    {
+      "id": "numismatics:bevel",
+      "required": false
+    },
+    {
+      "id": "numismatics:black_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:black_id_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:blue_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:blue_id_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:brown_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:brown_id_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:cog",
+      "required": false
+    },
+    {
+      "id": "numismatics:crown",
+      "required": false
+    },
+    {
+      "id": "numismatics:cyan_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:cyan_id_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:gray_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:gray_id_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:green_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:green_id_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:light_blue_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:light_blue_id_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:light_gray_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:light_gray_id_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:lime_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:lime_id_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:magenta_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:magenta_id_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:orange_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:orange_id_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:pink_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:pink_id_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:purple_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:purple_id_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:red_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:red_id_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:sprocket",
+      "required": false
+    },
+    {
+      "id": "numismatics:spur",
+      "required": false
+    },
+    {
+      "id": "numismatics:sun",
+      "required": false
+    },
+    {
+      "id": "numismatics:white_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:white_id_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:yellow_card",
+      "required": false
+    },
+    {
+      "id": "numismatics:yellow_id_card",
+      "required": false
+    }
+  ]
+}
