@@ -1,0 +1,285 @@
+{
+  "minecraft": "1.20.1",
+  "forge": "47.4.10",
+  "java": 17,
+  "forgeGradle": {
+    "version": "6.0.54",
+    "source": "https://maven.minecraftforge.net/net/minecraftforge/gradle/ForgeGradle/6.0.54/ForgeGradle-6.0.54.pom"
+  },
+  "compileApis": [
+    {
+      "name": "Just Enough Items Forge API",
+      "version": "15.20.0.100",
+      "coordinate": "mezz.jei:jei-1.20.1-forge-api:15.20.0.100",
+      "source": "https://maven.blamejared.com/mezz/jei/jei-1.20.1-forge-api/15.20.0.100/"
+    },
+    {
+      "name": "Just Enough Items Common API",
+      "version": "15.20.0.100",
+      "coordinate": "mezz.jei:jei-1.20.1-common-api:15.20.0.100",
+      "source": "https://maven.blamejared.com/mezz/jei/jei-1.20.1-common-api/15.20.0.100/"
+    },
+    {
+      "name": "Roughly Enough Items API",
+      "version": "12.0.684",
+      "coordinate": "maven.modrinth:nfn13YXA:IoS2AjPk",
+      "source": "https://modrinth.com/project/nfn13YXA/version/IoS2AjPk"
+    },
+    {
+      "name": "Architectury API",
+      "version": "9.2.14",
+      "coordinate": "maven.modrinth:lhGA9TYQ:1MKTLiiG",
+      "source": "https://modrinth.com/project/lhGA9TYQ/version/1MKTLiiG"
+    },
+    {
+      "name": "Cloth Config API",
+      "version": "11.1.136",
+      "coordinate": "maven.modrinth:9s6osm5g:t8TXrZvZ",
+      "source": "https://modrinth.com/project/9s6osm5g/version/t8TXrZvZ"
+    }
+  ],
+  "core": [
+    {
+      "name": "Forge",
+      "version": "1.20.1-47.4.10",
+      "source": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.10/"
+    },
+    {
+      "name": "Iron's Spells 'n Spellbooks modern",
+      "version": "1.20.1-3.15.6",
+      "coordinate": "maven.modrinth:s4OWxYQQ:Az9kyOso",
+      "source": "https://modrinth.com/project/s4OWxYQQ/version/Az9kyOso"
+    },
+    {
+      "name": "Iron's Spells 'n Spellbooks historical",
+      "version": "1.20.1-3.4.0",
+      "coordinate": "maven.modrinth:s4OWxYQQ:5N3s3wn6",
+      "source": "https://modrinth.com/project/s4OWxYQQ/version/5N3s3wn6"
+    },
+    {
+      "name": "Iron's Lib",
+      "version": "1.20.1-1.0.2",
+      "coordinate": "maven.modrinth:irons-lib:FPYSRrdq",
+      "source": "https://modrinth.com/mod/irons-lib/version/FPYSRrdq"
+    },
+    {
+      "name": "Curios API",
+      "version": "5.14.1+1.20.1",
+      "coordinate": "maven.modrinth:vvuO3ImH:IPQlZkz1",
+      "source": "https://modrinth.com/mod/curios/version/IPQlZkz1"
+    },
+    {
+      "name": "GeckoLib",
+      "version": "4.8.4",
+      "coordinate": "software.bernie.geckolib:geckolib-forge-1.20.1:4.8.4",
+      "source": "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/"
+    },
+    {
+      "name": "Just Enough Items API",
+      "version": "15.20.0.100",
+      "coordinate": "mezz.jei:jei-1.20.1-forge-api:15.20.0.100",
+      "source": "https://maven.blamejared.com/mezz/jei/jei-1.20.1-forge-api/15.20.0.100/"
+    },
+    {
+      "name": "MixinExtras Forge",
+      "version": "0.5.5",
+      "coordinate": "io.github.llamalad7:mixinextras-forge:0.5.5",
+      "source": "https://repo.maven.apache.org/maven2/io/github/llamalad7/mixinextras-forge/0.5.5/"
+    }
+  ],
+  "profiles": {
+    "portable": {
+      "required": [
+        {
+          "name": "Iron's Spells 'n Spellbooks",
+          "version": "1.20.1-3.15.6",
+          "source": "https://modrinth.com/project/s4OWxYQQ/version/Az9kyOso"
+        },
+        {
+          "name": "Curios API",
+          "version": "5.14.1+1.20.1",
+          "source": "https://modrinth.com/mod/curios/version/IPQlZkz1"
+        },
+        {
+          "name": "GeckoLib",
+          "version": "4.8.4",
+          "source": "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/"
+        },
+        {
+          "name": "Just Enough Items Common API",
+          "version": "15.20.0.100",
+          "source": "https://maven.blamejared.com/mezz/jei/jei-1.20.1-common-api/15.20.0.100/"
+        },
+        {
+          "name": "Just Enough Items API",
+          "version": "15.20.0.100",
+          "source": "https://maven.blamejared.com/mezz/jei/jei-1.20.1-forge-api/15.20.0.100/"
+        },
+        {
+          "name": "Roughly Enough Items API",
+          "version": "12.0.684",
+          "source": "https://modrinth.com/project/nfn13YXA/version/IoS2AjPk"
+        },
+        {
+          "name": "Architectury API",
+          "version": "9.2.14",
+          "source": "https://modrinth.com/project/lhGA9TYQ/version/1MKTLiiG"
+        },
+        {
+          "name": "Cloth Config API",
+          "version": "11.1.136",
+          "source": "https://modrinth.com/project/9s6osm5g/version/t8TXrZvZ"
+        },
+        {
+          "name": "MixinExtras Forge",
+          "version": "0.5.5",
+          "source": "https://repo.maven.apache.org/maven2/io/github/llamalad7/mixinextras-forge/0.5.5/"
+        }
+      ]
+    },
+    "yay": {
+      "required": [
+        {
+          "name": "Forge",
+          "version": "47.4.10",
+          "source": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.10/"
+        },
+        {
+          "name": "Iron's Spells 'n Spellbooks",
+          "version": "1.20.1-3.15.6",
+          "source": "https://modrinth.com/project/s4OWxYQQ/version/Az9kyOso"
+        },
+        {
+          "name": "Iron's Lib",
+          "version": "1.20.1-1.0.2",
+          "source": "https://modrinth.com/mod/irons-lib/version/FPYSRrdq"
+        },
+        {
+          "name": "Curios API",
+          "version": "5.14.1+1.20.1",
+          "source": "https://modrinth.com/mod/curios/version/IPQlZkz1"
+        },
+        {
+          "name": "GeckoLib",
+          "version": "4.8.4",
+          "source": "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/"
+        },
+        {
+          "name": "Caelus",
+          "version": "3.2.0+1.20.1",
+          "source": "https://www.curseforge.com/minecraft/search?class=mc-mods&search=caelus"
+        },
+        {
+          "name": "Alex's Caves",
+          "version": "2.0.2",
+          "source": "https://www.curseforge.com/minecraft/mc-mods/alexs-caves"
+        },
+        {
+          "name": "Architectury API",
+          "version": "9.2.14-forge",
+          "source": "https://www.curseforge.com/minecraft/mc-mods/architectury-api"
+        },
+        {
+          "name": "Botania",
+          "version": "1.20.1-451-FORGE",
+          "source": "https://www.curseforge.com/minecraft/mc-mods/botania"
+        },
+        {
+          "name": "Cloth Config API",
+          "version": "11.1.136-forge",
+          "source": "https://www.curseforge.com/minecraft/mc-mods/cloth-config"
+        },
+        {
+          "name": "Kotlin for Forge",
+          "version": "4.12.0-all",
+          "source": "https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge"
+        },
+        {
+          "name": "Patchouli",
+          "version": "1.20.1-84.1-FORGE",
+          "source": "https://www.curseforge.com/minecraft/mc-mods/patchouli"
+        },
+        {
+          "name": "REI Plugin Compatibilities",
+          "version": "12.0.93",
+          "source": "https://www.curseforge.com/minecraft/mc-mods/rei-plugin-compatibilities"
+        },
+        {
+          "name": "Spells Gone Wrong",
+          "version": "1.20.1-2.0.2",
+          "source": "https://www.curseforge.com/minecraft/search?class=mc-mods&search=spells-gone-wrong"
+        }
+      ],
+      "note": "The dependency directory for this profile must contain the above third-party mod archives. These archives are not redistributed by this repository."
+    },
+    "full": {
+      "required": [
+        {"name":"Iron's Spells 'n Spellbooks","localArtifact":"irons_spellbooks","version":"1.20.1-3.16.3 default; override ironSpellsVersion","source":"https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks"},
+        {"name":"Iron's Lib","localArtifact":"irons_lib","version":"1.20.1-2.2.0 default; override ironLibVersion","source":"https://www.curseforge.com/minecraft/mc-mods/irons-lib"},
+        {"name":"Curios API","localArtifact":"curios-forge","version":"5.14.1+1.20.1","source":"https://www.curseforge.com/minecraft/mc-mods/curios"},
+        {"name":"GeckoLib","localArtifact":"geckolib-forge","version":"1.20.1-4.8.4","source":"https://www.curseforge.com/minecraft/mc-mods/geckolib"},
+        {"name":"Alex's Caves","localArtifact":"alexscaves","version":"2.0.2","source":"https://www.curseforge.com/minecraft/mc-mods/alexs-caves"},
+        {"name":"Architectury API","localArtifact":"architectury","version":"9.2.14-forge","source":"https://www.curseforge.com/minecraft/mc-mods/architectury-api"},
+        {"name":"Botania (Yay variant)","localArtifact":"Botania","version":"1.20.1-451-FORGE","source":"https://www.curseforge.com/minecraft/mc-mods/botania"},
+        {"name":"Cloth Config API","localArtifact":"cloth-config","version":"11.1.136-forge","source":"https://www.curseforge.com/minecraft/mc-mods/cloth-config"},
+        {"name":"Kotlin for Forge","localArtifact":"kotlinforforge","version":"4.12.0-all","source":"https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge"},
+        {"name":"Patchouli (Yay variant)","localArtifact":"Patchouli","version":"1.20.1-84.1-FORGE","source":"https://www.curseforge.com/minecraft/mc-mods/patchouli"},
+        {"name":"REI Plugin Compatibilities","localArtifact":"REIPluginCompatibilities-forge","version":"12.0.93","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=rei+plugin+compatibilities"},
+        {"name":"Spells Gone Wrong","localArtifact":"spells_gone_wrong","version":"1.20.1-2.0.2","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=spells+gone+wrong"},
+        {"name":"Mundo Magis (trial)","localArtifact":"MundoMagis","version":"1.20.1-1.0.2","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=mundo+magis"},
+        {"name":"More Magic (trial)","localArtifact":"more-magic","version":"1.1.1-forge-1.20.1","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=more+magic"},
+        {"name":"Fantazia (trial)","localArtifact":"fantazia","version":"1.5.0-1.20.1","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=fantazia"},
+        {"name":"Chronomancy (trial)","localArtifact":"Chronomancy-forge","version":"1.20.1-1.4","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=chronomancy"},
+        {"name":"Wind Spellbooks","localArtifact":"wind_spellbooks","version":"1.20.1-1.0.3","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=wind+spellbooks"},
+        {"name":"Magic from the East","localArtifact":"iss_magicfromtheeast","version":"1.20.1-1.1.3","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=magic+from+the+east"},
+        {"name":"Sarp's Spells","localArtifact":"sarps_spells","version":"0.0.2-beta","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=sarps+spells"},
+        {"name":"Lionfish API","localArtifact":"lionfishapi","version":"3.0","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=lionfish+api"},
+        {"name":"L_Ender's Cataclysm","localArtifact":"L_Enders_Cataclysm","version":"3.31","source":"https://www.curseforge.com/minecraft/mc-mods/l-enders-cataclysm"},
+        {"name":"Travel Optics","localArtifact":"traveloptics","version":"6.3.0-1.20.1","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=travel+optics"},
+        {"name":"Citadel","localArtifact":"citadel","version":"2.6.1-1.20.1","source":"https://www.curseforge.com/minecraft/mc-mods/citadel"},
+        {"name":"Apothic Attributes","localArtifact":"ApothicAttributes","version":"1.20.1-1.3.7","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=apothic+attributes"},
+        {"name":"Placebo","localArtifact":"Placebo","version":"1.20.1-8.6.3","source":"https://www.curseforge.com/minecraft/mc-mods/placebo"},
+        {"name":"Spell Atlas","localArtifact":"spell_atlas","version":"1.20.1-1.91.1 default; override spellAtlasVersion","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=spell+atlas"},
+        {"name":"Specs","localArtifact":"specs_irons_spellbooks","version":"1.6.10-forge-1.20.1","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=specs+irons+spellbooks"},
+        {"name":"Spell Actionbar","localArtifact":"spell_actionbar","version":"1.1.7-forge-1.20.1","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=spell+actionbar"},
+        {"name":"Botania (full variant)","localArtifact":"Botania","version":"1.20.1-456-FORGE","source":"https://www.curseforge.com/minecraft/mc-mods/botania"},
+        {"name":"Patchouli (full variant)","localArtifact":"Patchouli","version":"1.20.1-85-FORGE","source":"https://www.curseforge.com/minecraft/mc-mods/patchouli"},
+        {"name":"Iron's Botany","localArtifact":"ironsbotany","version":"2.0.1","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=irons+botany"},
+        {"name":"Alex's Caves Spellbooks","localArtifact":"alexs_caves_spellbooks","version":"1.2.0","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=alexs+caves+spellbooks"},
+        {"name":"Hex Casting","localArtifact":"hexcasting-forge","version":"1.20.1-0.11.4","source":"https://www.curseforge.com/minecraft/mc-mods/hexcasting"},
+        {"name":"Caelus (full runtime)","localArtifact":"caelus-forge","version":"3.1.0+1.20","source":"https://www.curseforge.com/minecraft/mc-mods/caelus"},
+        {"name":"Paucal","localArtifact":"paucal","version":"0.6.0+1.20.1-forge","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=paucal"},
+        {"name":"Inline","localArtifact":"inline-forge","version":"1.20.1-1.2.2","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=inline"},
+        {"name":"Iotic Spellbooks","localArtifact":"ioticspellbooks","version":"1.1.0","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=iotic+spellbooks"},
+        {"name":"Hyper n Hiei's Shenanigans","localArtifact":"hyper_n_hieis_shenanigans-forge","version":"1.20.1-1.0.1","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=hyper+hiei+shenanigans"},
+        {"name":"Icy Iron Spell","localArtifact":"icy_iron_spell","version":"1.0.1","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=icy+iron+spell"},
+        {"name":"Echo Spellbooks","localArtifact":"Echo-Spellbooks","version":"1.20.1-1.3.0-experimental","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=echo+spellbooks"},
+        {"name":"Tempest Almanac","localArtifact":"tempest_almanac","version":"1.20.1-0.21.5","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=tempest+almanac"},
+        {"name":"Curse Spells","localArtifact":"cursespells","version":"1.20.1-1.0.0","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=curse+spells"},
+        {"name":"Eclipse Arcana","localArtifact":"eclipse_arcana","version":"1.20.1-1.2.0","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=eclipse+arcana"},
+        {"name":"Eldritch Arcana","localArtifact":"eldritch_arcana","version":"1.0.0","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=eldritch+arcana"},
+        {"name":"GTBCS Spell Library","localArtifact":"gtbcs_spell_lib","version":"2.2.0-1.20.1","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=gtbcs+spell+lib"},
+        {"name":"Covenant of the Seven","localArtifact":"covenant_of_the_seven","version":"1.0.3","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=covenant+of+the+seven"},
+        {"name":"Doom Arsenal","localArtifact":"Doom-Arsenal-Forge","version":"1.20.1-2.0.1","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=doom+arsenal"},
+        {"name":"Frozen Dominion Spells","localArtifact":"Frozen_Dominion_Spells-forge","version":"1.20.1-1.0.4","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=frozen+dominion+spells"},
+        {"name":"Refined Mod","localArtifact":"refined_mod","version":"1.20.1-1.1.6","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=refined+mod"},
+        {"name":"Shadow Arsenal","localArtifact":"Shadow-Arsenal-Forge","version":"1.20.1-1.8.0-OVERHAUL","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=shadow+arsenal"},
+        {"name":"Tensho Eclipse Legacy","localArtifact":"Tensho-Eclipse-Legacy-Forge","version":"1.20.1-3.1.0","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=tensho+eclipse+legacy"},
+        {"name":"Void Manifestations","localArtifact":"VoidManifestations-Forge","version":"1.20.1-7.3.0-MEAL-GROWTH","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=void+manifestations"},
+        {"name":"AttributeFix","localArtifact":"AttributeFix-Forge","version":"1.20.1-21.0.5","source":"https://www.curseforge.com/minecraft/mc-mods/attributefix"},
+        {"name":"Wang's Spells Halloween Version","localArtifact":"wangs_spells-halloween_version","version":"1.4","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=wangs+spells+halloween"},
+        {"name":"WS Effect Library","localArtifact":"ws_effect_lib","version":"1.4","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=ws+effect+lib"},
+        {"name":"GTBCS Geomancy Plus (content batch)","localArtifact":"gtbcs_geomancy_plus","version":"2.0.0-1.20.1","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=gtbcs+geomancy+plus"},
+        {"name":"Mowzie's Mobs (content batch)","localArtifact":"mowziesmobs","version":"1.8.2","source":"https://www.curseforge.com/minecraft/mc-mods/mowzies-mobs"},
+        {"name":"Ashen Grimoire (content batch)","localArtifact":"ashen_grimoire","version":"0.3.1-forge-1.20.1","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=ashen+grimoire"},
+        {"name":"Occultism (content batch)","localArtifact":"occultism","version":"1.20.1-1.158.0","source":"https://www.curseforge.com/minecraft/mc-mods/occultism"},
+        {"name":"Modonomicon (content batch)","localArtifact":"modonomicon","version":"1.20.1-forge-1.79.3","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=modonomicon"},
+        {"name":"SmartBrainLib (content batch)","localArtifact":"SmartBrainLib-forge","version":"1.20.1-1.15","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=smartbrainlib"},
+        {"name":"Hazenn Stuff Watered Down Edition (content batch)","localArtifact":"hazennstuff-watered-down-edition","version":"1.1.2","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=hazennstuff+watered+down+edition"},
+        {"name":"Elemental Synergies (content batch)","localArtifact":"elemental_synergies","version":"1.0.4-free-trial-edition-without-cs","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=elemental+synergies"},
+        {"name":"Familiars Lib (content batch)","localArtifact":"familiarslib","version":"1.20.1-1.9","source":"https://www.curseforge.com/minecraft/search?class=mc-mods&search=familiars+lib"}
+      ],
+      "note": "This catalog enumerates local artifacts referenced by build.gradle, including conditional Yay/trial/content-batch archives and distinct Botania/Patchouli target versions. Only the selected profile and flags resolve them. CurseForge project/search links are publisher download locations, not guarantees that a given historic file remains available. These third-party archives are not redistributed. The supported portable and Yay dependencies are listed above."
+    }
+  }
+}

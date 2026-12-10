@@ -8,6 +8,9 @@ out/
 .settings/
 run/
 run-game-tests/
+run-game-tests-*/
 bin/
 __pycache__/
 *.pyc
+local-dependencies/
+.vscode/

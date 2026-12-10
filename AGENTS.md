@@ -18,3 +18,14 @@ See `docs/testing/PRIMARY_BUILD_AND_DISTRIBUTION.md` for commands and current re
 - Latest November 24 clarification overrides the storage deferral below: compatibility remains deferred, but our own Arcane Storage and workshop improvements are active development. Do not treat storage as an external compatibility project.
 
 - November 24 scope direction: finish the existing build and supported integrations; leave repairs that cannot be completed reliably for another update. AntiMagic model isolation, the separate Geomancy resource edit and the 13 quarantined copies are deferred. Preserve their evidence and backups; do not restart broad addon discovery, reactivate quarantined mods, generate foreign patches or claim these gaps are solved. Focus current work on existing book/storage/shop/progression flows and tester handoff. See `docs/testing/DEFERRED_NEXT_UPDATE.md`.
+
+## Portable build and collaboration
+
+- Use Java 17 and the checked-in Gradle 8.8 wrapper. Do not depend on a local Gradle installation or fixed CurseForge profile paths.
+- `buildProfile=portable` is the standalone compile/package baseline. `yay` and `full` intentionally require user-provided third-party archives; never commit or redistribute those archives.
+- Preserve the exact Yay target versions in `DEPENDENCIES.md` and `gradle/dependencies.json`. Preserve both Iron API families and the `school_equipment_complements` product identity.
+- Work on feature/repair branches and open pull requests to `main`. Run `check`, `build`, input/resource validation, and applicable tests. Do not force-push shared branches or overwrite another contributor's changes.
+- Preserve dated compatibility/testing evidence and all explicit deferrals. Do not claim client, visual, saved-world, multiplayer, or full-pack acceptance from a compile, GameTest, or archive parity check.
+- CI artifacts are development outputs only. Never publish or install a CurseForge release without explicit owner approval.
+- Do not select or change a software license without owner approval.
+- See `DEVELOPMENT.md`, `DEPENDENCIES.md`, `ARCHITECTURE.md`, `ROADMAP.md`, and `SECURITY.md` for the current contributor workflow. Keep historic instructions and evidence in `docs/` intact.
