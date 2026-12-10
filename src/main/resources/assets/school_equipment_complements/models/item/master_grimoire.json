@@ -1,8 +1,6 @@
 {
-  "parent": "item/generated",
   "gui_light": "front",
   "textures": {
-    "layer0": "school_equipment_complements:item/master_grimoire",
     "book": "school_equipment_complements:item/master_grimoire_physical",
     "particle": "#book"
   },
