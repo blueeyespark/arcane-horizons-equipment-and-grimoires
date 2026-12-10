@@ -1,0 +1,17 @@
+# Named plan browsing and casting-profile clarity — 2026-10-25
+
+This continues the book polish with explicit list navigation and separate selected/equipped states, consistent with the earlier Atlas/Almanac reference review. It uses original controls and existing server snapshots; no reference assets, native progression or save formats are copied or changed.
+
+Build Planning > ALL PLANS opens a dedicated named-plan browser. Search filters the immutable snapshot without sorting or changing IDs. Cards show name, target count, readiness count and the pinned marker; the plan currently being viewed is highlighted. Select a card to return to its target list. The parent checks its current snapshot revision and availability before accepting selection, clears previous target drafts and destructive intent, and changes no saved/server state. Existing revision-validated plan mutations remain authoritative. Counts are observations from the existing snapshot; return and REFRESH after inventory changes.
+
+The browser shares the book frame, search input, cards and paging controls. Keyboard focus supports Ctrl+F; wheel input is scoped to the list; unsupported viewports show the resize notice. Painted selection bindings clear when filtering or paging. No registry scan occurs in this name browser.
+
+Casting Loadout previously highlighted every saved profile belonging to the current school, even when its spells differed. Highlighting now requires the same school, ordered equipped spells and selected native spell; an underline and tooltip explain the match. When a server-confirmed save increases the profile count, the book reveals the new profile's page. Request timeout/closing clears that reveal intent. Deleting or applying profiles retains the existing revision and confirmation guards.
+
+Leaving Planning clears its pending delete confirmation. Leaving the main book, switching sections, accepting a snapshot or timing out clears profile confirmation/painted state so an old delete prompt cannot survive unrelated navigation. No deletion is performed merely by leaving a page.
+
+Protocol remains 60. Three new regressions cover name search identity/order, compact/wide reading bounds and exact equipped-profile matching (including trailing empty circle slots). Final build/deployment evidence follows after verification. Actual GUI rendering, mouse/keyboard navigation, resize behavior and real multiplayer acceptance remain pending in both full packs. All 25 approved systems remain started, not declared complete; #26/#27 remain queued.
+
+Final combined `build runGameTestServer -PincludeSpecs=false -PincludeIcy=false -PincludeEcho=false` exited 0 with **1257/1257 required tests passed**. Logs: `build/verification-5.6.124.log`, `run-game-tests/logs/latest.log`. Client compilation and server regressions are verified; live client acceptance is not claimed. Dependency declarations are unchanged from the previously passing two-pack ID-presence audits.
+
+Installed and hash-verified in Magic Test, Yay Test Pack and Magic Play Test. Active SHA-256: `ADA3C2F5921DDA01128ECEA44545C4B6526540C5EA670C849A39322DE65E9238`. Each prior 5.6.123 jar remains at `disabled_previous_versions/arcane_horizons_equipment_and_grimoires-5.6.123-before-5.6.124.jar.disabled`, hash `740C2786B94E03CA2396A501D6E79E1A49A6AC2C28B2E2D7AC13B06A358BAB1D`. Metadata and browser class were inspected before installation. Restart clients to load the new UI.

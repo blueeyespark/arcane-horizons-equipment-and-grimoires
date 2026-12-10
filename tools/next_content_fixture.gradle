@@ -1,0 +1,11 @@
+// Isolated addon inputs from the reference packs. Never packaged or installed.
+allprojects {
+    afterEvaluate { project ->
+        def provider=project.findProperty('nextContentProvider')
+        if (!(provider in ['ars','fungus'])) throw new GradleException('Choose ars or fungus')
+        project.sourceSets.main.java.srcDir project.file('tools/fixtures/next_content')
+        def inputs=provider=='ars' ? ['local:ars_nouveau:1.20.1-4.12.7-all','local:ars_nouveau_spellbooks:1.0.4'] :
+            ['local:spore_1.20.1_2.2.0j:2.2.0j','local:ff-fungus:1.7.1-forge-1.20.1']
+        inputs.each { input -> project.dependencies.add('runtimeOnly',project.fg.deobf(input)) }
+    }
+}

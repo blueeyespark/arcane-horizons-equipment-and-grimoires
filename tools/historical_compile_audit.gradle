@@ -1,0 +1,6 @@
+// Diagnostic compilation only. Product source and declared dependency ranges are unchanged.
+allprojects {
+    tasks.withType(JavaCompile).configureEach {
+        options.compilerArgs.addAll(['-Xmaxerrs', '1000', '-Xmaxwarns', '10'])
+    }
+}

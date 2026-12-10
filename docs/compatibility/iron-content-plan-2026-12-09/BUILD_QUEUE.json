@@ -1,0 +1,3130 @@
+{
+  "source_sha256": "8add004079d83b21643f388e6c37f6b188814648423fe4a5c1c97213dedd4404",
+  "completed_scopes": [
+    {
+      "id": "shared-absorption-march2",
+      "scope": "Native container authority; strongest-tier deduplication; removed-ID rejection; empty-source progression regression",
+      "version": "Iron 3.15.6 / Forge 47.4.10",
+      "evidence": "C:\\Users\\YOUR_USERNAME\\curseforge\\minecraft\\Instances\\magic test\\mods\\recovered_project\\build\\compatibility-runs\\yay-47.4.10-iron-3.15.6-1796836567929289500\\RESULT.json",
+      "source_sha256": "7e71734df5bed3e2cc69c25ccb885fb85100ec289b6663a5c3a9f9cf46663fd1",
+      "current_source": false,
+      "status": "127 native checks passed"
+    },
+    {
+      "id": "order-quarter-1.0.4-content",
+      "scope": "Enabled registered spell exact-tier absorption; dynamic school and native orb metadata",
+      "version": "Order Quarter 1.0.4 / Iron 3.16.3 / Forge 47.4.10",
+      "evidence": "C:\\Users\\YOUR_USERNAME\\curseforge\\minecraft\\Instances\\magic test\\mods\\recovered_project\\build\\iron-content-batch-1\\oqs-fixture-1796836683491523600\\RESULT.json",
+      "source_sha256": "7e71734df5bed3e2cc69c25ccb885fb85100ec289b6663a5c3a9f9cf46663fd1",
+      "current_source": false,
+      "status": "130 checks passed; fixture excludes foreign bundled development tests"
+    },
+    {
+      "id": "ars-content",
+      "scope": "Multiple glyph recipe absorption, native payload loadout restoration, save data and empty proxy rejection",
+      "version": "Ars Nouveau Spellbooks 1.0.4 / Ars 4.12.7 / Iron 3.16.3 / Forge 47.4.10",
+      "evidence": "C:\\Users\\YOUR_USERNAME\\curseforge\\minecraft\\Instances\\magic test\\mods\\recovered_project\\build\\iron-content-batch-2\\ars-1796836480157160000\\RESULT.json",
+      "source_sha256": "7e71734df5bed3e2cc69c25ccb885fb85100ec289b6663a5c3a9f9cf46663fd1",
+      "current_source": false,
+      "status": "130 checks passed"
+    },
+    {
+      "id": "fungus-content",
+      "scope": "Enabled spell exact-tier absorption, persistence, school and source-book acceptance",
+      "version": "Spore Spells 1.7.1 / Spore 2.2.0j / Iron 3.16.3 / Forge 47.4.10",
+      "evidence": "C:\\Users\\YOUR_USERNAME\\curseforge\\minecraft\\Instances\\magic test\\mods\\recovered_project\\build\\iron-content-batch-2\\fungus-1796836387464198800\\RESULT.json",
+      "source_sha256": "7e71734df5bed3e2cc69c25ccb885fb85100ec289b6663a5c3a9f9cf46663fd1",
+      "current_source": false,
+      "status": "129 checks passed"
+    }
+  ],
+  "active_priority": [
+    {
+      "mod_id": "order_quarter_spell",
+      "version": "1.0.4",
+      "remaining": [
+        "Casting/resource costs and echo mastery",
+        "Native loot and acquisition",
+        "Book equipment and slot rules",
+        "Save/relog and multiplayer",
+        "Client visuals",
+        "Other addon releases"
+      ]
+    },
+    {
+      "mod_id": "ff_fungus",
+      "version": "1.7.1",
+      "remaining": [
+        "Isolated Iron 3.16.3+ and Spore dependency fixture",
+        "School, spell and book acceptance",
+        "Native casting, summon behavior and multiplayer acceptance"
+      ]
+    },
+    {
+      "mod_id": "somakespells",
+      "version": "1.0.9",
+      "remaining": [
+        "Verify checksum against original upstream archive; installed filename includes fixaltar",
+        "Iron 3.16.2+ dependencies and optional-parent matrix",
+        "Spells, book and orb acceptance"
+      ]
+    },
+    {
+      "mod_id": "ars_nouveau_spellbooks",
+      "version": "1.0.4",
+      "remaining": [
+        "Ars 4.12.7+ payload and loadout fixture",
+        "Native source costs, casting, inscription, progression and client visuals acceptance"
+      ]
+    }
+  ],
+  "known_targets": [
+    {
+      "key": "local:acolyte",
+      "name": "Acolyte",
+      "identity": "acolyte",
+      "versions": "1.0.3",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:advs_spells_arts",
+      "name": "ADV's Spell Arts",
+      "identity": "advs_spells_arts",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/advs-spell-arts-iss-addon"
+      ]
+    },
+    {
+      "key": "local:aether_chronicles",
+      "name": "Aether Chronicles",
+      "identity": "aether_chronicles",
+      "versions": "1.0.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:aether_spellbooks",
+      "name": "Aether Spellbooks",
+      "identity": "aether_spellbooks",
+      "versions": "1.2.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:alexs_caves_spellbooks",
+      "name": "Alex's Caves Spellbooks",
+      "identity": "alexs_caves_spellbooks",
+      "versions": "1.2.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:allthewizardgear",
+      "name": "All The Wizard Gear",
+      "identity": "allthewizardgear",
+      "versions": "1.20.1-1.1.12",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:alshanex_familiars",
+      "name": "Alshanex Familiars Mod",
+      "identity": "alshanex_familiars",
+      "versions": "1.20.1_v4.1.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:antimagic",
+      "name": "Anti-Magic Mod",
+      "identity": "antimagic",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:apprenticecodex",
+      "name": "Apprentice's Codex",
+      "identity": "apprenticecodex",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/apprentices-codex"
+      ]
+    },
+    {
+      "key": "local:arcane_mag",
+      "name": "ArcaneMag",
+      "identity": "arcane_mag",
+      "versions": "1.1.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Equipment / upgrades; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:arcane_manifestation",
+      "name": "Arcane Manifestation",
+      "identity": "arcane_manifestation",
+      "versions": "1.0.30",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:arcaneascension",
+      "name": "Arcane Ascension",
+      "identity": "arcaneascension",
+      "versions": "1.0.2",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:armor_of_remnants",
+      "name": "Armor of Remnants",
+      "identity": "armor_of_remnants",
+      "versions": "1.20.1-1.0.6",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Equipment / upgrades; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:ars_n_spells",
+      "name": "Ars 'n' Spells",
+      "identity": "ars_n_spells",
+      "versions": "3.3.7",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://github.com/otectus/ars-n-spells"
+      ]
+    },
+    {
+      "key": "local:ars_nouveau_spellbooks",
+      "name": "Ars Nouveau Spellbooks",
+      "identity": "ars_nouveau_spellbooks",
+      "versions": "1.0.4",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:artificers_almanac",
+      "name": "Artificer's Almanac",
+      "identity": "artificers_almanac",
+      "versions": "1.0.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:artus_arcana",
+      "name": "Artu's Arcana",
+      "identity": "artus_arcana",
+      "versions": "0.6.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:ashen_grimoire",
+      "name": "Ashen Grimoire",
+      "identity": "ashen_grimoire",
+      "versions": "0.3.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:barrelspell",
+      "name": "BarrelSpell",
+      "identity": "barrelspell",
+      "versions": "2.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Casting / UI; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:better_spellcasting",
+      "name": "Better Spellcasting",
+      "identity": "better_spellcasting",
+      "versions": "1.0.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:beyond_legendary",
+      "name": "Beyond Legendary",
+      "identity": "beyond_legendary",
+      "versions": "${file.jarVersion}",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:bielgg_spells",
+      "name": "BielGG's Spells Addon",
+      "identity": "bielgg_spells",
+      "versions": "1.5-patchwork",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:bks_weapon_arts",
+      "name": "Epic Fight: BK's Weapon Arts",
+      "identity": "bks_weapon_arts",
+      "versions": "${file.jarVersion}",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:cataclysm_magic_compat",
+      "name": "Cataclysm & T.O Magic Compat Fix",
+      "identity": "cataclysm_magic_compat",
+      "versions": "1.0.0-r40",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:cataclysm_spellbooks",
+      "name": "Cataclysm: Spellbooks",
+      "identity": "cataclysm_spellbooks",
+      "versions": "${file.jarVersion}",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:codinglitchs_sorcery",
+      "name": "CodinGlitch's Sorcery",
+      "identity": "codinglitchs_sorcery",
+      "versions": "1.20.1-1.0.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:constructs_casting",
+      "name": "Construct's Casting",
+      "identity": "constructs_casting",
+      "versions": "2.2.5",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:coreaccessories",
+      "name": "Core Accessories",
+      "identity": "coreaccessories",
+      "versions": "1.5.5",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:covenant_of_the_seven",
+      "name": "Covenant of the Seven",
+      "identity": "covenant_of_the_seven",
+      "versions": "1.0.3, 2.2.6-hotfix",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:create_wizardry",
+      "name": "Create: Wizardry",
+      "identity": "create_wizardry",
+      "versions": "1.20.1-0.4.2",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:cursed_school",
+      "name": "Cursed School - Iron's Spells Addon",
+      "identity": "cursed_school",
+      "versions": "1.20.1-1.0.16",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:cursespells",
+      "name": "Curse Spells",
+      "identity": "cursespells",
+      "versions": "1.20.1-1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:custom_magic_schools",
+      "name": "Arcane School Skill Trees",
+      "identity": "custom_magic_schools",
+      "versions": "1.3.2-1.20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Progression / rules; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:dac_efm_iss",
+      "name": "Epic Dungeons 'n Combat | Dungeons and Combat x Epic Fight x Iron's Spells 'n Spellbooks",
+      "identity": "dac_efm_iss",
+      "versions": "1.0.1-hotfix",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:dacxirons",
+      "name": "dacxirons",
+      "identity": "dacxirons",
+      "versions": "1.5.4",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:darkdoppelganger",
+      "name": "DarkDoppelganger",
+      "identity": "darkdoppelganger",
+      "versions": "9.9.0-1.20.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:darkermagic",
+      "name": "Deeper and Darker: Spellbooks",
+      "identity": "darkermagic",
+      "versions": "1.3.1-1.20.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:dnmmod",
+      "name": "Dungeons and Minecraft",
+      "identity": "dnmmod",
+      "versions": "1.1.2-1.20.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:doom_arsenal",
+      "name": "Doom Arsenal",
+      "identity": "doom_arsenal",
+      "versions": "2.0.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Equipment / upgrades; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:dynamic_difficulty_k",
+      "name": "Relentless World",
+      "identity": "dynamic_difficulty_k",
+      "versions": "1.1.0-1.20.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:easy_villagers_iron_spells_compat",
+      "name": "Easy Villagers Iron Spells Compat",
+      "identity": "easy_villagers_iron_spells_compat",
+      "versions": "1.20.1-forge-1.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:ebw_iron",
+      "name": "Iron's Spells X Electroblob's Wizardry:Redux",
+      "identity": "ebw_iron",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:ec_isasb_plugin",
+      "name": "EC Iron's Spells and Spellbooks Plugin",
+      "identity": "ec_isasb_plugin",
+      "versions": "1.0.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:echo_spellbooks",
+      "name": "Echo Spellbooks",
+      "identity": "echo_spellbooks",
+      "versions": "1.3.0-experimental",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:eclipse_arcana",
+      "name": "Eclipse Arcana",
+      "identity": "eclipse_arcana",
+      "versions": "1.20.1-1.2.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Schools / magic content; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:efis_firstperson",
+      "name": "EFISCompat First-Person Casting Addon",
+      "identity": "efis_firstperson",
+      "versions": "1.0.2",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Equipment / upgrades; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:elder_tales",
+      "name": "Elder Tales",
+      "identity": "elder_tales",
+      "versions": "1.5.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:eldritch_arcana",
+      "name": "Eldritch Arcana",
+      "identity": "eldritch_arcana",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:elemental_reactions",
+      "name": "Elemental Reactions",
+      "identity": "elemental_reactions",
+      "versions": "1.3.4",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:emf_compat_iron_spells",
+      "name": "EMF Compat: Iron's Spells",
+      "identity": "emf_compat_iron_spells",
+      "versions": "2.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:enderstaves",
+      "name": "Ender Staffs",
+      "identity": "enderstaves",
+      "versions": "1.3.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Equipment / upgrades; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:epicspellsnwizards_epicfight_ironsspells_compat",
+      "name": "Epic Spells 'n Wizards! | Epic Fight x Iron's Spells 'n Spellbooks",
+      "identity": "epicspellsnwizards_epicfight_ironsspells_compat",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:esoteric_spell",
+      "name": "Esoteric Spell",
+      "identity": "esoteric_spell",
+      "versions": "1.3.71",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:farmers_spell",
+      "name": "Farmer's Spell 'n Spellbooks",
+      "identity": "farmers_spell",
+      "versions": "1.0.7-1.20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Schools / magic content; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:ff_fungus",
+      "name": "Flesh & Fungus: Fungus Magic",
+      "identity": "ff_fungus",
+      "versions": "1.7.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:frierenvoid",
+      "name": "Frieren - Singularity",
+      "identity": "frierenvoid",
+      "versions": "1.11.7",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:frozen_dominion_spells",
+      "name": "Iron's Spellbooks: Frozen Dominion",
+      "identity": "frozen_dominion_spells",
+      "versions": "1.0.4",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://github.com/Jastkub/FrozenDominion"
+      ]
+    },
+    {
+      "key": "local:galosphere_spellbooks",
+      "name": "Galosphere Spellbooks",
+      "identity": "galosphere_spellbooks",
+      "versions": "1.1.3",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:geoalignment",
+      "name": "Geomancy X Alignment Addon",
+      "identity": "geoalignment",
+      "versions": "1.0.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:goetyiron",
+      "name": "Goety Iron",
+      "identity": "goetyiron",
+      "versions": "2.2",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:goldcrownissb",
+      "name": "Gold Crown: Iron's Spells Recipe",
+      "identity": "goldcrownissb",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:golemmagicka",
+      "name": "Golem Magicka",
+      "identity": "golemmagicka",
+      "versions": "${file.jarVersion}",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Casting / UI; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:grandsigil",
+      "name": "Apex Arcana",
+      "identity": "grandsigil",
+      "versions": "1.4.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Casting / UI; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:gtbcs_geomancy_plus",
+      "name": "GTBC's Geomancy Plus",
+      "identity": "gtbcs_geomancy_plus",
+      "versions": "2.0.0-1.20.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:hyper_n_hieis_shenanigans",
+      "name": "Hyper 'N Hiei's Shenanigans",
+      "identity": "hyper_n_hieis_shenanigans",
+      "versions": "1.0.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:ias_spellbooks",
+      "name": "Illage and Spell-age",
+      "identity": "ias_spellbooks",
+      "versions": "1.1.0-1.20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/illage-and-spell-age"
+      ]
+    },
+    {
+      "key": "local:ice_and_fire_spellbooks",
+      "name": "Ice and Fire: Spellbooks",
+      "identity": "ice_and_fire_spellbooks",
+      "versions": "${file.jarVersion}",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:icy_iron_spell",
+      "name": "Icy Iron Spell",
+      "identity": "icy_iron_spell",
+      "versions": "1.0.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:immortal_spells",
+      "name": "Immortal Spells - Iron's Spells Addon",
+      "identity": "immortal_spells",
+      "versions": "1.2.5",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:innategrimoire",
+      "name": "Innate Grimoire",
+      "identity": "innategrimoire",
+      "versions": "${file.jarVersion}",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:ioticspellbooks",
+      "name": "IoticSpellbooks",
+      "identity": "ioticspellbooks",
+      "versions": "1.1.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://discord.gg/2SpfwvM7dm"
+      ]
+    },
+    {
+      "key": "local:iron_att",
+      "name": "Iron's spell book mob attribute",
+      "identity": "iron_att",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://mcreator.net"
+      ]
+    },
+    {
+      "key": "local:iron_rune_forging",
+      "name": "Iron Rune Forging",
+      "identity": "iron_rune_forging",
+      "versions": "1.C",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:ironautospell",
+      "name": "Spell Relay",
+      "identity": "ironautospell",
+      "versions": "1.0.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:ironbound_ars",
+      "name": "Ironbound Ars",
+      "identity": "ironbound_ars",
+      "versions": "0.2.0-beta",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:irons_chronomancy",
+      "name": "Iron's Chronomancy",
+      "identity": "irons_chronomancy",
+      "versions": "1.4",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:irons_epic_spell_slingers",
+      "name": "Iron's Epic Spell Slingers",
+      "identity": "irons_epic_spell_slingers",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Schools / magic content; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:irons_epicfight_summon_fix",
+      "name": "Iron's Spells x Epic Fight: Summon Arsenal",
+      "identity": "irons_epicfight_summon_fix",
+      "versions": "1.4.2",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:irons_nouveau",
+      "name": "Iron & Nouveau",
+      "identity": "irons_nouveau",
+      "versions": "0.17.22",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:irons_recipe_additions",
+      "name": "Iron's Recipe Additions",
+      "identity": "irons_recipe_additions",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://mcreator.net"
+      ]
+    },
+    {
+      "key": "local:irons_spellbooks",
+      "name": "Iron's Spells 'n Spellbooks",
+      "identity": "irons_spellbooks",
+      "versions": "1.20.1-3.15.0, 1.20.1-3.15.6, 1.20.1-3.16.3, 1.20.1-3.4.0, 1.20.1-3.4.0.11",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Base mod; presence is not compatibility acceptance.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks"
+      ]
+    },
+    {
+      "key": "local:irons_spellbooks_emc",
+      "name": "Iron's Spellbooks ProjectE EMC",
+      "identity": "irons_spellbooks_emc",
+      "versions": "0.1.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://github.com/KURONAMI333/irons-spellbooks-emc"
+      ]
+    },
+    {
+      "key": "local:irons_spellbooks_epicfight_armor_compat",
+      "name": "Iron's Spells x Epic Fight Armor Compat",
+      "identity": "irons_spellbooks_epicfight_armor_compat",
+      "versions": "1.6.2",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Equipment / upgrades; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:irons_spellbooks_epicfight_casting",
+      "name": "Iron's Spells Casting over Epic Fight",
+      "identity": "irons_spellbooks_epicfight_casting",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:irons_spellbooks_pufferfish_compat",
+      "name": "Iron's Spellbooks Pufferfish Skills Compat",
+      "identity": "irons_spellbooks_pufferfish_compat",
+      "versions": "1.20.1-1.0.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:irons_spellbooks_tweaks",
+      "name": "Iron's Spellbooks Tweaks",
+      "identity": "irons_spellbooks_tweaks",
+      "versions": "${file.jarVersion}",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:irons_spells_delight",
+      "name": "Iron's Spell's Delight",
+      "identity": "irons_spells_delight",
+      "versions": "1.1.41",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:irons_spells_enchantments",
+      "name": "Iron's Spell's Enchantments",
+      "identity": "irons_spells_enchantments",
+      "versions": "1.0.6",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:irons_spells_js",
+      "name": "Iron's Spellbooks KubeJS",
+      "identity": "irons_spells_js",
+      "versions": "6.5-3.16-r3",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:irons_spells_mob_type_fix_1790741835",
+      "name": "Iron's Spells Mob Type Fix",
+      "identity": "irons_spells_mob_type_fix_1790741835",
+      "versions": "1.6.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:ironsbotany",
+      "name": "Iron's Botany",
+      "identity": "ironsbotany",
+      "versions": "2.0.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://github.com/ironsbotany/ironsbotany"
+      ]
+    },
+    {
+      "key": "local:isa",
+      "name": "Iron's Spellbooks:Recipe Additions Plus",
+      "identity": "isa",
+      "versions": "1.20.1-1.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "youtube.com/@Rei_EGO"
+      ]
+    },
+    {
+      "key": "local:iss_csw",
+      "name": "Interlace SpellWeaves",
+      "identity": "iss_csw",
+      "versions": "0.3.7",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:iss_elden_ring",
+      "name": "Iron's Spells 'n Spellbooks: Elden Ring",
+      "identity": "iss_elden_ring",
+      "versions": "1.0.3",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:iss_magicfromtheeast",
+      "name": "ISS: Magic From The East",
+      "identity": "iss_magicfromtheeast",
+      "versions": "1.20.1-1.1.3",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Schools / magic content; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:iss_ponder",
+      "name": "Irons Spell Scroll Ponder",
+      "identity": "iss_ponder",
+      "versions": "1.0.3",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:issrzrlink",
+      "name": "ISS-RZR Link",
+      "identity": "issrzrlink",
+      "versions": "0.0.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:legendary_spellbooks",
+      "name": "Legendary Spellbooks",
+      "identity": "legendary_spellbooks",
+      "versions": "0.1.1, 0.3.2-hotfix, 0.4.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/legendary-spellbooks"
+      ]
+    },
+    {
+      "key": "local:levelup",
+      "name": "LevelUP",
+      "identity": "levelup",
+      "versions": "0.9.2",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:magic_team",
+      "name": "Magic Team",
+      "identity": "magic_team",
+      "versions": "2.3.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:magicnpcs",
+      "name": "Magic NPCs",
+      "identity": "magicnpcs",
+      "versions": "0.9.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:minecoloniesmages",
+      "name": "Minecolonies Mages (Iron's Spells Integration)",
+      "identity": "minecoloniesmages",
+      "versions": "2.3",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:myspellsaddon",
+      "name": "My Spells Addon",
+      "identity": "myspellsaddon",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:narutojutsu",
+      "name": "Naruto Jutsu - Iron's Spells Addon",
+      "identity": "narutojutsu",
+      "versions": "1.3.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:no_concentration",
+      "name": "NO concentration: Iron's Spells Addon",
+      "identity": "no_concentration",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:nomorespellbooks",
+      "name": "No More Spellbooks : Iron's Spells 'n Spellbooks",
+      "identity": "nomorespellbooks",
+      "versions": "1.2.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:number_correction",
+      "name": "Number Correction",
+      "identity": "number_correction",
+      "versions": "1.0.3",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:obsidian_arsenal",
+      "name": "Obsidian Arsenal",
+      "identity": "obsidian_arsenal",
+      "versions": "1.0.5",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Schools / magic content; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:order_quarter_spell",
+      "name": "Order Quarter Spell",
+      "identity": "order_quarter_spell",
+      "versions": "1.0.4",
+      "lane": "Content checks completed; remaining behavior acceptance only",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:overlord_spells",
+      "name": "Overlord Spells",
+      "identity": "overlord_spells",
+      "versions": "1.5.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:pactmagic",
+      "name": "Pact Arcana",
+      "identity": "pactmagic",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:paladin_spells",
+      "name": "Paladin Spells - Iron's Spells 'n Spellbooks Addon",
+      "identity": "paladin_spells",
+      "versions": "1.20.1-1.1.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://github.com/Kaufko/Paladin-Spells"
+      ]
+    },
+    {
+      "key": "local:pandace_ratarcana",
+      "name": "PandAce Rat Arcana",
+      "identity": "pandace_ratarcana",
+      "versions": "1.1.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Equipment / upgrades; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:pandace_ratlantean",
+      "name": "Planet PandAce: Ratlantis",
+      "identity": "pandace_ratlantean",
+      "versions": "1.10.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:portable_inscription_table",
+      "name": "miaoModifiesIronspellsArtifacts",
+      "identity": "portable_inscription_table",
+      "versions": "1.12",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:pufferfish_unofficial_additions",
+      "name": "Pufferfish's Unofficial Additions",
+      "identity": "pufferfish_unofficial_additions",
+      "versions": "2.2.4",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:recolor_tablet",
+      "name": "Recolor Tablet",
+      "identity": "recolor_tablet",
+      "versions": "1.3.7+1.20.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Schools / magic content; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:refined_mod",
+      "name": "Refined Mod",
+      "identity": "refined_mod",
+      "versions": "1.20.1-1.1.6",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:sarps_spells",
+      "name": "An Assotment of Spells",
+      "identity": "sarps_spells",
+      "versions": "0.0.2-beta",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:school_equipment_complements",
+      "name": "Arcane Horizons: Equipment & Grimoires",
+      "identity": "school_equipment_complements",
+      "versions": "3.5.7-seven-items, 4.60.0-recovered, 4.61.0-recovered, 5.0.1, 5.6.228-dev",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Our product; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:sevendeadlysins",
+      "name": "Seven Deadly Sins [Dragonfyre RPG]",
+      "identity": "sevendeadlysins",
+      "versions": "1.2.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:shadow_arsenal",
+      "name": "Shadow Arsenal",
+      "identity": "shadow_arsenal",
+      "versions": "1.8.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Equipment / upgrades; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:shoulder_surfing_irons_spells_integration",
+      "name": "Shoulder Surfing: Iron's Spells Integration",
+      "identity": "shoulder_surfing_irons_spells_integration",
+      "versions": "0.0.8",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://github.com/EchoEllet/shoulder-surfing-iron-spells-integration"
+      ]
+    },
+    {
+      "key": "local:skillbound_origins",
+      "name": "Skillbound Origins",
+      "identity": "skillbound_origins",
+      "versions": "2.1.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:somakespells",
+      "name": "SomakeSpells",
+      "identity": "somakespells",
+      "versions": "1.0.9",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:specs_irons_spellbooks",
+      "name": "Specs: Iron's Spells 'n Spellbooks Addon",
+      "identity": "specs_irons_spellbooks",
+      "versions": "1.6.10, 1.6.13",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:spell_actionbar",
+      "name": "Spell Actionbar",
+      "identity": "spell_actionbar",
+      "versions": "1.1.7",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:spell_atlas",
+      "name": "Spell Atlas",
+      "identity": "spell_atlas",
+      "versions": "1.88.0, 1.91.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:spell_combo_system",
+      "name": "Spell Combo System",
+      "identity": "spell_combo_system",
+      "versions": "1.0.5",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:spellranks",
+      "name": "Spellranks",
+      "identity": "spellranks",
+      "versions": "1.5.4-1.20.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://curseforge.com/minecraft/mc-mods/spellranks-irons-spells-addon"
+      ]
+    },
+    {
+      "key": "local:spells_gone_wrong",
+      "name": "Spells Gone Wrong",
+      "identity": "spells_gone_wrong",
+      "versions": "1.20.1-2.0.2",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:spirit_mediumship_spell",
+      "name": "Spirit Mediumship Spell",
+      "identity": "spirit_mediumship_spell",
+      "versions": "1.4.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:spiritual_revival",
+      "name": "Spiritual Revival",
+      "identity": "spiritual_revival",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/spiritual-revival"
+      ]
+    },
+    {
+      "key": "local:stones_irons_bridge",
+      "name": "Stones Iron's Spells and Spellbooks Bridge",
+      "identity": "stones_irons_bridge",
+      "versions": "1.0.2.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://www.n3g.de"
+      ]
+    },
+    {
+      "key": "local:summon_guard",
+      "name": "Summon Guard",
+      "identity": "summon_guard",
+      "versions": "1.2.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:tempest_almanac",
+      "name": "Tempest Almanac",
+      "identity": "tempest_almanac",
+      "versions": "0.21.5",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Casting / UI; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:temponottime",
+      "name": "Tempo Not Time",
+      "identity": "temponottime",
+      "versions": "1.4.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Casting / UI; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:tensho",
+      "name": "Tenshō: Eclipse Legacy",
+      "identity": "tensho",
+      "versions": "3.1.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:testmod",
+      "name": "Elemental Masks",
+      "identity": "testmod",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:traveloptics",
+      "name": "T.O Magic 'n Extras",
+      "identity": "traveloptics",
+      "versions": "6.3.0-1.20.1",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/to-tweaks-irons-spells"
+      ]
+    },
+    {
+      "key": "local:twilight_spellbooks",
+      "name": "Twilight Spellbooks",
+      "identity": "twilight_spellbooks",
+      "versions": "1.2.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:universal_spell",
+      "name": "Universal Spell",
+      "identity": "universal_spell",
+      "versions": "1.0.4",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:vampire_spells_addon",
+      "name": "Vampire Spells Addon",
+      "identity": "vampire_spells_addon",
+      "versions": "1.20.1-0.0.9",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://github.com/xsharov/VampireSpellsAddon"
+      ]
+    },
+    {
+      "key": "local:voicecastaddon",
+      "name": "VoiceCastAddon",
+      "identity": "voicecastaddon",
+      "versions": "1.0.3-1.20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Casting / UI; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:voicecmd",
+      "name": "Iron's Voicebound Spells - English Only",
+      "identity": "voicecmd",
+      "versions": "0.3.4",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:voicespells",
+      "name": "Iron's Spells: Incantation",
+      "identity": "voicespells",
+      "versions": "0.10.6",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:voidmanifest",
+      "name": "Void Manifestations: Iron's Spellbooks",
+      "identity": "voidmanifest",
+      "versions": "7.3.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:wangs_spells",
+      "name": "Mysterious Spells",
+      "identity": "wangs_spells",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:war3spells",
+      "name": "War3 Spells",
+      "identity": "war3spells",
+      "versions": "0.14.11",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:warspire_punchy_irons_compat",
+      "name": "Warspire: Punchy x Iron's Spells Casting Fix",
+      "identity": "warspire_punchy_irons_compat",
+      "versions": "1.2.2",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Casting / UI; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:wind_spellbooks",
+      "name": "Wind's Spellbooks : Iron's Spells 'n Spellbooks Addon",
+      "identity": "wind_spellbooks",
+      "versions": "1.0.0, 1.0.3",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://github.com/raptorzizi/wind-spellbooks"
+      ]
+    },
+    {
+      "key": "local:witchbroomcompat",
+      "name": "Witch Broom Compat",
+      "identity": "witchbroomcompat",
+      "versions": "1.0.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:wizardcompanion",
+      "name": "Wizard Companion",
+      "identity": "wizardcompanion",
+      "versions": "1.0.2",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:wizardshelp",
+      "name": "Wizards Help",
+      "identity": "wizardshelp",
+      "versions": "1.2.2",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:wre",
+      "name": "Ward Ring Extension for Iron's Spells 'n Spellbooks",
+      "identity": "wre",
+      "versions": "1.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks"
+      ]
+    },
+    {
+      "key": "local:ws_effect_lib",
+      "name": "ws effect Lib",
+      "identity": "ws_effect_lib",
+      "versions": "1.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Other Iron integration (review description); presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "local:wyse",
+      "name": "Iron's Spells'n Spellbooks Add-on:What's Your Specialized Element?",
+      "identity": "wyse",
+      "versions": "2.0.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": [
+        "https://www.curseforge.com/members/michaelbob/projects"
+      ]
+    },
+    {
+      "key": "local:xzcnox_spell_extension",
+      "name": "XzcNox's Spell Extension",
+      "identity": "xzcnox_spell_extension",
+      "versions": "1.0.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Spells / books / related integration; presence is not compatibility acceptance.",
+      "sources": []
+    },
+    {
+      "key": "modrinth:s4OWxYQQ",
+      "name": "Iron's Spells 'n Spellbooks",
+      "identity": "irons-spells-n-spellbooks",
+      "versions": "1.20.1-3.16.4",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "30 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/irons-spells-n-spellbooks"
+      ]
+    },
+    {
+      "key": "modrinth:XLsvc8Ld",
+      "name": "KubeJS Iron's Spells",
+      "identity": "isskjs",
+      "versions": "6.5-3.16-r3",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "7 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/isskjs"
+      ]
+    },
+    {
+      "key": "modrinth:B8XiXauo",
+      "name": "CTOV - Iron's Spells 'n Spellbooks compat",
+      "identity": "ctov-irons-spells-n-spellbooks-compat",
+      "versions": "1.2+mod",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "3 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/ctov-irons-spells-n-spellbooks-compat"
+      ]
+    },
+    {
+      "key": "modrinth:cdEXZLO4",
+      "name": "Iron's Spells 'n Spellbooks Dynamic Skill Trees",
+      "identity": "irons-spells-n-spellbooks-dynamic-skill-trees",
+      "versions": "1.1.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "4 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/irons-spells-n-spellbooks-dynamic-skill-trees"
+      ]
+    },
+    {
+      "key": "modrinth:LMXo8kAe",
+      "name": "Epic Fight x Iron's Spells: Enhanced Animation",
+      "identity": "epic-fight-x-irons-spells-enhanced-animation",
+      "versions": "2.6.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "5 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/epic-fight-x-irons-spells-enhanced-animation"
+      ]
+    },
+    {
+      "key": "modrinth:nTApwmMc",
+      "name": "Wind's Spellbooks : Iron's Spells 'n Spellbooks Addon",
+      "identity": "winds-spellbooks",
+      "versions": "1.0.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/winds-spellbooks"
+      ]
+    },
+    {
+      "key": "modrinth:4ugLsKOh",
+      "name": "Spells Gone Wrong (Iron's Spells N Spellbooks)",
+      "identity": "spells-gone-wrong",
+      "versions": "1.20.1-2.0.2",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "7 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/spells-gone-wrong"
+      ]
+    },
+    {
+      "key": "modrinth:m0cRpuu6",
+      "name": "Dungeons and Combat x Iron's Spells",
+      "identity": "dac-x-irons-spells",
+      "versions": "1.5.4",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "7 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/dac-x-irons-spells"
+      ]
+    },
+    {
+      "key": "modrinth:Za7950Bh",
+      "name": "Wizard Samurai - Iron's Spells Addon",
+      "identity": "wizard-samurai-irons-spells-addon",
+      "versions": "1.5",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "3 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/wizard-samurai-irons-spells-addon"
+      ]
+    },
+    {
+      "key": "modrinth:8D0TiNOF",
+      "name": "Vampirism Iron's Spells Compatibility",
+      "identity": "vampirism-irons-spells-compatibility",
+      "versions": "1.20.1-0.0.10",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/vampirism-irons-spells-compatibility"
+      ]
+    },
+    {
+      "key": "modrinth:d6lYuivc",
+      "name": "Shoulder Surfing: Iron's Spells Integration",
+      "identity": "shoulder-surfing-iron-spells-integration",
+      "versions": "0.0.8-mc1.20.1-forge",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "4 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/shoulder-surfing-iron-spells-integration"
+      ]
+    },
+    {
+      "key": "modrinth:FTtiRPsV",
+      "name": "[TaCZ] IronsArms - Iron's Spells & Timeless and Classics Zero",
+      "identity": "ironsarms",
+      "versions": "3.0.6",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/ironsarms"
+      ]
+    },
+    {
+      "key": "modrinth:rk0DMjc3",
+      "name": "EMF Compat: Iron's Spells 'n Spellbooks",
+      "identity": "emf-compat-irons-spells-n-spellbooks",
+      "versions": "2.1.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/emf-compat-irons-spells-n-spellbooks"
+      ]
+    },
+    {
+      "key": "modrinth:gGnLhnCP",
+      "name": "Project MMO: Iron's Spells & Spellbooks Compat",
+      "identity": "project-mmo-irons-spells-spellbooks-compat",
+      "versions": "1.20.1-1.0.8",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/project-mmo-irons-spells-spellbooks-compat"
+      ]
+    },
+    {
+      "key": "modrinth:Zm4WpKEh",
+      "name": "Iron's Spells 3D Cast Preview",
+      "identity": "irons-spells-3d-cast-preview",
+      "versions": "1.0.3",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/irons-spells-3d-cast-preview"
+      ]
+    },
+    {
+      "key": "modrinth:JnNkkyFG",
+      "name": "Paladin Spells - Iron's Spells Addon",
+      "identity": "paladin-spells-irons-spells-addon",
+      "versions": "1.20.1-1.1.4",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "10 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/paladin-spells-irons-spells-addon"
+      ]
+    },
+    {
+      "key": "modrinth:BNABZrPW",
+      "name": "Iron's Spells: Incantation",
+      "identity": "irons-spells-incantation",
+      "versions": "0.10.6",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "6 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/irons-spells-incantation"
+      ]
+    },
+    {
+      "key": "modrinth:O9BOTj1n",
+      "name": "Elemental Attack Damage Compat For Iron's Spells and Spellbooks",
+      "identity": "elemental-attack-damage-compat-for-irons-spells-and-spellbooks",
+      "versions": "1.2.5-1.20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "9 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/elemental-attack-damage-compat-for-irons-spells-and-spellbooks"
+      ]
+    },
+    {
+      "key": "modrinth:Wr6IwupE",
+      "name": "ArcaneMag - TaCZ × Iron's Spells Addon",
+      "identity": "arcanemag",
+      "versions": "1.1.0-hotfix",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "6 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/arcanemag"
+      ]
+    },
+    {
+      "key": "modrinth:OL6dEywl",
+      "name": "Mobbility [Addon: Iron's Spells 'n Spellbooks]",
+      "identity": "mobbility-addon-irons-spells-n-spellbooks",
+      "versions": "1.0.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/mobbility-addon-irons-spells-n-spellbooks"
+      ]
+    },
+    {
+      "key": "modrinth:LbRGPrFH",
+      "name": "Iron's Spells 'n Spellbooks: Recolor",
+      "identity": "irons-spells-n-spellbooks-recolor",
+      "versions": "1.4.0+1.20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "7 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/irons-spells-n-spellbooks-recolor"
+      ]
+    },
+    {
+      "key": "modrinth:bnqtvEUr",
+      "name": "Iron's Spells More Interaction",
+      "identity": "irons-spells-more-interaction",
+      "versions": "1.4.3-to-magic-7.0fix",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "10 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/irons-spells-more-interaction"
+      ]
+    },
+    {
+      "key": "modrinth:pIurXcQK",
+      "name": "Iron's Spells More Quick Cast",
+      "identity": "irons-spells-more-quick-cast",
+      "versions": "1.20.1-1.0.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/irons-spells-more-quick-cast"
+      ]
+    },
+    {
+      "key": "modrinth:UWV8H4F4",
+      "name": "Farmer's Spell 'n Spell Book",
+      "identity": "farmers-spell",
+      "versions": "1.0.7-1.20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "9 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/farmers-spell"
+      ]
+    },
+    {
+      "key": "modrinth:GmF3uubs",
+      "name": "Alshanex's Familiars",
+      "identity": "alshanexs-familiars",
+      "versions": "1.20.1_v1.1.2_HotFix",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/alshanexs-familiars"
+      ]
+    },
+    {
+      "key": "modrinth:aw5e7yPa",
+      "name": "Ice and Fire: Spellbooks",
+      "identity": "ice-and-fire-spellbooks",
+      "versions": "2.3.2-1.20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "9 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/ice-and-fire-spellbooks"
+      ]
+    },
+    {
+      "key": "modrinth:OeGdeWEj",
+      "name": "Create: Wizardry",
+      "identity": "create-wizardry",
+      "versions": "1.20.1-0.4.2",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "12 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/create-wizardry"
+      ]
+    },
+    {
+      "key": "modrinth:3FEg0A8D",
+      "name": "Cataclysm: Spellbooks",
+      "identity": "cataclysm-spellbooks",
+      "versions": "1.2.9-1.20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "10 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/cataclysm-spellbooks"
+      ]
+    },
+    {
+      "key": "modrinth:MYxjEv5n",
+      "name": "Apprentice's Codex",
+      "identity": "apprentices-codex",
+      "versions": "1.0.1.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "22 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/apprentices-codex"
+      ]
+    },
+    {
+      "key": "modrinth:nuBOPsPE",
+      "name": "Construct's Casting",
+      "identity": "constructs-casting",
+      "versions": "2.2.5",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "14 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/constructs-casting"
+      ]
+    },
+    {
+      "key": "modrinth:7Jy4rK9m",
+      "name": "Ace's Spell Utils",
+      "identity": "aces-spell-utils",
+      "versions": "1.1.1-1.20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "3 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/aces-spell-utils"
+      ]
+    },
+    {
+      "key": "modrinth:Hrfqig7V",
+      "name": "Irons Spells 'n Spellbooks Restrictions",
+      "identity": "irons-spells-n-spellbooks-restricitons",
+      "versions": "1.20.1-1.4.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "23 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/irons-spells-n-spellbooks-restricitons"
+      ]
+    },
+    {
+      "key": "modrinth:I94FeWYD",
+      "name": "Hazen 'n Stuff",
+      "identity": "hazen-n-stuff",
+      "versions": "1.1.2",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "4 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/hazen-n-stuff"
+      ]
+    },
+    {
+      "key": "modrinth:NfYqagMx",
+      "name": "Magic From The East",
+      "identity": "magic-from-the-east",
+      "versions": "1.20.1-1.1.3",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "3 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/magic-from-the-east"
+      ]
+    },
+    {
+      "key": "modrinth:ED55R9vA",
+      "name": "BielGG's Spells Addon",
+      "identity": "bielggs-spells-addon",
+      "versions": "1.7-2-Hotfix2",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "15 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/bielggs-spells-addon"
+      ]
+    },
+    {
+      "key": "modrinth:klEV5T4u",
+      "name": "Magic Circles - ISAS Addon",
+      "identity": "magic-circles-isas-addon",
+      "versions": "1.2.2-1.20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "5 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/magic-circles-isas-addon"
+      ]
+    },
+    {
+      "key": "modrinth:bY4q13Xr",
+      "name": "Deeper and Darker: Spellbooks",
+      "identity": "deeper-and-darker-spellbooks",
+      "versions": "1.4.0-1.20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "7 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/deeper-and-darker-spellbooks"
+      ]
+    },
+    {
+      "key": "modrinth:WRPZLJIA",
+      "name": "ISS: Food Spelling",
+      "identity": "iss-food-spelling",
+      "versions": "1.0.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/iss-food-spelling"
+      ]
+    },
+    {
+      "key": "modrinth:qBbql9R8",
+      "name": "Arcanist's Equipage",
+      "identity": "arcanists-equipage",
+      "versions": "1.0.2-20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "7 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/arcanists-equipage"
+      ]
+    },
+    {
+      "key": "modrinth:39Nrer0H",
+      "name": "Galosphere: Spellbooks",
+      "identity": "galosphere-spellbooks",
+      "versions": "1.1.3",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/galosphere-spellbooks"
+      ]
+    },
+    {
+      "key": "modrinth:tZpynDu5",
+      "name": "Goety Iron",
+      "identity": "goetyiron",
+      "versions": "2.2",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "4 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/goetyiron"
+      ]
+    },
+    {
+      "key": "modrinth:qLBNVpiv",
+      "name": "Arknights origins originium arts",
+      "identity": "arknights-origins-originium-arts",
+      "versions": "1.0.2-1.20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "3 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/arknights-origins-originium-arts"
+      ]
+    },
+    {
+      "key": "modrinth:9BMOxzQa",
+      "name": "Atlas' Additions",
+      "identity": "atlas-additions",
+      "versions": "1.3",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "3 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/atlas-additions"
+      ]
+    },
+    {
+      "key": "modrinth:YA6YzEfz",
+      "name": "Create: Enhanced Mastery",
+      "identity": "create-enhanced-mastery",
+      "versions": "1.0.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/create-enhanced-mastery"
+      ]
+    },
+    {
+      "key": "modrinth:The3aFE5",
+      "name": "Dungeons and Minecraft",
+      "identity": "dungeons-and-minecraft",
+      "versions": "1.1.2-1.20.1-hotfix",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "12 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/dungeons-and-minecraft"
+      ]
+    },
+    {
+      "key": "modrinth:projecte-emc-for-irons-spellbooks",
+      "name": "projecte-emc-for-irons-spellbooks",
+      "identity": "projecte-emc-for-irons-spellbooks",
+      "versions": "",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "0 Forge 1.20.1 releases found. HTTP Error 404: Not Found See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/projecte-emc-for-irons-spellbooks"
+      ]
+    },
+    {
+      "key": "modrinth:RJ1TZdgN",
+      "name": "JustLeveling Fork x IronSpell",
+      "identity": "justleveling-x-ironspell",
+      "versions": "1.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "3 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/justleveling-x-ironspell"
+      ]
+    },
+    {
+      "key": "modrinth:Km6YZ1yF",
+      "name": "Iron's Spellbooks Tweaks",
+      "identity": "irons-spellbooks-tweaks",
+      "versions": "1.5.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/irons-spellbooks-tweaks"
+      ]
+    },
+    {
+      "key": "modrinth:24Jdn7TQ",
+      "name": "IMA",
+      "identity": "ima",
+      "versions": "1.20.1-1.0.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/ima"
+      ]
+    },
+    {
+      "key": "modrinth:R0GCHB0p",
+      "name": "craftable arcane essence",
+      "identity": "craftable-arcane-essence",
+      "versions": "1.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/craftable-arcane-essence"
+      ]
+    },
+    {
+      "key": "modrinth:x7x0umr5",
+      "name": "Spellbooks: Unraveling the Spells",
+      "identity": "unraveling-the-spells",
+      "versions": "1.3.0b",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "7 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/unraveling-the-spells"
+      ]
+    },
+    {
+      "key": "modrinth:Y928i4cC",
+      "name": "Iotic Spellbooks",
+      "identity": "ioticspellbooks",
+      "versions": "1.1.0",
+      "lane": "Existing policy implementation: exact-version acceptance review",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/ioticspellbooks"
+      ]
+    },
+    {
+      "key": "modrinth:TeATnhvU",
+      "name": "Spellbound Fire Charges",
+      "identity": "spellbound-fire-charges",
+      "versions": "1.0.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/spellbound-fire-charges"
+      ]
+    },
+    {
+      "key": "modrinth:KR1jZtJL",
+      "name": "Blatium Spellbooks",
+      "identity": "blatium-spellbooks",
+      "versions": "1.20.1+0.3",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/blatium-spellbooks"
+      ]
+    },
+    {
+      "key": "modrinth:PjKbhjzQ",
+      "name": "Slimes and Slimebooks",
+      "identity": "slimes-and-slimebooks",
+      "versions": "v1.0.2",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "3 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/slimes-and-slimebooks"
+      ]
+    },
+    {
+      "key": "modrinth:TC9K8RgB",
+      "name": "Iron's Ink Upgrade Recipes",
+      "identity": "irons-ink-upgrade-recipes",
+      "versions": "1.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/irons-ink-upgrade-recipes"
+      ]
+    },
+    {
+      "key": "modrinth:OhIMcGps",
+      "name": "Magic Team",
+      "identity": "magic-team",
+      "versions": "2.3.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/magic-team"
+      ]
+    },
+    {
+      "key": "modrinth:kIL5YNlf",
+      "name": "SAROX",
+      "identity": "sarox",
+      "versions": "1.3",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "4 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/sarox"
+      ]
+    },
+    {
+      "key": "modrinth:xFlhiDHT",
+      "name": "Iron‘s Spells: Spoken Sorcery(Ported)",
+      "identity": "irons-spells-spoken-sorcery-ported",
+      "versions": "1.0.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/irons-spells-spoken-sorcery-ported"
+      ]
+    },
+    {
+      "key": "modrinth:esyVsJMB",
+      "name": "Iron's Hexes",
+      "identity": "irons-hexes",
+      "versions": "0.1-1.20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/irons-hexes"
+      ]
+    },
+    {
+      "key": "modrinth:9JDPOXlg",
+      "name": "Touhou Little Maid: Maid Crafting",
+      "identity": "touhoulittlemaidcraft",
+      "versions": "1.1.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/touhoulittlemaidcraft"
+      ]
+    },
+    {
+      "key": "modrinth:enr5Vj1O",
+      "name": "Osmium's Magic",
+      "identity": "osmiums-magic",
+      "versions": "1.0.5",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/osmiums-magic"
+      ]
+    },
+    {
+      "key": "modrinth:36z3F6gn",
+      "name": "BarrelSpell",
+      "identity": "barrelspell",
+      "versions": "1.9",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "5 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/barrelspell"
+      ]
+    },
+    {
+      "key": "modrinth:aoM2E4kj",
+      "name": "An Assortment Of Spells",
+      "identity": "an-assortment-of-spells",
+      "versions": "0.0.2-beta",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/an-assortment-of-spells"
+      ]
+    },
+    {
+      "key": "modrinth:RTnfLjkw",
+      "name": "flowery spells",
+      "identity": "flowery-spells",
+      "versions": "1.0.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/flowery-spells"
+      ]
+    },
+    {
+      "key": "modrinth:yn02kgbJ",
+      "name": "[VIME]Visual Iron's Mobs Edit",
+      "identity": "vimevisual-irons-mobs-edit",
+      "versions": "1.0.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/vimevisual-irons-mobs-edit"
+      ]
+    },
+    {
+      "key": "modrinth:2vzHL83v",
+      "name": "Dark Doppelganger - Irons Spells And Spellbooks Addon",
+      "identity": "dark-doppelganger",
+      "versions": "10.1.0-1.20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "13 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/dark-doppelganger"
+      ]
+    },
+    {
+      "key": "modrinth:Pkj2hNRk",
+      "name": "iron's spellbooks arcane essence blocks",
+      "identity": "irons-spellbooks-arcane-essence-blocks",
+      "versions": "1.0.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/irons-spellbooks-arcane-essence-blocks"
+      ]
+    },
+    {
+      "key": "modrinth:1nSvHESm",
+      "name": "Better Combat x Cataclysm Spellbooks Compatibility",
+      "identity": "better-combat-x-cataclysm-spellbooks-compatibility",
+      "versions": "1.1+mod",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/better-combat-x-cataclysm-spellbooks-compatibility"
+      ]
+    },
+    {
+      "key": "modrinth:ELQuZsJK",
+      "name": "Cataclysm: Spellbooks & BetterCombat - Compatibility",
+      "identity": "cataclysm-spellbooks-bettercombat-compat",
+      "versions": "1.0.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/cataclysm-spellbooks-bettercombat-compat"
+      ]
+    },
+    {
+      "key": "modrinth:LlbsZyp5",
+      "name": "Woodwalkers Spellbooks",
+      "identity": "woodwalkers-spellbooks",
+      "versions": "0.3.2-BETA",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/woodwalkers-spellbooks"
+      ]
+    },
+    {
+      "key": "modrinth:NlMT8pQt",
+      "name": "Ars 'n Spells",
+      "identity": "ars-n-spells",
+      "versions": "3.3.5",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "7 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/ars-n-spells"
+      ]
+    },
+    {
+      "key": "modrinth:IiQQ2cUS",
+      "name": "EC irons spells compat",
+      "identity": "ec-irons-spells-compat",
+      "versions": "1.0.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/ec-irons-spells-compat"
+      ]
+    },
+    {
+      "key": "modrinth:5NoWxZyh",
+      "name": "Astralrail Cube",
+      "identity": "astralrail-cube",
+      "versions": "2.4",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "23 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/astralrail-cube"
+      ]
+    },
+    {
+      "key": "modrinth:HLT10Whe",
+      "name": "elder tales",
+      "identity": "elder-tales",
+      "versions": "1.9.9",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "9 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/elder-tales"
+      ]
+    },
+    {
+      "key": "modrinth:6a4jDVEn",
+      "name": "bio add",
+      "identity": "bio-add",
+      "versions": "0.0.6",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "6 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/bio-add"
+      ]
+    },
+    {
+      "key": "modrinth:bbBtnO7V",
+      "name": "Iron's Botany",
+      "identity": "irons-botany",
+      "versions": "2.0.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/irons-botany"
+      ]
+    },
+    {
+      "key": "modrinth:AMul5zyZ",
+      "name": "SpellTrigger",
+      "identity": "spelltrigger",
+      "versions": "1.2.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/spelltrigger"
+      ]
+    },
+    {
+      "key": "modrinth:Zb0ZE1J7",
+      "name": "MundoMagis: Arcane",
+      "identity": "mm-arcane",
+      "versions": "1.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/mm-arcane"
+      ]
+    },
+    {
+      "key": "modrinth:yxUsMOZs",
+      "name": "trev's custom origins: arvonian",
+      "identity": "trevs-custom-origins-arvonian",
+      "versions": "1.4.15",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "4 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/trevs-custom-origins-arvonian"
+      ]
+    },
+    {
+      "key": "modrinth:n7nzXOZK",
+      "name": "Iron's Custom Ink Drop",
+      "identity": "irons-custom-ink-drop",
+      "versions": "2.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/irons-custom-ink-drop"
+      ]
+    },
+    {
+      "key": "modrinth:H1WYtF8Y",
+      "name": "miaoModifiesIronspellsArtifacts",
+      "identity": "debugging-iron-spells",
+      "versions": "1.17",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "2 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/debugging-iron-spells"
+      ]
+    },
+    {
+      "key": "modrinth:mWNBWJVn",
+      "name": "Dreaxter's Ender Staves",
+      "identity": "dreaxters-ender-staves",
+      "versions": "1.3.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "5 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/dreaxters-ender-staves"
+      ]
+    },
+    {
+      "key": "modrinth:dcZM5qnj",
+      "name": "Golem Magicka",
+      "identity": "golem-magicka",
+      "versions": "0.2.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "6 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/golem-magicka"
+      ]
+    },
+    {
+      "key": "modrinth:l7OpW4a2",
+      "name": "Chixozhmix's Bard Armor",
+      "identity": "chixozhmixs-bard-armor",
+      "versions": "0.5.0-1.20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "6 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/chixozhmixs-bard-armor"
+      ]
+    },
+    {
+      "key": "modrinth:PwTazdN5",
+      "name": "Iron’s Spells: Spoken Sorcery",
+      "identity": "irons-spells-spoken-sorcery",
+      "versions": "1.0.3-1.20.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "4 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/irons-spells-spoken-sorcery"
+      ]
+    },
+    {
+      "key": "modrinth:pusLkSKJ",
+      "name": "Skydude's Spell Origins",
+      "identity": "skydudes-spell-origins",
+      "versions": "1.0",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/skydudes-spell-origins"
+      ]
+    },
+    {
+      "key": "modrinth:grq63GPg",
+      "name": "Obsidian Arsenal",
+      "identity": "obsidian-arsenal",
+      "versions": "1.0.14",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "3 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/obsidian-arsenal"
+      ]
+    },
+    {
+      "key": "modrinth:QCoNxBkG",
+      "name": "Alex's Caves: Spellbooks",
+      "identity": "alexs-caves-spellbooks",
+      "versions": "1.1.5",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/alexs-caves-spellbooks"
+      ]
+    },
+    {
+      "key": "modrinth:9ZSgpxYr",
+      "name": "Caverns & Chasms: Spellbooks",
+      "identity": "caverns-chasms-spellbooks",
+      "versions": "1.0.1",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "1 Forge 1.20.1 releases found.  See raw record for errors and filename matches.",
+      "sources": [
+        "https://modrinth.com/mod/caverns-chasms-spellbooks"
+      ]
+    },
+    {
+      "key": "research:0",
+      "name": "VIRA Arcana",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 file 9408473; Iron 3.16.3+, Forge 47.4.10+. Not found among local Iron-dependent IDs. Native attunement and secret-school requirements need verification.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/vira-arcana"
+      ]
+    },
+    {
+      "key": "research:1",
+      "name": "Calamity Spells",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 listed; built against Iron 3.16.3. Not found among local Iron-dependent IDs. Terrain changes use their own gamerule and may bypass claim events; rarity and acquisition adapters need review.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/calamity-spells"
+      ]
+    },
+    {
+      "key": "research:2",
+      "name": "Fundamental Principles (Forge Backport)",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 file 9700851; Forge 47.4.0+, Iron 3.16.0+. Not found among local Iron-dependent IDs. Embedded Ace classes and native progression require duplicate-class and casting checks.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/fundamental-principles-forge-backport"
+      ]
+    },
+    {
+      "key": "research:3",
+      "name": "Hydromancy",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 0.2.0 listed; Iron 3.16.x requirement. Not found among local Iron-dependent IDs. Optional shared Water school integration must preserve registry identity.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/hydromancy-water-school-for-irons-spells-n"
+      ]
+    },
+    {
+      "key": "research:4",
+      "name": "Umbral Echoes",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 listed. Not found among local Iron-dependent IDs. Author roadmap mentions orb/staff/rune; do not count these as released features. Preserve card charges and binding.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/umbral-echoes-irons-spells-n-spellbooks"
+      ]
+    },
+    {
+      "key": "research:5",
+      "name": "Monsters & Spellbooks: Port (Unofficial)",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 0.0.14 listed, Forge 47.2+. Not found among local Iron-dependent IDs; unofficial port, exact dependency/runtime validation pending.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/monsters-spellbooks-port-unofficial"
+      ]
+    },
+    {
+      "key": "research:6",
+      "name": "Blue Skies Spellbooks",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 listed. Not found among local Iron-dependent IDs. Preserve boss acquisition; no new-school count inferred.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/blue-skies-spellbooks-irons-spells-n-spellbooks"
+      ]
+    },
+    {
+      "key": "research:7",
+      "name": "Ice and Fire: Schools of Dragonsteel",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 file 9676134. Not found among local Iron-dependent IDs. Uses existing school identities; Dragonforge/native progression must remain enforced.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/ice-and-fire-schools-of-dragonsteel"
+      ]
+    },
+    {
+      "key": "research:8",
+      "name": "Modular Staffs",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 1.0.0 listed; Iron 3.15+. Not found among local Iron-dependent IDs. Its disableSpellbookInscription default can change the native learning flow; inspect policy before integration.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/modular-staffs-for-irons-spells"
+      ]
+    },
+    {
+      "key": "research:9",
+      "name": "iron spellbook_bigeater",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 1.4.1 listed. Not found among local Iron-dependent IDs. No invented school/spell totals.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/iron-spellbook-bigeater"
+      ]
+    },
+    {
+      "key": "research:10",
+      "name": "Apex Arcana: Tides",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 listed. Not found among local Iron-dependent IDs. Author-tested dependency combination includes Iron 3.16.3, T.O 6.3.0 and Apex 1.4.0.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/apex-arcana-tides-t-o-magic-n-extras-addon"
+      ]
+    },
+    {
+      "key": "research:11",
+      "name": "Caverns & Chasms: Spellbooks",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Modrinth Forge 1.20.1 1.0.1 matching file; newly indexed relative to prior census. Not found among local Iron-dependent IDs. Requires actual dependency/content checks.",
+      "sources": [
+        "https://modrinth.com/mod/caverns-chasms-spellbooks"
+      ]
+    },
+    {
+      "key": "research:12",
+      "name": "ISSRF Range Fix & Custom UpgradeOrbs",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 0.0.6 listed. Not found among local Iron-dependent IDs. Custom orb definitions need config-aware discovery, not filename assumptions.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/issrf-range-fix-irons-spells-n-spellbooks"
+      ]
+    },
+    {
+      "key": "research:13",
+      "name": "Cast From Scrolls (ISS)",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 file 9411086. Not found among local Iron-dependent IDs. Validate scroll consumption and mastery without granting permanent learning.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/cast-from-scrolls-iss"
+      ]
+    },
+    {
+      "key": "research:14",
+      "name": "XzcNox's Spell Extension",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Already present locally as xzcnox_spell_extension 1.0.0. Forge 1.20.1 file 9129286; Iron 3.16.3 requirement. Discovery is not a compatibility pass.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/xzcnoxs-spell-extension"
+      ]
+    },
+    {
+      "key": "research:15",
+      "name": "Eclipse Arcana",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Already present locally, including 1.2.0. Public latest releases include other loaders: do not attribute latest-version features to an older Forge jar.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/eclipse-arcana-irons-spells-addon"
+      ]
+    },
+    {
+      "key": "research:16",
+      "name": "Apex Arcana",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Already present locally as grandsigil, including 1.4.0. Preserve the one-Apex-spell-per-book rule; generic book capacity is not sufficient.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/apex-arcana-irons-spells-n-spellbooks-addon"
+      ]
+    },
+    {
+      "key": "research:17",
+      "name": "Overlord Spells",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Already present locally, including 1.5.0. Bundles other components; verify embedded Innate Grimoire/Number Correction before adding separate jars.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/overlord-spells"
+      ]
+    },
+    {
+      "key": "research:18",
+      "name": "Shadow Arsenal / Shadow Spellbooks",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Already present as shadow_arsenal. Rebranding is not two separate content packs. Forge 1.20.1 releases exist.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/shadow-spellbooks-shadowy-spells"
+      ]
+    },
+    {
+      "key": "research:19",
+      "name": "Void Manifestations",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Already known locally. Forge 1.20.1 releases exist; do not treat a NeoForge-only hotfix as a Forge update.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/void-manifestations-spells-addon"
+      ]
+    },
+    {
+      "key": "research:20",
+      "name": "Iron & Nouveau",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Already present locally, including 0.17.22; public Forge 1.20.1 0.17.48 listed. Glyph totals are not counts of new Iron spells.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/irons-nouveau"
+      ]
+    },
+    {
+      "key": "research:21",
+      "name": "RefinedRain's Spells",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Already present locally as refined_mod. Check optional Alex Caves variant and exact dependency versions.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/refinedrains-spells"
+      ]
+    },
+    {
+      "key": "research:22",
+      "name": "Runic Rituals",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Search currently identifies NeoForge 1.21.1. Not accepted as a Forge 1.20.1 candidate without a matching file.",
+      "sources": [
+        "https://www.curseforge.com/members/mossey_moose/projects"
+      ]
+    },
+    {
+      "key": "research:23",
+      "name": "ColorMagic",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Located listing is NeoForge 1.21.1; outside this Forge 1.20.1 build unless a matching backport is verified.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks-colormagic"
+      ]
+    },
+    {
+      "key": "research:24",
+      "name": "Domain Manifestation",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Located listing is NeoForge 1.21.1; outside this build unless a matching backport is verified.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/domain-manifestation-a-iron-spells-and-spellbook"
+      ]
+    },
+    {
+      "key": "research:25",
+      "name": "Touhou Spell: Danmaku",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 1.0.1 listed December 7. Requires Iron 3.16.x, Youkais Homecoming >=2.8.0, Touhou Little Maid >=1.5.0, Curios >=5.14.0 and GeckoLib >=4.8.4. Grimoire has three fixed, nonexpandable slots; preserve that rule. Registry/count verification pending.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/touhou-spell-danmaku"
+      ]
+    },
+    {
+      "key": "research:26",
+      "name": "Hakoniwa Omen",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 soulmysticism-1.0.0.jar listed. Author lists Curios, Patchouli and GeckoLib. Page environment says Client despite gameplay content; dedicated-server support needs verification. Its Insight/cognition must not be conflated with ours.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/hakoniwa-omen"
+      ]
+    },
+    {
+      "key": "research:27",
+      "name": "Pure Spellbook and Things",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 1.2.2-beta listed; Forge 47.3.0+, Iron 3.16.3 and L2Library required. Summary advertises 15 spells but detailed page enumerates 18: leave exact count unverified. Preserve native forging/acquisition and recast/channel storage restrictions.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/pure-spellbook-and-things-irons-spells-n"
+      ]
+    },
+    {
+      "key": "research:28",
+      "name": "Terramity n' Spellbooks",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 beta file iron_terramity-1.0.0-forge-1.20.1.jar listed; requires Terramity, Iron, GeckoLib and Curios. Native tier/material requirements need retention.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/terramity-n-spellbooks"
+      ]
+    },
+    {
+      "key": "research:29",
+      "name": "Kaelo's Gems - Apotheosis Addon",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 1.0.0 listed. Equipment/appraisal integration candidate; gems are not upgrade orbs and should not share upgrade-capacity logic blindly.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/kaelos-gems-apotheosis-addon"
+      ]
+    },
+    {
+      "key": "research:30",
+      "name": "RPG Gods ReBelieve",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 port described. Requires compatible deity datapacks for gameplay. Candidate for event/reward interoperability; no new-school claim, exact-file checks pending.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/rpg-gods-rebelieve"
+      ]
+    },
+    {
+      "key": "research:31",
+      "name": "Iron's Spells Restrictions",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 1.4.0 listed. Treat as learning/rule compatibility target; absorbing a scroll must not bypass its learning or rarity gates.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks-restrictions"
+      ]
+    },
+    {
+      "key": "research:32",
+      "name": "Spellbooks: Unraveling the Spells",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 1.3.0b listed. Native school-point and learning-event rules must be preserved; visual names alone are not registry identities.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/unraveling-the-spells"
+      ]
+    },
+    {
+      "key": "research:33",
+      "name": "ironSpellAbility",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 0.1.0 listed; author targets Forge 47.4.10, Iron 3.16.3 and AbilitysgorwMOD >=1.0.8. Uses command cast source, which must be distinguished from ordinary survival casts in mastery/trials.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/ironspellability"
+      ]
+    },
+    {
+      "key": "research:34",
+      "name": "Arcane School Skill Trees",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Already local as custom_magic_schools. Forge 1.20.1 1.0 listed. Skill gates and bonuses should remain authoritative; does not itself establish new spell-school registrations.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/arcane-school-skill-trees"
+      ]
+    },
+    {
+      "key": "research:35",
+      "name": "Elder Sorcery",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 beta 0.18.1, Dec 8. Requires Iron 3.x and Epic Fight. Preserve boss-only / unobtainable spell exclusions; distinct from Elder Tales.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/elder-sorcery"
+      ]
+    },
+    {
+      "key": "research:36",
+      "name": "Origin and Finality",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 0.0.3 listed. Exact dependency bounds and dedicated-server behavior pending; custom rarity must not be clamped to the base rarity list.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/origin-and-finality"
+      ]
+    },
+    {
+      "key": "research:37",
+      "name": "Blood Manipulation",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 file 9883408. No verified new school, orb or book claim; dedicated-server validation pending.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/irons-spells-blood-manipulation-addon"
+      ]
+    },
+    {
+      "key": "research:38",
+      "name": "Meet Your Fight Iron Spells Expansion / Fortune Spells",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 0.2.17 and 0.2.21-rc3 files. Resolve mod ID fortune_spells against originals. Preserve trophies and altar acquisition.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/meet-your-fight-irons-spells-expansion"
+      ]
+    },
+    {
+      "key": "research:39",
+      "name": "W3 Spell",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Already local as war3spells 0.14.11. Audit data-defined spells and native casting controls; display rename is not a new mod.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/w3-spell"
+      ]
+    },
+    {
+      "key": "research:40",
+      "name": "Fantasy Ending",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 2.7.20-all listed. Exact Iron-facing registrations and mandatory libraries pending; do not infer these from another addon description.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/fantasy-ending"
+      ]
+    },
+    {
+      "key": "research:41",
+      "name": "Fantasy Iron Fix",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 1.0.0 listed. Dependency/helper target, not a new spell collection; inspect exact original archive before deciding whether our adapter is needed.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/fantasy-iron-fix"
+      ]
+    },
+    {
+      "key": "research:42",
+      "name": "Unholyhexcraft",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 unholyhexcraft-forge-1.2.7.jar, Dec 5. Preserve Goety soul costs and learning; exact Iron / Goety version ranges pending.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/unholyhexcraft"
+      ]
+    },
+    {
+      "key": "research:43",
+      "name": "Furnace Unsealed",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 furnace_open-0.4.2.jar, file 9388363. Audit repeated-hit accounting, persistent states, finger-based progression and optional external chat integration.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/irons-spells-furnace-unsealed"
+      ]
+    },
+    {
+      "key": "research:44",
+      "name": "Spore Spells",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Same local ff_fungus project: ff-fungus-1.7.1-forge-1.20.1.jar. Preserve summon ownership; do not double-count its older Flesh & Fungus display name.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/spore-spells"
+      ]
+    },
+    {
+      "key": "research:45",
+      "name": "Cataclysm School Restrictions",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 cs_school_restrictions-1.0.0.jar, file 9365373. Learning gates must still apply after absorption, shop access and loadout changes.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/cataclysm-spellbooks-school-restrictions-addon"
+      ]
+    },
+    {
+      "key": "research:46",
+      "name": "Cataclysm SpellBosses",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 1.20 listed Nov 20. Dedicated-server authority, summon limits and casting costs need explicit checks.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/cataclysm-spellbosses"
+      ]
+    },
+    {
+      "key": "research:47",
+      "name": "Order Quarter Spell",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Already local order_quarter_spell 1.0.4; public 1.0.8 Nov 30. Scrolls excluded from normal random loot; preserve archaeology routes, Time Trace Watch behavior and echo cost / mastery accounting.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/oqs-order-quarter-spell-irons-spells-addon"
+      ]
+    },
+    {
+      "key": "research:48",
+      "name": "Arcane Spell Sword",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 1.0.6 listed. Equipment target; do not count passive damage as a successful player cast or claim a new school.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/ass-arcane-spell-sword"
+      ]
+    },
+    {
+      "key": "research:49",
+      "name": "Somake Spells",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Already local somakespells 1.0.9; Forge 1.20.1 1.1.0 file 9671825. Exercise optional Cataclysm / Legendary Monsters / Born in Chaos / Magic From The East combinations.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/somake-spells-irons-spells-addon"
+      ]
+    },
+    {
+      "key": "research:50",
+      "name": "Ars Nouveau Spellbooks",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Local ars_nouveau_spellbooks 1.0.4 metadata confirms target identity. Public slug needs confirmation; preserve serialized glyph program, source costs and unsupported glyph restrictions.",
+      "sources": [
+        ""
+      ]
+    },
+    {
+      "key": "research:51",
+      "name": "Ars n Spells current release review",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "Forge 1.20.1 3.4.6 file 10147641, Dec 8; newer than cached Modrinth 3.3.5. Test original 3.3.x and 3.4.x separately; overlap with Iron Nouveau needs one authoritative payment / learning path.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/ars-n-spells"
+      ]
+    },
+    {
+      "key": "research:52",
+      "name": "Dreamless",
+      "identity": "",
+      "versions": "See evidence",
+      "lane": "Implementation / acceptance work queued",
+      "evidence": "WATCHLIST: only NeoForge 1.21.1 located; author says no ports below 1.21.1. Do not list as an installable Forge 1.20.1 target.",
+      "sources": [
+        "https://www.curseforge.com/minecraft/mc-mods/dreamless-spells"
+      ]
+    }
+  ],
+  "notes": [
+    "Completed scopes are omitted from active priority tasks but retained with receipts.",
+    "An existing source profile is not runtime certification; do not rebuild it merely because the addon is rediscovered.",
+    "Public/local rows overlap. Fully compatible addon status requires all relevant behavior checks, not just metadata presence.",
+    "No foreign archives modified or packs updated."
+  ]
+}

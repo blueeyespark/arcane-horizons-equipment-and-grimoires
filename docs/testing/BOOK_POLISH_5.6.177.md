@@ -1,0 +1,29 @@
+# Deep-page reading and storage polish ? 5.6.177
+
+Restart Minecraft to load this build. Client and server still use protocol 88. This is a presentation/navigation pass; Archive schema 3, legacy Vault, exact item identities, saved quantities, unlocks, quotes and the 19 repeatable capacity purchases keep their existing rules.
+
+## What changed
+
+Twenty-one deeper reports now have a draggable reading rail, plus Page Up, Page Down, Home and End navigation. The rail occupies its own right margin and uses the same scaled coordinates as the book. Search fields keep their editing keys while focused. Planning previews retain their independent tab reading positions. PREV/NEXT and mouse-wheel reading remain available.
+
+Covered reports: Build Preview, Equipment Comparison, Plan Materials, Spell Acquisition Guide, Artifact Restoration, Barter Planner, Trade Journal, Special Orders, Market Reputation, Expedition Journey, Research Leads, Observed Bestiary, Arcane Case Files, Practical Trials, Training Chamber, Support Lessons, Cooperative Contracts, Mentorship, Notebook Interactions, Shared Library Entry and the full-text reader.
+
+Twenty-four deeper pages now draw bounded footer messages with an ellipsis and full-message hover access. Summary fact cards have individual reading bands; clipped fact labels/values can be read on hover. Report headings have a restrained divider. Contract cards and orb goals use the shared book row style. Notebook/Materials/Special Orders/full-text report panels use the shared parchment surface. Notebook Interactions, Shared Library Entry and Discovery Library now identify the correct book section in their header.
+
+Arcane Storage supports Page Up/Down and Home/End across filtered item rows. Ctrl+F still focuses search; focused search fields and modal workspace cards retain their input handling. Terminal header text reserves space for SYNC/close controls. The header hover no longer covers an open side card or its buttons. The crafting-choice hint distinguishes no recipe, one recipe and multiple compatible recipes.
+
+## Tester acceptance
+
+1. Open each report above, including a long populated report and a short/empty report. Drag the thumb at its top/middle/bottom. Click above/below it. Reach the first and last lines without covering text or footer actions.
+2. Use Page Up/Down, Home/End. Focus a search/annotation field and verify Home/End still edit that field. Switch Build Preview and Equipment tabs, change filters, resize the window and return; saved reading positions must remain bounded.
+3. Repeat at GUI scales and resolutions used in yay test pack and magic play test, with recipe overlays and shaders. Verify title, row, report, summary and footer contrast. Record any clipped or overlapping area with the screen name and GUI scale.
+4. Hover a long footer or clipped summary value to read it fully. Open restoration/appraisal/contracts/notebook deeper pages, rather than checking only the index entry pages.
+5. Open Storage with enough exact variants for several rows. Search by name/@mod, change sorting, then use page/end keys. Filtering must clamp to the remaining rows. No navigation key grants, consumes or moves an item.
+6. Open/move/collapse crafting and native workspace cards. Check native cursor/input recovery and recipe alternatives. Retest ordinary deposit, partial Shift-withdraw and capacity purchases using the storage transfer/capacity guides.
+7. Check contract card selection and claim buttons, saved build revision checks and restoration quotes. Their server confirmation and unlock checks must still apply.
+
+Automated tests exercise scrollbar geometry, drag clamping, short reports, filter/resize bounds, scaled pointer coordinates, keyboard navigation and archive row paging, in addition to the existing full regression suite. They do not verify rendered typography, shader behavior or real multiplayer input; those acceptance checks remain pending.
+
+## Remaining scope
+
+The original 25 supported implementations remain built within the compatibility limits listed in BUILD_STATUS.md. They are not all visually accepted yet. Storage & Workshop #26/#27 remain partial: storage-fed recipe transfer, job queues, further native workstations, fluid handling and external networks/automation still need implementation. No new claim of these features is made here.

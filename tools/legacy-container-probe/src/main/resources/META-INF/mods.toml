@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="ah_legacy_probe"
+version="1"
+displayName="Arcane Horizons isolated legacy container probe (not the full mod)"
+[[dependencies.ah_legacy_probe]]
+modId="irons_spellbooks"
+mandatory=true
+versionRange="[1.20.1-3.4.0,)"
+ordering="AFTER"
+side="BOTH"

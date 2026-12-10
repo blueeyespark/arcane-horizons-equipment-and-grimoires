@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-27",
+  "inspections": [
+    {
+      "mod": "ae2",
+      "class": "appeng.client.gui.me.common.Repo",
+      "lines": 1035
+    },
+    {
+      "mod": "ae2",
+      "class": "appeng.crafting.CraftingPlan",
+      "lines": 115
+    },
+    {
+      "mod": "ae2",
+      "class": "appeng.helpers.patternprovider.PatternProviderLogic",
+      "lines": 1835
+    },
+    {
+      "mod": "ae2",
+      "class": "appeng.api.upgrades.UpgradeInventory",
+      "lines": 150
+    },
+    {
+      "mod": "refinedstorage",
+      "class": "com.refinedmods.refinedstorage.apiimpl.autocrafting.task.v6.CraftingTask",
+      "lines": 839
+    },
+    {
+      "mod": "refinedstorage",
+      "class": "com.refinedmods.refinedstorage.network.grid.GridCraftingPreviewResponseMessage",
+      "lines": 166
+    },
+    {
+      "mod": "refinedstorage",
+      "class": "com.refinedmods.refinedstorage.apiimpl.network.node.DetectorNetworkNode",
+      "lines": 551
+    },
+    {
+      "mod": "refinedstorage",
+      "class": "com.refinedmods.refinedstorage.apiimpl.storage.disk.FluidStorageDisk",
+      "lines": 436
+    },
+    {
+      "mod": "refinedstorage",
+      "class": "com.refinedmods.refinedstorage.item.UpgradeItem",
+      "lines": 74
+    }
+  ]
+}

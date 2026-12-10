@@ -1,0 +1,22 @@
+# Deep dossier workspace rebuild - 2026-10-26
+
+The latest supplied images show the successful main Index/Codex shell; they do not individually identify six failing child pages. This pass therefore targets six deeper report-heavy workspaces where the source shows the clearest structural mismatch: Training, Practical Trials, Case Files, Cooperative Research, Mentorship and Market Reputation. Earlier Planning/Restore/Appraise/Notebook polish remains present. This is not a claim that the screenshots themselves demonstrate these new layouts.
+
+At normal book sizes, each workspace now separates a fixed current-state summary from an independently scrollable report. The summary uses the same inset parchment, original item marker, heading/fact hierarchy and restrained progress treatment as the Index. It contains three focused facts and a short next step. Full evidence, detailed limitations and instructions remain in the report; no content or existing action is removed.
+
+- Training: session state, confirmed damaging hits and net target health loss; no invented healing/mana/DPS measures.
+- Practical Trials: Spell Finisher state and confirmed distinct-type proof count; enrollment and proof rules remain server-owned.
+- Case Files: selected case, open/closed/accepted state and retained evidence count; required order and full citations remain readable.
+- Cooperative Research: participant names, partnership state and individual contribution progress. Expired invitations are labeled; one participant cannot inspect or fabricate the other's private contract history.
+- Mentorship: mentor, student, lesson state and the agreed citation's presence; existing consent/proximity/Shift-review rules remain unchanged.
+- Reputation: daily credit remaining and market-only policy, alongside the existing rank/discount/milestone display. The rail's progress measures credited daily offers, not a second invented reputation measure.
+
+The split requires width >=560 and at least 190 pixels of summary height. Smaller pages keep the complete full-width report, rather than forcing two unreadable columns. Wheel input is confined to the reading region; the summary remains fixed. Report reading positions are visible. Case/partnership record paging stays distinct from text position, and Cooperative's previous record label is moved out of the last report lines into its footer band.
+
+Pending/unavailable snapshots do not produce confirmed numeric summaries. Summary facts and progress are derived from already authorized snapshots only. No request, consent, price, enrollment, claim, completion, reward, native progression, persistent schema or network protocol changes are introduced. Protocol remains 60. Two new regressions cover summary/report/footer boundaries and compact fallback. The geometry test explicitly covers the two instruction lines guaranteed in the shortest split panel; additional lines are bounded by the existing painter.
+
+Live client acceptance remains pending across the six workspaces, the prior deep pages, long names, GUI scales, tooltips, foreign overlays, actions and parent-return paths. Automated compilation/server tests do not certify visual quality or native client input behavior. The original25 roadmap is not declared complete.
+
+The initial run exposed an overly strict assertion that required three instruction lines in the minimum-height summary. The painter guarantees two and clips additional lines to available height. The assertion was corrected to that contract; the final run also includes the refined daily-credit Reputation summary. Final combined `build runGameTestServer -PincludeSpecs=false -PincludeIcy=false -PincludeEcho=false` exited 0 with **1267/1267 required tests passed** (`build/verification-5.6.130-final.log`, `run-game-tests/logs/latest.log`). Final metadata and new layout/regression classes were inspected.
+
+Installed and hash-verified in Magic Test, Yay Test Pack and Magic Play Test. Active SHA-256: `9050E9546A55553A08FE6F0BA22A57A88292821A3B345F29311CAE72D568CB4A`. Prior 5.6.129 jars remain in each profile at `disabled_previous_versions/arcane_horizons_equipment_and_grimoires-5.6.129-before-5.6.130.jar.disabled`, verified hash `6249C12AB644A692671F337A1C8AF618E082B6BFB6EB29D25127E58D151FA9D8`. Installer: `tools/install_5_6_130.ps1`. Dependencies are unchanged from the earlier ID-presence audits; those do not certify full client loading/gameplay. Restart clients to load the revised workspaces.

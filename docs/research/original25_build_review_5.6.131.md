@@ -1,0 +1,41 @@
+# Original25 build review - 2026-10-26
+
+This reviews the current entry points, implementation units and scope against the approved 25-system list. It extends the older acceptance audit; it does not replace the original proposals with smaller definitions or certify real client/multiplayer behavior. **25 systems have implementations; none is declared fully accepted by this source review.** Several remain intentionally narrower than the original proposal, as recorded below.
+
+| # | System / current access | Implementation evidence / remaining scope |
+| --- | --- | --- |
+| 1 | Acquisition Planner: Planning > GUIDE / INSPECT / MATERIALS | `AcquisitionRoutes`, `SpellPlanGuide`, `PlanMaterials`; supported sources, recipe hints and one-step allocation. Recursive/custom/ritual routes remain incomplete. |
+| 2 | Research Contracts: Chapters > Practice | `ResearchContracts`, `ResearchContractDefinitions`, correlated board actions/receipts; real reload/claim/multiplayer acceptance still required. |
+| 3 | Practical Trials: Chapters > Practice | `PracticalTrials`; server-enrolled Spell Finisher proof. Healing, defense and accuracy trials remain outside current support. |
+| 4 | Training Chamber: Chapters > Practice | `TrainingChamber`; temporary owner-bound field target and native damage measurement. Private chamber, mana/healing/all-provider statistics and retained history remain absent. |
+| 5 | Spell Notebook: Chapters > Collections | `SpellCombinationNotebook`, notebook snapshots/annotations; retained observations, frozen bookmarks, private notes. Verified mechanical combination adapters remain absent. |
+| 6 | Build Planning: Overview / Casting Loadout | `GrimoireBuildPlans`, `BuildPlanProgress`; named reference goals/capture and materials. Exact multi-slot/variant builds and combined-bonus simulation remain incomplete. |
+| 7 | Equipment Comparison: Planning INSPECT or Appraise | `EquipmentPlanning`; standard-slot comparison. Conditional sets, Curios effects and full-build simulation are not promised. |
+| 8 | Upgrade Routes: Planning INSPECT > ORB ROUTES | `PlanningOrbSupplies`, `OrbUpgrades`, goal validation; supported same-copy cap audit. Full native recipe/XP solver and all variants need further support/acceptance. |
+| 9 | Relic Appraisal: Ledger APPRAISE / Collections | `OwnedAppraisalCatalog`, `RelicAppraisal`; bounded exact server selection and read-only report. Cosmetic/nested/external storage remain outside selection. |
+| 10 | Artifact Restoration: Ledger RESTORE / Collections | `ArtifactRestoration`; quoted paid offhand repair of supported own armor. Foreign artifacts and multi-stage reconstruction remain absent. |
+| 11 | Wishlist / Notices: Villager Market > WISHLIST | `GrimoireWishlist`; sixteen base IDs and observed-session stock notices. Offline/global/NBT-specific monitoring remains absent. |
+| 12 | Special Orders: Relic Orders > Commissions > SPECIAL ORDER | `SpecialOrders`; exact supported package quotes/fees/delivery. Reservations, customized variants and author-defined jobs remain absent. |
+| 13 | Reputation: Villager Market > REPUTATION | `BookMarketReputation`; paid-offer daily credit and modest Insight discounts. Commission unlocks and configurable rules remain absent. |
+| 14 | Trade Journal: Villager Market > JOURNAL | `BookTradeJournal`, `TradeJournalScreen`; bounded market/relic observations. All service types and lifetime price history are not reconstructed. |
+| 15 | Barter Planner: market offer description | `BarterInputs`, `BarterOfferSelection`; one-offer material preview. Batch shopping/allocation remains absent. |
+| 16 | Expedition Chains: Contracts / Field Notes | `FieldExpeditionProgress`, authored field definitions; ordered Survey/Casting/Defense progression. Automatic sites/arbitrary graphs/preparation/encounters remain absent. |
+| 17 | Rumors / Leads: Chapters > Discovery | `ResearchLeads`, `ResearchLeadDefinitions`; earned authored hints and private history. Automatic world-derived rumor sources remain absent. |
+| 18 | Cartography: Field Notes MY MAP / My Research Places | `ResearchCartography`, `PersonalPlacesScreen`; participant-site snapshots and visited markers. External waypoints and freeform map annotations remain absent. |
+| 19 | Observed Bestiary: Chapters > Discovery | `ObservedBestiary`; sampled native traits. Measured magical weaknesses and resistance comparisons remain absent. |
+| 20 | Case Files: Chapters > Discovery | `ArcaneCaseFiles`; authored ordered citations and retained closure. General clue graphs, alternative endings and case datapack loader remain absent. |
+| 21 | Cooperative Contracts: Chapters > Practice | `CooperativeContracts`; consented two-player evidence citations. General shared task allocation/rewards remain absent; real multiplayer acceptance required. |
+| 22 | Shared Library: Chapters > Collections | `SharedResearchLibrary`; online historical notebook copies and private recipient annotations. Group/global/offline sharing and other discovery formats remain absent. |
+| 23 | Mentorship: Chapters > Practice | `Mentorship`; nearby consent and one fresh practical citation. Broader lesson types and bounded reward gameplay remain absent. |
+| 24 | Trophies / Customization: Chapters > Collections | `ResearchTrophies`, `ResearchCosmetics`; six cosmetic titles from retained contract evidence. Covers, display blocks and other cosmetic sets remain absent. |
+| 25 | Author Toolkit: pack datapacks | `ResearchContractDefinitions`, `AcquisitionHintDefinitions`, `ResearchLeadDefinitions`, `FieldResearchDefinitions`; supported author content. There is no complete editor/configuration suite across every system. |
+
+The in-book SYSTEM GUIDE mirrors these entry points in player language and explains the most relevant present limits, without displaying these source-review statuses as fabricated player progress. It is a read-only help page, not twenty-five new features or a substitute for completing scope.
+
+Concrete polish/fix findings: typed text still used vanilla drop shadows even after hints were cleaned up; `GrimoireEditBox` now delegates vanilla rendering through a shadow-free text draw context while preserving native selection/cursor behavior and the current virtual pose. Notebook `initPage` previously reset the selected sequence and cleared an unsaved annotation whenever widgets rebuilt; it now preserves the existing draft/selection, restores the input value before attaching its search responder, and leaves intentional search/view/page/snapshot reset behavior intact. Other examined note readers already preserve their input value during rebuild. Notebook Ctrl+F now rejects unsupported layout state.
+
+No feature is completed merely by adding help text. No permission, currency, quote, stock, mastery, reward or persistent-data rule changes are introduced; protocol remains 60. Tests for cosmetic code mirroring were not added. The existing suite checks compilation and regression safety. Manual acceptance still includes all 25 entry flows in Yay Test Pack and Magic Play Test, real multiplayer privacy/consent, native item/provider behavior, typed input/cursor/highlight appearance and Notebook resizing with a dirty note. #26 storage and #27 portable services remain queued.
+
+Validation checked that the guide contains exactly twenty-five distinct ordered IDs and that all 38 named source units in this review exist. Final combined `build runGameTestServer -PincludeSpecs=false -PincludeIcy=false -PincludeEcho=false` exited 0 with **1267/1267 required tests passed** (`build/verification-5.6.131.log`, `run-game-tests/logs/latest.log`). Final jar metadata and the guide/render-context classes were inspected. This does not constitute a live end-to-end test of each of the 25 flows. Dependency declarations are unchanged from prior ID-presence audits.
+
+Installed and hash-verified in Magic Test, Yay Test Pack and Magic Play Test. Active SHA-256: `7B2FACFE25AAFA32F89EFE41C0C0FC1C60D0FFDE27B6BF8E0248853B534FE1FD`. Prior 5.6.130 jars remain in each profile at `disabled_previous_versions/arcane_horizons_equipment_and_grimoires-5.6.130-before-5.6.131.jar.disabled`, hash `9050E9546A55553A08FE6F0BA22A57A88292821A3B345F29311CAE72D568CB4A`. Installer: `tools/install_5_6_131.ps1`. Restart clients to load the new input rendering, draft behavior and guide.

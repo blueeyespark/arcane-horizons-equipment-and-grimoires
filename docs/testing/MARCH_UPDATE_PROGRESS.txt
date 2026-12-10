@@ -1,0 +1,8 @@
+March update development ? December 9, 2026
+
+First development candidate: 5.1.0-march.1-dev.
+Fixed empty spellbook catalog fallback in GrimoireImportService. Blank ritual ingredients now yield zero learned spells. Empty source absorption is rejected and cannot award Insight. Actual source spell levels/payloads continue importing. Index remains 10 learned spells plus four at mastery rank 5.
+
+124 native Forge tests passed on Forge 47.4.10 / Iron 3.15.6. Three new regressions cover blank crafting/Index, empty absorption, and exact single-scroll learning. The 5.0.1 recipe tests also pass. Package comparison changes only importer classes and version metadata; all 165 resources remain unchanged.
+
+Development jar: Arcane Horizons - March Development - 1. No profile installation or public upload performed. Published 5.0.1 and existing player/world data remain intact. Existing bug-populated books are not automatically reset. Full-pack gameplay and multiplayer acceptance remain pending.

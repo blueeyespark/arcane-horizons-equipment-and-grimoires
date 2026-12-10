@@ -1,0 +1,191 @@
+{
+  "date": "2026-10-27",
+  "baseline": "5.6.163",
+  "runtime_changed": true,
+  "scope": "Complete class/resource inventories and 33 key bytecode inspections; implemented starter aggregate archive separately from legacy vault. Full reference pack gameplay acceptance is not claimed.",
+  "references": [
+    {
+      "mod": "ae2",
+      "jar": "appliedenergistics2-forge-15.4.11.jar",
+      "sha256": "f2ff9ee5122b037d4e93537425ab9fbe49860fc9c3977db13b20a50ca7d30f9e",
+      "non_nested_classes": 1456,
+      "json_resources": 1942,
+      "inspected": [
+        {
+          "class": "appeng.api.networking.crafting.ICraftingPlan",
+          "bytecode_report_lines": 18,
+          "sha256": "948a7c46d7bf48977c0f4423ee67062c3dabe9393c0c8bac2171348694f16019"
+        },
+        {
+          "class": "appeng.api.storage.MEStorage",
+          "bytecode_report_lines": 60,
+          "sha256": "b9ae84633bb714f9a224ed073555b0826670c13e2ed58bf8ea6dec91838d9fd5"
+        },
+        {
+          "class": "appeng.client.gui.me.common.MEStorageScreen",
+          "bytecode_report_lines": 1988,
+          "sha256": "d2433c2d22b2f73441e415b7b1a521ba1f6b3fb6d4c398e58ea89bdd490ab314"
+        },
+        {
+          "class": "appeng.client.gui.widgets.Scrollbar",
+          "bytecode_report_lines": 505,
+          "sha256": "79b4f5be90511be636fd9cf2460ede95b6e6fbafab02c237f66324b6b326ab05"
+        },
+        {
+          "class": "appeng.core.sync.packets.InventoryActionPacket",
+          "bytecode_report_lines": 176,
+          "sha256": "5cab33146da837445f5194449e1bea5c0b9557a912b7f8db1a9731517b14a689"
+        },
+        {
+          "class": "appeng.crafting.CraftingCalculation",
+          "bytecode_report_lines": 663,
+          "sha256": "98d63c98e45898e0acfc6335bccda3a974362245f2166e34e3a98d064d60efd0"
+        },
+        {
+          "class": "appeng.helpers.InventoryAction",
+          "bytecode_report_lines": 243,
+          "sha256": "968dc3aa89aae975c30118a90ebea6d005188eb54379541c9095b4d9ccdc30f0"
+        },
+        {
+          "class": "appeng.items.storage.BasicStorageCell",
+          "bytecode_report_lines": 280,
+          "sha256": "4bc45d96c017ea34485f451282bda172f97a586a25db642266cc98b68430a98f"
+        },
+        {
+          "class": "appeng.me.cells.BasicCellInventory",
+          "bytecode_report_lines": 995,
+          "sha256": "f45f7bfaf66e375f57edea2c23221aca79d3a377f6031726f56ea18f4a6a3c5a"
+        },
+        {
+          "class": "appeng.me.service.CraftingService",
+          "bytecode_report_lines": 1008,
+          "sha256": "7cd5606a0e78341389400d8973ceea44bddd090ee96bf73687dd29d57b792aa6"
+        },
+        {
+          "class": "appeng.me.service.StorageService",
+          "bytecode_report_lines": 407,
+          "sha256": "b45c1a905dc209ce7b786555f6b22397e746fd0957f364cb7598460a0461a3a7"
+        },
+        {
+          "class": "appeng.menu.me.common.MEStorageMenu",
+          "bytecode_report_lines": 1441,
+          "sha256": "e166c0244f2d4452be6b0ae4df33772f59c689590f44dfceb24267965c55b104"
+        },
+        {
+          "class": "appeng.client.gui.me.common.Repo",
+          "bytecode_report_lines": 1035,
+          "sha256": "71add66af756b8d26830c86c5fa59e9296a598b61324f0f2a6b89293176c48cd"
+        },
+        {
+          "class": "appeng.crafting.CraftingPlan",
+          "bytecode_report_lines": 115,
+          "sha256": "79168d247a8033e7ef2bef33e3d7c9d81b5aebbbffde7550900bee9b76920ca0"
+        },
+        {
+          "class": "appeng.helpers.patternprovider.PatternProviderLogic",
+          "bytecode_report_lines": 1835,
+          "sha256": "77132116b776d1ac237759986878758f5083d6ddfaec6cd163b71c7886c3fff6"
+        },
+        {
+          "class": "appeng.api.upgrades.UpgradeInventory",
+          "bytecode_report_lines": 150,
+          "sha256": "699c1a24d01bc4978a66c8c6812ded944bdb77a3bb26a6cda1c2be297ae1bfb7"
+        }
+      ]
+    },
+    {
+      "mod": "refinedstorage",
+      "jar": "refinedstorage-1.12.4.jar",
+      "sha256": "d8ae3926c2121336efcd6956c43d91f21ce405b77ac7c7201c559d4c19f380d2",
+      "non_nested_classes": 647,
+      "json_resources": 1956,
+      "inspected": [
+        {
+          "class": "com.refinedmods.refinedstorage.apiimpl.autocrafting.CraftingManager",
+          "bytecode_report_lines": 1000,
+          "sha256": "05ad03e3e20155067a6dc545d2f800baba3361cd0295ced67868ab4daa98cb8f"
+        },
+        {
+          "class": "com.refinedmods.refinedstorage.apiimpl.network.grid.handler.ItemGridHandler",
+          "bytecode_report_lines": 822,
+          "sha256": "503d09f6d33d9bd9dc9b87f77bc2a096d80e5a9b3d3a5096e841dc0f5df8dc6d"
+        },
+        {
+          "class": "com.refinedmods.refinedstorage.apiimpl.network.node.ExternalStorageNetworkNode",
+          "bytecode_report_lines": 670,
+          "sha256": "63a60893c641f9e0377c47db97067558d30e5a15419531ab5d92c85454fc2b88"
+        },
+        {
+          "class": "com.refinedmods.refinedstorage.apiimpl.network.security.SecurityManager",
+          "bytecode_report_lines": 134,
+          "sha256": "8f75d9670be9de0163fb8a84bd1dbb880cea62429eb86cc41f20883e65af2bd8"
+        },
+        {
+          "class": "com.refinedmods.refinedstorage.apiimpl.storage.cache.ItemStorageCache",
+          "bytecode_report_lines": 359,
+          "sha256": "db0973f5e04140c301bc2bd333752fa402a4d4dcbfb12dc86873529a4fe2cd79"
+        },
+        {
+          "class": "com.refinedmods.refinedstorage.apiimpl.storage.disk.ItemStorageDisk",
+          "bytecode_report_lines": 482,
+          "sha256": "e246772418efacbfab79e6caf1bfdfb69698c20651f8391d4b6d57bf4e82a6b1"
+        },
+        {
+          "class": "com.refinedmods.refinedstorage.apiimpl.storage.tracker.ItemStorageTracker",
+          "bytecode_report_lines": 171,
+          "sha256": "fb0c0efd9c2c5cf7ae68fdcf5351c9eccda1c52c603175f37ae9b5e1f358d172"
+        },
+        {
+          "class": "com.refinedmods.refinedstorage.network.grid.GridItemGridScrollMessage",
+          "bytecode_report_lines": 124,
+          "sha256": "faeda69832f4d93c9336d6d9c805f164f254901d55ca0b7cdf9b172eb46f206f"
+        },
+        {
+          "class": "com.refinedmods.refinedstorage.screen.grid.filtering.GridFilterParser",
+          "bytecode_report_lines": 176,
+          "sha256": "42654c3f85a6e173c2423dbaf86554cd28be8d6a06fa056353779f6c52ffbc05"
+        },
+        {
+          "class": "com.refinedmods.refinedstorage.screen.grid.GridScreen",
+          "bytecode_report_lines": 2440,
+          "sha256": "46a9205e563c308e894cdb2c634b9e7470568c150450e6ad8ed8e3fb918daaf1"
+        },
+        {
+          "class": "com.refinedmods.refinedstorage.screen.grid.stack.ItemGridStack",
+          "bytecode_report_lines": 386,
+          "sha256": "fec4738ae419c59d9a43f86df585e74d58f8372aa8bf35009bda3c121678b20b"
+        },
+        {
+          "class": "com.refinedmods.refinedstorage.screen.grid.view.GridViewImpl",
+          "bytecode_report_lines": 482,
+          "sha256": "d53ed0c8d7c68c24984ecaf99647253edd85de12aeba6d606abd44cc3e4b4fe3"
+        },
+        {
+          "class": "com.refinedmods.refinedstorage.apiimpl.autocrafting.task.v6.CraftingTask",
+          "bytecode_report_lines": 839,
+          "sha256": "1846f4a12dedde6686bb29eff05f0a259321b72a9cf8a2e4b034b942cae9e755"
+        },
+        {
+          "class": "com.refinedmods.refinedstorage.network.grid.GridCraftingPreviewResponseMessage",
+          "bytecode_report_lines": 166,
+          "sha256": "04f3a1b8635df60857ef1b11c07007809dd77059d82f14bf2059549dd533a1a4"
+        },
+        {
+          "class": "com.refinedmods.refinedstorage.apiimpl.network.node.DetectorNetworkNode",
+          "bytecode_report_lines": 551,
+          "sha256": "8e5e2969cdd1c39d4de00c406c7d3a34f779f2480317990e4c69c46d09b6b727"
+        },
+        {
+          "class": "com.refinedmods.refinedstorage.apiimpl.storage.disk.FluidStorageDisk",
+          "bytecode_report_lines": 436,
+          "sha256": "3231040c5927bbfe2df6db9ff33ed07f7cf3d5e89dba65aa977718cc461ef88d"
+        },
+        {
+          "class": "com.refinedmods.refinedstorage.item.UpgradeItem",
+          "bytecode_report_lines": 74,
+          "sha256": "71c3bf700151a96c8ad9586640df226e23939585381715aa5763493c7ce1a1c7"
+        }
+      ]
+    }
+  ]
+}

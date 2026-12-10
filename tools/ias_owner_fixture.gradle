@@ -1,0 +1,9 @@
+// Explicit opt-in fixture: never changes installed packs or normal product sources.
+allprojects {
+    afterEvaluate { project ->
+        project.sourceSets.main.java.srcDir project.file('tools/fixtures/ias_owner')
+        project.dependencies.add('runtimeOnly',project.fg.deobf('local:ias_spellbooks-ahowner:1.1.0'))
+        project.dependencies.add('runtimeOnly',project.fg.deobf('local:illageandspillagerespillaged-ahdist:1.2.8'))
+        project.dependencies.add('runtimeOnly',project.fg.deobf('local:gtbcs_spell_lib:2.2.0-1.20.1'))
+    }
+}

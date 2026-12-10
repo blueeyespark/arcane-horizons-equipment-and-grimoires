@@ -1,0 +1,38 @@
+﻿$ErrorActionPreference = 'Stop'
+$profiles = @('C:\Users\YOUR_USERNAME\curseforge\minecraft\Instances\magic test\mods','C:\Users\YOUR_USERNAME\curseforge\minecraft\Instances\yay  test pack\mods','C:\Users\YOUR_USERNAME\curseforge\minecraft\Instances\magic play test\mods')
+$source = Join-Path $PSScriptRoot '..\build\libs\arcane_horizons_equipment_and_grimoires-5.6.142.jar'
+$expectedNew = '9F43F51B07134C266BE99CD1451EE8CB5F03F24C28B20FEDB7082F2D2232E7A1'
+$expectedOld = 'BC81C3B4D533ACC5EB5D9D198DC1A83BA807BBDE2E672AD08DA1767C867A7493'
+if ((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ne $expectedNew) { throw 'Build hash changed' }
+$targets = foreach ($profile in $profiles) {
+  $resolved = (Resolve-Path -LiteralPath $profile).Path
+  if ($resolved -ne $profile) { throw 'Unexpected profile resolution' }
+  $active = @(Get-ChildItem -LiteralPath $resolved -Filter 'arcane_horizons_equipment_and_grimoires-*.jar' -File)
+  if ($active.Count -ne 1 -or $active[0].Name -ne 'arcane_horizons_equipment_and_grimoires-5.6.141.jar' -or (Get-FileHash -LiteralPath $active[0].FullName -Algorithm SHA256).Hash -ne $expectedOld) { throw "Unexpected active build: $profile" }
+  $backupDir = Join-Path $resolved 'disabled_previous_versions'
+  $backup = Join-Path $backupDir 'arcane_horizons_equipment_and_grimoires-5.6.141-before-5.6.142.jar.disabled'
+  $stage = Join-Path $resolved '.arcane_horizons_5.6.142.jar.pending'
+  $dest = Join-Path $resolved 'arcane_horizons_equipment_and_grimoires-5.6.142.jar'
+  foreach ($path in @($backup,$stage,$dest)) { if (Test-Path -LiteralPath $path) { throw "Destination exists: $path" } }
+  if (-not (Test-Path -LiteralPath $backupDir -PathType Container)) { throw "Expected backup directory absent: $backupDir" }
+  [PSCustomObject]@{Root=$resolved;Old=$active[0].FullName;Backup=$backup;Stage=$stage;Dest=$dest}
+}
+foreach ($target in $targets) {
+  Copy-Item -LiteralPath $source -Destination $target.Stage
+  if ((Get-FileHash -LiteralPath $target.Stage -Algorithm SHA256).Hash -ne $expectedNew) { throw 'Staged hash mismatch' }
+}
+foreach ($target in $targets) {
+  Move-Item -LiteralPath $target.Old -Destination $target.Backup
+  try { Move-Item -LiteralPath $target.Stage -Destination $target.Dest }
+  catch { Copy-Item -LiteralPath $target.Backup -Destination $target.Old; throw }
+  $active = @(Get-ChildItem -LiteralPath $target.Root -Filter 'arcane_horizons_equipment_and_grimoires-*.jar' -File)
+  if ($active.Count -ne 1 -or $active[0].FullName -ne $target.Dest -or (Get-FileHash -LiteralPath $target.Dest -Algorithm SHA256).Hash -ne $expectedNew -or (Get-FileHash -LiteralPath $target.Backup -Algorithm SHA256).Hash -ne $expectedOld) { throw 'Install verification failed' }
+  Write-Output "Verified 5.6.142 and 5.6.141 backup: $($target.Root)"
+}
+
+
+
+
+
+
+

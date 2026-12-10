@@ -1,0 +1,39 @@
+# Original25 build review - 2026-10-26
+
+This reviews the current entry points, implementation units and scope against the approved 25-system list. It extends the older acceptance audit; it does not replace the original proposals with smaller definitions or certify real client/multiplayer behavior. **25 systems have implementations; none is declared fully accepted by this source review.** Several remain intentionally narrower than the original proposal, as recorded below.
+
+| # | System / current access | Implementation evidence / remaining scope |
+| --- | --- | --- |
+| 1 | Acquisition Planner: Planning > GUIDE / INSPECT / MATERIALS | `AcquisitionRoutes`, `SpellPlanGuide`, `PlanMaterials`; supported sources, recipe hints and one-step allocation. Recursive/custom/ritual routes remain incomplete. |
+| 2 | Research Contracts: Chapters > Practice | `ResearchContracts`, `ResearchContractDefinitions`, correlated board actions/receipts and complete frozen practical-trial citations; real full-pack reload/claim/multiplayer acceptance still required. |
+| 3 | Practical Trials: Chapters > Practice | `PracticalTrials`, `PracticalTrialEvents`, `MarksmanTrialEvents`; separately enrolled Spell Finisher defeat proof and Spell Marksman damaging-projectile proof. Healing/defense outcomes and broader accuracy challenges remain unfinished. |
+| 4 | Training Chamber: Chapters > Practice | `TrainingChamber`; temporary owner-bound field target, completed native casts, distinct registered spells, and native damage measurement. Private chamber, mana/healing/all-provider statistics and retained history remain absent. |
+| 5 | Spell Notebook: Chapters > Collections | `SpellCombinationNotebook`, notebook snapshots/annotations; retained observations, frozen bookmarks, private notes. Verified mechanical combination adapters remain absent. |
+| 6 | Build Planning: Overview / Casting Loadout | `GrimoireBuildPlans`, `BuildPlanProgress`; named reference goals/capture and materials. Exact multi-slot/variant builds and combined-bonus simulation remain incomplete. |
+| 7 | Equipment Comparison: Planning INSPECT or Appraise | `EquipmentPlanning`, `PlayerAttributeProjection`; item contributions and a native-clamped player attribute snapshot for one standard-slot replacement, with UUID/state reconciliation. Full provenance, conditional sets, Curios recalculation and multi-slot simulation remain unfinished. |
+| 8 | Upgrade Routes: Planning INSPECT > ORB ROUTES | `PlanningOrbSupplies`, `OrbUpgrades`, goal validation; supported same-copy cap audit. Full native recipe/XP solver and all variants need further support/acceptance. |
+| 9 | Relic Appraisal: Ledger APPRAISE / Collections | `OwnedAppraisalCatalog`, `RelicAppraisal`; bounded exact server selection and read-only report. Cosmetic/nested/external storage remain outside selection. |
+| 10 | Artifact Restoration: Ledger RESTORE / Collections | `ArtifactRestoration`; quoted paid offhand repair of supported own armor. Foreign artifacts and multi-stage reconstruction remain absent. |
+| 11 | Wishlist / Notices: Villager Market > WISHLIST | `GrimoireWishlist`; sixteen base IDs and observed-session stock notices. Offline/global/NBT-specific monitoring remains absent. |
+| 12 | Special Orders: Relic Orders > Commissions > SPECIAL ORDER | `SpecialOrders`; exact supported package quotes/fees/delivery. Reservations, customized variants and author-defined jobs remain absent. |
+| 13 | Reputation: Villager Market > REPUTATION | `BookMarketReputation`; paid-offer daily credit and modest Insight discounts. Commission unlocks and configurable rules remain absent. |
+| 14 | Trade Journal: Villager Market > JOURNAL | `BookTradeJournal`, `TradeJournalScreen`; bounded market/relic observations. All service types and lifetime price history are not reconstructed. |
+| 15 | Barter Planner: market offer description | `BarterInputs`, `BarterOfferSelection`; one-offer material preview. Batch shopping/allocation remains absent. |
+| 16 | Expedition Chains: Contracts / Field Notes | `FieldExpeditionProgress`, authored field definitions; ordered Survey/Casting/Defense progression. Automatic sites/arbitrary graphs/preparation/encounters remain absent. |
+| 17 | Rumors / Leads: Chapters > Discovery | `ResearchLeads`, `ResearchLeadDefinitions`; earned authored hints/private history, including a Marksman-citation lead into Build Planning. Automatic world-derived rumor sources remain absent. |
+| 18 | Cartography: Field Notes MY MAP / My Research Places | `ResearchCartography`, `PersonalPlacesScreen`; participant-site snapshots and visited markers. External waypoints and freeform map annotations remain absent. |
+| 19 | Observed Bestiary: Chapters > Discovery | `ObservedBestiary`; sampled native traits. Measured magical weaknesses and resistance comparisons remain absent. |
+| 20 | Case Files: Chapters > Discovery | `ArcaneCaseFiles`; authored ordered citations and retained closure, now including a practical-trial contract/Bestiary dossier. General clue graphs, alternative endings and case datapack loader remain absent. |
+| 21 | Cooperative Contracts: Chapters > Practice | `CooperativeContracts`; consented two-player evidence citations. General shared task allocation/rewards remain absent; real multiplayer acceptance required. |
+| 22 | Shared Library: Chapters > Collections | `SharedResearchLibrary`; online historical notebook copies and private recipient annotations. Group/global/offline sharing and other discovery formats remain absent. |
+| 23 | Mentorship: Chapters > Practice | `Mentorship`; nearby consent and one fresh practical citation. Broader lesson types and bounded reward gameplay remain absent. |
+| 24 | Trophies / Customization: Chapters > Collections | `ResearchTrophies`, `ResearchCosmetics`; six cosmetic titles from retained contract evidence. Covers, display blocks and other cosmetic sets remain absent. |
+| 25 | Author Toolkit: pack datapacks | `ResearchContractDefinitions`, `AcquisitionHintDefinitions`, `ResearchLeadDefinitions`, `FieldResearchDefinitions`; supported author content, including exact completed-trial citation objectives. There is no complete editor/configuration suite across every system. |
+
+The in-book SYSTEM GUIDE mirrors these entry points in player language and explains the most relevant present limits, without displaying these source-review statuses as fabricated player progress. It is a read-only help page, not twenty-five new features or a substitute for completing scope.
+
+5.6.135 extends #7 with read-only player attribute replacement previews in the existing Planning/Appraise comparison flow. It verifies native arithmetic/current values, UUID replacement/conflict rules, current equipped selection, bounds and clamps, and withholds unresolved totals. Eight native/pure/service regressions cover correct totals and preservation. This does not complete #6/#7 or remove any of the original25 requirements above. See [player attribute previews](player_attribute_previews_5.6.135.md). Live client/full-pack/multiplayer acceptance remains pending. #26/#27 stay queued.
+
+Verification: combined `build runGameTestServer -PincludeSpecs=false -PincludeIcy=false -PincludeEcho=false` exited 0 with **1293/1293 required tests passed** (`build/verification-5.6.135.log`). Jar metadata version and all projection helper/record classes were inspected. SHA-256: `C1C775C0707988551CE83B502CE2AC6916302AED2E960AD6BAC0CAB9003AA6C5`. Installer `tools/install_5_6_135.ps1` stages and hashes all three exact test profiles and preserves previous 5.6.134 jars in `disabled_previous_versions/arcane_horizons_equipment_and_grimoires-5.6.134-before-5.6.135.jar.disabled`. Restart clients/servers to load the new report behavior.
+
+Installed and hash-verified in Magic Test, Yay Test Pack and Magic Play Test; exactly one active 5.6.135 jar and a verified 5.6.134 backup in each. Live client/full-pack acceptance remains pending.

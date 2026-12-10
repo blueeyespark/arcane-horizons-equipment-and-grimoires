@@ -1,0 +1,9 @@
+allprojects {
+    afterEvaluate { project ->
+        project.sourceSets.main.java.srcDir project.file('tools/fixtures/ritual')
+        project.sourceSets.main.java.srcDir project.file('tools/fixtures/order_quarter')
+        project.sourceSets.main.java.srcDir project.file('tools/fixtures/attunement')
+        project.dependencies.add('runtimeOnly', project.fg.deobf('local:order_quarter_spell:1.0.4'))
+        project.dependencies.add('runtimeOnly', project.fg.deobf('local:wind_spellbooks:1.20.1-1.0.3'))
+    }
+}

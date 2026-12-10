@@ -1,0 +1,23 @@
+# Merchant Refuge and workstation unlocks for the storage phase
+
+Latest user clarification (2026-10-24): the player does not want vulnerable villagers left in the world. The Grimoire should support a traveller with no permanent base: a portable home for storage, earned workstations and protected merchants. Merely copying knowledge while leaving the villager outside does not meet that goal.
+
+Revised recommended design has two routes. Scribing a supported job workstation unlocks that profession's basic book market, with higher tiers earned through progression. Sheltering an existing supported villager moves that individual into protected, server-owned book-resident storage and preserves its identity, level and exact supported offers. Capture must be explicit and reviewable, preserve supported native data, and provide a safe release/recovery route. Unsupported merchants must be rejected before removal, not silently converted or lost.
+
+Preserved merchant offers need their own roster. Exhausting a favourite enchanted-book offer should make it temporarily out of stock, not delete the saved trade and replace it randomly. The existing rotating profession-pool market can keep its independent rotation rules. Exact restocking schedules, pricing effects and station/profession integrations still need implementation design and tests.
+
+Protected residents, inventory and station unlocks should be owned by the player/world, with the book acting as an access point. Copying or replacing a book must not clone residents, unlock credit or stock. Capturing/releasing requires source UUID checks, changed-preview rejection, bounded serialization and recovery for interrupted save/spawn operations. This is future work, not a claim of crash-atomic entity transfer or a reason to remove live villagers now.
+
+The original trade-knowledge-only suggestion below is superseded where it leaves the source villager exposed. The combined workstation/refuge approach is recorded for #26/#27 after the original 25; no capture, workstation unlock or imported trading has been implemented yet.
+
+User steering (2026-10-24): let players bring good villagers and their currently active trades into the Master Grimoire as part of the future service unlock progression. A librarian with desirable enchanted-book offers should matter, rather than every profession/trade being available immediately.
+
+Suggested wording: **Bind a villager's trade knowledge to the Master Grimoire.** Working name: **Merchant Binding**. This is a proposal for #26 storage and #27's service unlock progression, which are being developed as one future phase after the original 25. It is not implemented by the Bestiary's study action.
+
+Recommended first design: aim at a live supported merchant, review a server-produced preview, then explicitly bind their profession and currently available offers. Preserve exact result/input item data, including enchantments and other supported trade-specific tags. Unlock only the observed profession/tier access and imported offers; do not invent unobserved master trades or claim to support every custom merchant automatically. Keep existing original-item currency options and a bounded, reasonably priced Insight alternative where permitted.
+
+Earlier suggestion (superseded): leave the villager in the world and record only trade knowledge. The user's later clarification rejects leaving vulnerable villagers outside. Ordinary unbound villagers should remain unchanged; an explicit protected-resident transfer is the proposed exception. Book restocking must not silently claim synchronization with native workstations, demand or gossip.
+
+Required implementation checks: source merchant identity and exact native offer data come from the live server; copied books and repeated binding cannot mint fresh stock or duplicate unlock credit. Records belong to the player/world, with bounded source/offer counts, explicit imported-offer provenance and supported-data checks. Reject unsupported merchant callbacks and changed previews before committing. The user should be able to distinguish a preserved imported offer from a rotating profession-pool offer. How imported favorites rotate or restock is still to be decided.
+
+Pending choices now concern capture/release mechanics, material/research costs, supported job workstations, pricing and restock schedules. The direction is protected residents plus a workstation-only unlock route, not mandatory exposed villagers. These choices do not block the ongoing original-25 implementation. No merchant entities, offers, stock, player progress or service locks have been changed by this proposal.

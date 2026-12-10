@@ -7,3 +7,7 @@ out/
 .project
 .settings/
 run/
+run-game-tests/
+bin/
+__pycache__/
+*.pyc

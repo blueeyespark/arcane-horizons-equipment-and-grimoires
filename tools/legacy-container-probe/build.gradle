@@ -1,0 +1,56 @@
+buildscript {
+ repositories { maven { url='https://maven.minecraftforge.net/' }; mavenCentral() }
+ dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:6.0.54' }
+}
+apply plugin: 'net.minecraftforge.gradle'
+version='probe-only';group='com.blueeyespark.schoolequipment'
+java.toolchain.languageVersion=JavaLanguageVersion.of(17)
+sourceSets.main.java {
+ srcDirs 'src/main/java','../../src/main/java'
+ srcDir '../../src/compat/iron34/java'
+ include 'com/blueeyespark/schoolequipment/legacyprobe/**'
+ include 'com/blueeyespark/schoolequipment/bridge/iron/NativeSpellContainers.java'
+ include 'com/blueeyespark/schoolequipment/bridge/iron/NativeOrbCatalog.java'
+ include 'com/blueeyespark/schoolequipment/bridge/iron/NativeUpgradeEntries.java'
+ include 'com/blueeyespark/schoolequipment/bridge/iron/NativeUpgradeView.java'
+ include 'com/blueeyespark/schoolequipment/bridge/iron/NativeUpgradeState.java'
+ include 'com/blueeyespark/schoolequipment/gametest/NativeUpgradeStateChecks.java'
+ include 'com/blueeyespark/schoolequipment/bridge/iron/NativeOrbDefinitions.java'
+ include 'com/blueeyespark/schoolequipment/bridge/iron/NativeSchoolDefinitions.java'
+ include 'com/blueeyespark/schoolequipment/bridge/iron/NativeSpellLearning.java'
+ include 'com/blueeyespark/schoolequipment/gametest/NativeSpellLearningChecks.java'
+ include 'com/blueeyespark/schoolequipment/gametest/NativeEquipmentChecks.java'
+ include 'com/blueeyespark/schoolequipment/gametest/NativeEquipmentFixtures.java'
+ include 'com/blueeyespark/schoolequipment/bridge/iron/NativeSpellBook.java'
+ include 'com/blueeyespark/schoolequipment/bridge/iron/NativeImbuableArmorItem.java'
+ include 'com/blueeyespark/schoolequipment/bridge/iron/SpellbookBonus.java'
+ exclude { details -> ['NativeSpellBook.java','NativeImbuableArmorItem.java'].any { name ->
+    details.file.canonicalFile == file('../../src/main/java/com/blueeyespark/schoolequipment/bridge/iron/' + name).canonicalFile
+ } }
+ include 'com/blueeyespark/schoolequipment/gametest/NativeSchoolDefinitionChecks.java'
+ include 'com/blueeyespark/schoolequipment/bridge/iron/IronSpellContainerAdapter.java'
+ include 'com/blueeyespark/schoolequipment/bridge/iron/IronSpellSnapshot.java'
+}
+minecraft {
+ mappings channel:'official',version:'1.20.1'
+ runs { gameTestServer {
+  workingDirectory file(findProperty('gameTestWorkDir'))
+  property 'forge.enabledGameTestNamespaces','ah_legacy_probe'
+  property 'mixin.env.remapRefMap','true'
+  property 'mixin.env.refMapRemappingFile',file("${buildDir}/createSrgToMcp/output.srg").absolutePath
+  mods { ah_legacy_probe { source sourceSets.main } }
+ } }
+}
+repositories { flatDir { dirs '../../build/compatibility-libs','../../../','../../../../../magic play test/mods' }; mavenCentral() }
+dependencies {
+ minecraft "net.minecraftforge:forge:1.20.1-${findProperty('forge_version') ?: '47.2.20'}"
+ implementation fg.deobf("local:irons_spellbooks:${findProperty('ironSpellsVersion') ?: '1.20.1-3.4.0'}")
+ implementation fg.deobf('local:curios-forge:5.14.1+1.20.1')
+ implementation fg.deobf('local:geckolib-forge:1.20.1-4.8.4')
+ runtimeOnly fg.deobf('local:player-animation-lib-forge:1.0.2-rc1+1.20')
+ runtimeOnly fg.deobf('local:caelus-forge:3.1.0+1.20')
+}
+tasks.withType(JavaCompile).configureEach { options.encoding='UTF-8' }
+tasks.matching { it.name=='runGameTestServer' }.configureEach {
+ doFirst { copy { from '../../tools/fixtures/gameteststructures'; into file("${findProperty('gameTestWorkDir')}/gameteststructures") } }
+}

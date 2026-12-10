@@ -1,0 +1,13 @@
+# Research safety follow-up
+
+This pass repairs two concrete gaps in the existing 5.6.119 practice/cooperative systems. It introduces no new research feature, native grant or persistent schema.
+
+Training previously reset an unsampled health baseline whenever the game tick changed. A supported native hit occurring late in END after the practice sampler could remain pending, then a second hit in the next tick would replace that baseline before confirmation. The first hit's real loss and proposal count were omitted. The sampler now keeps the oldest unsampled baseline and both successful proposals within its supported one-tick confirmation window. Measurement rollback or a proposal older than that window ends the session explicitly and retains earlier confirmed results rather than relabeling stale health as fresh evidence. Existing healing/net-loss semantics, ownership rules, native costs, no-save targets and ordinary cast counters remain unchanged.
+
+An isolated late-sampling GameTest posts a real supported spell hit after the registered END sampler, then another hit in the next tick before confirmation. It verifies that the first hit is still provisional, the game ticks differ by one, both actual positive losses are included once, and both confirmed hits remain. It does not mutate shared world time.
+
+Cooperative invitation cleanup previously allowed only the invited player to dismiss expired, declined or canceled unaccepted invitations. A leader could cancel eight invitations and exhaust their own creator-history capacity permanently unless recipients returned to dismiss those records. Either participant may now Shift-DISMISS only terminal/expired invitations that never gained joint consent and have no proofs. The requesting actor must still be a participant with the exact current team revision; live unexpired invitations require their existing cancel/decline flow first. Accepted partnerships and completed contribution records remain immutable to dismissal. Removing an unaccepted ID does not authorize replay against a newer record.
+
+Two added cooperative regressions fill creator history with canceled invitations, recover capacity through sender dismissal, reject stale IDs/outsiders, and protect accepted/completed evidence. The page's role guard and instructions match the server policy. Mentorship was reviewed for private baseline ownership, explicit consent, source reset, role checks and stale completion; no additional concrete mentorship repair was needed in this pass.
+
+Final combined build/test/deployment evidence is maintained by the root release integration. Full-pack practice timing and real multiplayer cleanup acceptance remain pending in Yay Test Pack and Magic Play Test.

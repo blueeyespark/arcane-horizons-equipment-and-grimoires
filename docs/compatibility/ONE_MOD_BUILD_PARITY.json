@@ -1,0 +1,38 @@
+{
+  "version": "5.6.228-dev",
+  "installed": true,
+  "mod_identity": [
+    [
+      "school_equipment_complements",
+      "5.6.228-dev",
+      "Arcane Horizons: Equipment & Grimoires"
+    ]
+  ],
+  "artifacts": [
+    {
+      "family": "iron34",
+      "artifact": "C:\\Users\\YOUR_USERNAME\\curseforge\\minecraft\\Instances\\magic test\\mods\\recovered_project\\build\\libs\\arcane_horizons_equipment_and_grimoires-5.6.228-dev-iron34.jar",
+      "sha256": "9cfd57f9666e45b7fe67fe203491cfb6c5e49bdf8fe24eb31d18970747ba0bfc",
+      "native_checks": 20
+    },
+    {
+      "family": "modern",
+      "artifact": "C:\\Users\\YOUR_USERNAME\\curseforge\\minecraft\\Instances\\magic test\\mods\\recovered_project\\build\\libs\\arcane_horizons_equipment_and_grimoires-5.6.228-dev.jar",
+      "sha256": "07ed82c43e8a8230a91a41f078e23e5db47605f08d028d7f087f54194ce572a5",
+      "native_checks": 30
+    }
+  ],
+  "identical_non_test_files": 1177,
+  "identical_resource_files": 153,
+  "native_family_differences": [
+    "META-INF/mods.toml",
+    "com/blueeyespark/schoolequipment/bridge/iron/NativeImbuableArmorItem.class",
+    "com/blueeyespark/schoolequipment/bridge/iron/NativeSpellBook.class",
+    "com/blueeyespark/schoolequipment/bridge/iron/NativeUpgradeFactory.class",
+    "com/blueeyespark/schoolequipment/mixin/OakskinLessonReductionMixin.class",
+    "com/blueeyespark/schoolequipment/mixin/OrbAnvilMixin.class",
+    "com/blueeyespark/schoolequipment/mixin/OrbAttributesMixin.class"
+  ],
+  "unexpected_differences": [],
+  "scope": "Exact packaged-candidate comparison; not a new gameplay acceptance run."
+}

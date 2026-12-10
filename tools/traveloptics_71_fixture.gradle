@@ -1,0 +1,16 @@
+// Isolated candidate fixture override. Does not change active profiles or the default dependency.
+allprojects {
+    afterEvaluate { project ->
+        def runtime = project.configurations.findByName('runtimeOnly')
+        if (runtime == null) throw new GradleException('Expected runtimeOnly fixture configuration')
+        def old = runtime.dependencies.findAll { it.group == 'local' && it.name == 'traveloptics' }
+        if (old.size() != 1) throw new GradleException('Expected exactly one pinned Travel Optics fixture dependency')
+        old.each { runtime.dependencies.remove(it) }
+        project.dependencies.add('runtimeOnly', project.fg.deobf('local:traveloptics:7.1.0-1.20.1'))
+        if (project.findProperty('candidateExcludeLegacySynergies') == 'true') {
+            def synergies = runtime.dependencies.findAll { it.group == 'local' && it.name == 'elemental_synergies' }
+            if (synergies.size() != 1) throw new GradleException('Expected one known legacy Synergies fixture dependency')
+            synergies.each { runtime.dependencies.remove(it) }
+        }
+    }
+}

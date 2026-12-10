@@ -1,0 +1,26 @@
+# Shared Discovery Library: 5.6.149
+
+Open Chapters > Collections > Shared Library > DISCOVERIES. NOTEBOOK returns to existing notebook correspondence. The new section provides INBOX, KEPT and SEND views with search, pagination, scrollable full records, explicit source-kind selection and separate sender/private note fields. Click a SEND source to select it; click the selected source again to read the complete record before sending. Enter another online player name. Sharing a place includes exact coordinates and requires Shift-click SEND in the UI. The recipient gets a notification and can review the copy before KEEP. Shift-REMOVE deletes only their received copy and its private note.
+
+Supported owned sources:
+
+- Bestiary: the latest actually recorded specimen per owned creature type, its study-time traits and up to six frozen native school coefficients, with omitted/unknown readings labeled. The summary is not species-wide vulnerability or a measured final combat outcome. No new live specimen/attribute query is performed by sharing.
+- Places: one explicitly selected personally captured location, including label, dimension, exact block coordinates and capture time. This does not load terrain, teleport, create a waypoint or grant exploration credit.
+- Expeditions: a completed private Expedition Journey report, including its preparation summary and three retained field citations. Partial journeys are not offered.
+
+The sender attaches a plain note of up to 160 characters. A kept recipient copy supports a separate private note with revision and expected-note checks. Switching between SEND and KEPT does not reuse private text as an outgoing sender draft. Sender content stays immutable. The recipient's copy is historical correspondence: KEEP and annotations never call spell learning, mastery, Bestiary study, place capture, contract completion, journey completion or reward APIs. Received copies are not eligible as the recipient's own sharing sources. The recipient's own genuinely earned source can still be shared separately.
+
+Client SEND carries only a typed source key and a SHA256 stamp of the displayed summary. The server reconstructs the sender's current authoritative catalog and verifies its owner, exact source content, living/non-spectator sender, persistent carried book and online distinct recipient. Missing, changed, foreign or unavailable references are rejected without spending quota. The source stamp binds exported content; it is not a client-provided proof or progression token. No client discovery text, coordinates or alleged observed attributes are accepted as source authority.
+
+A separate strict version-1 world SavedData stores at most 512 owners and 16 received entries per owner. Each discovery has at most 20 plain lines of at most 256 characters and at most 4096 body characters; the catalog has at most 81 sources (64 Bestiary types, 16 places and one completed journey). Future/corrupt data, duplicate owners/entries and malformed recipient/source/status/note fields are preserved read-only. Existing Notebook library formats 1/2 and notes are untouched.
+
+Four discovery shares are permitted per 24000 game-time ticks. This quota is separate from the existing four Notebook shares. Failed ownership, duplicate or full-inbox preflights do not consume quota or create owners. Clock rollback does not reset the active quota window. Exact copies already pending or kept from the same sender cannot be resent by merely changing their note. Recipient edits require the current library revision. Throttling happens before expensive catalog capture.
+
+Protocol 75 adds private correlated packets 90/91 with bounded lists and text. Replies are sent only to the requesting player. The UI ignores late/foreign/stale replies, binds actions to actually painted rows, clears uncertain selections and fetches current state after edits. Layout checks cover note, entry and footer separation at supported scales; full-pack live visual/input and real two-player acceptance remain pending.
+
+Regression scope includes typed owned catalogs, completed-report eligibility, foreign/forged/changed/deleted source rejection, private recipient ownership, pending/kept notes, no research import or relay as earned proof, immutable content stamps, quotas/rollback, full inbox preflight, reload, future/malformed preservation, long native IDs/coefficient summaries, bounded packets/correlation and layout geometry. Other mod discovery formats still require explicit integration rather than simulated unlocks.
+
+
+Release verification: **1513/1513 required server tests passed**, exit 0 and BUILD SUCCESSFUL (`build/verification-5.6.149-final.log`). Artifact metadata, protocol 75 and new discovery classes were checked. Existing Notebook/annotation regressions passed with the new typed correspondence tests.
+
+Delivery: 5.6.149 installed and SHA256-verified in Magic Test, Yay Test Pack and Magic Play Test; exactly one active jar per profile, previous 5.6.148 jars retained under disabled_previous_versions. SHA256: B55FCCB0899814527A357012B376467265D4AE731C8834032681EB4DDB0CC457. Restart to load matching client/server builds. Live visual/input, full-pack gameplay and real two-player acceptance remain pending. Core status is 23 built / 2 partial.

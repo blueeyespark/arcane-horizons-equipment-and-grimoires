@@ -1,0 +1,15 @@
+# Report reader polish - 5.6.152
+
+Build Planning > PREVIEW now opens SUMMARY with readiness and scope before the long goal/equipment details. ATTRIBUTES, CONDITIONS, TARGETS and ALL expose separate views of the same confirmed server report. Unavailable reports retain their actual failure reason in every tab. Missing/conflicting scenarios never gain numeric values through presentation.
+
+Equipment inspection/Appraise has separate ATTRIBUTES and CONDITIONS tabs beside ORB ROUTES, APPRAISE and ACQUIRE. Native conditional combat values are not mixed into item attribute attribution. The original orb/appraisal/acquisition evidence is preserved. Missing conditional evidence explains how to refresh instead of inventing numbers.
+
+Both readers share aligned tabs, controls, filter, parchment report panel and footer geometry. Build mode and SAVED GEAR controls move out of the title header. Each tab remembers its own filter and reading position. Changing a filter resets only that tab; refreshing clamps the saved position to the new report. A changed item/slot/base scenario resets positions while keeping useful filters. Ctrl+F focuses the filter; Page Up/Down pages when not editing; mouse scrolling stays within the report body. Small unsupported logical windows show a readable fallback rather than overlapping controls.
+
+Equipment shop/orb actions now require a received current report, with no pending request or stale-plan flag. Existing exact source, book/plan correlation, server quotes and all native ownership/progression rules remain authoritative. No storage schema or wire-format changes; protocol stays 76.
+
+Regression checks cover native equipment report packet round-trip and section separation, complete server evidence retention, unavailable/conflicted states, independent reading state, refresh bounds and report geometry. These do not certify live rendering, focus, input or full-pack gameplay. The original core count remains 24 built / 1 partial (#6 set/foreign conditional-effect preview integration). #26/#27 are deferred.
+
+Release verification: **1550/1550 required server tests passed**, final process exit 0 and BUILD SUCCESSFUL (`build/verification-5.6.152-final.log`). Ten new tests cover exact report packet round-trip, attribute/conditional separation, retained orb/appraisal/acquisition evidence, build scope/target visibility, unavailable/conflict explanations, independent reading state, refresh bounds, immutable views and layout separation. Artifact metadata/new reader classes verified. SHA256: 5FE1DA5BF4729014FB08703110DDDF5DDBA56234696E1CFBE1B118C0B9F2B085.
+
+Delivery verified: 5.6.152 installed in Magic Test, Yay Test Pack and Magic Play Test. Exactly one active jar per profile, matching SHA256 5FE1DA5BF4729014FB08703110DDDF5DDBA56234696E1CFBE1B118C0B9F2B085; previous 5.6.151 jars retained and hash-verified under disabled_previous_versions. Restart matching clients/server to load. Live visual/input, full-pack gameplay and real two-player acceptance remain pending.

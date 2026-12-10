@@ -1,0 +1,23 @@
+# Direct held-item appraisal (5.6.95)
+
+Roadmap #9 gains **Relic Ledger > APPRAISE HELD** without requiring a saved Build Plan. The default is the current server main hand. SWITCH HAND selects the current server offhand, CHANGE SLOT chooses a standard comparison slot, and REFRESH obtains new evidence. Hold an inventory/equipped item first to inspect it; this is not an inventory/Curios selector. Moving items while a request is in flight means the report describes what the server saw, not a reservation of the previously held item. Source hand, item ID, name, quantity and snapshot warnings are explicit.
+
+The existing bounded parchment report provides APPRAISE, COMPARE, ORB ROUTES and ACQUIRE pages with filtering, wrapping, pagination and footer details. Armor defaults to its native standard armor slot; other items default to the selected hand's slot. Compared contributions are not final player stats or verified Curios/set/enchantment effects. Acquisition guidance remains base-ID evidence, not an exact-variant crafting guarantee. Salvage/return estimates describe one item, not the whole stack, and cannot sell it. An AH receipt is not foreign provenance.
+
+Direct mode has no plan ID and no plan mutation/shop shortcut: saving orb goals, handling plan-edit replies and invoking target-shop actions are explicitly disabled. Responses use the existing exact book/request UUID correlation and bounds. A new server-only request accepts only book ID, request ID, hand and standard comparison slot, never native ItemStack/NBT, client prices or inventory totals. The server resolves a book in the requesting player's possession, rate-limits reports, reads its own current hand and passes disposable item copies to inspection APIs. Empty/provider-unsafe hands report unavailable evidence. Requests do not initialize/migrate books, consume currency/materials, equip items, rewrite receipts or upgrade items. No new storage format is introduced.
+
+An independent agent audit identified two concrete related bugs. Attribute grouping accepted finite modifiers whose sum/product overflowed; finite target/equipped deltas or percentage presentation could overflow too. Those paths now reject unsafe numeric reports and discard partial comparison lines. Report titles, lines, basis and orb labels now strip Minecraft formatting and replace control/format characters before enforcing immutable wire bounds, without rewriting native custom names. Changing hand/slot invalidates displayed old equipment evidence while a new request is pending.
+
+Protocol **37** requires matching clients and server. All storage versions are unchanged. This extends an existing started system; roadmap remains **11/25 started, 14 not started, none feature-complete**.
+
+## Verification and delivery
+
+Final source passed **390/390 required GameTests twice** on fresh dedicated server launches, including fourteen new held-item, immutable state, source-hand/slot, malformed upgrade, numeric overflow, hostile text and packet-bound regressions. Both Gradle builds succeeded. Existing dedicated-harness exclusions remain Specs, Icy and Echo; known unrelated provider warnings remain. This is not full-pack runtime certification.
+
+The final reobfuscated 5.6.95 jar's metadata and new packet/test classes were inspected. SHA-256: `8374C49381BB88378AB2CA1346BE92DEF35A9EC30888E7D788696E391252822E`. Installed/hash-verified with one active AH jar in Magic Test, Yay Test Pack and Magic Play Test. Each previous 5.6.94 jar remains recoverable at `disabled_previous_versions/arcane_horizons_equipment_and_grimoires-5.6.94-before-5.6.95.jar.disabled`. No player saves were edited.
+
+Dependency-ID audits passed: Yay has 154 top-level/155 declared nested jars, 231 supplied IDs and 167 mandatory declarations; Magic Play has 283 top-level/149 declared nested jars, 306 IDs and 393 mandatory declarations. These establish ID presence only, not version, mixin or full-pack gameplay compatibility. Restart local clients to load 5.6.95 and update remote clients/server together for protocol 37. Graphical/full-pack manual acceptance remains pending.
+
+## Manual acceptance still required
+
+In both Yay Test Pack and Magic Play Test, test the launch button across all Relic Ledger subpages and GUI scales; main/offhand armor, shields, enchanted/affixed items, native spell equipment and AH receipts; empty hands; moving/replacing items before Refresh; comparison slot changes; filters/pagination; timeouts/return navigation. Ensure read-only controls cannot open plan mutations, quotes match later actual reclaim validation, native data remains unchanged, and matching remote protocol is installed. Dedicated tests and dependency-ID audits do not establish graphical/full-pack acceptance.

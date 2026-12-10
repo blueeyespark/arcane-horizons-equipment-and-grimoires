@@ -1,0 +1,31 @@
+# Observed Spell Combination Notebook (5.6.96)
+
+Roadmap #5 begins at **Casting Loadout > NOTEBOOK**. It opens a themed parchment report with search by spell ID/dimension, wrapped text, paging, area-limited scrolling, server snapshot status, Refresh and Return. The launcher and heading reserve separate space beside Build Planning. Nothing casts spells or changes loadouts from this page.
+
+The server requires a possessed Master Grimoire but resolves history using the requesting player's UUID, never the book's previous owner's history. Derived groups use at most the newest 128 persisted Research Ledger events and expose up to sixteen most-recent pattern groups. Each pattern has two to four spells, at least two distinct IDs, positive gaps up to 100 ticks (five seconds), the latest occurrence's gap vector/dimension/end tick and its number of overlapping retained windows. This is not a lifetime combo total. Other activity ages entries out, and no separate notebook archive is created. Reopening after restart derives from retained server evidence.
+
+Both `CASTING/spell_cast` and `DISCOVERY/spell_discovered` events with amount 1 qualify: these identify Iron-event casts supplied by the Master. First-time discovery casts therefore are not accidentally lost. Amount-0 compatible-source casts break adjacency rather than being filtered out into a false pair. Invalid IDs/provider identity, future/negative time, time rollback, dimension changes, excessive gaps and unknown casting actions break chains. Same-tick differing spells do not establish temporal order; repeated identical same-tick callbacks are conservatively collapsed in the derived view without changing raw mastery/event counters. Unrelated non-cast activity is not spell evidence, but does not break the list of consecutive **recorded** casts.
+
+Coverage is explicitly Iron-event only: the native Wizardry success path currently increments book mastery without emitting these ledger events. Its absence is not proof the player did not cast. No spell IDs are resolved into guessed mechanics, and no targets, damage, healing, buffs, vulnerabilities or special synergies are inferred. Manual annotations, pinning and provider-confirmed interaction adapters remain gaps in #5, not completed features.
+
+The request carries only owned book and request UUIDs; it accepts no player ID, item NBT, cast history, coordinates, price or rewards. Snapshot records and lists are immutable and bounded. IDs are limited to 192 characters, patterns to four spells/three valid positive gaps, observations to 128, and timestamps to valid snapshot chronology. Client replies require the exact outstanding book/request, consumed on application and invalidated on timeout. Refresh clears obsolete evidence while waiting. No notebook mutation, reward or progression packet exists.
+
+## Related repair
+
+An independent agent audit found Research Ledger loading ignored its saved DataVersion and would overwrite newer formats as version 1 on the next event. Unknown/non-integer versions and invalid top-level Players containers are now copied and preserved read-only; no history is decoded from unsupported roots, append is rejected, and save returns a defensive copy of the original NBT. Versionless legacy/version-1 data remains usable. The notebook distinguishes unsupported ledger storage from an ordinary empty history. Actual contract evidence remains independently observed from real server events; this fix does not rewrite other progression formats.
+
+Ledger text now strips Minecraft formatting and replaces control/format characters before bounding text. Native item data is not involved. The notebook forwards only structurally validated resource IDs and numeric observations, not raw historical evidence prose. Existing 128-event/512-player retention policy remains unchanged.
+
+Protocol **38**, unchanged ledger storage **1** and other storage formats. Roadmap becomes **12/25 started, 13 not started; none feature-complete**.
+
+## Verification and delivery
+
+The initial source passed 410 tests. Independent follow-up review found an intervening non-cast travel/time observation could be skipped between two casts; that boundary is repaired and covered by one additional regression. Final unchanged source then passed **411/411 required GameTests twice**, with successful Gradle builds. The 21 new regressions cover chronology, first discovery, foreign casts, same-tick uncertainty/duplicates, retention, dimensions, personal persistence, malformed/future storage preservation, text cleaning, immutable response/correlation and wire limits. Dedicated-harness exclusions remain Specs, Icy and Echo, with known unrelated provider warnings; no full-pack gameplay certification is claimed.
+
+Packaged metadata and required notebook classes were inspected. Installed 5.6.96 SHA-256: `EB208A6432BDA5B1125448C695FBEF7E25084EBB0E6C39A0EFDC026BF6771953`. Hash-verified one active AH jar in Magic Test, Yay Test Pack and Magic Play Test. Each previous 5.6.95 jar is recoverable under `disabled_previous_versions/arcane_horizons_equipment_and_grimoires-5.6.95-before-5.6.96.jar.disabled`. Player saves were not edited.
+
+Both dependency-ID audits passed: Yay 154 top-level/155 declared nested jars, 231 supplied IDs and 167 mandatory declarations; Magic Play 283 top-level/149 nested, 306 IDs and 393 declarations. These checks establish ID presence only, not version/mixin/runtime compatibility. Restart to load the new jar; remote clients and servers require matching protocol **38**. Full-pack graphical/manual acceptance remains pending.
+
+## Manual acceptance still required
+
+In Yay Test Pack and Magic Play Test: cast different Iron spells through the Master with positive sub-five-second gaps, test first discovery, repeat a pattern and Refresh, interleave a compatible external book, cross dimensions, inspect retained patterns after reconnect/restart, and copy a book to another player. Verify no foreign personal history, coordinates, progression or items are granted. Test query, paging, timeout/late replies, GUI scales and Return. Native Wizardry casts should remain explicitly uncovered. Dedicated tests/dependency-ID checks are not full-pack visual/gameplay acceptance.

@@ -1,12 +1,23 @@
 # Arcane Horizons: Equipment & Grimoires
 
-This project was reconstructed from `4.0.0-rc.5`, the only surviving build artifact.
-The original JAR remains untouched in the parent directory.
+This project was reconstructed from the `4.0.0-rc.5` build artifact and
+subsequently developed further.
+
+The repository includes the mod source and resources, development tools and
+test fixtures, documentation, and art source. Generated builds, caches, game
+worlds, historical archives, and third-party mod JARs are not included.
 
 ## Build
 
-Run the locally cached Gradle 8.x launcher with `build --offline`. The parent
-directory supplies the Iron's Spellbooks, Curios, and GeckoLib compile dependencies.
+Use Java 17 and a compatible Gradle installation; this project does not include
+a Gradle wrapper. `build.gradle` references local mod dependencies and a JEI API
+JAR outside the source tree, so those dependencies must be obtained separately
+and their paths adjusted before building. The full compatibility test runtime
+also expects additional locally installed mods.
+
+Some historical tools and reports contain `C:\Users\YOUR_USERNAME` placeholders
+in place of the original machine's profile path. Configure these paths for your
+own environment before using those tools.
 
 ## Recovery note
 
