@@ -1,25 +1,41 @@
 # Arcane Horizons: Equipment & Grimoires
 
-This project was reconstructed from the `4.0.0-rc.5` build artifact and
-subsequently developed further.
+A Minecraft 1.20.1 Forge mod that expands Iron's Spells with the Master
+Grimoire, Arcane Horizons Index, spell research, equipment upgrades, storage,
+and optional addon integrations.
 
-The repository includes the mod source and resources, development tools and
-test fixtures, documentation, and art source. Generated builds, caches, game
-worlds, historical archives, and third-party mod JARs are not included.
+This repository contains the shared Java sources and resources, both native
+Iron API source families, development tools, test fixtures, art sources, and
+preserved historical evidence. Build caches, generated files, worlds, and
+third-party mod archives are excluded. The codebase was reconstructed from
+earlier build artifacts and has continued in development; consult the existing
+dated records instead of treating a recovered JAR as the complete history.
 
 ## Build
 
-Use Java 17 and a compatible Gradle installation; this project does not include
-a Gradle wrapper. `build.gradle` references local mod dependencies and a JEI API
-JAR outside the source tree, so those dependencies must be obtained separately
-and their paths adjusted before building. The full compatibility test runtime
-also expects additional locally installed mods.
+Use Java 17 and the checked-in, checksum-pinned Gradle 8.8 wrapper:
 
-Some historical tools and reports contain `C:\Users\YOUR_USERNAME` placeholders
-in place of the original machine's profile path. Configure these paths for your
-own environment before using those tools.
+```shell
+./gradlew --no-daemon verifyDependencyManifest check build
+python tools/validate_project_inputs.py
+```
 
-## Recovery note
+On Windows, run `gradlew.bat` with the same arguments. The default `portable`
+profile resolves pinned compiler/runtime dependencies from official Maven
+repositories and does not rely on a CurseForge profile path. To build the exact
+historical Iron 3.4 family, see [`DEVELOPMENT.md`](DEVELOPMENT.md).
 
-ForgeFlower recovered Mojang-mapped Java from bytecode. Treat `4.0.0-rc.5` as the
-behavioral reference when reviewing recovery artifacts or compiler differences.
+## Development
+
+- [DEVELOPMENT.md](DEVELOPMENT.md): build commands, test boundaries, branching,
+  PR workflow, and release safeguards.
+- [ARCHITECTURE.md](ARCHITECTURE.md): major systems and native build variants.
+- [DEPENDENCIES.md](DEPENDENCIES.md): pinned base dependencies and Yay/full
+  profile requirements.
+- [ROADMAP.md](ROADMAP.md): active direction, preserved deferrals, and acceptance.
+- [SECURITY.md](SECURITY.md): safe reporting and build-integrity policy.
+- [AGENTS.md](AGENTS.md): AI coding assistant and repository-specific guidance.
+- [CHANGELOG.md](CHANGELOG.md): preserved project/release history.
+
+No software license is selected in this repository. Do not add one without the
+owner's approval.

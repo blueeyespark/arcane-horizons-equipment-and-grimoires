@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build (${{ matrix.family }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - family: modern
+            iron-version: 1.20.1-3.15.6
+            iron-modrinth-version: Az9kyOso
+            caelus-modrinth-version: mRry0DgY
+            include-iron-lib: "true"
+            classifier: modern
+            game-test-namespace: school_equipment_portability
+          - family: historical
+            iron-version: 1.20.1-3.4.0
+            iron-modrinth-version: 5N3s3wn6
+            caelus-modrinth-version: fs9CeXYZ
+            include-iron-lib: "false"
+            classifier: iron34
+            game-test-namespace: school_equipment_iron34
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate dependencies and resources
+        run: |
+          python tools/validate_project_inputs.py
+          ./gradlew --no-daemon verifyDependencyManifest
+      - name: Compile and package
+        run: >-
+          ./gradlew --no-daemon check build
+          -PbuildProfile=portable
+          -PironSpellsVersion=${{ matrix.iron-version }}
+          -PironModrinthVersion=${{ matrix.iron-modrinth-version }}
+          -PcaelusModrinthVersion=${{ matrix.caelus-modrinth-version }}
+          -PincludeIronLib=${{ matrix.include-iron-lib }}
+          --stacktrace
+      - name: Run headless Forge GameTests
+        run: >-
+          ./gradlew --no-daemon runGameTestServer
+          -PbuildProfile=portable
+          -PironSpellsVersion=${{ matrix.iron-version }}
+          -PironModrinthVersion=${{ matrix.iron-modrinth-version }}
+          -PcaelusModrinthVersion=${{ matrix.caelus-modrinth-version }}
+          -PincludeIronLib=${{ matrix.include-iron-lib }}
+          -PgameTestNamespaces=${{ matrix.game-test-namespace }}
+          -PgameTestWorkDir=run-game-tests-${{ matrix.family }}
+          --stacktrace
+      - name: Stage native artifact for parity review
+        run: |
+          mkdir -p build/native-review
+          MOD_VERSION="$(sed -n 's/^mod_version=//p' gradle.properties)"
+          if [ "${{ matrix.classifier }}" = "modern" ]; then
+            cp "build/libs/arcane_horizons_equipment_and_grimoires-${MOD_VERSION}.jar" build/native-review/modern.jar
+          else
+            cp "build/libs/arcane_horizons_equipment_and_grimoires-${MOD_VERSION}-iron34.jar" build/native-review/historical.jar
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: product-${{ matrix.family }}
+          path: build/native-review/*.jar
+          if-no-files-found: error
+          retention-days: 14
+
+  native-package-parity:
+    name: Native package parity
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          name: product-modern
+          path: build/native-review/modern
+      - uses: actions/download-artifact@v4
+        with:
+          name: product-historical
+          path: build/native-review/historical
+      - name: Compare product identities, code boundaries, and resources
+        run: >-
+          python tools/verify_native_artifact_parity.py
+          --modern build/native-review/modern/modern.jar
+          --historical build/native-review/historical/historical.jar

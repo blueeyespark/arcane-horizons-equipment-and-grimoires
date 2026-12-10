@@ -8,6 +8,16 @@ buildscript {
     }
 }
 
+def buildProfile = providers.gradleProperty('buildProfile').getOrElse('portable')
+if (!(buildProfile in ['portable', 'yay', 'full'])) {
+    throw new GradleException("Unknown buildProfile '${buildProfile}'. Expected portable, yay, or full.")
+}
+def dependencyProfile = buildProfile == 'full'
+def localModDirs = providers.gradleProperty('modDependencyDirs').getOrElse('')
+    .split(File.pathSeparator)
+    .findAll { !it.isBlank() }
+    .collect { file(it) }
+
 apply plugin: 'eclipse'
 apply plugin: 'idea'
 apply plugin: 'net.minecraftforge.gradle'
@@ -28,6 +38,12 @@ jarJar.enable()
 // Constructor signatures differ across native Iron API families. Select our own
 // bridge sources at compile time; never package replacements for Iron classes.
 def historicalIron = providers.gradleProperty('ironSpellsVersion').getOrElse('1.20.1-3.16.3').startsWith('1.20.1-3.4.')
+def ironModrinthVersion = providers.gradleProperty('ironModrinthVersion').getOrElse(
+    historicalIron ? '5N3s3wn6' : 'Az9kyOso'
+)
+def caelusModrinthVersion = providers.gradleProperty('caelusModrinthVersion').getOrElse(
+    historicalIron ? 'fs9CeXYZ' : 'mRry0DgY'
+)
 if (historicalIron) {
     sourceSets.main.java.srcDir 'src/compat/iron34/java'
     def replacedBridges = ['NativeSpellBook.java', 'NativeImbuableArmorItem.java', 'NativeUpgradeFactory.java'].collect {
@@ -71,28 +87,55 @@ minecraft {
 }
 
 repositories {
-    // The broad CurseForge profile is our release-candidate compatibility harness.
-    // Keeping it as a second flat directory avoids copying or redistributing addon jars.
-    flatDir { dirs '../', '../../../magic play test/mods', 'build/compatibility-libs' }
+    maven { url = 'https://api.modrinth.com/maven' }
+    maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+    maven { url = 'https://maven.blamejared.com/' }
+    flatDir {
+        dirs([file('local-dependencies'), file('build/compatibility-libs')] + localModDirs)
+    }
     mavenCentral()
 }
 
 dependencies {
-    // Optional recipe-browser API only; never bundled or required at runtime.
-    compileOnly files('build/jei-reference-233/jei-1.20.1-common-api-15.20.0.100.jar')
-    compileOnly files('../../../yay/mods/RoughlyEnoughItems-12.1.785-forge.jar', '../../../yay/mods/architectury-9.2.14-forge.jar', '../../../yay/mods/cloth-config-11.1.136-forge.jar')
+    compileOnly fg.deobf('mezz.jei:jei-1.20.1-forge-api:15.20.0.100')
+    compileOnly fg.deobf('mezz.jei:jei-1.20.1-common-api:15.20.0.100')
+    compileOnly fg.deobf('maven.modrinth:nfn13YXA:IoS2AjPk')
+    compileOnly fg.deobf('maven.modrinth:lhGA9TYQ:1MKTLiiG')
+    compileOnly fg.deobf('maven.modrinth:9s6osm5g:t8TXrZvZ')
     implementation(jarJar('io.github.llamalad7:mixinextras-forge:0.5.5')) {
         jarJar.ranged(it, '[0.5.5,0.6)')
     }
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-    implementation fg.deobf("local:irons_spellbooks:${providers.gradleProperty('ironSpellsVersion').getOrElse('1.20.1-3.16.3')}")
-    implementation fg.deobf('local:curios-forge:5.14.1+1.20.1')
-    implementation fg.deobf('local:geckolib-forge:1.20.1-4.8.4')
-    if (historicalIron) runtimeOnly fg.deobf('local:caelus-forge:3.1.0+1.20')
-    if (providers.gradleProperty('includeIronLib').map { it.toBoolean() }.orElse(true).get()) {
-        runtimeOnly fg.deobf("local:irons_lib:${providers.gradleProperty('ironLibVersion').getOrElse('1.20.1-2.2.0')}")
+    if (dependencyProfile) {
+        implementation fg.deobf("local:irons_spellbooks:${providers.gradleProperty('ironSpellsVersion').getOrElse('1.20.1-3.16.3')}")
+        implementation fg.deobf('local:curios-forge:5.14.1+1.20.1')
+        implementation fg.deobf('local:geckolib-forge:1.20.1-4.8.4')
+    } else {
+        implementation fg.deobf("maven.modrinth:s4OWxYQQ:${ironModrinthVersion}")
+        implementation fg.deobf('maven.modrinth:vvuO3ImH:IPQlZkz1')
+        implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.1:4.8.4')
     }
-    runtimeOnly fg.deobf('local:player-animation-lib-forge:1.0.2-rc1+1.20')
+    if (providers.gradleProperty('includeIronLib').map { it.toBoolean() }.orElse(true).get()) {
+        if (dependencyProfile) {
+            runtimeOnly fg.deobf("local:irons_lib:${providers.gradleProperty('ironLibVersion').getOrElse('1.20.1-2.2.0')}")
+        } else {
+            runtimeOnly fg.deobf("maven.modrinth:9nfaJPtX:${providers.gradleProperty('ironLibModrinthVersion').getOrElse('FPYSRrdq')}")
+        }
+    }
+    if (!dependencyProfile) {
+        runtimeOnly fg.deobf("maven.modrinth:40FYwb4z:${caelusModrinthVersion}")
+        runtimeOnly fg.deobf('maven.modrinth:gedNE4y2:xe2EVE6q')
+    }
+    if (buildProfile == 'yay') {
+        runtimeOnly fg.deobf('local:alexscaves:2.0.2')
+        runtimeOnly fg.deobf('local:architectury:9.2.14-forge')
+        runtimeOnly fg.deobf('local:Botania:1.20.1-451-FORGE')
+        runtimeOnly fg.deobf('local:cloth-config:11.1.136-forge')
+        runtimeOnly fg.deobf('local:kotlinforforge:4.12.0-all')
+        runtimeOnly fg.deobf('local:Patchouli:1.20.1-84.1-FORGE')
+        runtimeOnly fg.deobf('local:REIPluginCompatibilities-forge:12.0.93')
+        runtimeOnly fg.deobf('local:spells_gone_wrong:1.20.1-2.0.2')
+    }
     // Isolated, original-provider workstation trials; never bundled in product artifacts.
     def workstationProviders=providers.gradleProperty('workstationProviders').getOrElse('none')
     if (!(workstationProviders in ['none','mundo','more','both'])) throw new GradleException('Unknown workstation provider trial')
@@ -104,7 +147,7 @@ dependencies {
     if (fantaziaProviders in ['fantazia','both']) runtimeOnly fg.deobf('local:fantazia:1.5.0-1.20.1')
     if (fantaziaProviders in ['chrono','both']) runtimeOnly fg.deobf('local:Chronomancy-forge:1.20.1-1.4')
     // Core portability runs omit optional addons with higher native Forge floors.
-    if (!providers.gradleProperty('portableRuntime').map { it.toBoolean() }.orElse(false).get()) {
+    if (dependencyProfile) {
     // Compatibility matrix: production addon jars are remapped for the userdev GameTest runtime.
     runtimeOnly fg.deobf('local:wind_spellbooks:1.20.1-1.0.3')
     runtimeOnly fg.deobf('local:iss_magicfromtheeast:1.20.1-1.1.3')
@@ -236,6 +279,26 @@ tasks.register('verifyBookVisualContract', Exec) {
 }
 tasks.named('check').configure {
     dependsOn tasks.named('verifyBookVisualContract')
+}
+
+tasks.register('verifyDependencyManifest') {
+    group = 'verification'
+    description = 'Validate the selected build profile against the dependency manifest.'
+    doLast {
+        def manifest = new groovy.json.JsonSlurper().parse(file('gradle/dependencies.json'))
+        if (manifest.minecraft != minecraft_version || manifest.forge != forge_version) {
+            throw new GradleException('Dependency manifest Minecraft/Forge versions do not match gradle.properties.')
+        }
+        def profile = manifest.profiles[buildProfile]
+        if (profile == null || !profile.required) {
+            throw new GradleException("Build profile '${buildProfile}' is missing required dependencies.")
+        }
+        def incomplete = profile.required.findAll { !it.version || !it.source }
+        if (incomplete) {
+            throw new GradleException("Build profile '${buildProfile}' has dependencies without a version or source.")
+        }
+        println "Dependency manifest valid for '${buildProfile}' (${profile.required.size()} direct dependencies)."
+    }
 }
 
 // A new isolated fixture directory must include the checked-in structure template.
