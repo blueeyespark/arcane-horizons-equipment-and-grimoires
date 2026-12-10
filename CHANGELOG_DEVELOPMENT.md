@@ -6,5 +6,6 @@ request when available. Do not edit historical entries in `CHANGELOG.md`.
 
 ## Unreleased
 
-- Portability and collaborative CI changes are in review; see the linked pull
-  request for scope, verification, and outstanding limitations.
+- Portability and collaborative CI changes are committed on
+  `codex/portable-collaborative-build`; GitHub pull-request review is pending.
+  See `DEVELOPMENT.md` for the verification scope and remaining limitations.
