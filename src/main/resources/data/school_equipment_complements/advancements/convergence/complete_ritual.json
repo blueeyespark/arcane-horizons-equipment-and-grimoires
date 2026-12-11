@@ -1,0 +1,23 @@
+{
+  "parent": "school_equipment_complements:convergence/discover_shrine",
+  "display": {
+    "icon": {
+      "item": "school_equipment_complements:master_grimoire"
+    },
+    "title": {
+      "text": "Birth of a Grimoire"
+    },
+    "description": {
+      "text": "Complete the Grand Convergence ritual."
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

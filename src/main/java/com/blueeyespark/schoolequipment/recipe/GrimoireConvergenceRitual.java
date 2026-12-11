@@ -49,9 +49,27 @@ public final class GrimoireConvergenceRitual {
    private static final TagKey<Item> STAFF=TagKey.create(ForgeRegistries.ITEMS.getRegistryKey(),new ResourceLocation("irons_spellbooks","staff"));
    private static final ResourceLocation CODEX=new ResourceLocation("irons_spellbooks","netherite_spell_book");
    private static final Map<ServerLevel,Map<BlockPos,Pending>> PENDING=new IdentityHashMap<>();
+   private static final Map<ServerLevel,Map<BlockPos,Preview>> PREVIEWS=new IdentityHashMap<>();
+   private record Preview(Pending visual,long started) {}
+   public static boolean preview(ServerPlayer owner,BlockPos center,boolean expanded) {
+      var level=owner.serverLevel();
+      var positions=new ArrayList<>(positions(center,0,expanded));
+      if(expanded)positions.addAll(addonPositions(center,0).subList(1,21));
+      var inputs=read(level,positions);
+      if(inputs.size()!=positions.size()||!supportsMatch(level,positions)||!permitted(owner,level,positions)||hasReservation(level,positions))return false;
+      var previews=PREVIEWS.computeIfAbsent(level,ignored->new HashMap<>());
+      if(previews.size()>=8||previews.containsKey(center))return false;
+      var visual=new Pending(owner,List.copyOf(positions),inputs,new ResourceLocation(ArcaneHorizons.MODID,"preview"),level.getGameTime()+DURATION_TICKS,Set.of());
+      previews.put(center.immutable(),new Preview(visual,level.getGameTime()));
+      return true;
+   }
    private record Pending(ServerPlayer owner,List<BlockPos> positions,List<ItemStack> inputs,ResourceLocation recipe,long finishes,Set<ResourceLocation> attunements) {}
    public enum Start { STARTED, BUSY, INVALID, DENIED, STAFF_REQUIRED, MANA_REQUIRED }
    private GrimoireConvergenceRitual() {}
+   public static boolean hasReservation(ServerLevel level,Collection<BlockPos> positions) {
+      var pending=PENDING.get(level);
+      return pending!=null&&pending.values().stream().anyMatch(p->p.positions.stream().anyMatch(positions::contains));
+   }
    public static boolean holdsStaff(Player player) {
       var held=player.getMainHandItem();
       return !held.isEmpty()&&(held.getItem() instanceof StaffItem||held.is(STAFF));
@@ -255,8 +273,121 @@ public final class GrimoireConvergenceRitual {
          for(var issue:issues)owner.sendSystemMessage(issue);
       }
    }
+   private static String visualStage(long ticks) {
+      return ticks<100?"Awakening":ticks<300?"School Convergence":ticks<500?"Runic Binding":ticks<700?"Greater Attunement":ticks<840?"Ascension":"Birth of the Master Grimoire";
+   }
+   private static net.minecraft.core.particles.SimpleParticleType focusParticle(ItemStack stack) {
+      var id=ForgeRegistries.ITEMS.getKey(stack.getItem());
+      String name=id==null?"":id.getPath();
+      if(name.contains("fire")||name.contains("blaze"))return ParticleTypes.FLAME;
+      if(name.contains("ice"))return ParticleTypes.SNOWFLAKE;
+      if(name.contains("lightning"))return ParticleTypes.ELECTRIC_SPARK;
+      if(name.contains("holy"))return ParticleTypes.END_ROD;
+      if(name.contains("blood"))return ParticleTypes.CRIMSON_SPORE;
+      if(name.contains("ender"))return ParticleTypes.PORTAL;
+      if(name.contains("nature"))return ParticleTypes.HAPPY_VILLAGER;
+      if(name.contains("eldritch"))return ParticleTypes.SOUL;
+      return ParticleTypes.ENCHANT;
+   }
+   // Non-collectible visual copies. Real offerings remain reserved on pedestals.
+   private static final Map<Pending,Map<Integer,net.minecraft.world.entity.decoration.ArmorStand>> VISUALS=new IdentityHashMap<>();
+   private static ItemStack singleVisual(ItemStack input) {
+      var copy=input.copy();copy.setCount(1);return copy;
+   }
+   private static void animateItems(ServerLevel level,BlockPos center,Pending p,long ticks) {
+      var models=VISUALS.computeIfAbsent(p,ignored->new HashMap<>());
+      for(int i=0;i<p.positions.size();i++) {
+         if(p.inputs.get(i).isEmpty())continue;
+         var pos=p.positions.get(i);
+         int start=pos.equals(center)?0:p.recipe==null?500:i<9?100:i<20?300:500;
+         if(ticks<start||(ticks>=840&&!pos.equals(center))) {
+            var old=models.remove(i);if(old!=null)old.discard();continue;
+         }
+         var model=models.get(i);
+         if(model==null||model.isRemoved()) {
+            model=new net.minecraft.world.entity.decoration.ArmorStand(level,pos.getX()+.5,pos.getY()+.4,pos.getZ()+.5);
+            model.setInvisible(true);model.setNoGravity(true);model.setInvulnerable(true);
+            model.addTag("ah_convergence_visual");
+            model.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,singleVisual(p.inputs.get(i)));
+            var data=new net.minecraft.nbt.CompoundTag();
+            model.saveWithoutId(data);data.putBoolean("Marker",true);data.putInt("DisabledSlots",4144959);model.load(data);
+            if(!level.addFreshEntity(model))continue;
+            models.put(i,model);
+         }
+         double rise=Math.min(1,(ticks-start)/40.0);
+         double converge=pos.equals(center)?0:Math.max(0,Math.min(1,(ticks-700)/140.0));
+         double x=pos.getX()+.5+(center.getX()-pos.getX())*converge;
+         double z=pos.getZ()+.5+(center.getZ()-pos.getZ())*converge;
+         double y=pos.getY()+.4+rise*(pos.equals(center)?1.4:0.65)+Math.sin(ticks*.09+i)*.12;
+         if(ticks>=840&&!pos.equals(center)) {
+            model.discard();models.remove(i);continue;
+         }
+         if(pos.equals(center)&&ticks>=840) {
+            double descent=Math.min(1,(ticks-840)/60.0);
+            y=pos.getY()+.4+1.4*(1-descent);
+            if(p.recipe!=null&&p.recipe.getPath().equals("preview")&&ticks>=860)
+               model.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,new ItemStack(ModItems.MASTER_GRIMOIRE.get()));
+         }
+         model.moveTo(x,y,z,(float)(ticks*3+i*19),0);
+      }
+   }
+   private static void clearVisuals(Pending p) {
+      var models=VISUALS.remove(p);
+      if(models!=null)for(var model:models.values())model.discard();
+   }
+   @SubscribeEvent public static void staleVisual(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
+      if(!event.getLevel().isClientSide&&event.loadedFromDisk()&&event.getEntity().getTags().contains("ah_convergence_visual"))event.setCanceled(true);
+   }
+   private static void ritualVisuals(ServerLevel level,BlockPos center,Pending p,long ticks) {
+      animateItems(level,center,p,ticks);
+      if(ticks==100||ticks==300||ticks==500||ticks==700||ticks==840)
+         level.playSound(null,center,SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.BLOCKS,.8F,.7F+ticks/900F);
+      if(ticks%5!=0)return;
+      double cx=center.getX()+.5,cy=center.getY()+1.2,cz=center.getZ()+.5;
+      double height=1.0+Math.min(1.5,ticks/500.0);
+      for(int j=0;j<8;j++) {
+         double angle=ticks*.07+j*Math.PI/4;
+         double radius=ticks>=840?Math.max(.15,(900-ticks)/60.0):1.2;
+         level.sendParticles(ticks>=700?ParticleTypes.END_ROD:ParticleTypes.ENCHANT,cx+Math.cos(angle)*radius,cy+height,cz+Math.sin(angle)*radius,1,0,0,0,0);
+      }
+      if(ticks%10!=0)return;
+      for(int slot=0;slot<p.positions.size();slot++) {
+         if(p.inputs.get(slot).isEmpty())continue;
+         var pos=p.positions.get(slot);
+         if(pos.equals(center))continue;
+         int ring=p.recipe==null?2:slot<9?0:slot<20?1:2;
+         if(ticks<100||(ring==1&&ticks<300)||(ring==2&&ticks<500))continue;
+         double x=pos.getX()+.5,y=pos.getY()+1.2,z=pos.getZ()+.5;
+         double progress=(ticks%40)/40.0;
+         var particle=focusParticle(p.inputs.get(slot));
+         level.sendParticles(particle,x,y,z,2,.12,.15,.12,.02);
+         level.sendParticles(particle,x+(cx-x)*progress,y+(cy+height-y)*progress,z+(cz-z)*progress,1,0,0,0,0);
+      }
+   }
+   private static void finale(ServerLevel level,BlockPos center) {
+      for(int i=0;i<48;i++) {
+         double a=i*Math.PI/24;
+         level.sendParticles(ParticleTypes.END_ROD,center.getX()+.5+Math.cos(a)*2,center.getY()+1.5,center.getZ()+.5+Math.sin(a)*2,1,0,0,0,0);
+      }
+      level.playSound(null,center,SoundEvents.ENCHANTMENT_TABLE_USE,SoundSource.BLOCKS,1F,.8F);
+   }
    @SubscribeEvent public static void tick(TickEvent.ServerTickEvent event) {
       if(event.phase!=TickEvent.Phase.END)return;
+      for(var levelEntry:PREVIEWS.entrySet()) {
+         var level=levelEntry.getKey();if(level.getServer()!=event.getServer())continue;
+         var it=levelEntry.getValue().entrySet().iterator();
+         while(it.hasNext()) {
+            var entry=it.next();var preview=entry.getValue();var p=preview.visual;
+            long elapsed=level.getGameTime()-preview.started;
+            if(!permitted(p.owner,level,p.positions)||hasReservation(level,p.positions)||!supportsMatch(level,p.positions)||read(level,p.positions).size()!=p.positions.size()) {clearVisuals(p);it.remove();continue;}
+            if(elapsed>=DURATION_TICKS) {
+               finale(level,entry.getKey());clearVisuals(p);it.remove();
+               p.owner.displayClientMessage(Component.literal("Preview complete — no ingredients or mana consumed."),true);continue;
+            }
+            ritualVisuals(level,entry.getKey(),p,elapsed);
+            if(elapsed%20==0)p.owner.displayClientMessage(Component.literal("PREVIEW: "+visualStage(elapsed)),true);
+         }
+      }
       for(var levelEntry:PENDING.entrySet()) {
          var level=levelEntry.getKey();if(level.getServer()!=event.getServer())continue;
          var it=levelEntry.getValue().entrySet().iterator();
@@ -264,20 +395,19 @@ public final class GrimoireConvergenceRitual {
             var entry=it.next();var p=entry.getValue();var current=read(level,p.positions);
             boolean unchanged=current.size()==p.inputs.size();
             for(int slot=0;unchanged&&slot<current.size();slot++)unchanged=ItemStack.matches(current.get(slot),p.inputs.get(slot));
-            if(!unchanged||!supportsMatch(level,p.positions)||!holdsStaff(p.owner)||!permitted(p.owner,level,p.positions)) {it.remove();p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.interrupted"),true);continue;}
+            if(!unchanged||!supportsMatch(level,p.positions)||!holdsStaff(p.owner)||!permitted(p.owner,level,p.positions)) {clearVisuals(p);it.remove();p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.interrupted"),true);continue;}
             long elapsed=level.getGameTime()-(p.finishes-DURATION_TICKS);
             if(elapsed>0&&elapsed<DURATION_TICKS&&elapsed%(DURATION_TICKS/4)==0&&!spendMana(p.owner)) {
-               it.remove();p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.mana_required"),true);continue;
+               clearVisuals(p);it.remove();p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.mana_required"),true);continue;
             }
             if(level.getGameTime()<p.finishes) {
-               if(elapsed%20==0)p.owner.displayClientMessage(Component.literal("Convergence: "+Math.min(99,elapsed*100/DURATION_TICKS)+"% | "+((DURATION_TICKS-elapsed+19)/20)+"s remaining"),true);
-               if(elapsed%10==0)for(var pos:p.positions)
-                  level.sendParticles(ParticleTypes.ENCHANT,pos.getX()+.5,pos.getY()+1.2,pos.getZ()+.5,1,.15,.2,.15,.1);
+               if(elapsed%20==0)p.owner.displayClientMessage(Component.literal("Convergence: "+visualStage(elapsed)+" | "+((DURATION_TICKS-elapsed+19)/20)+"s remaining"),true);
+               ritualVisuals(level,entry.getKey(),p,elapsed);
                continue;
             }
             // Remove the reservation before committing, so replayed clicks or
             // subsequent ticks cannot complete this transaction twice.
-            it.remove();
+            clearVisuals(p);it.remove();
             if(p.recipe==null) {
                var result=current.get(0).copy();
                GrimoireData.root(result).putInt("ConvergenceRitualVersion",Math.max(1,GrimoireData.root(result).getInt("ConvergenceRitualVersion")));
@@ -316,15 +446,18 @@ public final class GrimoireConvergenceRitual {
                var remaining=current.get(slot).copy();remaining.shrink(1);
                ((PedestalTile)level.getBlockEntity(p.positions.get(slot))).setHeldItem(slot==4?result:remaining);
             }
-            level.sendParticles(ParticleTypes.END_ROD,entry.getKey().getX()+.5,entry.getKey().getY()+1.3,entry.getKey().getZ()+.5,32,.4,.5,.4,.07);
-            level.playSound(null,entry.getKey(),SoundEvents.ENCHANTMENT_TABLE_USE,SoundSource.BLOCKS,1F,.8F);
+            finale(level,entry.getKey());
+            level.sendParticles(ParticleTypes.FLASH,entry.getKey().getX()+.5,entry.getKey().getY()+1.4,entry.getKey().getZ()+.5,1,0,0,0,0);
+            var achievement=level.getServer().getAdvancements().getAdvancement(new ResourceLocation(ArcaneHorizons.MODID,"convergence/complete_ritual"));
+            if(achievement!=null)p.owner.getAdvancements().award(achievement,"complete");
             p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.complete"),true);
          }
       }
    }
    @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
-      for(var pending:PENDING.values())pending.values().removeIf(p->p.owner.getUUID().equals(event.getEntity().getUUID()));
+      for(var previews:PREVIEWS.values())previews.values().removeIf(p->{if(!p.visual.owner.getUUID().equals(event.getEntity().getUUID()))return false;clearVisuals(p.visual);return true;});
+      for(var pending:PENDING.values())pending.values().removeIf(p->{if(!p.owner.getUUID().equals(event.getEntity().getUUID()))return false;clearVisuals(p);return true;});
    }
-   @SubscribeEvent public static void unload(LevelEvent.Unload event){if(event.getLevel() instanceof ServerLevel level)PENDING.remove(level);}
-   @SubscribeEvent public static void stop(ServerStoppedEvent event){PENDING.keySet().removeIf(level->level.getServer()==event.getServer());}
+   @SubscribeEvent public static void unload(LevelEvent.Unload event){if(event.getLevel() instanceof ServerLevel level){var pending=PENDING.remove(level);if(pending!=null)pending.values().forEach(GrimoireConvergenceRitual::clearVisuals);var previews=PREVIEWS.remove(level);if(previews!=null)previews.values().forEach(p->clearVisuals(p.visual));}}
+   @SubscribeEvent public static void stop(ServerStoppedEvent event){for(var p:new ArrayList<>(VISUALS.keySet()))if(p.owner.getServer()==event.getServer())clearVisuals(p);PENDING.keySet().removeIf(level->level.getServer()==event.getServer());PREVIEWS.keySet().removeIf(level->level.getServer()==event.getServer());}
 }

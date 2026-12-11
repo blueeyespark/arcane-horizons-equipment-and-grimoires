@@ -1,13 +1,12 @@
 {
-  "parent": "item/generated",
-  "textures": {"layer0": "school_equipment_complements:item/master_grimoire"},
-  "display": {
-    "thirdperson_righthand": {"rotation": [0, 90, 25], "translation": [0, 2.0, 1], "scale": [0.42, 0.42, 0.42]},
-    "thirdperson_lefthand": {"rotation": [0, -90, -25], "translation": [0, 2.0, 1], "scale": [0.42, 0.42, 0.42]},
-    "firstperson_righthand": {"rotation": [0, -90, 18], "translation": [1.0, 2.7, 1.0], "scale": [0.50, 0.50, 0.50]},
-    "firstperson_lefthand": {"rotation": [0, 90, -18], "translation": [1.0, 2.7, 1.0], "scale": [0.50, 0.50, 0.50]},
-    "ground": {"translation": [0, 2, 0], "scale": [0.42, 0.42, 0.42]},
-    "gui": {"rotation": [0, 0, 0], "scale": [0.9, 0.9, 0.9]},
-    "fixed": {"rotation": [0, 180, 0], "scale": [0.72, 0.72, 0.72]}
+  "parent": "minecraft:item/handheld",
+  "loader": "forge:separate_transforms",
+  "base": {
+    "parent": "school_equipment_complements:item/master_grimoire_model"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "school_equipment_complements:item/master_grimoire_gui"
+    }
   }
 }
