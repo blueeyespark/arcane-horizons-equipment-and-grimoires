@@ -289,7 +289,43 @@ public final class GrimoireConvergenceRitual {
       if(name.contains("eldritch"))return ParticleTypes.SOUL;
       return ParticleTypes.ENCHANT;
    }
+   // Non-collectible visual copies. Real offerings remain reserved on pedestals.
+   private static final Map<Pending,Map<Integer,net.minecraft.world.entity.decoration.ArmorStand>> VISUALS=new IdentityHashMap<>();
+   private static void animateItems(ServerLevel level,BlockPos center,Pending p,long ticks) {
+      var models=VISUALS.computeIfAbsent(p,ignored->new HashMap<>());
+      for(int i=0;i<p.positions.size();i++) {
+         if(p.inputs.get(i).isEmpty())continue;
+         var pos=p.positions.get(i);
+         int start=pos.equals(center)?0:p.recipe==null?500:i<9?100:i<20?300:500;
+         if(ticks<start)continue;
+         var model=models.get(i);
+         if(model==null||model.isRemoved()) {
+            model=new net.minecraft.world.entity.decoration.ArmorStand(level,pos.getX()+.5,pos.getY()+.4,pos.getZ()+.5);
+            model.setInvisible(true);model.setNoGravity(true);model.setInvulnerable(true);
+            model.addTag("ah_convergence_visual");
+            model.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,p.inputs.get(i).copyWithCount(1));
+            var data=new net.minecraft.nbt.CompoundTag();
+            model.saveWithoutId(data);data.putBoolean("Marker",true);data.putInt("DisabledSlots",4144959);model.load(data);
+            if(!level.addFreshEntity(model))continue;
+            models.put(i,model);
+         }
+         double rise=Math.min(1,(ticks-start)/40.0);
+         double converge=pos.equals(center)?0:Math.max(0,Math.min(1,(ticks-700)/140.0));
+         double x=pos.getX()+.5+(center.getX()-pos.getX())*converge;
+         double z=pos.getZ()+.5+(center.getZ()-pos.getZ())*converge;
+         double y=pos.getY()+.4+rise*(pos.equals(center)?1.4:0.65)+Math.sin(ticks*.09+i)*.12;
+         model.moveTo(x,y,z,(float)(ticks*3+i*19),0);
+      }
+   }
+   private static void clearVisuals(Pending p) {
+      var models=VISUALS.remove(p);
+      if(models!=null)for(var model:models.values())model.discard();
+   }
+   @SubscribeEvent public static void staleVisual(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
+      if(!event.getLevel().isClientSide&&event.loadedFromDisk()&&event.getEntity().getTags().contains("ah_convergence_visual"))event.setCanceled(true);
+   }
    private static void ritualVisuals(ServerLevel level,BlockPos center,Pending p,long ticks) {
+      animateItems(level,center,p,ticks);
       if(ticks==100||ticks==300||ticks==500||ticks==700||ticks==840)
          level.playSound(null,center,SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.BLOCKS,.8F,.7F+ticks/900F);
       if(ticks%5!=0)return;
@@ -329,9 +365,9 @@ public final class GrimoireConvergenceRitual {
          while(it.hasNext()) {
             var entry=it.next();var preview=entry.getValue();var p=preview.visual;
             long elapsed=level.getGameTime()-preview.started;
-            if(!permitted(p.owner,level,p.positions)||hasReservation(level,p.positions)||!supportsMatch(level,p.positions)||read(level,p.positions).size()!=p.positions.size()) {it.remove();continue;}
+            if(!permitted(p.owner,level,p.positions)||hasReservation(level,p.positions)||!supportsMatch(level,p.positions)||read(level,p.positions).size()!=p.positions.size()) {clearVisuals(p);it.remove();continue;}
             if(elapsed>=DURATION_TICKS) {
-               finale(level,entry.getKey());it.remove();
+               finale(level,entry.getKey());clearVisuals(p);it.remove();
                p.owner.displayClientMessage(Component.literal("Preview complete — no ingredients or mana consumed."),true);continue;
             }
             ritualVisuals(level,entry.getKey(),p,elapsed);
@@ -345,10 +381,10 @@ public final class GrimoireConvergenceRitual {
             var entry=it.next();var p=entry.getValue();var current=read(level,p.positions);
             boolean unchanged=current.size()==p.inputs.size();
             for(int slot=0;unchanged&&slot<current.size();slot++)unchanged=ItemStack.matches(current.get(slot),p.inputs.get(slot));
-            if(!unchanged||!supportsMatch(level,p.positions)||!holdsStaff(p.owner)||!permitted(p.owner,level,p.positions)) {it.remove();p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.interrupted"),true);continue;}
+            if(!unchanged||!supportsMatch(level,p.positions)||!holdsStaff(p.owner)||!permitted(p.owner,level,p.positions)) {clearVisuals(p);it.remove();p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.interrupted"),true);continue;}
             long elapsed=level.getGameTime()-(p.finishes-DURATION_TICKS);
             if(elapsed>0&&elapsed<DURATION_TICKS&&elapsed%(DURATION_TICKS/4)==0&&!spendMana(p.owner)) {
-               it.remove();p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.mana_required"),true);continue;
+               clearVisuals(p);it.remove();p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.mana_required"),true);continue;
             }
             if(level.getGameTime()<p.finishes) {
                if(elapsed%20==0)p.owner.displayClientMessage(Component.literal("Convergence: "+visualStage(elapsed)+" | "+((DURATION_TICKS-elapsed+19)/20)+"s remaining"),true);
@@ -357,7 +393,7 @@ public final class GrimoireConvergenceRitual {
             }
             // Remove the reservation before committing, so replayed clicks or
             // subsequent ticks cannot complete this transaction twice.
-            it.remove();
+            clearVisuals(p);it.remove();
             if(p.recipe==null) {
                var result=current.get(0).copy();
                GrimoireData.root(result).putInt("ConvergenceRitualVersion",Math.max(1,GrimoireData.root(result).getInt("ConvergenceRitualVersion")));
@@ -403,9 +439,9 @@ public final class GrimoireConvergenceRitual {
       }
    }
    @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
-      for(var previews:PREVIEWS.values())previews.values().removeIf(p->p.visual.owner.getUUID().equals(event.getEntity().getUUID()));
-      for(var pending:PENDING.values())pending.values().removeIf(p->p.owner.getUUID().equals(event.getEntity().getUUID()));
+      for(var previews:PREVIEWS.values())previews.values().removeIf(p->{if(!p.visual.owner.getUUID().equals(event.getEntity().getUUID()))return false;clearVisuals(p.visual);return true;});
+      for(var pending:PENDING.values())pending.values().removeIf(p->{if(!p.owner.getUUID().equals(event.getEntity().getUUID()))return false;clearVisuals(p);return true;});
    }
-   @SubscribeEvent public static void unload(LevelEvent.Unload event){if(event.getLevel() instanceof ServerLevel level){PENDING.remove(level);PREVIEWS.remove(level);}}
-   @SubscribeEvent public static void stop(ServerStoppedEvent event){PENDING.keySet().removeIf(level->level.getServer()==event.getServer());PREVIEWS.keySet().removeIf(level->level.getServer()==event.getServer());}
+   @SubscribeEvent public static void unload(LevelEvent.Unload event){if(event.getLevel() instanceof ServerLevel level){var pending=PENDING.remove(level);if(pending!=null)pending.values().forEach(GrimoireConvergenceRitual::clearVisuals);var previews=PREVIEWS.remove(level);if(previews!=null)previews.values().forEach(p->clearVisuals(p.visual));}}
+   @SubscribeEvent public static void stop(ServerStoppedEvent event){for(var p:new ArrayList<>(VISUALS.keySet()))if(p.owner.getServer()==event.getServer())clearVisuals(p);PENDING.keySet().removeIf(level->level.getServer()==event.getServer());PREVIEWS.keySet().removeIf(level->level.getServer()==event.getServer());}
 }
