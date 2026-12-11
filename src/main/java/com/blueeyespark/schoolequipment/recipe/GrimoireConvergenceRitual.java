@@ -448,6 +448,8 @@ public final class GrimoireConvergenceRitual {
             }
             finale(level,entry.getKey());
             level.sendParticles(ParticleTypes.FLASH,entry.getKey().getX()+.5,entry.getKey().getY()+1.4,entry.getKey().getZ()+.5,1,0,0,0,0);
+            var achievement=level.getServer().getAdvancements().getAdvancement(new ResourceLocation(ArcaneHorizons.MODID,"convergence/complete_ritual"));
+            if(achievement!=null)p.owner.getAdvancements().award(achievement,"complete");
             p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.complete"),true);
          }
       }
