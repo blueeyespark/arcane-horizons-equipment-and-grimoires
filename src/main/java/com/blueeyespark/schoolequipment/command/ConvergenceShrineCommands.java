@@ -22,13 +22,13 @@ public final class ConvergenceShrineCommands {
     private ConvergenceShrineCommands() {}
     @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("ah").then(Commands.literal("ritual")
-            .requires(s -> s.hasPermission(2))
-            .then(Commands.literal("spawn").then(Commands.argument("center",BlockPosArgument.blockPos())
-                .then(Commands.literal("compact").executes(c -> spawn(c.getSource(),BlockPosArgument.getLoadedBlockPos(c,"center"),false)))
-                .then(Commands.literal("expanded").executes(c -> spawn(c.getSource(),BlockPosArgument.getLoadedBlockPos(c,"center"),true)))))
-            .then(Commands.literal("validate").then(Commands.argument("center",BlockPosArgument.blockPos())
-                .executes(c -> validate(c.getSource(),BlockPosArgument.getLoadedBlockPos(c,"center")))))));
+        var ritual=Commands.literal("ritual").requires(source -> source.hasPermission(2));
+        ritual.then(Commands.literal("spawn").then(Commands.argument("center",BlockPosArgument.blockPos())
+            .then(Commands.literal("compact").executes(c -> spawn(c.getSource(),BlockPosArgument.getLoadedBlockPos(c,"center"),false)))
+            .then(Commands.literal("expanded").executes(c -> spawn(c.getSource(),BlockPosArgument.getLoadedBlockPos(c,"center"),true)))));
+        ritual.then(Commands.literal("validate").then(Commands.argument("center",BlockPosArgument.blockPos())
+            .executes(c -> validate(c.getSource(),BlockPosArgument.getLoadedBlockPos(c,"center")))));
+        event.getDispatcher().register(Commands.literal("ah").then(ritual));
     }
     private static int validate(CommandSourceStack source,BlockPos center) {
         var issues=GrimoireConvergenceRitual.diagnostics(source.getLevel(),center);
@@ -44,13 +44,44 @@ public final class ConvergenceShrineCommands {
             source.sendFailure(Component.literal("Required Iron's Spells blocks unavailable."));return 0;
         }
         var plan=new LinkedHashMap<BlockPos,BlockState>();
-        int radius=expanded?8:5;
+        int radius=expanded?10:7;
         for(int x=-radius;x<=radius;x++)for(int z=-radius;z<=radius;z++) {
             var pos=center.offset(x,-1,z);
             boolean edge=Math.abs(x)==radius||Math.abs(z)==radius;
             boolean path=x==0||z==0;
             plan.put(pos,(edge?Blocks.POLISHED_BLACKSTONE_BRICKS:path?Blocks.POLISHED_DEEPSLATE:Blocks.STONE_BRICKS).defaultBlockState());
         }
+        // Open-air sanctuary: the entire south aisle remains accessible.
+        for(int x=-radius;x<=radius;x++)for(int z=-radius;z<=radius;z++) {
+            int ring=Math.max(Math.abs(x),Math.abs(z));
+            if(ring==radius-1)plan.put(center.offset(x,-1,z),Blocks.GILDED_BLACKSTONE.defaultBlockState());
+            else if(ring==radius-2)plan.put(center.offset(x,-1,z),Blocks.PURPLE_TERRACOTTA.defaultBlockState());
+            else if(x==0||z==0)plan.put(center.offset(x,-1,z),Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
+            if(ring==radius && !(z==radius&&Math.abs(x)<=2)) {
+                plan.put(center.offset(x,0,z),Blocks.POLISHED_BLACKSTONE_BRICK_WALL.defaultBlockState());
+            }
+        }
+        // Six monumental pillars, capped with gold and luminous crystals.
+        for(int x:new int[]{-radius,radius})for(int z:new int[]{-radius,0,radius}) {
+            for(int y=0;y<=5;y++)plan.put(center.offset(x,y,z),
+                (y==0||y==5?Blocks.CHISELED_POLISHED_BLACKSTONE:y==4?Blocks.GILDED_BLACKSTONE:Blocks.POLISHED_BLACKSTONE_BRICKS).defaultBlockState());
+            plan.put(center.offset(x,6,z),Blocks.SEA_LANTERN.defaultBlockState());
+            plan.put(center.offset(x,7,z),Blocks.AMETHYST_BLOCK.defaultBlockState());
+        }
+        for(int x:new int[]{-3,3}) {
+            for(int y=0;y<=5;y++)plan.put(center.offset(x,y,radius),Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+            plan.put(center.offset(x,6,radius),Blocks.GILDED_BLACKSTONE.defaultBlockState());
+        }
+        for(int x=-3;x<=3;x++)plan.put(center.offset(x,6,radius),Blocks.GILDED_BLACKSTONE.defaultBlockState());
+        plan.put(center.offset(0,7,radius),Blocks.AMETHYST_BLOCK.defaultBlockState());
+        // Rear library, outside every ritual offering position.
+        for(int x=-radius+2;x<=radius-2;x++) {
+            if(Math.abs(x)<=1)continue;
+            for(int y=0;y<3;y++)plan.put(center.offset(x,y,-radius),shelf.defaultBlockState());
+            plan.put(center.offset(x,3,-radius),Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+        }
+        for(int x:new int[]{-radius+1,radius-1})for(int z:new int[]{-radius+1,radius-1})
+            plan.put(center.offset(x,-1,z),Blocks.SEA_LANTERN.defaultBlockState());
         var core=GrimoireConvergenceRitual.positions(center,0,expanded);
         for(int i=0;i<core.size();i++) {
             var pos=core.get(i);
@@ -61,6 +92,13 @@ public final class ConvergenceShrineCommands {
             plan.put(pos.below(2),shelf.defaultBlockState());
             plan.put(pos.below(),shelf.defaultBlockState());
             plan.put(pos,pedestal.defaultBlockState());
+        }
+        // Require the complete sanctuary volume to be clear, not just its occupied blocks.
+        for(int x=-radius;x<=radius;x++)for(int z=-radius;z<=radius;z++)for(int y=0;y<=7;y++) {
+            var pos=center.offset(x,y,z);
+            if(!level.hasChunkAt(pos)||level.isOutsideBuildHeight(pos)||!level.getWorldBorder().isWithinBounds(pos)||!level.getBlockState(pos).isAir()) {
+                source.sendFailure(Component.literal("Clear sanctuary space required at "+pos.toShortString()));return 0;
+            }
         }
         for(var e:plan.entrySet()) {
             var pos=e.getKey();
