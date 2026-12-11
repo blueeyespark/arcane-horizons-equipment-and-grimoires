@@ -291,19 +291,24 @@ public final class GrimoireConvergenceRitual {
    }
    // Non-collectible visual copies. Real offerings remain reserved on pedestals.
    private static final Map<Pending,Map<Integer,net.minecraft.world.entity.decoration.ArmorStand>> VISUALS=new IdentityHashMap<>();
+   private static ItemStack singleVisual(ItemStack input) {
+      var copy=input.copy();copy.setCount(1);return copy;
+   }
    private static void animateItems(ServerLevel level,BlockPos center,Pending p,long ticks) {
       var models=VISUALS.computeIfAbsent(p,ignored->new HashMap<>());
       for(int i=0;i<p.positions.size();i++) {
          if(p.inputs.get(i).isEmpty())continue;
          var pos=p.positions.get(i);
          int start=pos.equals(center)?0:p.recipe==null?500:i<9?100:i<20?300:500;
-         if(ticks<start)continue;
+         if(ticks<start||(ticks>=840&&!pos.equals(center))) {
+            var old=models.remove(i);if(old!=null)old.discard();continue;
+         }
          var model=models.get(i);
          if(model==null||model.isRemoved()) {
             model=new net.minecraft.world.entity.decoration.ArmorStand(level,pos.getX()+.5,pos.getY()+.4,pos.getZ()+.5);
             model.setInvisible(true);model.setNoGravity(true);model.setInvulnerable(true);
             model.addTag("ah_convergence_visual");
-            model.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,p.inputs.get(i).copyWithCount(1));
+            model.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,singleVisual(p.inputs.get(i)));
             var data=new net.minecraft.nbt.CompoundTag();
             model.saveWithoutId(data);data.putBoolean("Marker",true);data.putInt("DisabledSlots",4144959);model.load(data);
             if(!level.addFreshEntity(model))continue;
@@ -314,6 +319,15 @@ public final class GrimoireConvergenceRitual {
          double x=pos.getX()+.5+(center.getX()-pos.getX())*converge;
          double z=pos.getZ()+.5+(center.getZ()-pos.getZ())*converge;
          double y=pos.getY()+.4+rise*(pos.equals(center)?1.4:0.65)+Math.sin(ticks*.09+i)*.12;
+         if(ticks>=840&&!pos.equals(center)) {
+            model.discard();models.remove(i);continue;
+         }
+         if(pos.equals(center)&&ticks>=840) {
+            double descent=Math.min(1,(ticks-840)/60.0);
+            y=pos.getY()+.4+1.4*(1-descent);
+            if(p.recipe!=null&&p.recipe.getPath().equals("preview")&&ticks>=860)
+               model.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,new ItemStack(ModItems.MASTER_GRIMOIRE.get()));
+         }
          model.moveTo(x,y,z,(float)(ticks*3+i*19),0);
       }
    }
@@ -433,7 +447,7 @@ public final class GrimoireConvergenceRitual {
                ((PedestalTile)level.getBlockEntity(p.positions.get(slot))).setHeldItem(slot==4?result:remaining);
             }
             finale(level,entry.getKey());
-            level.playSound(null,entry.getKey(),SoundEvents.ENCHANTMENT_TABLE_USE,SoundSource.BLOCKS,1F,.8F);
+            level.sendParticles(ParticleTypes.FLASH,entry.getKey().getX()+.5,entry.getKey().getY()+1.4,entry.getKey().getZ()+.5,1,0,0,0,0);
             p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.complete"),true);
          }
       }
