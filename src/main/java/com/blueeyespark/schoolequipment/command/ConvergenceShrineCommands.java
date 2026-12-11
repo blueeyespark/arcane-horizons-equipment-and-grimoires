@@ -28,7 +28,60 @@ public final class ConvergenceShrineCommands {
             .then(Commands.literal("expanded").executes(c -> spawn(c.getSource(),BlockPosArgument.getLoadedBlockPos(c,"center"),true)))));
         ritual.then(Commands.literal("validate").then(Commands.argument("center",BlockPosArgument.blockPos())
             .executes(c -> validate(c.getSource(),BlockPosArgument.getLoadedBlockPos(c,"center")))));
+        for(String action:new String[]{"prepare","reset"}) {
+            boolean reset=action.equals("reset");
+            ritual.then(Commands.literal(action).then(Commands.argument("center",BlockPosArgument.blockPos())
+                .then(Commands.literal("compact").executes(c -> prepare(c.getSource(),BlockPosArgument.getLoadedBlockPos(c,"center"),false,reset)))
+                .then(Commands.literal("expanded").executes(c -> prepare(c.getSource(),BlockPosArgument.getLoadedBlockPos(c,"center"),true,reset)))));
+        }
         event.getDispatcher().register(Commands.literal("ah").then(ritual));
+    }
+    // Creative test supplies only. Reset explicitly replaces all offerings, including the result.
+    private static int prepare(CommandSourceStack source,BlockPos center,boolean expanded,boolean reset) {
+        var level=source.getLevel();
+        var positions=new java.util.ArrayList<>(GrimoireConvergenceRitual.positions(center,0,expanded));
+        if(expanded)positions.addAll(GrimoireConvergenceRitual.addonPositions(center,0).subList(1,21));
+        if(GrimoireConvergenceRitual.hasReservation(level,positions)) {
+            source.sendFailure(Component.literal("Wait for the active ritual to finish or interrupt it first."));return 0;
+        }
+        var shelf=ForgeRegistries.BLOCKS.getValue(new ResourceLocation("irons_spellbooks","wisewood_bookshelf"));
+        if(shelf==null)return 0;
+        var tiles=new java.util.ArrayList<PedestalTile>();
+        for(int i=0;i<positions.size();i++) {
+            var pos=positions.get(i);
+            if(!level.hasChunkAt(pos)||!level.getWorldBorder().isWithinBounds(pos)
+                ||!(level.getBlockEntity(pos) instanceof PedestalTile tile)
+                ||(i>=9&&!level.getBlockState(pos.below()).is(shelf))
+                ||(i>=20&&!level.getBlockState(pos.below(2)).is(shelf))) {
+                source.sendFailure(Component.literal("Invalid shrine at "+pos.toShortString()));return 0;
+            }
+            if(!reset&&!tile.getHeldItem().isEmpty()) {
+                source.sendFailure(Component.literal("Offerings already present. Remove them or explicitly use reset."));return 0;
+            }
+            tiles.add(tile);
+        }
+        String[] ids={"eldritch_manuscript","diamond_spell_book","cursed_doll_spell_book","ruined_book","netherite_spell_book","rotten_spell_book","gold_spell_book","villager_spell_book"};
+        var stacks=new java.util.ArrayList<net.minecraft.world.item.ItemStack>();
+        for(int i=0;i<positions.size();i++) {
+            if(i>=20){stacks.add(net.minecraft.world.item.ItemStack.EMPTY);continue;}
+            var id=i<8?new ResourceLocation("irons_spellbooks",ids[i]):i==8?new ResourceLocation("minecraft","nether_star"):GrimoireConvergenceRitual.CORE_RUNES.get(i-9);
+            var item=ForgeRegistries.ITEMS.getValue(id);
+            if(item==null||item==net.minecraft.world.item.Items.AIR) {
+                source.sendFailure(Component.literal("Missing test ingredient: "+id));return 0;
+            }
+            stacks.add(new net.minecraft.world.item.ItemStack(item));
+        }
+        var grid=new net.minecraft.world.inventory.TransientCraftingContainer(new net.minecraft.world.inventory.AbstractContainerMenu(null,0) {
+            @Override public boolean stillValid(net.minecraft.world.entity.player.Player player){return false;}
+            @Override public net.minecraft.world.item.ItemStack quickMoveStack(net.minecraft.world.entity.player.Player player,int slot){return net.minecraft.world.item.ItemStack.EMPTY;}
+        },3,3);
+        for(int i=0;i<9;i++)grid.setItem(i,stacks.get(i).copy());
+        if(level.getRecipeManager().getAllRecipesFor(com.blueeyespark.schoolequipment.registry.ModRecipes.MASTER_GRIMOIRE_RITUAL.get()).stream().noneMatch(recipe->recipe.matches(grid,level))) {
+            source.sendFailure(Component.literal("Test ingredients do not match the installed ritual recipe; nothing changed."));return 0;
+        }
+        for(int i=0;i<tiles.size();i++)tiles.get(i).setHeldItem(stacks.get(i));
+        source.sendSuccess(() -> Component.literal(reset?"Test shrine reset; previous offerings replaced.":"Test shrine prepared. Hold a staff and activate the center."),true);
+        return 1;
     }
     private static int validate(CommandSourceStack source,BlockPos center) {
         var issues=GrimoireConvergenceRitual.diagnostics(source.getLevel(),center);

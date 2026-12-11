@@ -52,6 +52,10 @@ public final class GrimoireConvergenceRitual {
    private record Pending(ServerPlayer owner,List<BlockPos> positions,List<ItemStack> inputs,ResourceLocation recipe,long finishes,Set<ResourceLocation> attunements) {}
    public enum Start { STARTED, BUSY, INVALID, DENIED, STAFF_REQUIRED, MANA_REQUIRED }
    private GrimoireConvergenceRitual() {}
+   public static boolean hasReservation(ServerLevel level,Collection<BlockPos> positions) {
+      var pending=PENDING.get(level);
+      return pending!=null&&pending.values().stream().anyMatch(p->p.positions.stream().anyMatch(positions::contains));
+   }
    public static boolean holdsStaff(Player player) {
       var held=player.getMainHandItem();
       return !held.isEmpty()&&(held.getItem() instanceof StaffItem||held.is(STAFF));
