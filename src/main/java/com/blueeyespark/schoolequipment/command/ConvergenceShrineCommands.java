@@ -34,6 +34,9 @@ public final class ConvergenceShrineCommands {
                 .then(Commands.literal("compact").executes(c -> prepare(c.getSource(),BlockPosArgument.getLoadedBlockPos(c,"center"),false,reset)))
                 .then(Commands.literal("expanded").executes(c -> prepare(c.getSource(),BlockPosArgument.getLoadedBlockPos(c,"center"),true,reset)))));
         }
+        ritual.then(Commands.literal("preview").then(Commands.argument("center",BlockPosArgument.blockPos())
+            .then(Commands.literal("compact").executes(c -> preview(c.getSource(),BlockPosArgument.getLoadedBlockPos(c,"center"),false)))
+            .then(Commands.literal("expanded").executes(c -> preview(c.getSource(),BlockPosArgument.getLoadedBlockPos(c,"center"),true)))));
         event.getDispatcher().register(Commands.literal("ah").then(ritual));
     }
     // Creative test supplies only. Reset explicitly replaces all offerings, including the result.
@@ -82,6 +85,12 @@ public final class ConvergenceShrineCommands {
         for(int i=0;i<tiles.size();i++)tiles.get(i).setHeldItem(stacks.get(i));
         source.sendSuccess(() -> Component.literal(reset?"Test shrine reset; previous offerings replaced.":"Test shrine prepared. Hold a staff and activate the center."),true);
         return 1;
+    }
+    private static int preview(CommandSourceStack source,BlockPos center,boolean expanded) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        if(!GrimoireConvergenceRitual.preview(source.getPlayerOrException(),center,expanded)) {
+            source.sendFailure(Component.literal("Preview refused: check shrine layout, distance and active rituals."));return 0;
+        }
+        source.sendSuccess(() -> Component.literal("Visual-only convergence preview started."),false);return 1;
     }
     private static int validate(CommandSourceStack source,BlockPos center) {
         var issues=GrimoireConvergenceRitual.diagnostics(source.getLevel(),center);
