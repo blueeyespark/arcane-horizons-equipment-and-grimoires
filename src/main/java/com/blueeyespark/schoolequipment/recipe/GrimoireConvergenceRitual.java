@@ -255,6 +255,47 @@ public final class GrimoireConvergenceRitual {
          for(var issue:issues)owner.sendSystemMessage(issue);
       }
    }
+   private static String visualStage(long ticks) {
+      return ticks<100?"Awakening":ticks<300?"School Convergence":ticks<500?"Runic Binding":ticks<700?"Greater Attunement":ticks<840?"Ascension":"Birth of the Master Grimoire";
+   }
+   private static net.minecraft.core.particles.SimpleParticleType focusParticle(ItemStack stack) {
+      var id=ForgeRegistries.ITEMS.getKey(stack.getItem());
+      String name=id==null?"":id.getPath();
+      if(name.contains("fire")||name.contains("blaze"))return ParticleTypes.FLAME;
+      if(name.contains("ice"))return ParticleTypes.SNOWFLAKE;
+      if(name.contains("lightning"))return ParticleTypes.ELECTRIC_SPARK;
+      if(name.contains("holy"))return ParticleTypes.END_ROD;
+      if(name.contains("blood"))return ParticleTypes.CRIMSON_SPORE;
+      if(name.contains("ender"))return ParticleTypes.PORTAL;
+      if(name.contains("nature"))return ParticleTypes.HAPPY_VILLAGER;
+      if(name.contains("eldritch"))return ParticleTypes.SOUL;
+      return ParticleTypes.ENCHANT;
+   }
+   private static void ritualVisuals(ServerLevel level,BlockPos center,Pending p,long ticks) {
+      if(ticks==100||ticks==300||ticks==500||ticks==700||ticks==840)
+         level.playSound(null,center,SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.BLOCKS,.8F,.7F+ticks/900F);
+      if(ticks%5!=0)return;
+      double cx=center.getX()+.5,cy=center.getY()+1.2,cz=center.getZ()+.5;
+      double height=1.0+Math.min(1.5,ticks/500.0);
+      for(int j=0;j<8;j++) {
+         double angle=ticks*.07+j*Math.PI/4;
+         double radius=ticks>=840?Math.max(.15,(900-ticks)/60.0):1.2;
+         level.sendParticles(ticks>=700?ParticleTypes.END_ROD:ParticleTypes.ENCHANT,cx+Math.cos(angle)*radius,cy+height,cz+Math.sin(angle)*radius,1,0,0,0,0);
+      }
+      if(ticks%10!=0)return;
+      for(int slot=0;slot<p.positions.size();slot++) {
+         if(p.inputs.get(slot).isEmpty())continue;
+         var pos=p.positions.get(slot);
+         if(pos.equals(center))continue;
+         int ring=p.recipe==null?2:slot<9?0:slot<20?1:2;
+         if(ticks<100||(ring==1&&ticks<300)||(ring==2&&ticks<500))continue;
+         double x=pos.getX()+.5,y=pos.getY()+1.2,z=pos.getZ()+.5;
+         double progress=(ticks%40)/40.0;
+         var particle=focusParticle(p.inputs.get(slot));
+         level.sendParticles(particle,x,y,z,2,.12,.15,.12,.02);
+         level.sendParticles(particle,x+(cx-x)*progress,y+(cy+height-y)*progress,z+(cz-z)*progress,1,0,0,0,0);
+      }
+   }
    @SubscribeEvent public static void tick(TickEvent.ServerTickEvent event) {
       if(event.phase!=TickEvent.Phase.END)return;
       for(var levelEntry:PENDING.entrySet()) {
@@ -270,9 +311,8 @@ public final class GrimoireConvergenceRitual {
                it.remove();p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.mana_required"),true);continue;
             }
             if(level.getGameTime()<p.finishes) {
-               if(elapsed%20==0)p.owner.displayClientMessage(Component.literal("Convergence: "+Math.min(99,elapsed*100/DURATION_TICKS)+"% | "+((DURATION_TICKS-elapsed+19)/20)+"s remaining"),true);
-               if(elapsed%10==0)for(var pos:p.positions)
-                  level.sendParticles(ParticleTypes.ENCHANT,pos.getX()+.5,pos.getY()+1.2,pos.getZ()+.5,1,.15,.2,.15,.1);
+               if(elapsed%20==0)p.owner.displayClientMessage(Component.literal("Convergence: "+visualStage(elapsed)+" | "+((DURATION_TICKS-elapsed+19)/20)+"s remaining"),true);
+               ritualVisuals(level,entry.getKey(),p,elapsed);
                continue;
             }
             // Remove the reservation before committing, so replayed clicks or
