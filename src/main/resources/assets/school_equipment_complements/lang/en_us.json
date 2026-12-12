@@ -175,5 +175,15 @@
   "ritual.school_equipment_complements.layout": "Nine inner pedestals; 11 raised on Wisewood Bookshelves: three behind, four per side, front open.",
   "ritual.school_equipment_complements.activation": "Center: Ancient Codex. Sneak-right-click with a staff. Costs 600 mana over 45 seconds.",
   "ritual.school_equipment_complements.staff_required": "Hold a staff in your main hand to channel convergence.",
-  "ritual.school_equipment_complements.mana_required": "Ritual needs 150 mana per pulse (600 total over 45s)."
+  "ritual.school_equipment_complements.mana_required": "Ritual needs 150 mana per pulse (600 total over 45s).",
+  "item.school_equipment_complements.eldritch_rune": "Eldritch Rune",
+  "block.school_equipment_complements.fire_runestone": "Fire Runestone",
+  "block.school_equipment_complements.ice_runestone": "Ice Runestone",
+  "block.school_equipment_complements.lightning_runestone": "Lightning Runestone",
+  "block.school_equipment_complements.holy_runestone": "Holy Runestone",
+  "block.school_equipment_complements.evocation_runestone": "Evocation Runestone",
+  "block.school_equipment_complements.ender_runestone": "Ender Runestone",
+  "block.school_equipment_complements.blood_runestone": "Blood Runestone",
+  "block.school_equipment_complements.nature_runestone": "Nature Runestone",
+  "block.school_equipment_complements.eldritch_runestone": "Eldritch Runestone"
 }
