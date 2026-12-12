@@ -17,6 +17,8 @@ public final class GatewayRunestones {
  public static final IntegerProperty CHARGE=IntegerProperty.create("charge",0,2);
  public static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(ForgeRegistries.BLOCKS,MODID);
  public static final DeferredRegister<Item> ITEMS=DeferredRegister.create(ForgeRegistries.ITEMS,MODID);
+ public static final RegistryObject<Block> MANA_FOCUS=BLOCKS.register("gateway_mana_focus",GatewayManaRitual.FocusBlock::new);
+ public static final RegistryObject<Item> MANA_FOCUS_ITEM=ITEMS.register("gateway_mana_focus",()->new BlockItem(MANA_FOCUS.get(),new Item.Properties()));
  public static final RegistryObject<Item> ELDRITCH_RUNE=ITEMS.register("eldritch_rune",()->new Item(new Item.Properties().rarity(Rarity.EPIC)));
  static { for (String school:new String[]{"fire","ice","lightning","holy","evocation","ender","blood","nature","eldritch"}) {
    RegistryObject<Block> block=BLOCKS.register(school+"_runestone",()->new Stone(school));
