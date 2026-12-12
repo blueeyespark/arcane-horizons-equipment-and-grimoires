@@ -39,6 +39,19 @@ public final class GatewayManaRitual {
       {8,-14},{11,-11},{13,4},{14,-4}
     };
     private GatewayManaRitual(){}
+    // Visual opening only; no teleport target until the Forgotten Realm exists.
+    private static boolean portalSpaceFree(ServerLevel level,BlockPos focus) {
+      for(int dy=1;dy<=12;dy++)for(int dx=-4;dx<=4;dx++) {
+        BlockState old=level.getBlockState(focus.offset(dx,dy,-18));
+        if(!old.isAir() && !old.is(GatewayRunestones.GATEWAY_VEIL.get()))return false;
+      }
+      return true;
+    }
+    public static final class VeilBlock extends Block {
+      public VeilBlock(){super(BlockBehaviour.Properties.copy(Blocks.NETHER_PORTAL)
+        .noCollission().noOcclusion().lightLevel(s->11).strength(-1.0F,3600000.0F));}
+    }
+
     public static final class FocusBlock extends Block {
       public FocusBlock(){super(BlockBehaviour.Properties.copy(Blocks.SEA_LANTERN).strength(3.0F)
           .lightLevel(s->s.getValue(CHARGED)?15:12));
@@ -62,6 +75,10 @@ public final class GatewayManaRitual {
           player.displayClientMessage(Component.literal("The gateway requires all nine attuned schools."),true);
           return;
         }
+      }
+      if(!portalSpaceFree(level,center)){
+        player.displayClientMessage(Component.literal("The gateway arch is obstructed; clear the opening before casting."),true);
+        return;
       }
       if(!player.getAbilities().instabuild){
         MagicData data=MagicData.getPlayerMagicData(player);
@@ -102,10 +119,15 @@ public final class GatewayManaRitual {
         if(t>=120){
           BlockState state=level.getBlockState(center);
           level.setBlock(center,state.setValue(CHARGED,true),3);
+          for(int dy=1;dy<=12;dy++)for(int dx=-4;dx<=4;dx++){
+            BlockPos ppos=center.offset(dx,dy,-18);
+            if(level.getBlockState(ppos).isAir())
+              level.setBlock(ppos,GatewayRunestones.GATEWAY_VEIL.get().defaultBlockState(),3);
+          }
           level.sendParticles(ParticleTypes.END_ROD,center.getX()+.5,center.getY()+1.4,center.getZ()+.5,120,2.5,1.0,2.5,.2);
           level.playSound(null,center,SoundEvents.BEACON_POWER_SELECT,SoundSource.BLOCKS,2.5F,1.0F);
           ServerPlayer owner=level.getServer().getPlayerList().getPlayer(p.owner());
-          if(owner!=null)owner.displayClientMessage(Component.literal("Convergence charged. The dimensional gate awaits its destination."),true);
+          if(owner!=null)owner.displayClientMessage(Component.literal("The gateway opens! The Forgotten Realm destination is not yet installed."),true);
           it.remove();
         } else en.setValue(new Pending(p.owner(),t));
       }
