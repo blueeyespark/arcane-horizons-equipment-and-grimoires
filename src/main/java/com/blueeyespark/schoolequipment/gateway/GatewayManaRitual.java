@@ -34,7 +34,7 @@ public final class GatewayManaRitual {
     private record Pending(UUID owner, int ticks) {}
     private static final Map<ServerLevel,Map<BlockPos,Pending>> ACTIVE=new HashMap<>();
     private static final int COST=300;
-    private static final int[][] OFFSETS={ {-10,-3},{-9,-7},{-6,-10},{-3,-10},{0,-10},{3,-10},{6,-10},{9,-7},{10,-3} };
+    private static final int[][] OFFSETS={ {-9,5},{-10,-2},{-6,-8},{0,-10},{6,-8},{10,-2},{9,5},{3,9},{-3,9} };
     private GatewayManaRitual(){}
     // Visual opening only; no teleport target until the Forgotten Realm exists.
     private static boolean portalSpaceFree(ServerLevel level,BlockPos focus) {
