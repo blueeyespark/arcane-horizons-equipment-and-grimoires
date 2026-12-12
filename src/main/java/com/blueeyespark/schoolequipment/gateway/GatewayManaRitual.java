@@ -34,15 +34,12 @@ public final class GatewayManaRitual {
     private record Pending(UUID owner, int ticks) {}
     private static final Map<ServerLevel,Map<BlockPos,Pending>> ACTIVE=new HashMap<>();
     private static final int COST=300;
-    private static final int[][] OFFSETS={
-      {-14,-4},{-13,4},{-11,-11},{-8,-14},{0,-16},
-      {8,-14},{11,-11},{13,4},{14,-4}
-    };
+    private static final int[][] OFFSETS={ {-10,-3},{-9,-7},{-6,-10},{-3,-10},{0,-10},{3,-10},{6,-10},{9,-7},{10,-3} };
     private GatewayManaRitual(){}
     // Visual opening only; no teleport target until the Forgotten Realm exists.
     private static boolean portalSpaceFree(ServerLevel level,BlockPos focus) {
-      for(int dy=1;dy<=12;dy++)for(int dx=-4;dx<=4;dx++) {
-        BlockState old=level.getBlockState(focus.offset(dx,dy,-18));
+      for(int dy=1;dy<=6;dy++)for(int dx=-2;dx<=2;dx++) {
+        BlockState old=level.getBlockState(focus.offset(dx,dy,0));
         if(!old.isAir() && !old.is(GatewayRunestones.GATEWAY_VEIL.get()))return false;
       }
       return true;
@@ -70,14 +67,14 @@ public final class GatewayManaRitual {
       if(ACTIVE.computeIfAbsent(level,l->new HashMap<>()).containsKey(center))return;
       // Require all nine school runes to be fully activated, never grant spells.
       for(int[] d:OFFSETS){
-        BlockState rune=level.getBlockState(center.offset(d[0],0,d[1]));
+        BlockState rune=level.getBlockState(center.offset(d[0],1,d[1]));
         if(!rune.hasProperty(GatewayRunestones.CHARGE)||rune.getValue(GatewayRunestones.CHARGE)!=2){
           player.displayClientMessage(Component.literal("The gateway requires all nine attuned schools."),true);
           return;
         }
       }
       if(!portalSpaceFree(level,center)){
-        player.displayClientMessage(Component.literal("The gateway arch is obstructed; clear the opening before casting."),true);
+        player.displayClientMessage(Component.literal("The central gate is obstructed; clear the opening before casting."),true);
         return;
       }
       if(!player.getAbilities().instabuild){
@@ -120,7 +117,7 @@ public final class GatewayManaRitual {
           BlockState state=level.getBlockState(center);
           level.setBlock(center,state.setValue(CHARGED,true),3);
           for(int dy=1;dy<=12;dy++)for(int dx=-4;dx<=4;dx++){
-            BlockPos ppos=center.offset(dx,dy,-18);
+            BlockPos ppos=center.offset(dx,dy,0);
             if(level.getBlockState(ppos).isAir())
               level.setBlock(ppos,GatewayRunestones.GATEWAY_VEIL.get().defaultBlockState(),3);
           }
