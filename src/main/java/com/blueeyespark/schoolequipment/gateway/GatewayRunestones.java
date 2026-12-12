@@ -35,7 +35,18 @@ public final class GatewayRunestones {
     ResourceLocation expected=new ResourceLocation(school.equals("eldritch")?MODID:"irons_spellbooks",school+"_rune");
     if(!expected.equals(ForgeRegistries.ITEMS.getKey(held.getItem())))return InteractionResult.PASS;
     if(state.getValue(CHARGE)>=2)return InteractionResult.sidedSuccess(level.isClientSide);
-    if(!level.isClientSide){level.setBlock(pos,state.setValue(CHARGE,state.getValue(CHARGE)+1),3);if(!player.getAbilities().instabuild)held.shrink(1);}
+    if(!level.isClientSide){
+      // One school rune attunes the pillar and all matching floor inlays.
+      level.setBlock(pos,state.setValue(CHARGE,2),3);
+      for(int dx=-24;dx<=24;dx++)for(int dz=-24;dz<=24;dz++)for(int dy=-12;dy<=12;dy++){
+        BlockPos other=pos.offset(dx,dy,dz);
+        if(!level.hasChunkAt(other))continue;
+        BlockState existing=level.getBlockState(other);
+        if(existing.getBlock()==this && existing.hasProperty(CHARGE) && existing.getValue(CHARGE)!=2)
+          level.setBlock(other,existing.setValue(CHARGE,2),3);
+      }
+      if(!player.getAbilities().instabuild)held.shrink(1);
+    }
     return InteractionResult.sidedSuccess(level.isClientSide);
   }
  }
