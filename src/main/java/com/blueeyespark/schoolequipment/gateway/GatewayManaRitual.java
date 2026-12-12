@@ -34,7 +34,8 @@ public final class GatewayManaRitual {
     private record Pending(UUID owner, int ticks) {}
     private static final Map<ServerLevel,Map<BlockPos,Pending>> ACTIVE=new HashMap<>();
     private static final int COST=300;
-    private static final int[][] OFFSETS={ {-9,5},{-10,-2},{-6,-8},{0,-10},{6,-8},{10,-2},{9,5},{3,9},{-3,9} };
+    private static final int[][] OFFSETS={ {-7,5},{-8,-2},{-5,-6},{0,-8},{5,-6},{8,-2},{7,5},{3,8},{-3,8} };
+    private static final String[] SCHOOLS={ "fire","ice","lightning","holy","evocation","ender","blood","nature","eldritch" };
     private GatewayManaRitual(){}
     // Visual opening only; no teleport target until the Forgotten Realm exists.
     private static boolean portalSpaceFree(ServerLevel level,BlockPos focus) {
@@ -66,9 +67,13 @@ public final class GatewayManaRitual {
       if(focus.getValue(CHARGED))return;
       if(ACTIVE.computeIfAbsent(level,l->new HashMap<>()).containsKey(center))return;
       // Require all nine school runes to be fully activated, never grant spells.
-      for(int[] d:OFFSETS){
-        BlockState rune=level.getBlockState(center.offset(d[0],1,d[1]));
-        if(!rune.hasProperty(GatewayRunestones.CHARGE)||rune.getValue(GatewayRunestones.CHARGE)!=2){
+      for(int i=0;i<OFFSETS.length;i++){
+        int[] d=OFFSETS[i];
+        BlockState rune=level.getBlockState(center.offset(d[0],2,d[1]));
+        var required=net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(
+          new net.minecraft.resources.ResourceLocation(ArcaneHorizons.MODID,SCHOOLS[i]+"_runestone"));
+        if(required==null||rune.getBlock()!=required||
+           !rune.hasProperty(GatewayRunestones.CHARGE)||rune.getValue(GatewayRunestones.CHARGE)!=2){
           player.displayClientMessage(Component.literal("The gateway requires all nine attuned schools."),true);
           return;
         }
