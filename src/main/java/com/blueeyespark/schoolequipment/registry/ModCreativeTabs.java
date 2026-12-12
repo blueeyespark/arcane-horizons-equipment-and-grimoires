@@ -28,6 +28,10 @@ public final class ModCreativeTabs {
             output.accept((ItemLike)ModItems.ELDRITCH_BOOTS.get());
             output.accept((ItemLike)ModItems.ACCESSORY_SLOT_UPGRADE.get());
             output.accept((ItemLike)ModItems.MASTER_GRIMOIRE.get());
+            output.accept((ItemLike)com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ELDRITCH_RUNE.get());
+            com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ITEMS.getEntries().forEach(item -> {
+               if (item != com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ELDRITCH_RUNE) output.accept((ItemLike)item.get());
+            });
             ModItems.INSIGHT_CRYSTALS.forEach(crystal -> output.accept((ItemLike)crystal.get()));
          }).build());
    }
