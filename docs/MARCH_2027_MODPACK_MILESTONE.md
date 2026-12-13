@@ -24,6 +24,22 @@
 - A clear player path that supports **warrior, mage and hybrid** playstyles; no forced Grimoire-exclusive bottleneck.
 - A cohesive starter experience, JEI-supported recipes, basic config defaults, modpack compatibility testing, server install docs and a reversible save-safe update path.
 
+## Owner priority revision — world and structures before equipment production (2026-12-13)
+
+The owner requested: **complete the Forgotten Realm dimension and its structures first**, so they establish the resource, exploration and reward foundations for subsequent weapons and armor. This changes the **sequence**, not the confirmed March modpack goal or the requirement that equipment receive substantial attention.
+
+**Work order and acceptance gates:**
+1. **Dimension core:** preserve Gateway 13 travel and returns; replace Overworld-looking surfaces and vegetation with authored nine-biome magical environments, atmosphere, and custom worldgen; validate registry loading, save safety, fresh chunks, multiplayer and performance.
+2. **Arrival experience:** safe, visually memorable magical sanctuary; re-entries must not overwrite player builds; maintain clear return route.
+3. **World resources and ecology:** establish a small, usable set of mined/collected biome materials and hazards. Define stable IDs and acquisition paths that equipment recipes can subsequently consume.
+4. **Structures:** prioritize one complete discoverable Forgotten Chapel/academy settlement complex with library, ritual/forge/alchemy spaces, appropriate loot and enemies; then a reusable kit of smaller biome ruins/waypoints and one representative sanctuary/trial. Ensure actual structure worldgen, spacing, loot-table validity, navigation and safe multiplayer encounters.
+5. **World acceptance milestone:** traverse nine biomes and representative structures in a fresh world; check first-entry aesthetics, generation distribution, resource access, survival/gear rewards, relogging, dedicated server and modpack compatibility. Do not describe all nine trials or the entire giant settlement as complete until actually authored and tested.
+6. **Equipment production:** use the now-stable materials, loot and structures to implement original armor/weapon/staff/shield lines, progression and forge/upgrade recipes, then balance against available pack content and integrate with Grimoire systems. Equipment design sketches, registries and recipes can be planned alongside world work, but world/structure implementation leads.
+
+**Schedule implication:** protect a substantial gear implementation and full-pack testing window before March. If world and structure scope runs long, cut optional structure variants and full nine-trial coverage first — do **not** drop meaningful equipment from the March modpack.
+
+**Status boundary:** this is a priority decision, not a claim that custom terrain, landmarks, resources or the settlement have been finished.
+
 ## First engineering tasks
 1. Audit the current repository's real item registries, recipes, stats, equipment textures/models, crafting paths and existing boss/structure rewards. The current `ModItems.java` directly registers Eldritch armor, Stormbound Codex, Forbidden Grimoire, Insight crystals, accessory upgrades and Master Grimoire: **this does not establish a complete original gear lineup**. Use actual source and compiled fixtures for a precise inventory.
 2. Stabilize Gateway branch PR #7 and experimental biome PR #8 through resource codec/Forge tests, then full in-game confirmation. Don't install a failed CI candidate in the owner's main world.
