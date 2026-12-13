@@ -14,14 +14,14 @@ BASELINE = "ecaeecfdffa58e0bd112ac14ec95db099f625c45"
 PREFIX = "school_equipment_complements:"
 ADDED = {
     "pyromancer_highlands": ("ember_spire",),
-    "frozen_dominion": ("frozen_crystal_spire", "frostglass_ground"),
-    "storm_peaks": ("storm_conductor",),
-    "radiant_lands": ("radiant_obelisk",),
-    "crimson_expanse": ("crimson_monolith",),
-    "arcane_plains": ("arcane_amethyst_spire", "amethyst_ground"),
-    "astral_frontier": ("astral_column",),
-    "verdant_wilds": ("verdant_lantern_column",),
-    "forbidden_wastes": ("forbidden_obelisk",),
+    "frozen_dominion": ("frozen_crystal_spire", "frostglass_ground", "forgotten_ruin",),
+    "storm_peaks": ("storm_conductor",, "forgotten_ruin"),
+    "radiant_lands": ("radiant_obelisk",, "forgotten_ruin"),
+    "crimson_expanse": ("crimson_monolith",, "forgotten_ruin"),
+    "arcane_plains": ("arcane_amethyst_spire", "amethyst_ground", "forgotten_ruin"),
+    "astral_frontier": ("astral_column",, "forgotten_ruin"),
+    "verdant_wilds": ("verdant_lantern_column",, "forgotten_ruin"),
+    "forbidden_wastes": ("forbidden_obelisk",, "forgotten_ruin"),
 }
 
 def main():
