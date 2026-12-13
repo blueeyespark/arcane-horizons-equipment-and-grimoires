@@ -59,6 +59,14 @@ Master Staff gem upgrades and original equipment/mobs/bosses. See the linked
 [conversation record](../../docs/gateway/CONVERSATION_DECISIONS_2026-12-12.md).
 Future quests should guide discovery without revealing every hidden Index secret.
 
+The parallel session's [latest visual playtest feedback](../../docs/gateway/FORGOTTEN_REALM_VISUAL_DIRECTION_2026-12-12.md)
+confirms Gateway 13 dimension entry in the owner's separate test, but rejects
+its conventional-looking prototype terrain as insufficiently magical. A magical
+arrival sanctuary and authored biome features are the next visual track; the
+proposed biome palettes remain proposals. This foundation does not claim that
+visual overhaul is implemented, or that the new pack itself has passed client
+playtesting.
+
 ## Verification boundaries and known findings
 
 A dedicated-server smoke test is not graphical-client acceptance, every addon
