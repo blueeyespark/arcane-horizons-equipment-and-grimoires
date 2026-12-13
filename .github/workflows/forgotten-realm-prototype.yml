@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/forgotten-realm-visual-prototype
+      - feature/forgotten-realm-ancient-ruins
   workflow_dispatch:
 
 permissions:
