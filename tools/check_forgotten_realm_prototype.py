@@ -12,15 +12,15 @@ BIOMES = (
     "astral_frontier", "verdant_wilds", "forbidden_wastes",
 )
 REQUIRED = {
-    "pyromancer_highlands": ("ember_spire",, "forgotten_ruin"),
-    "frozen_dominion": ("frozen_crystal_spire", "frostglass_ground", "forgotten_ruin"),
-    "storm_peaks": ("storm_conductor",, "forgotten_ruin"),
-    "radiant_lands": ("radiant_obelisk",, "forgotten_ruin"),
-    "crimson_expanse": ("crimson_monolith",, "forgotten_ruin"),
-    "arcane_plains": ("arcane_amethyst_spire", "amethyst_ground", "forgotten_ruin"),
-    "astral_frontier": ("astral_column",, "forgotten_ruin"),
-    "verdant_wilds": ("verdant_lantern_column",, "forgotten_ruin"),
-    "forbidden_wastes": ("forbidden_obelisk",, "forgotten_ruin"),
+    "pyromancer_highlands": ("ember_spire", "forgotten_ruin",),
+    "frozen_dominion": ("frozen_crystal_spire", "frostglass_ground", "forgotten_ruin",),
+    "storm_peaks": ("storm_conductor", "forgotten_ruin",),
+    "radiant_lands": ("radiant_obelisk", "forgotten_ruin",),
+    "crimson_expanse": ("crimson_monolith", "forgotten_ruin",),
+    "arcane_plains": ("arcane_amethyst_spire", "amethyst_ground", "forgotten_ruin",),
+    "astral_frontier": ("astral_column", "forgotten_ruin",),
+    "verdant_wilds": ("verdant_lantern_column", "forgotten_ruin",),
+    "forbidden_wastes": ("forbidden_obelisk", "forgotten_ruin",),
 }
 
 def read(path: Path) -> dict:
