@@ -85,7 +85,8 @@
     [
       "minecraft:trees_swamp",
       "school_equipment_complements:forbidden_obelisk",
-      "school_equipment_complements:forgotten_ruin"
+      "school_equipment_complements:forgotten_ruin",
+      "school_equipment_complements:forgotten_crystal_cluster"
     ],
     []
   ]
