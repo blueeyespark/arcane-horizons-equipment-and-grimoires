@@ -79,7 +79,8 @@
     [
       "minecraft:trees_flower_forest",
       "minecraft:patch_grass_plain",
-      "school_equipment_complements:verdant_lantern_column"
+      "school_equipment_complements:verdant_lantern_column",
+      "school_equipment_complements:forgotten_ruin"
     ],
     []
   ]
