@@ -1,6 +1,6 @@
 # Gateway Ritual / Forgotten Realm — Cross-Session Handoff (2026-12-12)
 
-> **Status:** Design notes and test-build handoff only. This is **not** a claim that Gateway Java source, generated PNG textures, or compiled Gateway JARs are committed to this repository. The Gateway test builds were created as separate artifacts in ChatGPT conversations. Keep the Equipment & Grimoires codebase independent until a deliberate integration is designed.
+> **Status:** Design notes and test-build handoff only. This is **not** a claim that Gateway Java source, generated PNG textures, or compiled Gateway JARs are committed to this repository. The Gateway test builds were created as separate artifacts in ChatGPT conversations. **Owner decision (2026-12-11): the Forgotten Realm and gateway belong inside Equipment & Grimoires, not a separate mod.** Existing test JARs are not proof the full gateway sources/resources are checked in.
 
 ## Purpose
 Keep the Arcane Horizons Gateway discussion accessible to both ChatGPT and VS Code/Codex so that changes made on either side can refer to the same explicit requirements. This is a living specification, not a substitute for source code or gameplay testing.
@@ -43,9 +43,9 @@ Keep the Arcane Horizons Gateway discussion accessible to both ChatGPT and VS Co
 8. Repeat on a dedicated server and inspect errors/warnings. Record game version, Forge version, exact JAR, and crash/log snippet.
 
 ## Working agreement / synchronization
-- Maintain **this document** as the human-readable source of design intent until a separate Gateway source repo exists.
+- Maintain **this document** and the linked long-term roadmap as shared, version-controlled design intent in this repository.
 - Do not treat PNG previews as proof of packed texture assets.
-- Commit Java/resources and reproducible Gradle build instructions to a dedicated Gateway repository (or explicitly chosen module) before calling the Gateway source 'synced'.
+- Integrate the gateway/dimension Java and resource sources into this shared Equipment & Grimoires codebase under its existing product ID and normal Forge build, then verify reproducible builds before calling the sources 'synced'.
 - Record future modifications as dated decisions, open problems and validated results. Do not overwrite approved features while fixing adjacent art.
-- Do not push generated JARs into this Equipment & Grimoires repository by accident.
-- Open question: which repository should hold Gateway's real editable source? The current accessible Arcane Horizons repository is focused on Equipment & Grimoires, not necessarily this separate Gateway mod.
+- Do not substitute generated JARs or preview pictures for editable source code; retain test build provenance and pack integration notes.
+- **Resolved:** Equipment & Grimoires is the owner-designated home. Gateway is an integrated feature, not a new separately published mod. See [the future-features roadmap](FUTURE_PLANS.md).
