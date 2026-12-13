@@ -13,7 +13,7 @@
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000,
       "block_search_extent": 8,
-      "offset": 2.0
+      "offset": 2
     },
     "particle": {
       "options": {
@@ -83,7 +83,8 @@
     [],
     [],
     [
-      "minecraft:dark_forest_vegetation"
+      "minecraft:dark_forest_vegetation",
+      "school_equipment_complements:astral_column"
     ],
     []
   ]
