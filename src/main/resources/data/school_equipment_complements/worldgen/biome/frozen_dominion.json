@@ -87,7 +87,8 @@
       "minecraft:patch_berry_common",
       "school_equipment_complements:frozen_crystal_spire",
       "school_equipment_complements:frostglass_ground",
-      "school_equipment_complements:forgotten_ruin"
+      "school_equipment_complements:forgotten_ruin",
+      "school_equipment_complements:forgotten_crystal_cluster"
     ],
     [
       "minecraft:freeze_top_layer"
