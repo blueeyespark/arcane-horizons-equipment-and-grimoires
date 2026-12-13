@@ -71,3 +71,10 @@
 - **2026-12-11:** User established Forgotten Realm as a built-in Equipment & Grimoires feature rather than a separate mod.
 - **2026-12-12:** User requested filling the blank-square ritual interior while preserving successful outer and center; then requested inclusion in a testable portal build.
 - **2026-12-12:** User requested that all current ideas **and future plans** be stored in GitHub to allow work interchangeably with ChatGPT and VS Code/Codex. This roadmap captures currently recoverable plans; it does not pretend to be a full export of all prior conversations.
+
+- **2026-12-12, Gateway 13 work:** Owner selected Gateway travel, safe return,
+  and source integration as the next implementation step. Wind rune acceptance
+  remains deferred in issue #5. Nine biome IDs were recovered from Test 12.8;
+  see `BUILD_13_HANDOFF.md` for the exact list, recovered assets, registry repair,
+  implementation paths and test status. This supersedes the earlier uncertainty
+  about biome names; their final terrain/lore and sanctuary designs remain open.

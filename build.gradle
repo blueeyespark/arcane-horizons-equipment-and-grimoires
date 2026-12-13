@@ -311,3 +311,11 @@ tasks.matching { it.name == 'runGameTestServer' }.configureEach {
         }
     }
 }
+
+// Prevent another invalid biome codec or silent loss of recovered Gateway art.
+tasks.register('verifyGatewayResources', Exec) {
+    group = 'verification'
+    workingDir projectDir
+    commandLine 'python', 'tools/check_gateway_resources.py'
+}
+tasks.named('check').configure { dependsOn tasks.named('verifyGatewayResources') }

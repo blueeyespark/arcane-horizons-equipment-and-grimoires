@@ -1,0 +1,165 @@
+package com.blueeyespark.schoolequipment.gateway;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+/** Server-owned travel. Return tickets belong to individual players, never a shared portal. */
+@Mod.EventBusSubscriber(modid = "school_equipment_complements")
+public final class GatewayDimensionTravel {
+    public static final ResourceKey<Level> FORGOTTEN_REALM = ResourceKey.create(
+            Registries.DIMENSION, new ResourceLocation("school_equipment_complements", "forgotten_realm"));
+    private static final String ROOT = "arcane_horizons_gateway_travel";
+    private static final int COOLDOWN_TICKS = 100;
+
+    private GatewayDimensionTravel() {}
+
+    static CompoundTag travelData(ServerPlayer player) {
+        CompoundTag persistent = player.getPersistentData();
+        CompoundTag retained = persistent.getCompound(Player.PERSISTED_NBT_TAG);
+        // Migrate return tickets from the 12.6-12.8 prototypes without discarding unrelated data.
+        if (!retained.contains(ROOT, 10) && persistent.contains(ROOT, 10)) {
+            retained.put(ROOT, persistent.getCompound(ROOT).copy());
+            persistent.remove(ROOT);
+        }
+        persistent.put(Player.PERSISTED_NBT_TAG, retained);
+        CompoundTag data = retained.getCompound(ROOT);
+        retained.put(ROOT, data);
+        return data;
+    }
+
+    @SubscribeEvent
+    public static void clonePlayer(PlayerEvent.Clone event) {
+        if (!(event.getOriginal() instanceof ServerPlayer original)
+                || !(event.getEntity() instanceof ServerPlayer replacement)) return;
+        CompoundTag data = travelData(original).copy();
+        data.remove("cooldown");
+        CompoundTag retained = replacement.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        retained.put(ROOT, data);
+        replacement.getPersistentData().put(Player.PERSISTED_NBT_TAG, retained);
+    }
+
+    public static void onPortalCollision(ServerPlayer player) {
+        if (!player.isAlive() || player.isPassenger() || player.isVehicle()) return;
+        long now = player.server.overworld().getGameTime();
+        CompoundTag data = travelData(player);
+        long cooldown = data.getLong("cooldown");
+        if (cooldown > now && cooldown <= now + COOLDOWN_TICKS) return;
+        if (player.serverLevel().dimension().equals(FORGOTTEN_REALM)) {
+            returnHome(player, data, now);
+            return;
+        }
+        ServerLevel realm = player.server.getLevel(FORGOTTEN_REALM);
+        if (realm == null) {
+            player.displayClientMessage(Component.literal("The Forgotten Realm is unavailable. Your gateway is preserved."), true);
+            return;
+        }
+        BlockPos arrival = GatewayArrival.getOrCreate(realm);
+        if (arrival == null) {
+            data.putLong("cooldown", now + COOLDOWN_TICKS);
+            player.displayClientMessage(Component.literal("No safe realm arrival site is available. Please try again later."), true);
+            return;
+        }
+        CompoundTag ticket = new CompoundTag();
+        ticket.putString("dimension", player.serverLevel().dimension().location().toString());
+        ticket.putDouble("x", player.getX()); ticket.putDouble("y", player.getY()); ticket.putDouble("z", player.getZ());
+        ticket.putFloat("yaw", player.getYRot()); ticket.putFloat("pitch", player.getXRot());
+        player.teleportTo(realm, arrival.getX() + .5, arrival.getY(), arrival.getZ() + .5, player.getYRot(), player.getXRot());
+        if (player.serverLevel() != realm) return;
+        data.put("return", ticket);
+        data.putLong("cooldown", now + COOLDOWN_TICKS);
+        player.fallDistance = 0;
+        player.displayClientMessage(Component.literal("You enter the Forgotten Realm. The nearby gateway leads home."), false);
+    }
+
+    private static void returnHome(ServerPlayer player, CompoundTag data, long now) {
+        CompoundTag ticket = data.getCompound("return");
+        ServerLevel target = null;
+        ResourceLocation id = ResourceLocation.tryParse(ticket.getString("dimension"));
+        if (id != null) target = player.server.getLevel(ResourceKey.create(Registries.DIMENSION, id));
+        // Old prototypes only recorded Overworld coordinates.
+        if (target == null && !ticket.contains("dimension") && !ticket.isEmpty()) target = player.server.overworld();
+        BlockPos landing = null;
+        if (target != null && target != player.serverLevel() && finiteCoordinates(ticket))
+            landing = findSafe(target, BlockPos.containing(ticket.getDouble("x"), ticket.getDouble("y"), ticket.getDouble("z")));
+        boolean fallback = landing == null;
+        if (fallback) {
+            target = player.server.overworld();
+            landing = findSafe(target, target.getSharedSpawnPos());
+        }
+        if (landing == null) {
+            data.putLong("cooldown", now + COOLDOWN_TICKS);
+            player.displayClientMessage(Component.literal("Your return area and world spawn are blocked. Your return link is retained; clear a safe landing and retry."), false);
+            return;
+        }
+        float yaw = Float.isFinite(ticket.getFloat("yaw")) ? ticket.getFloat("yaw") : 0;
+        float pitch = Float.isFinite(ticket.getFloat("pitch")) ? ticket.getFloat("pitch") : 0;
+        player.teleportTo(target, landing.getX() + .5, landing.getY(), landing.getZ() + .5, yaw, pitch);
+        if (player.serverLevel() != target) return;
+        data.remove("return"); data.putLong("cooldown", now + COOLDOWN_TICKS);
+        player.fallDistance = 0;
+        player.displayClientMessage(Component.literal(fallback
+                ? "Your original return site is unavailable. Returned safely near world spawn."
+                : "Returned from the Forgotten Realm."), false);
+    }
+
+    static boolean finiteCoordinates(CompoundTag ticket) {
+        for (String key : new String[]{"x", "y", "z"})
+            if (!ticket.contains(key, 99) || !Double.isFinite(ticket.getDouble(key))
+                    || Math.abs(ticket.getDouble(key)) > 29_999_984) return false;
+        return true;
+    }
+
+    /** Search only; never dig through builds to make a return landing. */
+    static BlockPos findSafe(ServerLevel level, BlockPos preferred) {
+        if (preferred.getY() < level.getMinBuildHeight() || preferred.getY() >= level.getMaxBuildHeight()) return null;
+        for (int radius = 0; radius <= 8; radius++) {
+            for (int dx = -radius; dx <= radius; dx++) for (int dz = -radius; dz <= radius; dz++) {
+                if (Math.max(Math.abs(dx), Math.abs(dz)) != radius) continue;
+                for (int distance = 0; distance <= 8; distance++) {
+                    BlockPos above = preferred.offset(dx, distance, dz);
+                    if (safeFeet(level, above)) return above;
+                    if (distance > 0) {
+                        BlockPos below = preferred.offset(dx, -distance, dz);
+                        if (safeFeet(level, below)) return below;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    static boolean safeFeet(ServerLevel level, BlockPos feet) {
+        if (feet.getY() <= level.getMinBuildHeight() || feet.getY() + 2 >= level.getMaxBuildHeight()
+                || !level.getWorldBorder().isWithinBounds(feet)) return false;
+        BlockState floor = level.getBlockState(feet.below());
+        if (!floor.isFaceSturdy(level, feet.below(), Direction.UP) || hazardous(floor)) return false;
+        for (int dy = 0; dy <= 1; dy++) {
+            BlockState state = level.getBlockState(feet.above(dy));
+            if (!state.getFluidState().isEmpty() || hazardous(state) || state.is(GatewayRunestones.GATEWAY_VEIL.get())) return false;
+        }
+        return level.noCollision(new AABB(feet.getX() + .2, feet.getY(), feet.getZ() + .2,
+                feet.getX() + .8, feet.getY() + 1.8, feet.getZ() + .8));
+    }
+
+    private static boolean hazardous(BlockState state) {
+        return state.is(Blocks.MAGMA_BLOCK) || state.is(Blocks.CACTUS) || state.is(Blocks.FIRE)
+                || state.is(Blocks.SOUL_FIRE) || state.is(Blocks.CAMPFIRE) || state.is(Blocks.SOUL_CAMPFIRE)
+                || state.is(Blocks.POWDER_SNOW) || state.is(Blocks.SWEET_BERRY_BUSH)
+                || state.is(Blocks.WITHER_ROSE) || state.is(Blocks.NETHER_PORTAL) || state.is(Blocks.END_PORTAL);
+    }
+}

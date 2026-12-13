@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "school_equipment_complements:forgotten/pyromancer_highlands_landmark",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 72,
+    "separation": 24,
+    "salt": 90172650
+  }
+}

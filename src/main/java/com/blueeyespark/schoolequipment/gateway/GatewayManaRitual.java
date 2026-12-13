@@ -1,0 +1,272 @@
+package com.blueeyespark.schoolequipment.gateway;
+
+import com.blueeyespark.schoolequipment.gateway.GatewayDimensionTravel;
+import com.blueeyespark.schoolequipment.gateway.GatewayRunestones;
+import io.redspace.ironsspellbooks.api.events.SpellOnCastEvent;
+import io.redspace.ironsspellbooks.api.magic.MagicData;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.ForgeRegistries;
+
+@Mod.EventBusSubscriber(modid="school_equipment_complements")
+public final class GatewayManaRitual {
+    public static final BooleanProperty CHARGED = BooleanProperty.create((String)"charged");
+    private static final Map<ServerLevel, Map<BlockPos, Pending>> ACTIVE = new HashMap<ServerLevel, Map<BlockPos, Pending>>();
+    private static final int COST = 300;
+    private static final int WIDTH_RADIUS = 2;
+    private static final int PORTAL_HEIGHT = 6;
+    private static final int DURATION = 120;
+    private static final int[][] OFFSETS = new int[][]{{-7, 5}, {-8, -2}, {-5, -6}, {0, -8}, {5, -6}, {8, -2}, {7, 5}, {3, 8}, {-3, 8}};
+    private static final String[] SCHOOLS = new String[]{"fire", "ice", "lightning", "holy", "evocation", "ender", "blood", "nature", "eldritch"};
+
+    private GatewayManaRitual() {
+    }
+
+    private static boolean portalSpaceFree(ServerLevel level, BlockPos focus) {
+        for (int dy = 1; dy <= 6; ++dy) {
+            for (int dx = -2; dx <= 2; ++dx) {
+                BlockState old = level.getBlockState(focus.offset(dx, dy, 0));
+                if (old.isAir() || old.is((Block)GatewayRunestones.GATEWAY_VEIL.get())) continue;
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @SubscribeEvent
+    public static void focusInteraction(PlayerInteractEvent.RightClickBlock event) {
+        Player player = event.getEntity();
+        if (!(player instanceof ServerPlayer)) {
+            return;
+        }
+        ServerPlayer player2 = (ServerPlayer)player;
+        ServerLevel level = player2.serverLevel();
+        BlockPos center = event.getPos();
+        BlockState state = level.getBlockState(center);
+        if (!state.is((Block)GatewayRunestones.MANA_FOCUS.get())) {
+            return;
+        }
+        if (player2.isShiftKeyDown() && ((Boolean)state.getValue((Property)CHARGED)).booleanValue()) {
+            for (int dy = 1; dy <= 6; ++dy) {
+                for (int dx = -2; dx <= 2; ++dx) {
+                    BlockPos pos = center.offset(dx, dy, 0);
+                    if (!level.getBlockState(pos).is((Block)GatewayRunestones.GATEWAY_VEIL.get())) continue;
+                    level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+                }
+            }
+            level.setBlock(center, (BlockState)state.setValue((Property)CHARGED, (Comparable)Boolean.valueOf(false)), 3);
+            player2.displayClientMessage((Component)Component.literal((String)"Gateway reset. Attuned school runes are preserved."), true);
+        } else if (!((Boolean)state.getValue((Property)CHARGED)).booleanValue()) {
+            int ready = 0;
+            String missing = "";
+            for (int i = 0; i < OFFSETS.length; ++i) {
+                int[] d = OFFSETS[i];
+                BlockState stone = level.getBlockState(center.offset(d[0], 2, d[1]));
+                Block required = (Block)ForgeRegistries.BLOCKS.getValue(new ResourceLocation("school_equipment_complements", SCHOOLS[i] + "_runestone"));
+                if (stone.getBlock() == required && stone.hasProperty((Property)GatewayRunestones.CHARGE) && (Integer)stone.getValue((Property)GatewayRunestones.CHARGE) == 2) {
+                    ++ready;
+                    continue;
+                }
+                missing = missing.isEmpty() ? SCHOOLS[i] : missing + ", " + SCHOOLS[i];
+            }
+            player2.displayClientMessage((Component)Component.literal((String)("Gateway attunement: " + ready + "/9. Missing: " + (missing.isEmpty() ? "none" : missing))), false);
+        } else {
+            player2.displayClientMessage((Component)Component.literal((String)"The gateway is open. Sneak and right-click its focus to reset."), true);
+        }
+        event.setCancellationResult(InteractionResult.SUCCESS);
+        event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void onSpellCast(SpellOnCastEvent event) {
+        Player player = event.getEntity();
+        if (!(player instanceof ServerPlayer)) {
+            return;
+        }
+        ServerPlayer player2 = (ServerPlayer)player;
+        ServerLevel level = player2.serverLevel();
+        BlockPos center = player2.blockPosition().below();
+        BlockState focus = level.getBlockState(center);
+        if (!focus.is((Block)GatewayRunestones.MANA_FOCUS.get())) {
+            return;
+        }
+        if (((Boolean)focus.getValue((Property)CHARGED)).booleanValue()) {
+            player2.displayClientMessage((Component)Component.literal((String)"The gateway is already open. Sneak and right-click the focus to reset."), true);
+            return;
+        }
+        if (ACTIVE.computeIfAbsent(level, l -> new HashMap()).containsKey(center)) {
+            return;
+        }
+        for (int i = 0; i < OFFSETS.length; ++i) {
+            int[] d = OFFSETS[i];
+            BlockState rune = level.getBlockState(center.offset(d[0], 2, d[1]));
+            Block required = (Block)ForgeRegistries.BLOCKS.getValue(new ResourceLocation("school_equipment_complements", SCHOOLS[i] + "_runestone"));
+            if (required != null && rune.getBlock() == required && rune.hasProperty((Property)GatewayRunestones.CHARGE) && (Integer)rune.getValue((Property)GatewayRunestones.CHARGE) == 2) continue;
+            player2.displayClientMessage((Component)Component.literal((String)("Unattuned school: " + SCHOOLS[i] + ". Right-click the Mana Focus to inspect all nine.")), true);
+            return;
+        }
+        if (!GatewayManaRitual.portalSpaceFree(level, center)) {
+            player2.displayClientMessage((Component)Component.literal((String)"The central gate is obstructed; clear the opening before casting."), true);
+            return;
+        }
+        if (!player2.getAbilities().instabuild) {
+            MagicData data = MagicData.getPlayerMagicData((LivingEntity)player2);
+            if (!Float.isFinite(data.getMana()) || data.getMana() < 300.0f) {
+                player2.displayClientMessage((Component)Component.literal((String)"The convergence focus requires 300 additional mana."), true);
+                return;
+            }
+            float before = data.getMana();
+            data.setMana(before - 300.0f);
+            if (data.getMana() > before - 300.0f) {
+                player2.displayClientMessage((Component)Component.literal((String)"The mana transfer was rejected."), true);
+                return;
+            }
+        }
+        ACTIVE.get(level).put(center.immutable(), new Pending(player2.getUUID(), 0));
+        player2.displayClientMessage((Component)Component.literal((String)"The ancient convergence ritual begins..."), true);
+        level.playSound(null, center, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 2.0f, 0.8f);
+    }
+
+    @SubscribeEvent
+    public static void tick(TickEvent.LevelTickEvent e) {
+        Level level;
+        if (e.phase != TickEvent.Phase.END || !((level = e.level) instanceof ServerLevel)) {
+            return;
+        }
+        ServerLevel level2 = (ServerLevel)level;
+        Map<BlockPos, Pending> pending = ACTIVE.get(level2);
+        if (pending == null || pending.isEmpty()) {
+            return;
+        }
+        Iterator<Map.Entry<BlockPos, Pending>> it = pending.entrySet().iterator();
+        while (it.hasNext()) {
+            Map.Entry<BlockPos, Pending> en = it.next();
+            BlockPos center = en.getKey();
+            Pending p = en.getValue();
+            if (!level2.getBlockState(center).is((Block)GatewayRunestones.MANA_FOCUS.get())) {
+                it.remove();
+                continue;
+            }
+            int t = p.ticks() + 1;
+            if (t == 30 || t == 60 || t == 90) {
+                level2.playSound(null, center, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.6f, 0.7f + (float)t / 120.0f);
+                ServerPlayer owner = level2.getServer().getPlayerList().getPlayer(p.owner());
+                if (owner != null) {
+                    owner.displayClientMessage((Component)Component.literal((String)("Convergence: " + t * 100 / 120 + "%")), true);
+                }
+            }
+            if (t % 4 == 0) {
+                double angle = (double)t * Math.PI / 24.0;
+                for (int i = 0; i < 9; ++i) {
+                    double theta = angle + (double)(i * 2) * Math.PI / 9.0;
+                    double radius = Math.max(0.5, 10.0 * (1.0 - (double)t / 120.0));
+                    level2.sendParticles((ParticleOptions)ParticleTypes.ENCHANT, (double)center.getX() + 0.5 + radius * Math.cos(theta), (double)center.getY() + 1.1, (double)center.getZ() + 0.5 + radius * Math.sin(theta), 3, 0.15, 0.08, 0.15, 0.025);
+                }
+            }
+            if (t >= 120) {
+                // Construction may change during the animation. Never open a partial or obstructed gate.
+                if (!portalSpaceFree(level2, center) || !allSchoolsReady(level2, center)) {
+                    ServerPlayer owner = level2.getServer().getPlayerList().getPlayer(p.owner());
+                    if (owner != null) owner.displayClientMessage(Component.literal("The gateway changed during convergence. Restore its opening and school altars, then retry."), false);
+                    it.remove();
+                    continue;
+                }
+                BlockState state = level2.getBlockState(center);
+                level2.setBlock(center, (BlockState)state.setValue((Property)CHARGED, (Comparable)Boolean.valueOf(true)), 3);
+                for (int dy = 1; dy <= 6; ++dy) {
+                    for (int dx = -2; dx <= 2; ++dx) {
+                        BlockPos ppos = center.offset(dx, dy, 0);
+                        if (!level2.getBlockState(ppos).isAir()) continue;
+                        level2.setBlock(ppos, ((Block)GatewayRunestones.GATEWAY_VEIL.get()).defaultBlockState(), 3);
+                    }
+                }
+                level2.sendParticles((ParticleOptions)ParticleTypes.END_ROD, (double)center.getX() + 0.5, (double)center.getY() + 1.4, (double)center.getZ() + 0.5, 120, 2.5, 1.0, 2.5, 0.2);
+                level2.playSound(null, center, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 2.5f, 1.0f);
+                ServerPlayer owner = level2.getServer().getPlayerList().getPlayer(p.owner());
+                if (owner != null) {
+                    owner.displayClientMessage((Component)Component.literal((String)"The gateway opens! Step through to enter the Forgotten Realm."), true);
+                }
+                it.remove();
+                continue;
+            }
+            en.setValue(new Pending(p.owner(), t));
+        }
+    }
+
+    private static boolean allSchoolsReady(ServerLevel level, BlockPos center) {
+        for (int i = 0; i < OFFSETS.length; i++) {
+            int[] offset = OFFSETS[i];
+            BlockState stone = level.getBlockState(center.offset(offset[0], 2, offset[1]));
+            Block required = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("school_equipment_complements", SCHOOLS[i] + "_runestone"));
+            if (stone.getBlock() != required || !stone.hasProperty(GatewayRunestones.CHARGE)
+                    || stone.getValue(GatewayRunestones.CHARGE) != 2) return false;
+        }
+        return true;
+    }
+
+    @SubscribeEvent
+    public static void stopped(net.minecraftforge.event.server.ServerStoppedEvent event) {
+        ACTIVE.clear();
+    }
+
+    @SubscribeEvent
+    public static void unloaded(net.minecraftforge.event.level.LevelEvent.Unload event) {
+        if (event.getLevel() instanceof ServerLevel level) ACTIVE.remove(level);
+    }
+
+    private record Pending(UUID owner, int ticks) {
+    }
+
+    public static final class FocusBlock
+    extends Block {
+        public FocusBlock() {
+            super(BlockBehaviour.Properties.copy((BlockBehaviour)Blocks.SEA_LANTERN).strength(3.0f).lightLevel(s -> (Boolean)s.getValue((Property)CHARGED) != false ? 15 : 12));
+            this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue((Property)CHARGED, (Comparable)Boolean.valueOf(false)));
+        }
+
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            b.add(new Property[]{CHARGED});
+        }
+    }
+
+    public static final class VeilBlock
+    extends Block {
+        public VeilBlock() {
+            super(BlockBehaviour.Properties.copy((BlockBehaviour)Blocks.NETHER_PORTAL).noCollission().noOcclusion().lightLevel(s -> 11).strength(-1.0f, 3600000.0f));
+        }
+
+        public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+            if (!level.isClientSide && entity instanceof ServerPlayer) {
+                ServerPlayer player = (ServerPlayer)entity;
+                GatewayDimensionTravel.onPortalCollision(player);
+            }
+        }
+    }
+}

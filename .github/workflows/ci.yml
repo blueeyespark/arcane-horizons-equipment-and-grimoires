@@ -71,6 +71,15 @@ jobs:
           -PgameTestNamespaces=${{ matrix.game-test-namespace }}
           -PgameTestWorkDir=run-game-tests-${{ matrix.family }}
           --stacktrace
+      - name: Run Gateway travel regression
+        if: matrix.family == 'modern'
+        run: >-
+          ./gradlew --no-daemon runGameTestServer
+          --init-script tools/gateway_fixture.gradle
+          -PbuildProfile=portable
+          -PgameTestNamespaces=school_equipment_gateway
+          -PgameTestWorkDir=run-game-tests-gateway
+          --stacktrace
       - name: Stage native artifact for parity review
         run: |
           mkdir -p build/native-review

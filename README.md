@@ -37,12 +37,15 @@ historical Iron 3.4 family, see [`DEVELOPMENT.md`](DEVELOPMENT.md).
 - [AGENTS.md](AGENTS.md): AI coding assistant and repository-specific guidance.
 - [CHANGELOG.md](CHANGELOG.md): preserved project/release history.
 
-## Integrated Forgotten Realm / Gateway planning
+## Integrated Forgotten Realm / Gateway
 
-The owner-approved **Forgotten Realm** and its nine-rune gateway are planned
-as features **inside Equipment & Grimoires**, not a separate mod. Preserve
-their design, long-term goals, and test artifacts via these shared records:
+The **Forgotten Realm** and its nine-rune gateway are integrated development
+features **inside Equipment & Grimoires**, not a separate mod. Gateway 13
+recovers the editable source/assets and adds safe return travel. Full-pack
+acceptance is tracked separately from the build and headless tests.
 
+- [Gateway 13 source/build handoff](docs/gateway/BUILD_13_HANDOFF.md): recovered
+  code/assets, safe travel behavior, reproducible checks and remaining acceptance.
 - [Future plans](docs/gateway/FUTURE_PLANS.md): dimension, sanctuary trials,
   structures, equipment, lore and progression roadmap.
 - [Gateway handoff](docs/gateway/GATEWAY_HANDOFF_2026-12-12.md): ritual art,

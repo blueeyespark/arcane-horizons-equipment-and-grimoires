@@ -88,3 +88,10 @@ These are **historical records**; status may have changed. Verify individual pro
 
 ## Updates
 - **2026-12-12:** Added comprehensive known-plan inventory and collaboration rules, explicitly distinguishing product-scope Gateway from separate Minecraft mod ideas.
+
+- **2026-12-12, Gateway 13 integration:** Owner selected safe Gateway travel and
+  return before new world content. The recovered nine biome IDs, editable code,
+  853 preserved resource hashes, test scope and next acceptance are now recorded
+  in `BUILD_13_HANDOFF.md` and `BUILD_13_VERIFICATION.json` on the implementation
+  branch. Earlier statements that only plans exist describe the prior main
+  state; they do not supersede this dated integration record.
