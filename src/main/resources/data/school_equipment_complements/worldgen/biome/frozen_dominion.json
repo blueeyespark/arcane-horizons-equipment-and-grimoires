@@ -85,7 +85,8 @@
     [
       "minecraft:trees_taiga",
       "minecraft:patch_berry_common",
-      "school_equipment_complements:frozen_crystal_spire"
+      "school_equipment_complements:frozen_crystal_spire",
+      "school_equipment_complements:frostglass_ground"
     ],
     [
       "minecraft:freeze_top_layer"
