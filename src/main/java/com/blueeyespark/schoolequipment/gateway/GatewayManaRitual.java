@@ -53,6 +53,11 @@ public final class GatewayManaRitual {
     public static final class VeilBlock extends Block {
       public VeilBlock(){super(BlockBehaviour.Properties.copy(Blocks.NETHER_PORTAL)
         .noCollission().noOcclusion().lightLevel(s->11).strength(-1.0F,3600000.0F));}
+      @Override public void entityInside(BlockState state,net.minecraft.world.level.Level level,
+          BlockPos pos,net.minecraft.world.entity.Entity entity){
+        if(!level.isClientSide && entity instanceof ServerPlayer player)
+          GatewayDimensionTravel.onPortalCollision(player);
+      }
     }
 
     public static final class FocusBlock extends Block {
