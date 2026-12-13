@@ -37,5 +37,23 @@ historical Iron 3.4 family, see [`DEVELOPMENT.md`](DEVELOPMENT.md).
 - [AGENTS.md](AGENTS.md): AI coding assistant and repository-specific guidance.
 - [CHANGELOG.md](CHANGELOG.md): preserved project/release history.
 
+## Integrated Forgotten Realm / Gateway planning
+
+The owner-approved **Forgotten Realm** and its nine-rune gateway are planned
+as features **inside Equipment & Grimoires**, not a separate mod. Preserve
+their design, long-term goals, and test artifacts via these shared records:
+
+- [Future plans](docs/gateway/FUTURE_PLANS.md): dimension, sanctuary trials,
+  structures, equipment, lore and progression roadmap.
+- [Gateway handoff](docs/gateway/GATEWAY_HANDOFF_2026-12-12.md): ritual art,
+  portal behavior and test-build acceptance.
+- [Complete planning inventory](docs/gateway/COMPLETE_PLANNING_INVENTORY.md):
+  additional historical requirements, separate project boundaries, artifact
+  provenance and ChatGPT/VS Code synchronization procedure.
+
+**Important:** these documents record design intent; they do not certify that
+all Gateway Java sources, textures, or test JARs are present in Git or tested.
+Read the root [AGENTS.md](AGENTS.md) and [ROADMAP.md](ROADMAP.md) before edits.
+
 No software license is selected in this repository. Do not add one without the
 owner's approval.
