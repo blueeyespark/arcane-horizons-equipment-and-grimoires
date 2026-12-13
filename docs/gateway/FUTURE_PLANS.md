@@ -87,3 +87,13 @@
   direction and the Done/Started/New integration queue requirement. Gateway 13
   was installed into the owner-selected regular SMP edit profile, not GPT edit;
   deployment evidence is separate from pending live acceptance.
+
+- **2026-12-12, official-pack direction becomes active development:** Owner
+  requested starting `new magic mod pack` as the intended end-goal experience:
+  Minecraft 1.20.1, medieval/fantasy theme, Iron's Spells primary, compatible
+  addons allowed, and room to evolve through playtesting. This supersedes the
+  earlier implication that pack development must wait for every future mod
+  system to be finished. The first 57-mod foundation, exact lock, player guide,
+  installed receipt, current checks and future queue are in
+  [modpack/new-magic](../../modpack/new-magic/README.md). It remains development;
+  no public pack publication or blanket addon acceptance is implied.

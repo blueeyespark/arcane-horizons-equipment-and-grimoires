@@ -1,0 +1,50 @@
+"""Boot a private disposable Forge server, generate a Forgotten Realm chunk, save and stop.
+Does not touch the player's profile or saves. Server installation is a separate step.
+"""
+import argparse,hashlib,json,shutil,subprocess,threading,time
+from pathlib import Path
+
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--server',type=Path,required=True);p.add_argument('--staging',type=Path,required=True);p.add_argument('--lock',type=Path,required=True);p.add_argument('--java',type=Path,required=True);p.add_argument('--timeout',type=int,default=360);p.add_argument('--level-name',default='world');p.add_argument('--reuse-mods',action='store_true');a=p.parse_args()
+ server=a.server.resolve();lock=json.loads(a.lock.read_text());mods=server/'mods';mods.mkdir(exist_ok=True)
+ if list(mods.glob('*.jar')):
+  expected={r['filename']:r['sha512'] for r in lock['mods'] if r['server']!='unsupported'}
+  if not a.reuse_mods or {f.name:hashlib.sha512(f.read_bytes()).hexdigest() for f in mods.glob('*.jar')}!=expected:raise RuntimeError('Existing server mod inventory differs from lock')
+ selected=[]
+ for record in lock['mods']:
+  if record['server']=='unsupported':continue
+  src=a.staging/record['filename'];assert hashlib.sha512(src.read_bytes()).hexdigest()==record['sha512'];shutil.copy2(src,mods/src.name);selected.append(src.name)
+ (server/'eula.txt').write_text('eula=true\n')
+ # This disposable no-login test has no exported server settings and binds only loopback.
+ (server/'server.properties').write_text('server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-seed=20261212\nview-distance=2\nsimulation-distance=2\nmax-players=2\nspawn-protection=0\nlevel-name='+a.level_name+'\n')
+ argsfile=server/'libraries/net/minecraftforge/forge/1.20.1-47.4.10/win_args.txt'
+ argv=[str(a.java),'-Xmx4G','@'+str(argsfile),'nogui'];started=time.monotonic();lines=[];ready=False;generated=False
+ with (server/'smoke-console.log').open('w',encoding='utf8') as log:
+  proc=subprocess.Popen(argv,cwd=server,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf8',errors='replace')
+  def watchdog():
+   time.sleep(a.timeout)
+   if proc.poll() is None:proc.kill()
+  threading.Thread(target=watchdog,daemon=True).start()
+  for line in proc.stdout:
+   log.write(line);log.flush();lines.append(line)
+   if 'Done (' in line and not ready:
+    ready=True;print('SERVER_READY',flush=True)
+    proc.stdin.write('execute in school_equipment_complements:forgotten_realm run forceload add 0 0\n');proc.stdin.flush()
+    def probe_realm():
+     for attempt in range(60):
+      time.sleep(1)
+      if proc.poll() is not None or generated:return
+      proc.stdin.write('execute in school_equipment_complements:forgotten_realm if loaded 0 110 0 run setblock 0 110 0 minecraft:gold_block\nexecute in school_equipment_complements:forgotten_realm if loaded 0 110 0 if block 0 110 0 minecraft:gold_block run say NEW_MAGIC_PACK_REALM_CHUNK_LOADED\n');proc.stdin.flush()
+    threading.Thread(target=probe_realm,daemon=True).start()
+   if '[Server]' in line and 'NEW_MAGIC_PACK_REALM_CHUNK_LOADED' in line and not generated:
+    generated=True;proc.stdin.write('save-all flush\nstop\n');proc.stdin.flush()
+  code=proc.wait()
+ text=''.join(lines);fatal=[s for s in ['Failed to load registries','Encountered an unexpected exception','LoadingFailedException','MixinApplyError','ModLoadingException','NoSuchMethodError'] if s in text]
+ recipe_errors=[line.strip() for line in lines if 'Parsing error loading recipe' in line]
+ result=dict(recipe_errors=recipe_errors,server_ready=ready,realm_chunk_loaded_and_block_confirmed=generated,exit_code=code,fatal_markers=fatal,
+  passed=ready and generated and code==0 and not fatal and not recipe_errors,server_mod_count=len(selected),client_pack_mod_count=len(lock['mods']),
+  elapsed_seconds=round(time.monotonic()-started,1),log_sha256=hashlib.sha256((server/'smoke-console.log').read_bytes()).hexdigest(),
+  scope='Production Forge dedicated-server startup and disposable world/realm chunk generation, save and shutdown. Client rendering, combat balance and live multiplayer remain pending.')
+ (server/'SMOKE_RESULT.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8');print(json.dumps(result,indent=2))
+ if not result['passed']:raise SystemExit(1)
+if __name__=='__main__':main()

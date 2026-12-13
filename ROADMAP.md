@@ -33,3 +33,14 @@ approval.
 The historical development and release notes remain in `CHANGELOG.md` and the
 dated `docs/` evidence. New development summaries go in
 `CHANGELOG_DEVELOPMENT.md`; do not rewrite older records to match today's plan.
+
+## Owner-approved New Magic pack development (2026-12-12)
+
+Begin the eventual medieval/fantasy pack in the separate `new magic mod pack`
+profile, Minecraft 1.20.1, with Iron's Spells primary and compatible addons.
+The first foundation keeps Forge 47.4.10 / Iron 3.15.6 / IronsLib 1.0.2 and
+uses the integrated Arcane Horizons development build. See
+[modpack/new-magic](modpack/new-magic/README.md) for its lock and acceptance queue.
+This new profile's bootstrap does not update existing packs, claim a new shared
+mod release, or close deferred addon compatibility tasks. Preserve the existing
+Yay release evidence while developing the intended final pack experience.

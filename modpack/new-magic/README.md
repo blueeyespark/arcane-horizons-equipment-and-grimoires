@@ -1,0 +1,101 @@
+# New Magic Mod Pack - shared foundation plan
+
+Owner-approved direction, 2026-12-12: the new profile is the eventual home of a
+magic/medieval modpack, with **Iron's Spells 'n Spellbooks as the primary magic
+system**, compatible addons allowed, and Minecraft **1.20.1** fixed. The owner
+invited the pack to grow as playtesting suggests. This supersedes the older note
+that an official pack was only an unspecified distant possibility: development
+starts now, while public publication and final launch scope remain future work.
+
+Working profile/title: **new magic mod pack / New Magic Mod Pack**. No final
+marketing title has been approved. Initial pack version: **0.1.0-foundation**.
+
+## First playable foundation
+
+- Existing profile runtime: Minecraft 1.20.1 / Forge 47.4.10. Keep Iron 3.15.6 and
+  IronsLib 1.0.2 for the first build, matching the validated Gateway 13 target.
+  This does not upgrade any other profile or change the shared mod's pins.
+- Iron spells + Arcane Horizons Grimoire/storage/equipment/Gateway progression.
+- Four initial Iron addons: Wind's Spellbooks, An Assortment of Spells (Sarp's),
+  Spells Gone Wrong and Frozen Dominion Spells. Rune acceptance remains a
+  separate issue; installing an addon does not prove every rune route works.
+- Medieval exploration: YUNG's dungeon/stronghold/mineshaft/desert-temple/witch-hut
+  improvements, Towns and Towers, Guard Villagers, Biomes O' Plenty, Mowzie's
+  Mobs and Artifacts. These are the first environment/encounter choices, not a
+  final balanced dungeon progression.
+- Life/building: Farmer's Delight, Supplementaries, Handcrafted, Macaw's roofs
+  and bridges, Small Ships, Waystones and Sophisticated Backpacks.
+- Practical interface: JEI, Jade, Xaero mapping, AppleSkin, Mouse Tweaks,
+  Controlling/Searchables. JEI is pinned to the official 15.20.0.129 beta because
+  latest 15.75 introduced a separate required config dependency; this preserves
+  the API generation used by Arcane Horizons and backpack integration.
+- Performance: Embeddium, ModernFix, FerriteCore, Entity Culling and Clumps.
+  Additional libraries are included only as required by selected content.
+- Preserve earned scroll/book learning, school attunement and end-game crafting.
+  No starting fully-unlocked Grimoire, free mastery or bypass of the ritual.
+- No industrial machinery or major competing spell-progression systems in this
+  foundation. They are future curation choices, not globally forbidden mods.
+
+Exact versions, source URLs and SHA-512/SHA-256/SHA-1 hashes are in `pack.lock.json`.
+`MOD_LIST.md` provides a readable inventory. This repository stores the authored
+pack plan/tools/lock, not third-party mod binaries.
+
+## Done / Started / New
+
+| State | Work |
+|---|---|
+| Done, local foundation checks | Curate first mod set; verify official archive provenance/hashes; check all declared dependency ranges using Maven; run production Forge server startup, Overworld and actual loaded Forgotten Realm chunk probe, save and stop. Exact results live in `VERIFICATION.json`. |
+| Done, installation | Populate only the empty owner-selected new profile after checks; verify installed hashes; preserve existing custom binds and saves; record `INSTALLATION.json`. Installation is not client acceptance. |
+| Started | Owner survival/client playtest, real combat/casting, keybind readability and input conflicts, structure density/loot, long-session performance, save/reload and multiplayer. |
+| New | Authored quest/research onboarding, pacing from apprentice to Grimoire/Gateway, biome-specific resources and exploration rewards, optional shaders, more curated Iron integrations and themed encounter/equipment content. |
+| Deferred compatibility | Magic from the East 1.1.3 and Tempest Almanac 0.21.5 need newer Iron declarations; test a separate planned runtime upgrade before adding them. Do not upgrade the shared current target silently. |
+| Deferred broken input | Farmer's Spell 1.0.7 original archive registers a lava_chicken recipe for an absent item. Excluded after startup review; Farmer's Delight remains. No foreign jar was patched. |
+| Deferred pending acceptance | Wind rune two-path attunement is still issue #5; the pack includes Wind for continued development but does not claim that issue is finished. |
+
+The long-term Gateway/Forgotten Realm plan still includes nine magical biomes,
+chapel/academy settlement, sanctuary trials, lore/secrets, Grand Convergence,
+Master Staff gem upgrades and original equipment/mobs/bosses. See the linked
+[Gateway roadmap](../../docs/gateway/FUTURE_PLANS.md) and
+[conversation record](../../docs/gateway/CONVERSATION_DECISIONS_2026-12-12.md).
+Future quests should guide discovery without revealing every hidden Index secret.
+
+## Verification boundaries and known findings
+
+A dedicated-server smoke test is not graphical-client acceptance, every addon
+API test, a balance review or a completed public modpack release. Client-only
+archives are excluded from the dedicated-server mod folder, not from the pack.
+
+The test log contains a nonfatal vanilla Allay vibration NBT warning while
+structure terrain is generated. It did not stop startup or saving; its exact
+upstream template/provider is not established. Track it during structure
+playtesting rather than pretending it is fixed. Biome-isolation and landmark
+behavior with TerraBlender/Biomes O' Plenty also need targeted playtesting.
+
+Test worlds, installer libraries, logs and downloaded archives stay under ignored
+`build/new-magic/`. Do not ship that test server's EULA, offline-mode properties,
+player data, world, or generated machine-specific config with the player pack.
+
+## Reproduce and maintain
+
+1. Read AGENTS.md, shared roadmaps and the active foundation PR. This branch
+   depends on the Gateway source integration in PR #7 until that is merged.
+2. `fetch_locked.py --lock pack.lock.json --out <staged-mods> --own-jar <exact-owner-jar>`
+   restores reviewed exact inputs; no reference pack is needed for lock replay.
+3. Use `tools/check_pack_versions.py` from the repository root to check declared
+   constraints. Installers must fail on missing dependencies or hash drift.
+4. Install a private disposable Forge 47.4.10 server. Run
+   `smoke_test_server.py` with explicit server/staging/lock/Java paths. It binds
+   loopback, verifies a loaded realm chunk, saves and stops. Never use player saves.
+5. `install_locked_pack.py` requires an **empty** target mods folder, validates
+   game/loader versions and hashes, backs up options/launcher metadata, preserves
+   custom binds and installs the locked set. It exports a local `.mrpack` with
+   official third-party download URLs and the owner jar in overrides.
+6. `assemble_foundation.py` is the initial curation helper using verified local
+   CurseForge metadata and official Modrinth versions. Running it anew may select
+   newer candidate releases: review the lock diff and rerun checks. It is not an
+   automatic updater for accepted locks or existing modpacks.
+
+The local .mrpack supports Modrinth-format launchers. It is not a CurseForge
+import ZIP. A CurseForge publication manifest, artwork, permissions/source audit,
+release quest progression, player testing and explicit owner publication approval
+are later release work. Do not infer approval to publish from local installation.
