@@ -12,15 +12,15 @@ BIOMES = (
     "astral_frontier", "verdant_wilds", "forbidden_wastes",
 )
 REQUIRED = {
-    "pyromancer_highlands": ("ember_spire", "forgotten_ruin", "forgotten_crystal_cluster",),
-    "frozen_dominion": ("frozen_crystal_spire", "frostglass_ground", "forgotten_ruin", "forgotten_crystal_cluster",),
-    "storm_peaks": ("storm_conductor", "forgotten_ruin", "forgotten_crystal_cluster",),
-    "radiant_lands": ("radiant_obelisk", "forgotten_ruin", "forgotten_crystal_cluster",),
-    "crimson_expanse": ("crimson_monolith", "forgotten_ruin", "forgotten_crystal_cluster",),
-    "arcane_plains": ("arcane_amethyst_spire", "amethyst_ground", "forgotten_ruin", "forgotten_crystal_cluster",),
-    "astral_frontier": ("astral_column", "forgotten_ruin", "forgotten_crystal_cluster",),
-    "verdant_wilds": ("verdant_lantern_column", "forgotten_ruin", "forgotten_crystal_cluster",),
-    "forbidden_wastes": ("forbidden_obelisk", "forgotten_ruin", "forgotten_crystal_cluster",),
+    "pyromancer_highlands": ("ember_spire", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "frozen_dominion": ("frozen_crystal_spire", "frostglass_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "storm_peaks": ("storm_conductor", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "radiant_lands": ("radiant_obelisk", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "crimson_expanse": ("crimson_monolith", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "arcane_plains": ("arcane_amethyst_spire", "amethyst_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "astral_frontier": ("astral_column", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "verdant_wilds": ("verdant_lantern_column", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "forbidden_wastes": ("forbidden_obelisk", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
 }
 
 def read(path: Path) -> dict:
@@ -33,15 +33,18 @@ def check() -> None:
         data = read(ROOT / "biome" / f"{biome}.json")
         features = data["features"]
         assert len(features) == 11, (biome, "bad generation step count")
+        if any(name.startswith("minecraft:trees_") or name == "minecraft:dark_forest_vegetation"
+               for name in features[9]):
+            raise AssertionError((biome, "vanilla tree feature remains"))
         for feature in REQUIRED[biome]:
             ref = f"{NAMESPACE}:{feature}"
             assert ref in features[9], (biome, "missing placed feature", ref)
             configured = read(ROOT / "configured_feature" / f"{feature}.json")
             placed = read(ROOT / "placed_feature" / f"{feature}.json")
             assert placed["feature"] == ref, feature
-            assert configured["type"] in {"minecraft:block_column", "minecraft:disk", "school_equipment_complements:forgotten_ruin", "school_equipment_complements:forgotten_crystal_cluster"}, feature
+            assert configured["type"] in {"minecraft:block_column", "minecraft:disk", "school_equipment_complements:forgotten_ruin", "school_equipment_complements:forgotten_crystal_cluster", "school_equipment_complements:forgotten_tree"}, feature
             assert "config" in configured, feature
-            if configured["type"] in {"school_equipment_complements:forgotten_ruin", "school_equipment_complements:forgotten_crystal_cluster"}:
+            if configured["type"] in {"school_equipment_complements:forgotten_ruin", "school_equipment_complements:forgotten_crystal_cluster", "school_equipment_complements:forgotten_tree"}:
                 assert configured["config"] == {}, feature
             elif configured["type"] == "minecraft:block_column":
                 assert configured["config"]["layers"], feature
