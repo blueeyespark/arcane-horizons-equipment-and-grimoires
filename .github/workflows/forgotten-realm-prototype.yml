@@ -1,0 +1,46 @@
+name: Forgotten Realm prototype verification
+
+on:
+  push:
+    branches:
+      - feature/forgotten-realm-visual-prototype
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prototype:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate Forgotten Realm prototype references
+        run: python tools/check_forgotten_realm_prototype.py
+      - name: Validate project inputs
+        run: python tools/validate_project_inputs.py
+      - name: Compile and package integrated mod
+        run: ./gradlew --no-daemon verifyDependencyManifest check build -PbuildProfile=portable --stacktrace
+      - name: Forge Gateway and worldgen headless smoke test
+        run: >-
+          ./gradlew --no-daemon runGameTestServer
+          --init-script tools/gateway_fixture.gradle
+          -PbuildProfile=portable
+          -PgameTestNamespaces=school_equipment_gateway
+          -PgameTestWorkDir=run-game-tests-realm-prototype
+          --stacktrace
+      - name: Save test candidate jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: forgotten-realm-prototype-candidate
+          path: build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14
