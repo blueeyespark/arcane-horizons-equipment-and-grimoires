@@ -12,15 +12,15 @@ BIOMES = (
     "astral_frontier", "verdant_wilds", "forbidden_wastes",
 )
 REQUIRED = {
-    "pyromancer_highlands": ("ember_spire",),
-    "frozen_dominion": ("frozen_crystal_spire", "frostglass_ground"),
-    "storm_peaks": ("storm_conductor",),
-    "radiant_lands": ("radiant_obelisk",),
-    "crimson_expanse": ("crimson_monolith",),
-    "arcane_plains": ("arcane_amethyst_spire", "amethyst_ground"),
-    "astral_frontier": ("astral_column",),
-    "verdant_wilds": ("verdant_lantern_column",),
-    "forbidden_wastes": ("forbidden_obelisk",),
+    "pyromancer_highlands": ("ember_spire",, "forgotten_ruin"),
+    "frozen_dominion": ("frozen_crystal_spire", "frostglass_ground", "forgotten_ruin"),
+    "storm_peaks": ("storm_conductor",, "forgotten_ruin"),
+    "radiant_lands": ("radiant_obelisk",, "forgotten_ruin"),
+    "crimson_expanse": ("crimson_monolith",, "forgotten_ruin"),
+    "arcane_plains": ("arcane_amethyst_spire", "amethyst_ground", "forgotten_ruin"),
+    "astral_frontier": ("astral_column",, "forgotten_ruin"),
+    "verdant_wilds": ("verdant_lantern_column",, "forgotten_ruin"),
+    "forbidden_wastes": ("forbidden_obelisk",, "forgotten_ruin"),
 }
 
 def read(path: Path) -> dict:
@@ -39,9 +39,11 @@ def check() -> None:
             configured = read(ROOT / "configured_feature" / f"{feature}.json")
             placed = read(ROOT / "placed_feature" / f"{feature}.json")
             assert placed["feature"] == ref, feature
-            assert configured["type"] in {"minecraft:block_column", "minecraft:disk"}, feature
+            assert configured["type"] in {"minecraft:block_column", "minecraft:disk", "school_equipment_complements:forgotten_ruin"}, feature
             assert "config" in configured, feature
-            if configured["type"] == "minecraft:block_column":
+            if configured["type"] == "school_equipment_complements:forgotten_ruin":
+                assert configured["config"] == {}, feature
+            elif configured["type"] == "minecraft:block_column":
                 assert configured["config"]["layers"], feature
             else:
                 assert "state_provider" in configured["config"], feature
