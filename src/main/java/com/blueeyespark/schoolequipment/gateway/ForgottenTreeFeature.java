@@ -42,14 +42,14 @@ public final class ForgottenTreeFeature extends Feature<NoneFeatureConfiguration
             case "storm_peaks" -> new Palette(
                     Blocks.DARK_OAK_LOG.defaultBlockState(),
                     Blocks.GRAY_STAINED_GLASS.defaultBlockState(),
-                    Blocks.LIGHTNING_ROD.defaultBlockState(), true);
+                    Blocks.SEA_LANTERN.defaultBlockState(), true);
             case "radiant_lands" -> new Palette(
                     Blocks.BIRCH_LOG.defaultBlockState(),
                     Blocks.AZALEA_LEAVES.defaultBlockState(),
                     Blocks.SHROOMLIGHT.defaultBlockState(), false);
             case "crimson_expanse" -> new Palette(
                     Blocks.CRIMSON_STEM.defaultBlockState(),
-                    Blocks.WEEPING_VINES_PLANT.defaultBlockState(),
+                    Blocks.NETHER_WART_BLOCK.defaultBlockState(),
                     Blocks.SHROOMLIGHT.defaultBlockState(), true);
             case "astral_frontier" -> new Palette(
                     Blocks.PURPUR_PILLAR.defaultBlockState(),
@@ -62,7 +62,7 @@ public final class ForgottenTreeFeature extends Feature<NoneFeatureConfiguration
             case "forbidden_wastes" -> new Palette(
                     Blocks.POLISHED_BLACKSTONE.defaultBlockState(),
                     Blocks.SCULK.defaultBlockState(),
-                    Blocks.SOUL_LANTERN.defaultBlockState(), true);
+                    Blocks.SOUL_SOIL.defaultBlockState(), true);
             default -> new Palette(
                     Blocks.STRIPPED_WARPED_STEM.defaultBlockState(),
                     Blocks.CYAN_STAINED_GLASS.defaultBlockState(),
