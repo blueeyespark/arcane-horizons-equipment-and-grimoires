@@ -1,7 +1,7 @@
 {
   "has_precipitation": false,
   "temperature": 1.65,
-  "downfall": 0.0,
+  "downfall": 0,
   "effects": {
     "fog_color": 10444895,
     "sky_color": 15309683,
@@ -13,7 +13,7 @@
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000,
       "block_search_extent": 8,
-      "offset": 2.0
+      "offset": 2
     }
   },
   "spawners": {
@@ -77,7 +77,8 @@
     [],
     [],
     [
-      "minecraft:patch_dead_bush"
+      "minecraft:patch_dead_bush",
+      "school_equipment_complements:ember_spire"
     ],
     []
   ]
