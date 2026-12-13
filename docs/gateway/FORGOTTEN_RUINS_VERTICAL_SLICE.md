@@ -20,3 +20,10 @@ The current landmarks are made from vanilla blocks. Real original assets, archit
 5. Next: obtain approved magical vegetation and surface palette; create real resource/loot progression and the multi-building Forgotten Chapel/academy with a dedicated structure pipeline, followed by an actual playable trial.
 
 **Design principle:** the realm must become a real magical environment and explorable adventure, not just the Overworld with randomly scattered ordinary pillars.
+
+## Second slice — branching crystal outcrops (2026-12-13)
+- Added and registered `ForgottenCrystalClusterFeature` with rare placed/configured resources across all nine biomes.
+- Each cluster has a 4–8-block vertical core, angled fragments and rough mineral skirt. Material palette depends on biome: blue ice/packed ice (Frozen), magma/blackstone (Pyromancer), oxidized copper/tuff (Storm), sea lantern/calcite (Radiant), redstone/nether wart (Crimson), purpur/end stone (Astral), moss/mossy cobblestone (Verdant), crying obsidian/sculk (Forbidden), amethyst/calcite (Arcane).
+- Features use bounded positions and preflight clearance. These are **prototype vanilla-block formations, not final artist-approved crystal meshes or custom material blocks**. They don't yet grant unique equipment ingredients.
+- Updated strict Gateway resource provenance allowlist and static prototype checks without disabling original asset integrity protection.
+- Automated GitHub CI and *real fresh-world in-game feature visibility* remain distinct requirements. The dimension still uses Overworld noise settings.
