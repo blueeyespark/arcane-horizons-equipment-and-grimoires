@@ -13,15 +13,28 @@ ROOT = Path(__file__).resolve().parents[1]
 BASELINE = "ecaeecfdffa58e0bd112ac14ec95db099f625c45"
 PREFIX = "school_equipment_complements:"
 ADDED = {
-    "pyromancer_highlands": ("ember_spire", "forgotten_ruin", "forgotten_crystal_cluster",),
-    "frozen_dominion": ("frozen_crystal_spire", "frostglass_ground", "forgotten_ruin", "forgotten_crystal_cluster",),
-    "storm_peaks": ("storm_conductor", "forgotten_ruin", "forgotten_crystal_cluster",),
-    "radiant_lands": ("radiant_obelisk", "forgotten_ruin", "forgotten_crystal_cluster",),
-    "crimson_expanse": ("crimson_monolith", "forgotten_ruin", "forgotten_crystal_cluster",),
-    "arcane_plains": ("arcane_amethyst_spire", "amethyst_ground", "forgotten_ruin", "forgotten_crystal_cluster",),
-    "astral_frontier": ("astral_column", "forgotten_ruin", "forgotten_crystal_cluster",),
-    "verdant_wilds": ("verdant_lantern_column", "forgotten_ruin", "forgotten_crystal_cluster",),
-    "forbidden_wastes": ("forbidden_obelisk", "forgotten_ruin", "forgotten_crystal_cluster",),
+    "pyromancer_highlands": ("ember_spire", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "frozen_dominion": ("frozen_crystal_spire", "frostglass_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "storm_peaks": ("storm_conductor", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "radiant_lands": ("radiant_obelisk", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "crimson_expanse": ("crimson_monolith", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "arcane_plains": ("arcane_amethyst_spire", "amethyst_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "astral_frontier": ("astral_column", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "verdant_wilds": ("verdant_lantern_column", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "forbidden_wastes": ("forbidden_obelisk", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+}
+
+# Reviewed replacements of ordinary Overworld tree features. Each removed
+# feature remains pinned against the original Gateway 13 biome provenance.
+REPLACED_VANILLA = {
+    "frozen_dominion": "minecraft:trees_taiga",
+    "storm_peaks": "minecraft:trees_windswept_hills",
+    "radiant_lands": "minecraft:trees_plains",
+    "crimson_expanse": "minecraft:dark_forest_vegetation",
+    "arcane_plains": "minecraft:trees_plains",
+    "astral_frontier": "minecraft:dark_forest_vegetation",
+    "verdant_wilds": "minecraft:trees_flower_forest",
+    "forbidden_wastes": "minecraft:trees_swamp",
 }
 
 def main():
@@ -51,7 +64,12 @@ def main():
         additions = [PREFIX + feature for feature in ADDED[biome_id]]
         if len(modified["features"]) != 11 or len(baseline["features"]) != 11:
             raise ValueError("Unexpected biome generation steps: " + name)
-        if modified["features"][9] != baseline["features"][9] + additions:
+        old_vegetation = baseline["features"][9]
+        removed = REPLACED_VANILLA.get(biome_id)
+        if removed is not None and old_vegetation.count(removed) != 1:
+            raise ValueError("Missing expected original tree feature: " + name)
+        expected_vegetation = [entry for entry in old_vegetation if entry != removed] + additions
+        if modified["features"][9] != expected_vegetation:
             raise ValueError("Unapproved or missing prototype additions: " + name)
         modified["features"][9] = baseline["features"][9]
         if modified != baseline:
