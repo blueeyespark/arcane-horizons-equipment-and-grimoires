@@ -44,6 +44,9 @@ features **inside Equipment & Grimoires**, not a separate mod. Gateway 13
 recovers the editable source/assets and adds safe return travel. Full-pack
 acceptance is tracked separately from the build and headless tests.
 
+- [Conversation decisions](docs/gateway/CONVERSATION_DECISIONS_2026-12-12.md):
+  book/storage, Grimoire ritual, addon runes, compatibility queues and selected
+  SMP installation, with implementation and acceptance boundaries.
 - [Gateway 13 source/build handoff](docs/gateway/BUILD_13_HANDOFF.md): recovered
   code/assets, safe travel behavior, reproducible checks and remaining acceptance.
 - [Future plans](docs/gateway/FUTURE_PLANS.md): dimension, sanctuary trials,

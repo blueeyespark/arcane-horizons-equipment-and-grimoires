@@ -78,3 +78,12 @@
   see `BUILD_13_HANDOFF.md` for the exact list, recovered assets, registry repair,
   implementation paths and test status. This supersedes the earlier uncertainty
   about biome names; their final terrain/lore and sanctuary designs remain open.
+
+- **2026-12-12, full conversation follow-up:** Added
+  [book/storage/ritual/compatibility decisions](CONVERSATION_DECISIONS_2026-12-12.md)
+  from the recoverable owner messages, including both addon attunement paths,
+  repeated qualifying books, eleven core rune offerings versus nine base
+  schools, utility-buff rationale, separate reverse navigation, single-storage
+  direction and the Done/Started/New integration queue requirement. Gateway 13
+  was installed into the owner-selected regular SMP edit profile, not GPT edit;
+  deployment evidence is separate from pending live acceptance.
