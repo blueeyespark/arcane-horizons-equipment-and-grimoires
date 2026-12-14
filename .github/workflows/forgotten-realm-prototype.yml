@@ -5,6 +5,7 @@ on:
     branches:
       - feature/forgotten-realm-visual-prototype
       - feature/forgotten-realm-ancient-ruins
+      - feature/arcane-chalk-ritual-writing
   workflow_dispatch:
 
 permissions:
@@ -28,6 +29,8 @@ jobs:
           python-version: "3.11"
       - name: Validate Forgotten Realm prototype references
         run: python tools/check_forgotten_realm_prototype.py
+      - name: Validate Arcane Chalk assets and recipes
+        run: python tools/check_arcane_chalk.py
       - name: Validate project inputs
         run: python tools/validate_project_inputs.py
       - name: Compile and package integrated mod
