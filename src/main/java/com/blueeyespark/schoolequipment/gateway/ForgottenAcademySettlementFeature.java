@@ -5,6 +5,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -112,7 +114,12 @@ public final class ForgottenAcademySettlementFeature extends Feature<NoneFeature
 
         // Dormitories and lesson tables (no captive villagers or unsupported AI).
         for (int z : new int[]{-1, 3, 5}) {
-            put(world, center, -10, 0, z, Blocks.BLUE_BED.defaultBlockState());
+            put(world, center, -10, 0, z, Blocks.BLUE_BED.defaultBlockState()
+                .setValue(BedBlock.PART, BedPart.FOOT)
+                .setValue(BedBlock.FACING, Direction.SOUTH));
+            put(world, center, -10, 0, z + 1, Blocks.BLUE_BED.defaultBlockState()
+                .setValue(BedBlock.PART, BedPart.HEAD)
+                .setValue(BedBlock.FACING, Direction.SOUTH));
             put(world, center, -8, 0, z, Blocks.BOOKSHELF.defaultBlockState());
         }
         put(world, center, -9, 0, -2, Blocks.CRAFTING_TABLE.defaultBlockState());
