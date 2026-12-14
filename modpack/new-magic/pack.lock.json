@@ -1,6 +1,6 @@
 {
   "name": "New Magic Mod Pack",
-  "version": "0.3.0-iron-expansion",
+  "version": "0.4.0-fantasy-content",
   "minecraft": "1.20.1",
   "forge": "47.4.10",
   "iron": "1.20.1-3.15.6",
@@ -2070,6 +2070,206 @@
         "https://edge.forgecdn.net/files/9366/319/eldritch_arcana-1.0.0.jar"
       ],
       "official_hash_verified": true
+    },
+    {
+      "filename": "draconic_spells-1.6.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "draconic_spells",
+          "version": "1.6",
+          "displayName": "Draconic_spells"
+        }
+      ],
+      "sha1": "f932725ad8919c4f3b9c5d66d141a41aca28321c",
+      "sha512": "17ff1345bf4e0e98ed262797bf1c68664b18c3ac1a7f0d12440e92d24ab96cc8a88349dd6f9fe1cba709b35978d9d966d4af1ed4bc460085b9075feea01cc71a",
+      "sha256": "5bf6ef75ad0eeb47ce8eb792ecb63d62fb232324a0d2537fbe43da9b75442c4a",
+      "size": 437126,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1352202,
+      "file_id": 8373015,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/draconicspells",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8373/15/draconic_spells-1.6.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "codinglitchs_sorcery-1.20.1-1.0.0.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "codinglitchs_sorcery",
+          "version": "1.20.1-1.0.0",
+          "displayName": "CodinGlitch's Sorcery"
+        }
+      ],
+      "sha1": "50e199c2a03bdcf589f793c10313086037909740",
+      "sha512": "3cde655271edffd38a521bf16450007c2a35f083e6f2876a0818b4641ec96ced97427780f9de5d1bedfe64965aa2aa1abc2575520667f3d0c9c6585a3a30d01e",
+      "sha256": "24978b1c47a72a4142efd2fce8fef08fa2a76552a3b54d1f86d403491c9aa93c",
+      "size": 9916,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 979183,
+      "file_id": 5136802,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/codinglitchs-sorcery",
+      "downloads": [
+        "https://edge.forgecdn.net/files/5136/802/codinglitchs_sorcery-1.20.1-1.0.0.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "irons_spells_delight-1.1.41.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "irons_spells_delight",
+          "version": "1.1.41",
+          "displayName": "Iron's Spell's Delight"
+        }
+      ],
+      "sha1": "456d8ae3baaefdaaab9f229edaf36a1822e2232f",
+      "sha512": "4cf71db9536b036fd7a8de4f603ec99606466f107d091209cc0620ee2fa5e11854ca0b598b9a950494932411df25cdf62562b30c1bfe4047b2dcd946fd298e44",
+      "sha256": "7c1f8534087b3fbc2ca9c7dfe38b1e02d172035f9a85c0dcb4aa0032cb68a79c",
+      "size": 794233,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1598767,
+      "file_id": 9119519,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/isd-irons-spells-delight",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9119/519/irons_spells_delight-1.1.41.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "L_Enders_Cataclysm-3.31.jar",
+      "category": "encounters",
+      "mods": [
+        {
+          "modId": "cataclysm",
+          "version": "3.31",
+          "displayName": "cataclysm"
+        }
+      ],
+      "sha1": "4f1165cb39521292e826b471b4808bb89f0f4f3f",
+      "sha512": "0dccedd79e3e555f5a38075612d91aec23e1f6ca674e7637ea88c669095b44554385abb75826dfa5a0170585c6b3c3b6d9465bed049c0186d80f75d88f45c5e8",
+      "sha256": "c29dcf940168208517b72f2d9965828b106a6b94cbea55d5001558c69a27b362",
+      "size": 73916104,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 551586,
+      "file_id": 8246047,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/lendercataclysm",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8246/47/L_Enders_Cataclysm-3.31.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "lionfishapi-3.0.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "lionfishapi",
+          "version": "3.0",
+          "displayName": "LionfishAPI"
+        }
+      ],
+      "sha1": "79d0404f87fa066480b18c844c1e0b1c5f5475f9",
+      "sha512": "a7cf6c9bf27a77b45efe434a166f9c99efdb6db14e5d88ce8417c6364aea9d250a9f43627e9e0ac162e106517fccf51cebb5035852c8449fb7fb299a083770c4",
+      "sha256": "d2fdaf7e9bc53fde7da4a86ab17018a3ed6c16fc2d46de5054e5a83e2bef7871",
+      "size": 101931,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1001614,
+      "file_id": 8095554,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/lionfish-api",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8095/554/lionfishapi-3.0.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "cataclysm_spellbooks-1.2.9-1.20.1-all.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "cataclysm_spellbooks",
+          "version": "1.2.9-1.20.1",
+          "displayName": "Cataclysm: Spellbooks"
+        }
+      ],
+      "sha1": "57fbb161849fca19aa12632944b01ce12760c4c4",
+      "sha512": "abeda81f433753de9ecb2f6b4653eabe78f8d5bbd242e9a2072e502cc964fd3639c59df3fc5adf753226c951cd7ad70c1217650a88c8ace687329c7065e920a9",
+      "sha256": "e177494251434c5f04ebc065e6e1c478a327dcd14dd2550bde38adc640ff4ae8",
+      "size": 1266452,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1099461,
+      "file_id": 7687059,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/cataclysm-spellbooks",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7687/59/cataclysm_spellbooks-1.2.9-1.20.1-all.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "azurelib-neo-1.20.1-3.1.20.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "azurelib",
+          "version": "3.1.20",
+          "displayName": "AzureLib"
+        }
+      ],
+      "sha1": "600abaacc11b277c15c9ceeb5cb05dd4b068a9df",
+      "sha512": "499702b7a8ce2d5b6070e59dab37f18086d1e6f53c4cd269913352e80d6264bf475c2cc76e11bfeb121b0c02ff014d14b08b23ef3092e6dfd7f3bbd33ff00429",
+      "sha256": "0dbc541c6fb51a25592fb2829863699c459c8a318158ea8731779cc46f86a312",
+      "size": 1154647,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 817423,
+      "file_id": 9107206,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/azurelib",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9107/206/azurelib-neo-1.20.1-3.1.20.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "esoteric_spell-1.3.71-all.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "esoteric_spell",
+          "version": "1.3.71",
+          "displayName": "Esoteric Spell"
+        }
+      ],
+      "sha1": "0235e5028d364459d7fbd3b3f93e2256ff981d3f",
+      "sha512": "0eed09abcf9f88815830032fe47d150099175862c144a3af8190a6641c69029446e20614563ce2be3fcb30d1172e09f6c34a53b921f58b879e973d441777b248",
+      "sha256": "24af57487fb23204591db1c6722746378602104c941adedbc4d50dc7dd618484",
+      "size": 7090812,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1654809,
+      "file_id": 9159120,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/es-esoteric-spells-irons-spells-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9159/120/esoteric_spell-1.3.71-all.jar"
+      ],
+      "official_hash_verified": true
     }
   ],
   "deferred": [
@@ -2100,6 +2300,10 @@
       "source": "https://modrinth.com/mod/fasdaXH5",
       "sha512": "a6969c20c04fcbe378b5088b8f00f02e70d27747bcb2814f642d3f94af67526fbec52db7ebedba524067e63ab5f63a91427f5dfd3cee66dcade1d4c3f40f9fda",
       "reason": "Selected original release loads 63 unguarded Create filling/emptying recipes without Create, plus an unregistered stunt_tea_bush advancement trigger. Hold for source/version review; do not add industrial Create merely to hide these errors."
+    },
+    {
+      "project": "All the Wizard Gear 1.1.12",
+      "reason": "Theme fits and static Iron symbols pass, but crafting requires absent Allthemodium/Vibranium/Unobtainium ingredients. Hold until material acquisition is deliberately integrated, rather than add unobtainable gear."
     }
   ]
 }

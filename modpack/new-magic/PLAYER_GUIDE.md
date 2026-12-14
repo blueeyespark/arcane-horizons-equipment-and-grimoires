@@ -1,4 +1,4 @@
-# New Magic Mod Pack - Iron expansion 0.3.0
+# New Magic Mod Pack - fantasy content 0.4.0
 
 Minecraft 1.20.1 / Forge 47.4.10. A medieval fantasy adventure built around
 Iron's Spells 'n Spellbooks, with Arcane Horizons Equipment & Grimoires.
@@ -73,3 +73,11 @@ This build adds Paladin Spells, Elegant Spells, Acolyte and Eldritch Arcana.
 Keep collecting scrolls and earning your Grimoire progression. Addon presence
 does not mean every rune attunement or spell interaction has passed playtesting.
 Report a spell/rune issue with its item ID and addon version.
+
+## Fantasy content batch
+
+Draconic Spells, CodinGlitch's Sorcery and Iron's Spells Delight add more magic
+and support options. Cataclysm and its Spellbooks addon add exploration/combat
+content linked to Iron; Esoteric Spells adds another magical school. New
+structures appear in newly generated areas. These spells, bosses, magical food
+and school/rune routes still need survival and multiplayer playtesting.

@@ -9,7 +9,8 @@ starts now, while public publication and final launch scope remain future work.
 
 Working profile/title: **new magic mod pack / New Magic Mod Pack**. No final
 marketing title has been approved. Initial pack version: **0.1.0-foundation**.
-Current expansion: **0.3.0-iron-expansion**, 82 archives (25 additions to the installed foundation).
+Current expansion: **0.4.0-fantasy-content**, 90 archives (8 additions to the 82-archive build).
+See [the theme selection](THEME_SELECTION_2026-12-14.md) for the latest compatibility-list choices.
 See [the expansion handoff](EVENING_UPDATE.md) for accepted inputs, held candidates,
 and the verified official Searchables build variant preserved from the launcher.
 
@@ -138,3 +139,20 @@ structures before original equipment production. See the
 [March milestone](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/blob/main/docs/MARCH_2027_MODPACK_MILESTONE.md).
 Parallel terrain/ruins/chalk branches are not silently installed in this pack;
 it retains the tested Gateway 13 artifact until an integrated successor passes.
+
+## Fantasy content selection
+
+The owner requested mods from our compatibility list that fit magic/medieval
+fantasy. The current batch adds Draconic Spells, CodinGlitch's Sorcery, Iron's
+Spells Delight, L_Ender's Cataclysm, Cataclysm: Spellbooks and Esoteric Spells,
+plus Lionfish API and AzureLib. Direct Iron-symbol review, exact official inputs,
+235 declared dependency checks and the production server smoke receipt are
+recorded separately from pending gameplay. All the Wizard Gear is held because
+its material/template acquisition is absent; newer-Iron and known missing-API
+inputs remain held. No core runtime or existing archive is replaced.
+
+`expand_fantasy.py` stages exact candidates; locked replay uses `fetch_locked.py`.
+For additive installation use `apply_expansion.py` with
+`IRON_TO_FANTASY_BASELINE.lock.json` as the prior accepted inventory. It must
+match the actual profile exactly. Initial and 0.3.0 installation/verification
+receipts remain historical; current receipts describe 0.4.0.

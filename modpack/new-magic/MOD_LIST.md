@@ -1,8 +1,8 @@
-# Current mod inventory - 0.3.0-iron-expansion
+# Current mod inventory - 0.4.0-fantasy-content
 
-82 locked archives. Exact source URLs and hashes are in `pack.lock.json`.
+90 locked archives. Exact source URLs and hashes are in `pack.lock.json`.
 
-The official CurseForge Searchables variant already present in the profile is preserved; see `SEARCHABLES_PROVENANCE.json`. All other foundation archives retain their original hashes.
+The official CurseForge Searchables variant already present in the profile is preserved; see `SEARCHABLES_PROVENANCE.json`.
 
 | Mod / archive | Version | Role | Source |
 |---|---|---|---|
@@ -88,3 +88,11 @@ The official CurseForge Searchables variant already present in the profile is pr
 | Elegant spells | 1.0.0 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/elegant-spells) |
 | Acolyte | 1.0.3 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/acolyte) |
 | Eldritch Arcana | 1.0.0 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/eldritch-arcana-irons-spells-n-spellbooks-addon) |
+| Draconic_spells | 1.6 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/draconicspells) |
+| CodinGlitch's Sorcery | 1.20.1-1.0.0 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/codinglitchs-sorcery) |
+| Iron's Spell's Delight | 1.1.41 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/isd-irons-spells-delight) |
+| cataclysm | 3.31 | encounters | [project](https://www.curseforge.com/minecraft/mc-mods/lendercataclysm) |
+| LionfishAPI | 3.0 | library | [project](https://www.curseforge.com/minecraft/mc-mods/lionfish-api) |
+| Cataclysm: Spellbooks | 1.2.9-1.20.1 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/cataclysm-spellbooks) |
+| AzureLib | 3.1.20 | library | [project](https://www.curseforge.com/minecraft/mc-mods/azurelib) |
+| Esoteric Spell | 1.3.71 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/es-esoteric-spells-irons-spells-addon) |

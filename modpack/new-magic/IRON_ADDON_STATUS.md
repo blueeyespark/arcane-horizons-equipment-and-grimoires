@@ -1,6 +1,6 @@
 # Iron content — Done / Started / New
 
-December 14, 2026; this table applies to the **exact 0.3.0 pack lock**, Iron 3.15.6,
+December 14, 2026; this table applies to the **exact 0.4.0 pack lock**, Iron 3.15.6,
 IronsLib 1.0.2 and Arcane Horizons Gateway 13. It does not replace the wider six-pack
 compatibility history. Presence in a reference pack alone is not acceptance here.
 
@@ -18,6 +18,11 @@ compatibility history. Presence in a reference pack alone is not acceptance here
 | [Elegant Spells](https://www.curseforge.com/minecraft/mc-mods/elegant-spells) | 1.0.0 | Actual casts, effects/rendering and balance |
 | [Acolyte](https://www.curseforge.com/minecraft/mc-mods/acolyte) | filename 1.0.0; metadata 1.0.3 | Companion recruitment, AI/casting, entity rendering and multiplayer |
 | [Eldritch Arcana](https://www.curseforge.com/minecraft/mc-mods/eldritch-arcana-irons-spells-n-spellbooks-addon) | 1.0.0 | Mind control/possession behavior, cleanup, server authority and balance |
+| Draconic Spells | 1.6 | Acquisition, casting and dragon effects |
+| CodinGlitch's Sorcery | 1.0.0 | Taunt targeting, tank role and multiplayer |
+| Iron's Spells Delight | 1.1.41 | Food recipes, acquisition and effects |
+| Cataclysm: Spellbooks (+ Cataclysm) | 1.2.9 (+ 3.31) | Boss fights, summons/spells, drops and progression |
+| Esoteric Spells | 1.3.71 | School recognition, spells, dimension content and rune attunement |
 
 ## Started
 
@@ -36,3 +41,8 @@ Iron to satisfy them. Additional candidates in the broader
 [candidate list](../../docs/compatibility/NEW_IRON_ADDON_CANDIDATES.md) retain their
 own native-family evidence and outstanding acceptance; select and test small
 original-archive batches in this pack. Do not restore quarantined foreign patches.
+
+The latest [theme selection](THEME_SELECTION_2026-12-14.md) explains accepted
+roles and concrete reasons for holding otherwise thematic candidates. The new
+batch also has a direct Iron symbol review in `FANTASY_SYMBOL_REVIEW.json`;
+zero static findings do not prove all casting or client behavior.

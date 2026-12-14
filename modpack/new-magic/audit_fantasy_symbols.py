@@ -1,0 +1,39 @@
+"""Read-only direct Iron API review of the selected fantasy batch."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import sys
+from expand_fantasy import CANDIDATES
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from audit_six_pack_addon_linkage import native_types, inspect_addon
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--mods', type=Path, required=True)
+    parser.add_argument('--lock', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    args = parser.parse_args()
+    lock = json.loads(args.lock.read_text(encoding='utf8'))
+    records = {r['filename']: r for r in lock['mods']}
+    native = next(r for r in lock['mods'] if any(m['modId'] == 'irons_spellbooks' for m in r['mods']))
+    def verified(record):
+        path = args.mods / record['filename']
+        assert hashlib.sha512(path.read_bytes()).hexdigest() == record['sha512']
+        return path
+    types = native_types(verified(native))
+    rows = [dict(filename=name, sha256=records[name]['sha256'],
+                 **inspect_addon(verified(records[name]), types)) for name, _ in CANDIDATES]
+    result = dict(iron=lock['iron'], native_sha256=native['sha256'], rows=rows,
+        scope='Static direct Iron class/method/field references only. Unknown external hierarchies, other provider APIs, runtime adapters, client rendering and actual casts require separate acceptance.')
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(result, indent=2) + '\n', encoding='utf8')
+    counts = dict(archives=len(rows), findings=sum(len(r['review_findings']) for r in rows),
+                  parse_errors=sum(len(r['parse_errors']) for r in rows))
+    print(json.dumps(counts))
+    if counts['findings'] or counts['parse_errors']:
+        raise SystemExit(1)
+
+if __name__ == '__main__':
+    main()
