@@ -36,6 +36,12 @@ sanctuary=(source/"gateway/ForgottenSchoolSanctuaryFeature.java").read_text()
 for school in ("fire","ice","lightning","holy","blood","evocation","ender","nature","eldritch"):
     assert f'"{school}"' in sanctuary
 assert "ForgeRegistries.BLOCKS" in sanctuary
+trial=(source/"gateway/ForgottenSanctuaryTrial.java").read_text()
+assert "GatewayDimensionTravel.FORGOTTEN_REALM" in trial
+assert "SchoolFeatureRegistry.legacyIndex(school)" in trial
+assert "Player.PERSISTED_NBT_TAG" in trial
+assert "trials.putBoolean(school.toString(), true)" in trial
+assert "ForgottenSanctuaryTrial.attempt" in registry
 base=data/"arcane_horizons/chalk_rituals"
 expected={"convergence_ward":{"center":"evocation","cardinal":["fire","ice","lightning","holy"]},
           "restoration_bloom":{"center":"nature","cardinal":["holy","nature","ice","evocation"]}}
