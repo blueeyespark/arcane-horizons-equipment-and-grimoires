@@ -24,9 +24,10 @@ The new `forgotten_academy_settlement` is a separate, rare, **bounded 25×25 wor
 - Workshop including an anvil, smithing table and blast furnace.
 - Alchemy space with brewing stand and cauldron.
 - Gardens, paving and connecting central courtyard.
+- An optional **underground catacomb research chamber**, accessible by a stone staircase from the garden when the underground site passes dry/fluid checks. Its modest chest contains amethyst, books, lapis and an echo shard; no unverified addon loot IDs.
 - A Nature-centered Restoration Bloom circle with the **north linking stroke missing**; find and repair it to activate the ritual.
 
-This is an academy **outpost/slice**, not the entire multi-building flagship Forgotten Chapel settlement or a final decorative architecture pass. Structure placement requires broad flat clear dry terrain; actual spawn frequency and worldgen safety need client testing.
+This is an academy **outpost/slice**, not the entire multi-building flagship Forgotten Chapel settlement or a final decorative architecture pass. Structure placement requires broad clear dry terrain, with conservative supports allowing slopes of up to two blocks below the central floor. Catacombs are skipped if underground fluids are found; actual spawn frequency, stair access and worldgen safety need client testing.
 
 ## Nine school sanctuary exteriors
 
