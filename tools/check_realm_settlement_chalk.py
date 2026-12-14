@@ -28,6 +28,10 @@ outpost=(source/"gateway/ForgottenAcademySettlementFeature.java").read_text()
 assert "ChalkMarkBlock.SCHOOL, 7" in outpost
 assert "Blocks.BREWING_STAND" in outpost and "Blocks.SMITHING_TABLE" in outpost
 assert "Blocks.BOOKSHELF" in outpost and "BedPart.HEAD" in outpost
+assert "ForgottenAcademyCatacombs.generate(world, center)" in outpost
+catacombs=(source/"gateway/ForgottenAcademyCatacombs.java").read_text()
+assert "Blocks.CHEST" in catacombs and "Blocks.DEEPSLATE_BRICK_STAIRS" in catacombs
+assert "getFluidState().isEmpty()" in catacombs and "ChestBlockEntity" in catacombs
 sanctuary=(source/"gateway/ForgottenSchoolSanctuaryFeature.java").read_text()
 for school in ("fire","ice","lightning","holy","blood","evocation","ender","nature","eldritch"):
     assert f'"{school}"' in sanctuary
