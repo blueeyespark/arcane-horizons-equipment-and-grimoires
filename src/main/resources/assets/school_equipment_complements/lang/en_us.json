@@ -191,5 +191,6 @@
   "item.school_equipment_complements.arcane_chalk": "Arcane Chalk",
   "item.school_equipment_complements.infused_chalk": "Infused Chalk",
   "item.school_equipment_complements.ancient_chalk": "Ancient Chalk",
-  "block.school_equipment_complements.chalk_mark": "Arcane Chalk Inscription"
+  "block.school_equipment_complements.chalk_mark": "Arcane Chalk Inscription",
+  "block.school_equipment_complements.school_chalk_inscription": "Unfinished School Inscription"
 }
