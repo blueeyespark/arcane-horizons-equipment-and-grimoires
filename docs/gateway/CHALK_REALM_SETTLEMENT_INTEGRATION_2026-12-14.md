@@ -31,7 +31,7 @@ This is an academy **outpost/slice**, not the entire multi-building flagship For
 
 ## Nine school sanctuary exteriors
 
-A `forgotten_school_sanctuary` feature now generates in each of the nine existing magical biomes, using distinct floor, column and accent palettes. Each sanctuary places that school's **real registered legacy runestone**, never a fabricated addon rune ID. The courtyard/altar exterior is complete at the source level but **school-specific puzzles, trial guardians, rewards, loot, bosses and progression are not implemented yet**. The structure is intentionally small and safe for the first spawning tests.
+A `forgotten_school_sanctuary` feature now generates in each of the nine existing magical biomes, using distinct floor, column and accent palettes. Each sanctuary places that school's **real registered legacy runestone**, never a fabricated addon rune ID. The courtyard/altar exterior is complete at the source level. A first playable **rune attunement step** is now implemented: players charge the matching real runestone, then sneak + empty-hand click it to record that school's sanctuary attunement and earn 30 experience points once per school. The attunement is stored in the Forge-persisted player tag; this does **not** complete boss/dungeon trials, special rewards, full school puzzles or advancement research integration. The structure is intentionally small and safe for the first spawning tests.
 
 ## Dimension status and save safety
 
@@ -49,5 +49,5 @@ Before the owner's main merge:
 2. Actually draw, save/reload and erase both legacy and namespaced addon marks. Check texture orientation, absent-addon startup, server/client synchronization and protected chunks.
 3. Repair both structure ritual puzzles and verify catalyst, cooldown and mana handling in survival + dedicated multiplayer.
 4. Create and validate custom Forgotten Realm terrain/noise, safer arrival sanctuary and return travel across restarts.
-5. Finish flagship settlement, school trial interiors, loot and mobs; verify all nine schools against the parity policy.
+5. Finish flagship settlement, nine full school trial interiors, guardians, loot and mobs; verify all nine schools against the parity policy. The new per-school attunement is only the first stage.
 6. Resolve the existing Gateway PR #7 conflict with main, reconcile stacked PRs in order, run acceptance on the exact final candidate and merge only what meets the owner's approved criteria.
