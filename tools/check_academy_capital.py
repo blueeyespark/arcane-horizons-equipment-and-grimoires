@@ -40,6 +40,8 @@ assert 'MAX = 256' in catalog
 assert 'SchoolFeatureRegistry.find(extension.school()).isEmpty()' in catalog
 assert 'ModList.get().isLoaded(extension.requiredMod())' in catalog
 assert 'not generated' in catalog
+for kind in ("ACADEMY_STUDIO","SECRET_ROOM","ACADEMY_DUNGEON","TRIAL_CHAMBER","UNDERCROFT"):
+    assert kind in catalog, kind
 assert 'event.addListener(com.blueeyespark.schoolequipment.gateway.AcademyAddonExtensions.INSTANCE)' in mod
 commands=(java/"command/AcademyCommands.java").read_text()
 assert 'Commands.literal("academy")' in commands
