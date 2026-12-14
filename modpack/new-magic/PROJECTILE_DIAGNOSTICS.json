@@ -1,0 +1,15 @@
+{
+  "scope": "Exact original archive pair only. These two diagnostics concern non-living Entity/Projectile implementations, not missing LivingEntity attribute suppliers. Spell/boss gameplay remains pending. New archive hashes or other diagnostic entity types are not exempt.",
+  "archives": {
+    "L_Enders_Cataclysm-3.31.jar": "c29dcf940168208517b72f2d9965828b106a6b94cbea55d5001558c69a27b362",
+    "cataclysm_spellbooks-1.2.9-1.20.1-all.jar": "e177494251434c5f04ebc065e6e1c478a327dcd14dd2550bde38adc640ff4ae8"
+  },
+  "diagnostics": [
+    "cataclysm_spellbooks:extended_death_laser_beam has no attributes",
+    "cataclysm_spellbooks:extended_laser_beam has no attributes"
+  ],
+  "verified_parents": {
+    "ExtendedDeathLaserBeamEntity": "com/github/L_Ender/cataclysm/entity/projectile/Death_Laser_Beam_Entity -> net/minecraft/world/entity/Entity",
+    "ExtendedLaserBeamEntity": "com/github/L_Ender/cataclysm/entity/projectile/Laser_Beam_Entity -> net/minecraft/world/entity/projectile/Projectile"
+  }
+}

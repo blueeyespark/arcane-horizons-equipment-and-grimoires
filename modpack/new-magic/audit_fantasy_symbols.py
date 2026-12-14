@@ -14,6 +14,7 @@ def main():
     parser.add_argument('--mods', type=Path, required=True)
     parser.add_argument('--lock', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--previous-lock', type=Path, help='Review every new archive relative to this prior accepted lock instead of the fixed fantasy batch')
     args = parser.parse_args()
     lock = json.loads(args.lock.read_text(encoding='utf8'))
     records = {r['filename']: r for r in lock['mods']}
@@ -23,8 +24,14 @@ def main():
         assert hashlib.sha512(path.read_bytes()).hexdigest() == record['sha512']
         return path
     types = native_types(verified(native))
+    names = [name for name, _ in CANDIDATES]
+    if args.previous_lock:
+        old = json.loads(args.previous_lock.read_text(encoding='utf8'))
+        previous = {r['filename']: r['sha512'] for r in old['mods']}
+        assert all(records[name]['sha512'] == digest for name, digest in previous.items())
+        names = [name for name in records if name not in previous]
     rows = [dict(filename=name, sha256=records[name]['sha256'],
-                 **inspect_addon(verified(records[name]), types)) for name, _ in CANDIDATES]
+                 **inspect_addon(verified(records[name]), types)) for name in names]
     result = dict(iron=lock['iron'], native_sha256=native['sha256'], rows=rows,
         scope='Static direct Iron class/method/field references only. Unknown external hierarchies, other provider APIs, runtime adapters, client rendering and actual casts require separate acceptance.')
     args.out.parent.mkdir(parents=True, exist_ok=True)

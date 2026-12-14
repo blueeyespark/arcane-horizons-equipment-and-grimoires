@@ -1,4 +1,4 @@
-# New Magic Mod Pack - fantasy content 0.4.0
+# New Magic Mod Pack - Iron schools 0.5.0
 
 Minecraft 1.20.1 / Forge 47.4.10. A medieval fantasy adventure built around
 Iron's Spells 'n Spellbooks, with Arcane Horizons Equipment & Grimoires.
@@ -81,3 +81,16 @@ and support options. Cataclysm and its Spellbooks addon add exploration/combat
 content linked to Iron; Esoteric Spells adds another magical school. New
 structures appear in newly generated areas. These spells, bosses, magical food
 and school/rune routes still need survival and multiplayer playtesting.
+
+## Iron-first school expansion
+
+This build adds Eclipse Arcana, Order Quarter Spell, Universal Spell, Hyper
+'N Hiei's Shenanigans, Pact Arcana and Ice and Fire: Spellbooks. The dragon
+content provider and Citadel supply the required items for these integrations.
+Iron remains the central magic system. Collect scrolls and earn school access;
+new addon presence is not a free learned spell or confirmed rune unlock.
+
+Frozen Dominion 1.0.4 is held because its animation references do not match the
+current Iron runtime. Its original jar is kept in the profile backup. Existing
+worlds containing its items/spells need a deliberate restore/migration decision;
+this update does not test save migration or rewrite player worlds.

@@ -1,8 +1,8 @@
-# Current mod inventory - 0.4.0-fantasy-content
+# Current mod inventory - 0.5.0-iron-schools
 
-90 locked archives. Exact source URLs and hashes are in `pack.lock.json`.
+97 locked active archives. Exact official URLs and hashes are in `pack.lock.json`.
 
-The official CurseForge Searchables variant already present in the profile is preserved; see `SEARCHABLES_PROVENANCE.json`.
+Frozen Dominion 1.0.4 is held with backup; it is not part of this active roster. See `IRON_FOCUS_ROADMAP.md`. The official launcher Searchables variant is preserved.
 
 | Mod / archive | Version | Role | Source |
 |---|---|---|---|
@@ -16,7 +16,6 @@ The official CurseForge Searchables variant already present in the profile is pr
 | An Assotment of Spells | 0.0.2-beta | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/an-assortment-of-spells) |
 | Spells Gone Wrong | 1.20.1-2.0.2 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/spells-gone-wrong) |
 | JinxedLib | 1.0.3 | library | [project](https://www.curseforge.com/minecraft/mc-mods/jinxedlib) |
-| Iron's Spellbooks: Frozen Dominion | 1.0.4 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/frozen-dominion-spells) |
 | Farmer's Delight | 1.20.1-1.3.4 | farming | [project](https://www.curseforge.com/minecraft/mc-mods/farmers-delight) |
 | TerraBlender | 3.0.1.10 | library | [project](https://www.curseforge.com/minecraft/mc-mods/terrablender) |
 | Biomes O' Plenty | 19.0.0.96 | world | [project](https://modrinth.com/mod/HXF82T3G) |
@@ -96,3 +95,11 @@ The official CurseForge Searchables variant already present in the profile is pr
 | Cataclysm: Spellbooks | 1.2.9-1.20.1 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/cataclysm-spellbooks) |
 | AzureLib | 3.1.20 | library | [project](https://www.curseforge.com/minecraft/mc-mods/azurelib) |
 | Esoteric Spell | 1.3.71 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/es-esoteric-spells-irons-spells-addon) |
+| Eclipse Arcana | 1.20.1-1.2.0 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/eclipse-arcana-irons-spells-addon) |
+| Order Quarter Spell | 1.0.4 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/oqs-order-quarter-spell-irons-spells-addon) |
+| Universal Spell | 1.0.4 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/us-universal-spell-irons-spells-addon) |
+| Hyper 'N Hiei's Shenanigans | 1.0.1 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/hyper-n-hieis-shenanigans) |
+| Pact Arcana | 1.0.0 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/pact-arcana-irons-spells-addon) |
+| Ice and Fire | 2.1.13-1.20.1 | encounters | [project](https://www.curseforge.com/minecraft/mc-mods/ice-and-fire-dragons) |
+| Citadel | 2.6.3 | library | [project](https://www.curseforge.com/minecraft/mc-mods/citadel) |
+| Ice and Fire: Spellbooks | 2.3.2-1.20.1 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/ice-and-fire-spellbooks) |

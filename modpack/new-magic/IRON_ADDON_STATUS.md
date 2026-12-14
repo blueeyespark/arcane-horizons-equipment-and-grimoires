@@ -1,6 +1,6 @@
 # Iron content — Done / Started / New
 
-December 14, 2026; this table applies to the **exact 0.4.0 pack lock**, Iron 3.15.6,
+December 14, 2026; this table applies to the **exact 0.5.0 pack lock**, Iron 3.15.6,
 IronsLib 1.0.2 and Arcane Horizons Gateway 13. It does not replace the wider six-pack
 compatibility history. Presence in a reference pack alone is not acceptance here.
 
@@ -11,7 +11,6 @@ compatibility history. Presence in a reference pack alone is not acceptance here
 | Wind's Spellbooks | 1.0.3 | Casting and both ritual attunement paths; issue #5 still open/deferred |
 | An Assortment of Spells / Sarp's | 0.0.2-beta | Casting, acquisition and any school/rune integration |
 | Spells Gone Wrong | 2.0.2 | Casting, acquisition and any school/rune integration |
-| Frozen Dominion Spells | 1.0.4 | Casting, acquisition and any school/rune integration |
 | Iron's Spells Enchantments | 1.0.6 | Enchantment availability, stacking and balance |
 | Spell Actionbar | 1.1.7 | Client HUD/readability; server boot does not exercise HUD rendering |
 | [Paladin Spells](https://www.curseforge.com/minecraft/mc-mods/paladin-spells-irons-spells-addon) | 1.1.1 | Actual casts, armor/holy scaling and balance |
@@ -23,6 +22,12 @@ compatibility history. Presence in a reference pack alone is not acceptance here
 | Iron's Spells Delight | 1.1.41 | Food recipes, acquisition and effects |
 | Cataclysm: Spellbooks (+ Cataclysm) | 1.2.9 (+ 3.31) | Boss fights, summons/spells, drops and progression |
 | Esoteric Spells | 1.3.71 | School recognition, spells, dimension content and rune attunement |
+| Eclipse Arcana | 1.2.0 | School/rune discovery, acquisition and actual casts |
+| Order Quarter Spell | 1.0.4 | Temporal casts, cleanup and multiplayer |
+| Universal Spell | 1.0.4 | Acquisition, actual utility casts and balance |
+| Hyper 'N Hiei's Shenanigans | 1.0.1 | Spellbook/cast behavior and balance |
+| Pact Arcana | 1.0.0 | Pact effects/constraints, persistence and balance |
+| Ice and Fire: Spellbooks | 2.3.2 | Dragon spellbooks, summons, loot and casting |
 
 ## Started
 
@@ -46,3 +51,9 @@ The latest [theme selection](THEME_SELECTION_2026-12-14.md) explains accepted
 roles and concrete reasons for holding otherwise thematic candidates. The new
 batch also has a direct Iron symbol review in `FANTASY_SYMBOL_REVIEW.json`;
 zero static findings do not prove all casting or client behavior.
+
+Frozen Dominion 1.0.4 is now held for two absent animation fields and backed up.
+See `PRE_RETIREMENT_IRON_SYMBOL_REVIEW.json`. The current 19 content-addon
+originals have zero direct native findings in `INSTALLED_IRON_SYMBOL_REVIEW.json`.
+The [full inventory](ALL_IRON_ADDON_REVIEW.md) and [Iron-first roadmap](IRON_FOCUS_ROADMAP.md)
+retain every source row, unconfirmed relationship, partner and future gate.

@@ -1,29 +1,36 @@
 {
-  "version": "0.4.0-fantasy-content",
+  "version": "0.5.0-iron-schools",
   "metadata": {
     "forge": "47.4.10",
     "minecraft": "1.20.1",
     "side": "both",
     "declared_conflicts": [],
     "unresolved": [],
-    "version_checks": 235,
+    "version_checks": 256,
     "declared_constraints_satisfied": true,
     "runtime_compatible": "not established by metadata",
-    "active_top_level_jars": 90,
+    "active_top_level_jars": 97,
     "metadata_warnings": [],
     "scope": "Static declared metadata only. Does not solve nested selection, verify code APIs, execute foreign mods or certify gameplay."
   },
   "smoke": {
     "recipe_errors": [],
+    "registry_data_errors": [],
+    "advancement_errors": [],
+    "entity_attribute_diagnostics": [
+      "cataclysm_spellbooks:extended_death_laser_beam has no attributes",
+      "cataclysm_spellbooks:extended_laser_beam has no attributes"
+    ],
+    "unreviewed_entity_attribute_diagnostics": [],
     "server_ready": true,
     "realm_chunk_loaded_and_block_confirmed": true,
     "exit_code": 0,
     "fatal_markers": [],
     "passed": true,
-    "server_mod_count": 79,
-    "client_pack_mod_count": 90,
-    "elapsed_seconds": 128.2,
-    "log_sha256": "675252aba3ca761e3b1b28d2e4228a715dbde4b83a762115af802525e2c8f24c",
+    "server_mod_count": 86,
+    "client_pack_mod_count": 97,
+    "elapsed_seconds": 139.5,
+    "log_sha256": "bf0ba62dac81014a52b0ace55332dd6eefb22fe220946f80a10291b950695b72",
     "scope": "Production Forge dedicated-server startup and disposable world/realm chunk generation, save and shutdown. Client rendering, combat balance and live multiplayer remain pending."
   },
   "known_nonfatal_log_findings": [
@@ -31,16 +38,21 @@
     "IronsLib Patreon background callback can log network/shutdown errors; process exited 0 after world save.",
     "YUNG API BlockStateRandomizer reports gold_ore total probability over 1 during generation; generation still completes.",
     "Fresh candidate provider boss config defaults were generated/corrected by Forge; no player config was modified.",
-    "Fresh-world generation logged a server tick delay; not a long-session performance acceptance."
+    "Fresh-world generation logged a server tick delay; not a long-session performance acceptance.",
+    "Two Cataclysm non-living beam entity attribute diagnostics; exact original pair and verified parent types in PROJECTILE_DIAGNOSTICS.json. Unknown entity attribute diagnostics fail the smoke gate."
   ],
   "client_acceptance": "pending",
   "public_release": "not published",
   "date": "2026-12-14",
   "static_iron_symbols": {
-    "receipt": "FANTASY_SYMBOL_REVIEW.json",
-    "selected_archives": 8,
+    "receipt": "INSTALLED_IRON_SYMBOL_REVIEW.json",
+    "current_content_addon_archives": 19,
     "review_findings": 0,
     "parse_errors": 0,
-    "scope": "Direct Iron symbol references only; not client or casting acceptance"
-  }
+    "retired_gap_receipt": "PRE_RETIREMENT_IRON_SYMBOL_REVIEW.json",
+    "scope": "Direct Iron symbols only; not other-provider API, gameplay, client or rune acceptance."
+  },
+  "runtime_grimoire_census": [
+    "25 schools, 445 enabled spells from 15 namespaces, 133 candidate books/containers, 19 registered orb types, adaptive orb tier BASE"
+  ]
 }

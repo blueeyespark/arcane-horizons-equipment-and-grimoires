@@ -4,6 +4,18 @@ Does not touch the player's profile or saves. Server installation is a separate 
 import argparse,hashlib,json,shutil,subprocess,threading,time
 from pathlib import Path
 
+def data_diagnostics(lines,lock):
+ recipe_errors=[line.strip() for line in lines if 'Parsing error loading recipe' in line]
+ registry_data_errors=[line.strip() for line in lines if '/ERROR]' in line and any(marker in line for marker in ['minecraft/TagLoader','minecraft/RegistryDataLoader','minecraft/RegistrySetBuilder','minecraft/RegistryOps'])]
+ advancement_errors=[line.strip() for line in lines if any(marker in line for marker in ['Parsing error loading custom advancement','Couldn\'t parse element advancements:'])]
+ attributes=sorted(set(line.split('Entity ',1)[-1].strip() for line in lines if '/ERROR]' in line and 'Entity ' in line and 'has no attributes' in line))
+ receipt=Path(__file__).with_name('PROJECTILE_DIAGNOSTICS.json')
+ reviewed=json.loads(receipt.read_text(encoding='utf8')) if receipt.exists() else {'archives':{},'diagnostics':[]}
+ hashes={r['filename']:r['sha256'] for r in lock['mods']}
+ allowed=reviewed['diagnostics'] if reviewed['archives'] and all(hashes.get(k)==v for k,v in reviewed['archives'].items()) else []
+ return dict(recipe_errors=recipe_errors,registry_data_errors=registry_data_errors,advancement_errors=advancement_errors,
+  entity_attribute_diagnostics=attributes,unreviewed_entity_attribute_diagnostics=[s for s in attributes if s not in allowed])
+
 def main():
  p=argparse.ArgumentParser();p.add_argument('--server',type=Path,required=True);p.add_argument('--staging',type=Path,required=True);p.add_argument('--lock',type=Path,required=True);p.add_argument('--java',type=Path,required=True);p.add_argument('--timeout',type=int,default=360);p.add_argument('--level-name',default='world');p.add_argument('--reuse-mods',action='store_true');a=p.parse_args()
  server=a.server.resolve();lock=json.loads(a.lock.read_text());mods=server/'mods';mods.mkdir(exist_ok=True)
@@ -40,9 +52,10 @@ def main():
     generated=True;proc.stdin.write('save-all flush\nstop\n');proc.stdin.flush()
   code=proc.wait()
  text=''.join(lines);fatal=[s for s in ['Failed to load registries','Encountered an unexpected exception','LoadingFailedException','MixinApplyError','ModLoadingException','NoSuchMethodError'] if s in text]
- recipe_errors=[line.strip() for line in lines if 'Parsing error loading recipe' in line]
- result=dict(recipe_errors=recipe_errors,server_ready=ready,realm_chunk_loaded_and_block_confirmed=generated,exit_code=code,fatal_markers=fatal,
-  passed=ready and generated and code==0 and not fatal and not recipe_errors,server_mod_count=len(selected),client_pack_mod_count=len(lock['mods']),
+ diagnostics=data_diagnostics(lines,lock)
+ data_ok=not any(diagnostics[k] for k in ['recipe_errors','registry_data_errors','advancement_errors','unreviewed_entity_attribute_diagnostics'])
+ result=dict(**diagnostics,server_ready=ready,realm_chunk_loaded_and_block_confirmed=generated,exit_code=code,fatal_markers=fatal,
+  passed=ready and generated and code==0 and not fatal and data_ok,server_mod_count=len(selected),client_pack_mod_count=len(lock['mods']),
   elapsed_seconds=round(time.monotonic()-started,1),log_sha256=hashlib.sha256((server/'smoke-console.log').read_bytes()).hexdigest(),
   scope='Production Forge dedicated-server startup and disposable world/realm chunk generation, save and shutdown. Client rendering, combat balance and live multiplayer remain pending.')
  (server/'SMOKE_RESULT.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8');print(json.dumps(result,indent=2))

@@ -1,4 +1,4 @@
-"""Apply additive, checksum-locked pack expansions without changing existing mods/saves."""
+"""Apply checksum-locked additions and explicitly named, backed-up retirements."""
 from pathlib import Path
 import argparse,datetime,hashlib,json,shutil,zipfile
 from install_locked_pack import KEYS
@@ -6,13 +6,14 @@ from install_locked_pack import KEYS
 def digest(path):return hashlib.sha512(path.read_bytes()).hexdigest()
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--target',type=Path,required=True);p.add_argument('--staging',type=Path,required=True);p.add_argument('--previous-lock',type=Path,required=True);p.add_argument('--lock',type=Path,required=True);p.add_argument('--export',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--target',type=Path,required=True);p.add_argument('--staging',type=Path,required=True);p.add_argument('--previous-lock',type=Path,required=True);p.add_argument('--lock',type=Path,required=True);p.add_argument('--export',type=Path,required=True);p.add_argument('--retire',action='append',default=[],help='Exact incompatible archive name to move into the profile backup; must match the entire lock removal set');a=p.parse_args()
  target=a.target.resolve();mods=(target/'mods').resolve();assert mods.parent==target
  old=json.loads(a.previous_lock.read_text(encoding='utf8'));new=json.loads(a.lock.read_text(encoding='utf8'))
  metadata=json.loads((target/'minecraftinstance.json').read_text(encoding='utf-8-sig'))
  assert metadata['gameVersion']==new['minecraft'] and metadata['baseModLoader']['forgeVersion']==new['forge']
  before={r['filename']:r['sha512'] for r in old['mods']};wanted={r['filename']:r['sha512'] for r in new['mods']}
- assert len(wanted)==len(new['mods']) and all(wanted.get(k)==v for k,v in before.items()),'Expansion changes existing archives'
+ removed=before.keys()-wanted.keys();assert removed==set(a.retire),'Lock removals require exact explicit retirement names'
+ assert len(wanted)==len(new['mods']) and all(wanted.get(k)==v for k,v in before.items() if k not in removed),'Expansion changes retained archives'
  assert {f.name:digest(f) for f in mods.glob('*.jar')}==before,'Profile differs from accepted prior lock'
  added=[r for r in new['mods'] if r['filename'] not in before]
  for r in new['mods']:
@@ -21,11 +22,17 @@ def main():
  backup=(target/'pack-backups'/('evening-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S'))).resolve();assert backup.is_relative_to(target);backup.mkdir(parents=True,exist_ok=False)
  for name in ['pack.lock.json','pack-installation-receipt.json','PACK_README.md','options.txt']:
   if (target/name).exists():shutil.copy2(target/name,backup/name)
- staged=[];installed=[]
+ staged=[];installed=[];retired=[]
  try:
   for r in added:
    temp=mods/(r['filename']+'.pending');assert not temp.exists();shutil.copy2(a.staging/r['filename'],temp);staged.append(temp)
    assert digest(temp)==r['sha512']
+  for name in sorted(removed):
+   assert Path(name).name==name and name.endswith('.jar')
+   original=(mods/name).resolve();saved=(backup/'retired-mods'/name).resolve()
+   assert original.parent==mods and saved.is_relative_to(backup)
+   saved.parent.mkdir(exist_ok=True);assert not saved.exists()
+   original.rename(saved);retired.append((original,saved));assert digest(saved)==before[name]
   for r,temp in zip(added,staged):
    final=mods/r['filename'];assert not final.exists();temp.rename(final);installed.append(final)
   assert {f.name:digest(f) for f in mods.glob('*.jar')}==wanted
@@ -34,12 +41,15 @@ def main():
   for f in installed:f.unlink()
   for f in staged:
    if f.exists():f.unlink()
+  for original,saved in reversed(retired):
+   assert not original.exists();saved.rename(original)
   if (backup/'pack.lock.json').exists():shutil.copy2(backup/'pack.lock.json',target/'pack.lock.json')
   raise
  guide=Path(__file__).with_name('PLAYER_GUIDE.md').read_text(encoding='utf8');(target/'PACK_README.md').write_text(guide,encoding='utf8')
  receipt={'profile':target.name,'pack_version':new['version'],'minecraft':new['minecraft'],'forge':new['forge'],'iron':new['iron'],
   'previous_archives':len(before),'installed_mod_archives':len(wanted),'added_archives':len(added),'added_files':[r['filename'] for r in added],
-  'previous_archive_hashes_unchanged':True,'all_installed_hashes_match_lock':True,'saves_config_and_custom_controls_modified':False,
+  'previous_archive_hashes_unchanged':not removed,'retained_archive_hashes_unchanged':True,
+  'retired_archives':len(removed),'retired_files':sorted(removed),'all_installed_hashes_match_lock':True,'saves_config_and_custom_controls_modified':False,
   'backup_directory':backup.relative_to(target).as_posix(),'live_client_acceptance':'pending','pack_lock_sha256':hashlib.sha256(a.lock.read_bytes()).hexdigest()}
  (target/'pack-installation-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf8')
  a.export.parent.mkdir(parents=True,exist_ok=True);index={'formatVersion':1,'game':'minecraft','versionId':new['version'],'name':new['name'],'summary':new['theme'],'dependencies':{'minecraft':new['minecraft'],'forge':new['forge']},'files':[]}

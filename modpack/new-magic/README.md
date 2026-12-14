@@ -9,7 +9,8 @@ starts now, while public publication and final launch scope remain future work.
 
 Working profile/title: **new magic mod pack / New Magic Mod Pack**. No final
 marketing title has been approved. Initial pack version: **0.1.0-foundation**.
-Current expansion: **0.4.0-fantasy-content**, 90 archives (8 additions to the 82-archive build).
+Current expansion: **0.5.0-iron-schools**, 97 active archives (8 additions and 1 backed-up retirement from the 90-archive build).
+See [the Iron-first roadmap](IRON_FOCUS_ROADMAP.md) and [full inventory review](ALL_IRON_ADDON_REVIEW.md).
 See [the theme selection](THEME_SELECTION_2026-12-14.md) for the latest compatibility-list choices.
 See [the expansion handoff](EVENING_UPDATE.md) for accepted inputs, held candidates,
 and the verified official Searchables build variant preserved from the launcher.
@@ -20,8 +21,9 @@ and the verified official Searchables build variant preserved from the launcher.
   IronsLib 1.0.2 for the first build, matching the validated Gateway 13 target.
   This does not upgrade any other profile or change the shared mod's pins.
 - Iron spells + Arcane Horizons Grimoire/storage/equipment/Gateway progression.
-- Four initial Iron addons: Wind's Spellbooks, An Assortment of Spells (Sarp's),
-  Spells Gone Wrong and Frozen Dominion Spells. Rune acceptance remains a
+- Initial Iron addons included Wind's Spellbooks, An Assortment of Spells (Sarp's),
+  Spells Gone Wrong and Frozen Dominion Spells. Frozen Dominion 1.0.4 is now held
+  for absent native animation fields; see the current Iron-first roadmap. Rune acceptance remains a
   separate issue; installing an addon does not prove every rune route works.
 - Medieval exploration: YUNG's dungeon/stronghold/mineshaft/desert-temple/witch-hut
   improvements, Towns and Towers, Guard Villagers, Biomes O' Plenty, Mowzie's
@@ -156,3 +158,23 @@ For additive installation use `apply_expansion.py` with
 `IRON_TO_FANTASY_BASELINE.lock.json` as the prior accepted inventory. It must
 match the actual profile exactly. Initial and 0.3.0 installation/verification
 receipts remain historical; current receipts describe 0.4.0.
+
+## Full Iron-first review
+
+All 301 saved source records plus 12 workspace supplements are accounted for in
+`ALL_IRON_ADDON_REVIEW.csv`/JSON/Markdown. These rows include aliases and research
+leads, not that many unique accepted addons. Direct Iron content, partner systems,
+standalone support, unconfirmed relationships, progression gates and out-of-theme
+bridges are separated. Other magic is possible later; this build prioritizes Iron.
+
+The 0.5.0 batch adds six direct Iron addons plus Ice and Fire/Citadel as required
+providers, fixes the Draconic focus tag data graph, and holds Frozen Dominion
+1.0.4 after the all-installed native audit found two absent animation fields.
+Current direct native review covers 19 Iron content-addon archives with zero
+findings; this is not all-spell/client/rune acceptance. Use
+`FANTASY_TO_SCHOOLS_BASELINE.lock.json` and the explicit `--retire` archive name
+when replaying this guarded transition. No player world is opened or rewritten.
+`apply_expansion.py` defaults to additions only; unexpected removals still fail.
+The smoke helper now rejects registry/tag/advancement errors and unreviewed
+missing-attribute entity diagnostics. Reproduce the exact accepted roster with
+`fetch_locked.py`; candidate-staging helpers are not acceptance commands.

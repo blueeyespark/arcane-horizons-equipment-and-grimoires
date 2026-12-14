@@ -1,6 +1,6 @@
 {
   "name": "New Magic Mod Pack",
-  "version": "0.4.0-fantasy-content",
+  "version": "0.5.0-iron-schools",
   "minecraft": "1.20.1",
   "forge": "47.4.10",
   "iron": "1.20.1-3.15.6",
@@ -253,31 +253,6 @@
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/jinxedlib",
       "downloads": [
         "https://edge.forgecdn.net/files/6630/668/JinxedLib-forge-1.20.1-1.0.3.jar"
-      ],
-      "official_hash_verified": true
-    },
-    {
-      "filename": "Frozen_Dominion_Spells-forge-1.20.1-1.0.4.jar",
-      "category": "iron-addon",
-      "mods": [
-        {
-          "modId": "frozen_dominion_spells",
-          "version": "1.0.4",
-          "displayName": "Iron's Spellbooks: Frozen Dominion"
-        }
-      ],
-      "sha1": "9d09362cc673a46edd198c5b015692ade61db51e",
-      "sha512": "fd2b75ab3f8e16b91b0cf42d7b40a5a812cd973bab958a1fa277dcfa29a6e5dc0b40db9626f9d866db95ab3eb5c5570bcd8f6b02d38b8239a21bfab16eb5d42f",
-      "sha256": "43fceee91b7678be31027e1a288c815b523e38d8d05a00eb04d1cecd69c13f8f",
-      "size": 743602,
-      "client": "required",
-      "server": "required",
-      "source": "curseforge",
-      "project_id": 1734367,
-      "file_id": 9261305,
-      "project_url": "https://www.curseforge.com/minecraft/mc-mods/frozen-dominion-spells",
-      "downloads": [
-        "https://edge.forgecdn.net/files/9261/305/Frozen_Dominion_Spells-forge-1.20.1-1.0.4.jar"
       ],
       "official_hash_verified": true
     },
@@ -2270,6 +2245,206 @@
         "https://edge.forgecdn.net/files/9159/120/esoteric_spell-1.3.71-all.jar"
       ],
       "official_hash_verified": true
+    },
+    {
+      "filename": "eclipse_arcana-1.20.1-1.2.0.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "eclipse_arcana",
+          "version": "1.20.1-1.2.0",
+          "displayName": "Eclipse Arcana"
+        }
+      ],
+      "sha1": "124a907baaeec7a956ac02ae5e165838824e216e",
+      "sha512": "637c92b1c4e524d934caa514c3166f1df048982c3e512306afd9bd34f14e2e06f16ae0c0a0193ec978c89da0938cbb763e5c297c5d0f2c4a6bbb9d9aefacd8a2",
+      "sha256": "4ac1f31aeb4fe9330fda8400cc7465d951e7219b9f7b49b891a1fa93c39e57ac",
+      "size": 1100277,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1766373,
+      "file_id": 9374140,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/eclipse-arcana-irons-spells-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9374/140/eclipse_arcana-1.20.1-1.2.0.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "order_quarter_spell-1.0.4.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "order_quarter_spell",
+          "version": "1.0.4",
+          "displayName": "Order Quarter Spell"
+        }
+      ],
+      "sha1": "7367762cac801ffdc15fe13989b10c6a3443a482",
+      "sha512": "b34afd38cba5751a924576eca6fa5803d23a941d05c053a8ecffadf54f502647da07f3a86af96eea6ccbf7877ff8fc560c60e3e630fb8a50467b98a04001bd2b",
+      "sha256": "e6ddfcf1d6b8f03d45ba377c55da60700a950e5a2a321e891f4c804ef99bee46",
+      "size": 660429,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1804386,
+      "file_id": 9648142,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/oqs-order-quarter-spell-irons-spells-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9648/142/order_quarter_spell-1.0.4.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "universal_spell-1.0.4-all.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "universal_spell",
+          "version": "1.0.4",
+          "displayName": "Universal Spell"
+        }
+      ],
+      "sha1": "21a7c69109a7621d82aeb24d03e30388c7bda0df",
+      "sha512": "9612383108cd9a418d5b826112034bf05ee96fc776be7682bf2f590802c335e4e57f42e4e117da2f5f5f2dbc5dd600447c38f2131b9500784062633775513b85",
+      "sha256": "2702524d8b9e02ec2e75b2eb816e78bae65a7ca23e1121ececf029f81ad25ad7",
+      "size": 561098,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1576010,
+      "file_id": 8444774,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/us-universal-spell-irons-spells-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8444/774/universal_spell-1.0.4-all.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "hyper_n_hieis_shenanigans-forge-1.20.1-1.0.1.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "hyper_n_hieis_shenanigans",
+          "version": "1.0.1",
+          "displayName": "Hyper 'N Hiei's Shenanigans"
+        }
+      ],
+      "sha1": "bdf33ad12679ff18a2bfebed8a1bda2cc00943cd",
+      "sha512": "6bb9162561d3ddb73ffe91cfcbdea60223014d4c9a2659119040936f8246b013ac9d23e40a85aa4ac4f0ee598d05ce08c7a6ab9e4bfa076325825e9612f5fdff",
+      "sha256": "34e51f2a23e7cf51036e52d9602b4ac547b1c92a8fff7ac88d44f2168a863a4e",
+      "size": 20150880,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1743803,
+      "file_id": 9201851,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/hyper-n-hieis-shenanigans",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9201/851/hyper_n_hieis_shenanigans-forge-1.20.1-1.0.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "pactmagic-1.20.1-forge-1.0.0.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "pactmagic",
+          "version": "1.0.0",
+          "displayName": "Pact Arcana"
+        }
+      ],
+      "sha1": "7988e9b362a57bb40d09a97a6e184502b348ee17",
+      "sha512": "1945eccd7832b8b3bd927f20b72e9c1d654a1a23e5c178083b16c5d771391c87c2dc681da43c35f1a4a06798419d29249e901bb8639ceaae5348221a8fe81217",
+      "sha256": "9339838a380c829e4a52c682ec1f5f9b63f398c69a3e32e64a2c72b0f25092d4",
+      "size": 248940,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1667519,
+      "file_id": 8729361,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/pact-arcana-irons-spells-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8729/361/pactmagic-1.20.1-forge-1.0.0.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "iceandfire-2.1.13-1.20.1-beta-5.jar",
+      "category": "encounters",
+      "mods": [
+        {
+          "modId": "iceandfire",
+          "version": "2.1.13-1.20.1",
+          "displayName": "Ice and Fire"
+        }
+      ],
+      "sha1": "7e828cbb046ca3d622e92c68f956bd1c0155dc6f",
+      "sha512": "9e3559efccfb898a1f96c16910c07d26bafa730603a335db04df5a1ef511bd2e60b6bbb788c12aa80b12c8ffd8228e7eddf840f90f356577bfd0e439e24eb4f1",
+      "sha256": "2b80245fc9b7d6fdc61d71f9892f4c6114eb7f303f65634845aaab25f84d1e82",
+      "size": 21854126,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 264231,
+      "file_id": 5633453,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/ice-and-fire-dragons",
+      "downloads": [
+        "https://edge.forgecdn.net/files/5633/453/iceandfire-2.1.13-1.20.1-beta-5.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "citadel-2.6.3-1.20.1.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "citadel",
+          "version": "2.6.3",
+          "displayName": "Citadel"
+        }
+      ],
+      "sha1": "fb0b1fa96ce28e4be77b38ad95d83c3da7ec8316",
+      "sha512": "42e3fa0ddefb1ebdbba4242d81caede834cd0bbd96e4e90b12b2157a5b07c68b625f64046de1f9e1ad4d6056d3536e17207be5f4b24960582052d713b13f22c0",
+      "sha256": "56c7ab87348a5292583aac787b6cf11b5193e77f02af1d17ea75a96f8640b3ce",
+      "size": 3185275,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 331936,
+      "file_id": 7476570,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/citadel",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7476/570/citadel-2.6.3-1.20.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "ice_and_fire_spellbooks-2.3.2-1.20.1.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "ice_and_fire_spellbooks",
+          "version": "2.3.2-1.20.1",
+          "displayName": "Ice and Fire: Spellbooks"
+        }
+      ],
+      "sha1": "3378ec381d824c6a153f265a825e056819801eb4",
+      "sha512": "d89d4bc8e88acbefa4f32e2af49d8f18fc58de31c6029a6aa1eacd9ea1c5ec2888498b41b92394dad5627c09da439107ae4250e8771a23a50e27787ddde19250",
+      "sha256": "c15f6234274407976c791f2d1b3776d0aacc5138341aaf81367bd9e47a7f13a5",
+      "size": 167367,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 977855,
+      "file_id": 7413433,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/ice-and-fire-spellbooks",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7413/433/ice_and_fire_spellbooks-2.3.2-1.20.1.jar"
+      ],
+      "official_hash_verified": true
     }
   ],
   "deferred": [
@@ -2304,6 +2479,10 @@
     {
       "project": "All the Wizard Gear 1.1.12",
       "reason": "Theme fits and static Iron symbols pass, but crafting requires absent Allthemodium/Vibranium/Unobtainium ingredients. Hold until material acquisition is deliberately integrated, rather than add unobtainable gear."
+    },
+    {
+      "project": "Frozen Dominion Spells 1.0.4",
+      "reason": "FrostShacklesSpell references SpellAnimations.ONE_HANDED_RAY_SHOOT and ONE_HANDED_RAY_CHARGE absent from Iron 3.15.6. Held after complete installed-addon symbol review; original kept in profile backup."
     }
   ]
 }
