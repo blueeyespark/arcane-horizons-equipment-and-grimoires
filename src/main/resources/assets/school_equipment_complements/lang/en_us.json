@@ -187,5 +187,9 @@
   "block.school_equipment_complements.nature_runestone": "Nature Runestone",
   "block.school_equipment_complements.eldritch_runestone": "Eldritch Runestone",
   "block.school_equipment_complements.gateway_mana_focus": "Gateway Mana Focus",
-  "block.school_equipment_complements.arcane_glyph": "Arcane Glyph"
+  "block.school_equipment_complements.arcane_glyph": "Arcane Glyph",
+  "item.school_equipment_complements.arcane_chalk": "Arcane Chalk",
+  "item.school_equipment_complements.infused_chalk": "Infused Chalk",
+  "item.school_equipment_complements.ancient_chalk": "Ancient Chalk",
+  "block.school_equipment_complements.chalk_mark": "Arcane Chalk Inscription"
 }
