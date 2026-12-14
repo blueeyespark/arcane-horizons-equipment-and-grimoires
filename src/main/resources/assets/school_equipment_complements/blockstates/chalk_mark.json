@@ -1,0 +1,125 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "stroke": "glyph",
+        "school": "0"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_glyph_fire"
+      }
+    },
+    {
+      "when": {
+        "stroke": "glyph",
+        "school": "1"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_glyph_ice"
+      }
+    },
+    {
+      "when": {
+        "stroke": "glyph",
+        "school": "2"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_glyph_lightning"
+      }
+    },
+    {
+      "when": {
+        "stroke": "glyph",
+        "school": "3"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_glyph_holy"
+      }
+    },
+    {
+      "when": {
+        "stroke": "glyph",
+        "school": "4"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_glyph_blood"
+      }
+    },
+    {
+      "when": {
+        "stroke": "glyph",
+        "school": "5"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_glyph_evocation"
+      }
+    },
+    {
+      "when": {
+        "stroke": "glyph",
+        "school": "6"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_glyph_ender"
+      }
+    },
+    {
+      "when": {
+        "stroke": "glyph",
+        "school": "7"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_glyph_nature"
+      }
+    },
+    {
+      "when": {
+        "stroke": "glyph",
+        "school": "8"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_glyph_eldritch"
+      }
+    },
+    {
+      "when": {
+        "stroke": "line",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_connection",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "stroke": "line",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_connection",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "stroke": "line",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_connection",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "stroke": "line",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_connection",
+        "y": 270
+      }
+    }
+  ]
+}
