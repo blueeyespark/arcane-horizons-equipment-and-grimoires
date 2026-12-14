@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "school_equipment_complements:pyromancer_highlands",
+    "school_equipment_complements:frozen_dominion",
+    "school_equipment_complements:storm_peaks",
+    "school_equipment_complements:radiant_lands",
+    "school_equipment_complements:crimson_expanse",
+    "school_equipment_complements:arcane_plains",
+    "school_equipment_complements:astral_frontier",
+    "school_equipment_complements:verdant_wilds",
+    "school_equipment_complements:forbidden_wastes"
+  ]
+}
