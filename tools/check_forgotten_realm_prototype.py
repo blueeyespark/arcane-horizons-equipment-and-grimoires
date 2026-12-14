@@ -12,15 +12,15 @@ BIOMES = (
     "astral_frontier", "verdant_wilds", "forbidden_wastes",
 )
 REQUIRED = {
-    "pyromancer_highlands": ("ember_spire", "scorched_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
-    "frozen_dominion": ("frozen_crystal_spire", "frostglass_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
-    "storm_peaks": ("storm_conductor", "stormrock_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
-    "radiant_lands": ("radiant_obelisk", "sunlit_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
-    "crimson_expanse": ("crimson_monolith", "crimson_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
-    "arcane_plains": ("arcane_amethyst_spire", "amethyst_ground", "forgotten_ruin", "forgotten_chapel", "forgotten_crystal_cluster", "forgotten_tree", "forgotten_academy_settlement",),
-    "astral_frontier": ("astral_column", "astral_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
-    "verdant_wilds": ("verdant_lantern_column", "verdant_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
-    "forbidden_wastes": ("forbidden_obelisk", "forbidden_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "pyromancer_highlands": ("ember_spire", "scorched_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree", "forgotten_school_sanctuary",),
+    "frozen_dominion": ("frozen_crystal_spire", "frostglass_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree", "forgotten_school_sanctuary",),
+    "storm_peaks": ("storm_conductor", "stormrock_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree", "forgotten_school_sanctuary",),
+    "radiant_lands": ("radiant_obelisk", "sunlit_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree", "forgotten_school_sanctuary",),
+    "crimson_expanse": ("crimson_monolith", "crimson_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree", "forgotten_school_sanctuary",),
+    "arcane_plains": ("arcane_amethyst_spire", "amethyst_ground", "forgotten_ruin", "forgotten_chapel", "forgotten_crystal_cluster", "forgotten_tree", "forgotten_academy_settlement", "forgotten_school_sanctuary",),
+    "astral_frontier": ("astral_column", "astral_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree", "forgotten_school_sanctuary",),
+    "verdant_wilds": ("verdant_lantern_column", "verdant_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree", "forgotten_school_sanctuary",),
+    "forbidden_wastes": ("forbidden_obelisk", "forbidden_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree", "forgotten_school_sanctuary",),
 }
 
 def read(path: Path) -> dict:
