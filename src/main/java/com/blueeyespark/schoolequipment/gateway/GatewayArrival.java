@@ -33,7 +33,7 @@ public final class GatewayArrival extends SavedData {
      * here: caller commits it AFTER a successful cross-dimension teleport.
      */
     static Arrival resolveForPlayer(ServerLevel realm, String assignedChamberId,
-                                    java.util.Random random) {
+                                    net.minecraft.util.RandomSource random) {
         GatewayArrival data = realm.getDataStorage().computeIfAbsent(GatewayArrival::load,
                 GatewayArrival::new, "arcane_horizons_gateway_arrival");
         BlockPos publicFeet = getOrCreate(realm);
@@ -53,7 +53,7 @@ public final class GatewayArrival extends SavedData {
 
         java.util.List<AcademyGatewayWard.Chamber> candidates =
                 new java.util.ArrayList<>(AcademyGatewayWard.CHAMBERS);
-        java.util.Collections.shuffle(candidates, random);
+        java.util.Collections.shuffle(candidates, new java.util.Random(random.nextLong()));
         for (AcademyGatewayWard.Chamber chamber : candidates) {
             BlockPos candidate = chamber.feet(data.center);
             if (GatewayDimensionTravel.safeFeet(realm, candidate))
