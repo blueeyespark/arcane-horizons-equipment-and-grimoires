@@ -71,9 +71,9 @@ public final class GatewayArrival extends SavedData {
                 BlockPos safe = GatewayDimensionTravel.findSafe(realm, feet);
                 if (safe != null) return safe;
             }
-            // Fail closed: never generate a replacement capital over a
-            // missing/blocked saved anchor or silently change personal rooms.
-            return GatewayDimensionTravel.findSafe(realm, feet);
+            // Fail closed: if the historic return veil is missing/blocked,
+            // don't admit a player without a known route home.
+            return null;
         }
         for (int attempt = 0; attempt < 32; attempt++) {
             int x = attempt * 48;
