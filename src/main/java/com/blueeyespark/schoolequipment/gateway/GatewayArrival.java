@@ -27,6 +27,14 @@ public final class GatewayArrival extends SavedData {
 
     public record Arrival(BlockPos feet, String proposedChamberId, boolean fallback) {}
 
+    /** Never initializes or relocates the arrival; usable by playtest worldgen. */
+    public static BlockPos existingAcademyOrigin(ServerLevel realm) {
+        GatewayArrival data = realm.getDataStorage().computeIfAbsent(GatewayArrival::load,
+                GatewayArrival::new, "arcane_horizons_gateway_arrival");
+        return data.academyLayoutVersion >= 1 ? data.center : null;
+    }
+
+
     /**
      * One authoritative academy origin per realm; the legacy center remains
      * stored in the same SavedData file. A player assignment is only proposed
