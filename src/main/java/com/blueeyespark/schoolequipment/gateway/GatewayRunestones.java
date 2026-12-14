@@ -94,6 +94,14 @@ public final class GatewayRunestones {
 
         public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
             ItemStack held = player.getItemInHand(hand);
+            // An attuned runestone in one of the nine Forgotten Realm
+            // sanctuary courtyards can recognize a completed first trial.
+            // All normal Gateway rune-charging behavior stays unchanged.
+            if (held.isEmpty() && player.isShiftKeyDown()
+                    && player instanceof net.minecraft.server.level.ServerPlayer caster
+                    && level instanceof net.minecraft.server.level.ServerLevel server
+                    && ForgottenSanctuaryTrial.attempt(server, pos, state, caster, school))
+                return InteractionResult.CONSUME;
             ResourceLocation expected = new ResourceLocation(this.school.equals("eldritch") ? GatewayRunestones.MODID : "irons_spellbooks", this.school + "_rune");
             if (!expected.equals((Object)ForgeRegistries.ITEMS.getKey(held.getItem()))) {
                 return InteractionResult.PASS;
