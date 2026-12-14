@@ -11,6 +11,24 @@ This is a **product-wide compatibility policy** for the one Arcane Horizons mod 
 3. **Future school additions:** School-agnostic systems must be capable of adding schools without redesigning the feature. Prefer resource-location IDs, data definitions, registries and provider-owned icons to brittle hardcoded arrays, ordinal indexes or exact namespaces. Keep legacy nine-school IDs stable where already serialized.
 4. **Purely special content:** Named boss rewards, unique school quests, intentionally school-specific abilities and lore can be exclusive. They are not excuses to leave out generic school support.
 
+## Canonical implementation example: the Grimoire's per-school pages
+
+**Use the book's existing school-page architecture as the pattern for the whole mod.** We already have a concrete example in shared source:
+
+- `GrimoireData.page(book, school)` stores a separate page under the full `ResourceLocation` school ID rather than a numeric school slot; this preserves distinct school progress and avoids collisions between addon namespaces.
+- `GrimoireData.schools(book)` enumerates the pages available to a player and checks accessibility. The page list comes from data, rather than an exclusively hand-maintained Fire/Ice list.
+- `CompactGrimoireIndexScreen` paginates the available school identities, and `CompactSpellArchiveScreen` switches the selected school, shows its own learned/discovered spells and resolves the school's display name through Iron's `SchoolRegistry`. A school is not supposed to lose access to the archive simply because another school has more spells.
+- `CompactIndex182GameTests.schoolPagesStayInsideBookAndClearFooter` includes a pagination regression check that verifies school entries remain reachable across pages. This demonstrates **coverage testing**, not proof that every addon school has been accepted in multiplayer.
+
+**Apply that same data-driven per-school template to all general school-related feature families:**
+1. Define one common feature schema and shared behavior.
+2. Resolve each applicable school by stable namespaced ID, not array position.
+3. Generate or register a complete matching per-school experience: rune block, glyph, chalk marking, appropriate effect, materials/recipe where needed, label, icon, research and progression hook.
+4. Present and navigate every supported school consistently, as the book does with separate pages. Missing assets or unsupported mechanics get an explicit status/fallback, never silently disappear.
+5. Test paging/discovery/registration coverage, save/reload and gameplay separately. When another compatible addon adds a school, the same pipeline must make it visible without rewriting the shared feature logic.
+
+**Important nuance:** The Grimoire's pages are an *architectural precedent*, not a guarantee that every addon's content already works everywhere. A school's page is created/visible according to actual saved data and attunement/access rules. The whole mod should reuse this design philosophy while independently verifying each added feature.
+
 ## The rule: feature families ship together
 
 Whenever a **school-based feature family** is added or modified, the PR must identify its applicable school set and deliver each applicable school's corresponding implementation in that **same change**. Examples:
