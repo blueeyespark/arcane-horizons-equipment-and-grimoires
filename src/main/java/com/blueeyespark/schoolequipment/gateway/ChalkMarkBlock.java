@@ -5,6 +5,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Items;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -52,8 +54,16 @@ public final class ChalkMarkBlock extends Block {
             } else {
                 ChalkRitualPattern.Inspection result = ChalkRitualPattern.inspect(server, pos);
                 if (result.complete()) {
+                    // Offhand catalyst distinguishes an actual ward from a free
+                    // inspection; empty-handed players may still inspect safely.
+                    if (player instanceof ServerPlayer caster &&
+                            caster.getOffhandItem().is(Items.AMETHYST_SHARD)) {
+                        ChalkConvergenceWard.attempt(server, pos, caster);
+                        return InteractionResult.CONSUME;
+                    }
                     player.displayClientMessage(Component.literal(
-                        "The nine-mark school ritual is complete. Its pathways resonate."), false);
+                        "The formation is complete. Hold an amethyst shard in your offhand, "
+                        + "then inspect again to cast Convergence Ward (75 mana)."), false);
                     server.sendParticles(ParticleTypes.ENCHANT, pos.getX() + 0.5,
                         pos.getY() + 0.3, pos.getZ() + 0.5, 32, 1.0, 0.15, 1.0, 0.05);
                     server.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME,
