@@ -76,12 +76,34 @@ public final class ForgottenAcademySettlementFeature extends Feature<NoneFeature
         // buildings and deliberately rejects obstructed, underwater terrain.
         for (int x = -R; x <= R; x++) for (int z = -R; z <= R; z++) {
             BlockPos groundPos = center.offset(x, -1, z);
-            BlockState ground = world.getBlockState(groundPos);
-            if (ground.isAir() || !ground.getFluidState().isEmpty()
-                    || !ground.isCollisionShapeFullBlock(world, groundPos)) return false;
+            // Accept terrain up to two blocks below the central plateau.
+            // Never carve into higher natural terrain or into an existing
+            // structure; only fill gaps above confirmed natural solid ground.
+            boolean supported = false;
+            for (int depth = 0; depth <= 2; depth++) {
+                BlockPos probe = groundPos.below(depth);
+                BlockState ground = world.getBlockState(probe);
+                if (!ground.getFluidState().isEmpty()) return false;
+                if (ground.isCollisionShapeFullBlock(world, probe)) {
+                    supported = true;
+                    break;
+                }
+                if (!ground.canBeReplaced()) return false;
+            }
+            if (!supported) return false;
             for (int y = 0; y <= 9; y++) {
                 BlockState state = world.getBlockState(center.offset(x, y, z));
                 if (!state.canBeReplaced() || !state.getFluidState().isEmpty()) return false;
+            }
+        }
+
+        // Non-griefing foundations for ground that slopes away beneath the
+        // outpost. Never overwrite solid stone or player-built obstructions.
+        for (int x = -R; x <= R; x++) for (int z = -R; z <= R; z++) {
+            for (int y = -3; y <= -1; y++) {
+                BlockPos pos = center.offset(x, y, z);
+                if (world.getBlockState(pos).isAir())
+                    world.setBlock(pos, Blocks.COBBLED_DEEPSLATE.defaultBlockState(), 2);
             }
         }
 
