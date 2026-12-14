@@ -41,4 +41,10 @@ assert 'SchoolFeatureRegistry.find(extension.school()).isEmpty()' in catalog
 assert 'ModList.get().isLoaded(extension.requiredMod())' in catalog
 assert 'not generated' in catalog
 assert 'event.addListener(com.blueeyespark.schoolequipment.gateway.AcademyAddonExtensions.INSTANCE)' in mod
+commands=(java/"command/AcademyCommands.java").read_text()
+assert 'Commands.literal("academy")' in commands
+assert 'Commands.literal("chamber")' in commands
+assert 'Commands.literal("addons")' in commands
+assert 'GatewayDimensionTravel.assignedChamber(player)' in commands
+assert 'AcademyCommands.register(event)' in mod
 print("Academy chamber/save safety and addon extension catalog source contracts passed.")
