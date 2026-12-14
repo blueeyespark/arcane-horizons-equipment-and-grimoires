@@ -33,11 +33,21 @@ This is an academy **outpost/slice**, not the entire multi-building flagship For
 
 A `forgotten_school_sanctuary` feature now generates in each of the nine existing magical biomes, using distinct floor, column and accent palettes. Each sanctuary places that school's **real registered legacy runestone**, never a fabricated addon rune ID. The courtyard/altar exterior is complete at the source level. A first playable **rune attunement step** is now implemented: players charge the matching real runestone, then sneak + empty-hand click it to record that school's sanctuary attunement and earn 30 experience points once per school. The attunement is stored in the Forge-persisted player tag; this does **not** complete boss/dungeon trials, special rewards, full school puzzles or advancement research integration. The structure is intentionally small and safe for the first spawning tests.
 
+## New arrival sanctuary (fresh save positions only)
+
+The original `GatewayArrival` still stores one persistent realm anchor and never rebuilds it during revisits. **Only the initial creation** of a new arrival point now calls `GatewayArrivalSanctuaryBuilder`, replacing the bare 7×7 slab with an enclosed, lit ceremonial arrival court:
+
+- A 13×13 bounded circular paved surface with a south opening and a short descending stair approach.
+- Nine real, uncharged, legacy runestone blocks arranged around the central portal without altering their approved textures or charging rules.
+- The original Gateway veil and frame position remain unchanged; safe arrival feet at `center + (0,1,2)` and the existing per-player return tickets are preserved.
+- The gateway checks a larger empty area before creating a new sanctuary, never forces through occupied terrain, and does not expand/rebuild existing saved arrival anchors.
+- **Still needs a fresh disposable-world traversal test**: arrival, walking out of the court, returning through the veil, server restart and blocked-site fallback. This is not proof the staircase always reaches traversable land across every terrain seed.
+
 ## Dimension status and save safety
 
 - The new worldgen additions use the existing nine biome IDs and do not rewrite older chunks.
 - The underlying noise generator in `dimension/forgotten_realm.json` still references `minecraft:overworld`. Custom realm terrain noise, subterranean catacombs, robust capital settlement structure sets, arrival sanctuary improvements, nine trial gameplay and the proper complete academy are **remaining release blockers**.
-- The Gateway 13 runestone and texture provenance checks remain enabled. No existing Gateway portal target, return logic or world save is changed by this branch.
+- The Gateway 13 runestone and texture provenance checks remain enabled. The arrival **presentation for newly generated hubs** changes, but existing portal IDs, saved anchors, return-ticket logic and old world saves are preserved.
 - Owner's VS Code modpack branch and third-party JARs are untouched.
 
 ## Tests and merge gates
