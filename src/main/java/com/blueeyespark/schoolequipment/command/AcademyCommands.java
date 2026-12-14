@@ -2,12 +2,15 @@ package com.blueeyespark.schoolequipment.command;
 
 import com.blueeyespark.schoolequipment.gateway.AcademyAddonExtensions;
 import com.blueeyespark.schoolequipment.gateway.AcademyGatewayWard;
+import com.blueeyespark.schoolequipment.gateway.GatewayArrival;
 import com.blueeyespark.schoolequipment.gateway.GatewayDimensionTravel;
+import com.blueeyespark.schoolequipment.gateway.LivingAcademySectors;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.event.RegisterCommandsEvent;
 
-/** Read-only player diagnostics. No bypasses, teleports or arbitrary world edits. */
+/** Academy player diagnostics + operator-controlled non-destructive sector tests. */
 public final class AcademyCommands {
     private AcademyCommands() {}
 
@@ -21,7 +24,7 @@ public final class AcademyCommands {
                         ? "No academy chamber assigned. First successful portal entry will choose one."
                         : "Your saved academy arrival chamber: " + assigned), false);
                     ctx.getSource().sendSuccess(() -> Component.literal(
-                        "Four currently built gateway chambers: " + String.join(", ",
+                        "Four starting gateway chambers: " + String.join(", ",
                             AcademyGatewayWard.CHAMBERS.stream().map(AcademyGatewayWard.Chamber::id).toList())), false);
                     return 1;
                 }))
@@ -30,17 +33,53 @@ public final class AcademyCommands {
                     var eligible = catalog.available();
                     ctx.getSource().sendSuccess(() -> Component.literal(
                         "Academy addon extension catalog: " + catalog.all().size()
-                        + " registered, " + eligible.size() + " school/provider-compatible. "
-                        + "These are definitions only; addon structures are not yet generated."), false);
+                        + " definitions, " + eligible.size() + " school/provider-compatible. "
+                        + "Addon structures are not yet generated."), false);
                     eligible.stream().limit(40).forEach(extension ->
                         ctx.getSource().sendSuccess(() -> Component.literal(
                             "  " + extension.id() + " | " + extension.school() + " | "
                             + extension.kind().name().toLowerCase(java.util.Locale.ROOT)
                             + " | structure " + extension.structure()), false));
-                    if (eligible.size() > 40)
-                        ctx.getSource().sendSuccess(() -> Component.literal(
-                            "Showing first 40 compatible definitions."), false);
                     return eligible.size();
-                }))));
+                }))
+                .then(Commands.literal("sectors").executes(ctx -> {
+                    var level = ctx.getSource().getLevel();
+                    if (!level.dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM)) {
+                        ctx.getSource().sendFailure(Component.literal("Enter the Forgotten Realm first."));
+                        return 0;
+                    }
+                    var origin = GatewayArrival.existingAcademyOrigin(level);
+                    if (origin == null) {
+                        ctx.getSource().sendFailure(Component.literal("This legacy world has no new Academy Gateway Ward."));
+                        return 0;
+                    }
+                    int count = LivingAcademySectors.get(level).count();
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Living Academy playtest: " + count + "/48 permanently generated sectors. "
+                        + "Walk to the end of a public corridor to generate another, or ask an operator to use /arcane_horizons academy expand."), false);
+                    return count+1;
+                }))
+                .then(Commands.literal("expand").requires(s -> s.hasPermission(2))
+                    .executes(ctx -> expand(ctx.getSource())))));
+    }
+
+    private static int expand(CommandSourceStack source) {
+        var level = source.getLevel();
+        if (!level.dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM)) {
+            source.sendFailure(Component.literal("Enter the Forgotten Realm before expanding the Academy."));
+            return 0;
+        }
+        var origin = GatewayArrival.existingAcademyOrigin(level);
+        if (origin == null) {
+            source.sendFailure(Component.literal("No version-1 Academy Gateway Ward exists in this realm. Existing worlds are not rebuilt."));
+            return 0;
+        }
+        var result = LivingAcademySectors.get(level).expand(level,origin);
+        if (!result.success()) {
+            source.sendFailure(Component.literal(result.message()));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.literal(result.message()),false);
+        return 1;
     }
 }
