@@ -69,6 +69,14 @@ public final class ChalkMarkBlock extends Block {
                     server.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME,
                         SoundSource.BLOCKS, 1.0F, 1.1F);
                 } else {
+                    // Occultism-inspired guide feedback: particles mark missing
+                    // glyph sockets and broken line positions for a short moment.
+                    // No world blocks or player-built structures are changed.
+                    for (BlockPos missingPos : result.missingPositions()) {
+                        server.sendParticles(ParticleTypes.END_ROD,
+                            missingPos.getX() + 0.5, missingPos.getY() + 0.16,
+                            missingPos.getZ() + 0.5, 6, 0.14, 0.05, 0.14, 0.012);
+                    }
                     player.displayClientMessage(Component.literal(
                         "Ritual integrity " + result.correct() + "/" + result.required()
                           + ". Missing: " + String.join("; ", result.missing())), false);
