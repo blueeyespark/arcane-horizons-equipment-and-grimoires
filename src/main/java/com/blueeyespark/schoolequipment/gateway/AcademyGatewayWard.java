@@ -65,6 +65,28 @@ public final class AcademyGatewayWard {
             for (int z = -18; z <= 18; z++)
                 for (int w = -1; w <= 1; w++)
                     level.setBlock(origin.offset(x + w, 0, z), path, 3);
+        // North/south public spine: all four cardinal ends are explorable.
+        for (int z=-16;z<=16;z++) for (int x=-1;x<=1;x++)
+            level.setBlock(origin.offset(x,0,z),path,3);
+
+        // Temporary solid guardrails keep newly arrived players from walking
+        // into empty air before the next sector has finished its preflight.
+        for(int step=8;step<=16;step++) for(int edge : new int[]{-2,2}) {
+            level.setBlock(origin.offset(step,1,edge),
+                    Blocks.STONE_BRICK_WALL.defaultBlockState(),3);
+            level.setBlock(origin.offset(-step,1,edge),
+                    Blocks.STONE_BRICK_WALL.defaultBlockState(),3);
+            level.setBlock(origin.offset(edge,1,step),
+                    Blocks.STONE_BRICK_WALL.defaultBlockState(),3);
+            level.setBlock(origin.offset(edge,1,-step),
+                    Blocks.STONE_BRICK_WALL.defaultBlockState(),3);
+        }
+        for(int edge : new int[]{-17,17}) for(int cross=-1;cross<=1;cross++) {
+            level.setBlock(origin.offset(edge,1,cross),
+                    Blocks.STONE_BRICK_WALL.defaultBlockState(),3);
+            level.setBlock(origin.offset(cross,1,edge),
+                    Blocks.STONE_BRICK_WALL.defaultBlockState(),3);
+        }
 
         for (Chamber chamber : CHAMBERS) {
             BlockPos room = origin.offset(chamber.dx(), 0, chamber.dz());
