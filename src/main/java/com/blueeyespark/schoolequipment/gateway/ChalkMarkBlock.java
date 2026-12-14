@@ -2,6 +2,16 @@ package com.blueeyespark.schoolequipment.gateway;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -29,6 +39,33 @@ public final class ChalkMarkBlock extends Block {
                 .setValue(SCHOOL, 0)
                 .setValue(STROKE, ChalkStroke.GLYPH)
                 .setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
+    }
+
+    /** Inspect a glyph by hand, not by holding the chalk item. */
+    @Override public InteractionResult use(BlockState state, Level level, BlockPos pos,
+                                            Player player, InteractionHand hand, BlockHitResult hit) {
+        if (!player.getItemInHand(hand).isEmpty()) return InteractionResult.PASS;
+        if (!level.isClientSide && level instanceof ServerLevel server) {
+            if (state.getValue(STROKE) != ChalkStroke.GLYPH || state.getValue(SCHOOL) != 5) {
+                player.displayClientMessage(Component.literal(
+                    "Use the central Evocation glyph to inspect this ritual."), true);
+            } else {
+                ChalkRitualPattern.Inspection result = ChalkRitualPattern.inspect(server, pos);
+                if (result.complete()) {
+                    player.displayClientMessage(Component.literal(
+                        "The nine-mark school ritual is complete. Its pathways resonate."), false);
+                    server.sendParticles(ParticleTypes.ENCHANT, pos.getX() + 0.5,
+                        pos.getY() + 0.3, pos.getZ() + 0.5, 32, 1.0, 0.15, 1.0, 0.05);
+                    server.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME,
+                        SoundSource.BLOCKS, 1.0F, 1.1F);
+                } else {
+                    player.displayClientMessage(Component.literal(
+                        "Ritual integrity " + result.correct() + "/" + result.required()
+                          + ". Missing: " + String.join("; ", result.missing())), false);
+                }
+            }
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
