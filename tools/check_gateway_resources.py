@@ -18,7 +18,7 @@ ADDED = {
     "storm_peaks": ("storm_conductor", "stormrock_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
     "radiant_lands": ("radiant_obelisk", "sunlit_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
     "crimson_expanse": ("crimson_monolith", "crimson_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
-    "arcane_plains": ("arcane_amethyst_spire", "amethyst_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree", "forgotten_chapel",),
+    "arcane_plains": ("arcane_amethyst_spire", "amethyst_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree", "forgotten_chapel", "forgotten_academy_settlement",),
     "astral_frontier": ("astral_column", "astral_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
     "verdant_wilds": ("verdant_lantern_column", "verdant_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
     "forbidden_wastes": ("forbidden_obelisk", "forbidden_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
