@@ -10,16 +10,56 @@ import net.minecraft.world.level.saveddata.SavedData;
 /** One persistent arrival gateway per realm. Re-entry never rebuilds over player changes. */
 public final class GatewayArrival extends SavedData {
     private BlockPos center;
+    private int academyLayoutVersion;
 
     public static GatewayArrival load(CompoundTag tag) {
         GatewayArrival data = new GatewayArrival();
         if (tag.contains("center", 4)) data.center = BlockPos.of(tag.getLong("center"));
+        data.academyLayoutVersion = tag.getInt("AcademyLayoutVersion");
         return data;
     }
 
     @Override public CompoundTag save(CompoundTag tag) {
         if (center != null) tag.putLong("center", center.asLong());
+        tag.putInt("AcademyLayoutVersion", academyLayoutVersion);
         return tag;
+    }
+
+    public record Arrival(BlockPos feet, String proposedChamberId, boolean fallback) {}
+
+    /**
+     * One authoritative academy origin per realm; the legacy center remains
+     * stored in the same SavedData file. A player assignment is only proposed
+     * here: caller commits it AFTER a successful cross-dimension teleport.
+     */
+    static Arrival resolveForPlayer(ServerLevel realm, String assignedChamberId,
+                                    java.util.Random random) {
+        GatewayArrival data = realm.getDataStorage().computeIfAbsent(GatewayArrival::load,
+                GatewayArrival::new, "arcane_horizons_gateway_arrival");
+        BlockPos publicFeet = getOrCreate(realm);
+        if (publicFeet == null || data.center == null) return null;
+        if (data.academyLayoutVersion < 1) return new Arrival(publicFeet, null, true);
+
+        if (assignedChamberId != null && !assignedChamberId.isBlank()) {
+            AcademyGatewayWard.Chamber assigned = AcademyGatewayWard.byId(assignedChamberId);
+            if (assigned != null) {
+                BlockPos candidate = assigned.feet(data.center);
+                if (GatewayDimensionTravel.safeFeet(realm, candidate))
+                    return new Arrival(candidate, assigned.id(), false);
+            }
+            // Never silently reroll after a blocked, removed or invalid room.
+            return new Arrival(publicFeet, null, true);
+        }
+
+        java.util.List<AcademyGatewayWard.Chamber> candidates =
+                new java.util.ArrayList<>(AcademyGatewayWard.CHAMBERS);
+        java.util.Collections.shuffle(candidates, random);
+        for (AcademyGatewayWard.Chamber chamber : candidates) {
+            BlockPos candidate = chamber.feet(data.center);
+            if (GatewayDimensionTravel.safeFeet(realm, candidate))
+                return new Arrival(candidate, chamber.id(), false);
+        }
+        return new Arrival(publicFeet, null, true);
     }
 
     static BlockPos getOrCreate(ServerLevel realm) {
@@ -33,12 +73,17 @@ public final class GatewayArrival extends SavedData {
             }
         }
         for (int attempt = 0; attempt < 32; attempt++) {
-            int x = attempt * 32;
+            int x = attempt * 48;
             int floor = Math.max(90, realm.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, 0) + 4);
             if (floor + 6 >= realm.getMaxBuildHeight()) continue;
             BlockPos center = new BlockPos(x, floor, 0);
             if (!clearVolume(realm, center)) continue;
+            // The masterplan capital starts as a safe, bounded Gateway Ward.
+            // Full academy structure pieces will extend the same saved anchor.
+            if (!AcademyGatewayWard.canBuild(realm, center)) continue;
             GatewayArrivalSanctuaryBuilder.build(realm, center);
+            AcademyGatewayWard.build(realm, center);
+            data.academyLayoutVersion = 1;
             data.center = center; data.setDirty();
             return center.offset(0, 1, 2);
         }
