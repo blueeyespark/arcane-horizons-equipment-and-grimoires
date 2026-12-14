@@ -45,4 +45,22 @@ assert "SimpleJsonResourceReloadListener" in listen
 assert "SchoolFeatureRegistry.legacyIndex" in listen
 assert "Keeping safe default" in listen
 assert "ChalkRitualDefinitions.INSTANCE" in (source/"ArcaneHorizons.java").read_text()
+# Separate, namespaced addon inscriptions cannot mutate the original 9-state
+# chalk_mark save schema. Explicitly verify the world-facing resources exist.
+assets=root/"src/main/resources/assets"/ns
+addon_state=json.loads((assets/"blockstates/school_chalk_inscription.json").read_text())
+assert addon_state["variants"][""]["model"]==ns+":block/school_chalk_inscription"
+assert (assets/"models/block/school_chalk_inscription.json").exists()
+assert json.loads((data/"loot_tables/blocks/school_chalk_inscription.json").read_text())["pools"]==[]
+glyph_entity=(source/"gateway/SchoolChalkInscriptionBlockEntity.java").read_text()
+glyph_block=(source/"gateway/SchoolChalkInscriptionBlock.java").read_text()
+chalk_item=(source/"gateway/ArcaneChalkItem.java").read_text()
+assert 'tag.putString("SchoolId", schoolId.toString())' in glyph_entity
+assert 'tag.getString("SchoolId")' in glyph_entity
+assert "getUpdatePacket()" in glyph_entity
+assert "SchoolChalkInscriptionBlockEntity" in glyph_block
+assert "SCHOOL_CHALK_INSCRIPTION" in registry and "BLOCK_ENTITIES.register(bus)" in registry
+assert "SchoolFeatureRegistry.find(selectedSchoolId(stack))" in chalk_item
+assert "SchoolFeatureRegistry.legacyIndex(selected)" in chalk_item
+assert "SchoolChalkInscriptionBlockEntity" in chalk_item
 print("Academy, nine sanctuaries and reloadable chalk ritual definitions validated statically.")
