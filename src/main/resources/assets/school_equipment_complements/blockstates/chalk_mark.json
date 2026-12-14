@@ -120,6 +120,54 @@
         "model": "school_equipment_complements:block/chalk_connection",
         "y": 270
       }
+    },
+    {
+      "when": {
+        "stroke": "arc",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_arc",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "stroke": "arc",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_arc",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "stroke": "arc",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_arc",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "stroke": "arc",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_arc",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "stroke": "circle"
+      },
+      "apply": {
+        "model": "school_equipment_complements:block/chalk_circle"
+      }
     }
   ]
 }
