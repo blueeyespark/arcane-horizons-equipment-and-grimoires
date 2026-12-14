@@ -68,7 +68,10 @@ public final class GatewayDimensionTravel {
             player.displayClientMessage(Component.literal("The Forgotten Realm is unavailable. Your gateway is preserved."), true);
             return;
         }
-        BlockPos arrival = GatewayArrival.getOrCreate(realm);
+        String existingChamber = data.getString("AssignedGatewayChamberId");
+        GatewayArrival.Arrival resolved = GatewayArrival.resolveForPlayer(
+                realm, existingChamber, player.getRandom());
+        BlockPos arrival = resolved == null ? null : resolved.feet();
         if (arrival == null) {
             data.putLong("cooldown", now + COOLDOWN_TICKS);
             player.displayClientMessage(Component.literal("No safe realm arrival site is available. Please try again later."), true);
@@ -80,10 +83,17 @@ public final class GatewayDimensionTravel {
         ticket.putFloat("yaw", player.getYRot()); ticket.putFloat("pitch", player.getXRot());
         player.teleportTo(realm, arrival.getX() + .5, arrival.getY(), arrival.getZ() + .5, player.getYRot(), player.getXRot());
         if (player.serverLevel() != realm) return;
+        // Assignment must not be committed on a failed teleport, including
+        // a first-time public fallback when all private chambers are blocked.
+        if (existingChamber.isBlank() && resolved != null
+                && resolved.proposedChamberId() != null && !resolved.fallback())
+            data.putString("AssignedGatewayChamberId", resolved.proposedChamberId());
         data.put("return", ticket);
         data.putLong("cooldown", now + COOLDOWN_TICKS);
         player.fallDistance = 0;
-        player.displayClientMessage(Component.literal("You enter the Forgotten Realm. The nearby gateway leads home."), false);
+        player.displayClientMessage(Component.literal(resolved != null && !resolved.fallback()
+                ? "Welcome to the Academy of Convergence — Gateway Chamber: " + resolved.proposedChamberId()
+                : "Welcome to the Academy public Gateway Hall. Your saved room assignment is unchanged."), false);
     }
 
     private static void returnHome(ServerPlayer player, CompoundTag data, long now) {
