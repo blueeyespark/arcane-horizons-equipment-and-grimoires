@@ -58,3 +58,7 @@ A completed nine-mark school formation now supports one genuine, server-authorit
 4. Try insufficient mana, missing chalk line, wrong glyph and no ingredient: verify no free effect or consumed shard.
 5. Try within 60 seconds: verify cooldown, no extra cost and no re-application. Try after cooldown: ensure it reactivates.
 6. Have a player stand >8 blocks away; confirm they get no new effect. Repeat on a dedicated server and after reconnect.
+
+## Missing-mark particle guidance (2026-12-14)
+
+The inspection now records exact missing world positions for each required school glyph and connecting line. Right-clicking an incomplete Evocation center shows a short burst of pale End Rod particles **at the missing positions**, in addition to the diagnostic message. This does not place or alter blocks, copy Occultism assets or spend ingredients/mana. The preview only highlights positions in already-loaded chunks; a missing/unloaded region is reported but not force-loaded. Live multiplayer and client-render tests are still required to confirm legibility and particle density.
