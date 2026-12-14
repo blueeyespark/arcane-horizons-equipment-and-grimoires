@@ -186,6 +186,8 @@ public final class ForgottenAcademySettlementFeature extends Feature<NoneFeature
         put(world, center, 0, 0, 1, line
                 .setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
         // The unmarked north link at (0,-1) is the player's repair task.
+        // Underground annex only generates when existing fluids make excavation safe.
+        ForgottenAcademyCatacombs.generate(world, center);
         return true;
     }
 }
