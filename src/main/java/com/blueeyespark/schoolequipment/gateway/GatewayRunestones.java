@@ -37,6 +37,7 @@ public final class GatewayRunestones {
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_CRYSTAL_CLUSTER = FEATURES.register("forgotten_crystal_cluster", () -> new ForgottenCrystalClusterFeature(NoneFeatureConfiguration.CODEC));
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_TREE = FEATURES.register("forgotten_tree", () -> new ForgottenTreeFeature(NoneFeatureConfiguration.CODEC));
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_CHAPEL = FEATURES.register("forgotten_chapel", () -> new ForgottenChapelFeature(NoneFeatureConfiguration.CODEC));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_ACADEMY_SETTLEMENT = FEATURES.register("forgotten_academy_settlement", () -> new ForgottenAcademySettlementFeature(NoneFeatureConfiguration.CODEC));
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create((IForgeRegistry)ForgeRegistries.BLOCKS, (String)"school_equipment_complements");
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create((IForgeRegistry)ForgeRegistries.ITEMS, (String)"school_equipment_complements");
     public static final RegistryObject<Block> ARCANE_GLYPH = BLOCKS.register("arcane_glyph", ArcaneGlyphBlock::new);
