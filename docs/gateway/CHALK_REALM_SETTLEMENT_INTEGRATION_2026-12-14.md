@@ -13,6 +13,9 @@ The original `chalk_mark` block uses a nine-valued blockstate. Changing its `sch
 - **Current visible model is explicitly a placeholder**, generic amethyst-colored square; finished per-school transparent rune art, unique animations, high-quality selectable UI, and addon ritual interpretations are still pending. Do not advertise the addon glyphs as finished or fully supported. Addon glyphs are not accepted by the original nine-school ritual formations.
 - The existing `SchoolFeatureRegistry` still counts only the nine fully implemented school glyphs as completed; addon identities remain discoverable/experimental.
 
+- Chalk has **five drawing modes**: glyph, straight line, quarter arc, small circle and eraser. Arc models rotate with facing; seal models use an approximate octagonal ring. These are flat floor geometry prototypes, not polished per-school luminous art; current ritual validation still requires straight connections.
+- V1 tools serialized **mode 2 as Eraser**. The new `ArcaneChalkModeSchema=2` NBT tag migrates older items safely: old mode-2 chalk still erases, and new mode 2 is Arc only after the player cycles into the upgraded schema.
+
 The built-in Convergence Ward and Restoration Bloom school placements are now loaded from two JSON files in `data/school_equipment_complements/arcane_horizons/chalk_rituals`. The server reload listener validates center + N/E/S/W school IDs and reverts to safe defaults on malformed or ambiguous layouts. Catalyst, mana and actual effect logic remain in the existing shared caster; no uncontrolled addon ritual effect is created.
 
 ## Forgotten Academy settlement
