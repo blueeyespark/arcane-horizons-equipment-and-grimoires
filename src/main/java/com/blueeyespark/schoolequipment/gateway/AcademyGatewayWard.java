@@ -60,14 +60,16 @@ public final class AcademyGatewayWard {
         // arbitrary world coordinates or private rooms are created per player.
         for (int x = -16; x <= 16; x++)
             for (int z = -1; z <= 1; z++)
-                level.setBlock(origin.offset(x, 0, z), path, 3);
+                if(Math.abs(x)>=7) // do not replace original ceremonial circle artwork
+                    level.setBlock(origin.offset(x, 0, z), path, 3);
         for (int x : new int[]{-15, 15})
             for (int z = -18; z <= 18; z++)
                 for (int w = -1; w <= 1; w++)
                     level.setBlock(origin.offset(x + w, 0, z), path, 3);
         // North/south public spine: all four cardinal ends are explorable.
         for (int z=-16;z<=16;z++) for (int x=-1;x<=1;x++)
-            level.setBlock(origin.offset(x,0,z),path,3);
+            if(Math.abs(z)>=7) // preserve the central Gateway ritual floor
+                level.setBlock(origin.offset(x,0,z),path,3);
 
         // Temporary solid guardrails keep newly arrived players from walking
         // into empty air before the next sector has finished its preflight.
