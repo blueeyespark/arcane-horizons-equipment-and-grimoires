@@ -167,8 +167,13 @@ public final class LivingAcademySectors extends SavedData {
             for(int cross=-2;cross<=2;cross++)
                 for(int y=0;y<=3;y++) {
                     BlockPos p=from.offset(dx*step+(-dz)*cross,y,dz*step+dx*cross);
+                    boolean expectedGatewaySafetyFence =
+                            parent[0]==0 && parent[1]==0 && step==17
+                            && Math.abs(cross)<=1 && y==1
+                            && level.getBlockState(p).is(Blocks.STONE_BRICK_WALL);
                     if (!level.getWorldBorder().isWithinBounds(p)
-                            || !level.getBlockState(p).isAir()) return false;
+                            || (!level.getBlockState(p).isAir() && !expectedGatewaySafetyFence))
+                        return false;
                 }
         // If a player altered a parent room's sealed wall, never overwrite it.
         if(parent[0]!=0 || parent[1]!=0) {
@@ -193,6 +198,10 @@ public final class LivingAcademySectors extends SavedData {
                 level.setBlock(p, Blocks.POLISHED_DEEPSLATE.defaultBlockState(),3);
                 if(Math.abs(cross)==2)
                     level.setBlock(p.above(),Blocks.STONE_BRICK_WALL.defaultBlockState(),3);
+                // The original safety fence at x/z = 17 is opened only
+                // once its corresponding walkway has been constructed.
+                if(parent[0]==0 && parent[1]==0 && step==17 && Math.abs(cross)<=1)
+                    level.setBlock(p.above(),Blocks.AIR.defaultBlockState(),3);
             }
         // Add door openings at the corridor's new destination and parent.
         BlockPos destination=anchor.offset(gx*STEP,0,gz*STEP);
