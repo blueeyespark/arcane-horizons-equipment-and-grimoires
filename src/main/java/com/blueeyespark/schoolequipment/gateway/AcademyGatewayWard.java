@@ -99,6 +99,35 @@ public final class AcademyGatewayWard {
                     Blocks.SEA_LANTERN.defaultBlockState(), 3);
             level.setBlock(room.offset(-2, 1, 2),
                     Blocks.SEA_LANTERN.defaultBlockState(), 3);
+            // Functioning miniature wing-specific stations make assignment
+            // personal without assigning a magic school or blocking exits.
+            switch (chamber.id()) {
+                case "library_gate" -> {
+                    level.setBlock(room.offset(-2, 1, 0),
+                            Blocks.LECTERN.defaultBlockState(), 3);
+                    level.setBlock(room.offset(-2, 1, -1),
+                            Blocks.BOOKSHELF.defaultBlockState(), 3);
+                }
+                case "observatory_gate" -> {
+                    level.setBlock(room.offset(-2, 1, 0),
+                            Blocks.CARTOGRAPHY_TABLE.defaultBlockState(), 3);
+                    level.setBlock(room.offset(-2, 1, -1),
+                            Blocks.AMETHYST_BLOCK.defaultBlockState(), 3);
+                }
+                case "garden_gate" -> {
+                    level.setBlock(room.offset(-2, 1, 0),
+                            Blocks.MOSS_BLOCK.defaultBlockState(), 3);
+                    level.setBlock(room.offset(-2, 2, 0),
+                            Blocks.FLOWERING_AZALEA.defaultBlockState(), 3);
+                }
+                case "workshop_gate" -> {
+                    level.setBlock(room.offset(-2, 1, 0),
+                            Blocks.SMITHING_TABLE.defaultBlockState(), 3);
+                    level.setBlock(room.offset(-2, 1, -1),
+                            Blocks.CAULDRON.defaultBlockState(), 3);
+                }
+                default -> { }
+            }
         }
     }
 }
