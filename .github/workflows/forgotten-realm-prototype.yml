@@ -8,6 +8,7 @@ on:
       - feature/arcane-chalk-ritual-writing
       - feature/chalk-realm-surface-phase
       - feature/shared-school-feature-registry
+      - feature/forgotten-chapel-generation
   workflow_dispatch:
 
 permissions:
