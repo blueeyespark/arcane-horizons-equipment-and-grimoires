@@ -123,6 +123,7 @@ public final class ArcaneHorizons {
 
    private void addReloadListeners(AddReloadListenerEvent event) {
       event.addListener(FieldResearchDefinitions.INSTANCE);
+      event.addListener(com.blueeyespark.schoolequipment.gateway.ChalkRitualDefinitions.INSTANCE);
       event.addListener(com.blueeyespark.schoolequipment.research.ResearchContractDefinitions.INSTANCE);
       event.addListener(com.blueeyespark.schoolequipment.research.ResearchLeadDefinitions.INSTANCE);
       event.addListener(com.blueeyespark.schoolequipment.research.CaseFileDefinitions.INSTANCE);
