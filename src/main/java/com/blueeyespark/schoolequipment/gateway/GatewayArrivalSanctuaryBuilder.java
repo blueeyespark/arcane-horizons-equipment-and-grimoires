@@ -6,6 +6,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -71,6 +73,21 @@ public final class GatewayArrivalSanctuaryBuilder {
                     Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState(), 3);
             realm.setBlock(center.offset(p[0], 2, p[1]),
                     Blocks.SEA_LANTERN.defaultBlockState(), 3);
+        }
+
+        // Short three-wide descending promenade connects the elevated
+        // portal court toward natural terrain. Only place in replaceable air;
+        // never bulldoze nearby rock, structures or water to force a path.
+        for (int step = 0; step < 5; step++) {
+            int z = 7 + step;
+            int y = -step;
+            for (int x = -1; x <= 1; x++) {
+                BlockPos target = center.offset(x, y, z);
+                BlockState existing = realm.getBlockState(target);
+                if (existing.canBeReplaced() && existing.getFluidState().isEmpty())
+                    realm.setBlock(target, Blocks.DEEPSLATE_BRICK_STAIRS.defaultBlockState()
+                            .setValue(StairBlock.FACING, Direction.NORTH), 3);
+            }
         }
 
         // Deliberately leave the safe-foot return landing at (0,1,2)
