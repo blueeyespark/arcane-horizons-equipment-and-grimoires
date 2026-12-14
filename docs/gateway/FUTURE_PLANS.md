@@ -87,3 +87,5 @@
   direction and the Done/Started/New integration queue requirement. Gateway 13
   was installed into the owner-selected regular SMP edit profile, not GPT edit;
   deployment evidence is separate from pending live acceptance.
+
+- **2026-12-14, academy-centered realm design proposal:** The owner proposed an enormous shared Forgotten Chapel/Academy as the Forgotten Realm's starting capital, with a first-entry **random but persistent per-player gateway room**, broad Academy interior and grounds, and free exploration beyond into the nine magical biomes, dungeons and other structures. Synthesized the prior Chapel/Grand Convergence/Index/portal/sanctuary commitments and the new entry idea in [Academy World Masterplan](FORGOTTEN_REALM_ACADEMY_WORLD_MASTERPLAN_2026-12-14.md). **Proposal, not implemented or final release approval**; preserve legacy arrival and shared-world save compatibility.
