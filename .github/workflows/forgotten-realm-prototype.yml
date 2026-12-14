@@ -10,6 +10,7 @@ on:
       - feature/shared-school-feature-registry
       - feature/forgotten-chapel-generation
       - feature/realm-settlement-and-ritual-integration
+      - feature/academy-capital-and-addon-extensions
       - feature/forgotten-chapel-generation
   workflow_dispatch:
 
