@@ -17,7 +17,7 @@ assert values == ["fire", "ice", "lightning", "holy", "blood",
 assert "IronSpellBridge.INSTANCE.schools()" in registry, "No runtime addon-school discovery"
 assert "SchoolDescriptor" in registry and "school.id()" in registry
 assert "DISCOVERED_NOT_IMPLEMENTED" in registry, "Missing unsupported addon capability state"
-assert "SchoolFeatureRegistry.legacySchool" not in chalk or "SchoolFeatureRegistry.legacyPath" in chalk
+assert "SchoolFeatureRegistry.legacySchool" in chalk and "selectedSchoolId" in chalk, "Chalk selection must preserve legacy IDs"
 assert "SCHOOLS.length" not in chalk and "private static final String[] SCHOOLS" not in chalk
 assert "SchoolFeatureRegistry.legacySchools()" in gateway, "Gateway blocks use a duplicate school list"
 assert "SchoolFeatureRegistry.discovered()" in startup, "No server-side coverage census"
