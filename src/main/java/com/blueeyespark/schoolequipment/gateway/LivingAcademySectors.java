@@ -170,6 +170,15 @@ public final class LivingAcademySectors extends SavedData {
                     if (!level.getWorldBorder().isWithinBounds(p)
                             || !level.getBlockState(p).isAir()) return false;
                 }
+        // If a player altered a parent room's sealed wall, never overwrite it.
+        if(parent[0]!=0 || parent[1]!=0) {
+            BlockPos door=from.offset(dx*RADIUS,0,dz*RADIUS);
+            for(int side=-1;side<=1;side++) for(int y=1;y<=3;y++) {
+                BlockState state=level.getBlockState(door.offset((-dz)*side,y,dx*side));
+                if(!state.is(Blocks.STONE_BRICKS) && !state.is(Blocks.PURPLE_STAINED_GLASS))
+                    return false;
+            }
+        }
         return true;
     }
 
