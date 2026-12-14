@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "cutout",
+  "textures": {
+    "particle": "minecraft:block/amethyst_block",
+    "mark": "minecraft:block/amethyst_block"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0.035,
+        0
+      ],
+      "to": [
+        16,
+        0.035,
+        16
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark"
+        }
+      }
+    }
+  ]
+}
