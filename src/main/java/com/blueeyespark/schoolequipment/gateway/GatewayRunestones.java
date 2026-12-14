@@ -1,6 +1,7 @@
 package com.blueeyespark.schoolequipment.gateway;
 
 import com.blueeyespark.schoolequipment.gateway.ArcaneGlyphBlock;
+import com.blueeyespark.schoolequipment.school.SchoolFeatureRegistry;
 import com.blueeyespark.schoolequipment.gateway.GatewayManaRitual;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -58,7 +59,8 @@ public final class GatewayRunestones {
     }
 
     static {
-        for (String school : new String[]{"fire", "ice", "lightning", "holy", "evocation", "ender", "blood", "nature", "eldritch"}) {
+        for (ResourceLocation schoolId : SchoolFeatureRegistry.legacySchools()) {
+            String school = schoolId.getPath();
             RegistryObject block = BLOCKS.register(school + "_runestone", () -> new Stone(school));
             ITEMS.register(school + "_runestone", () -> new BlockItem((Block)block.get(), new Item.Properties()));
         }
