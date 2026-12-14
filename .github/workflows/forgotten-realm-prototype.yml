@@ -9,6 +9,7 @@ on:
       - feature/chalk-realm-surface-phase
       - feature/shared-school-feature-registry
       - feature/forgotten-chapel-generation
+      - feature/realm-settlement-and-ritual-integration
       - feature/forgotten-chapel-generation
   workflow_dispatch:
 
