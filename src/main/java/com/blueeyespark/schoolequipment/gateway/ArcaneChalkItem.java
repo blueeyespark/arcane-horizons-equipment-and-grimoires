@@ -1,6 +1,7 @@
 package com.blueeyespark.schoolequipment.gateway;
 
 import net.minecraft.ChatFormatting;
+import com.blueeyespark.schoolequipment.school.SchoolFeatureRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -28,10 +29,6 @@ import java.util.List;
 public final class ArcaneChalkItem extends Item {
     private static final String SCHOOL_KEY = "ArcaneChalkSchool";
     private static final String MODE_KEY = "ArcaneChalkMode";
-    private static final String[] SCHOOLS = {
-            "fire", "ice", "lightning", "holy", "blood",
-            "evocation", "ender", "nature", "eldritch"
-    };
     private final int tier;
 
     public ArcaneChalkItem(int tier) {
@@ -45,7 +42,7 @@ public final class ArcaneChalkItem extends Item {
 
     public static int selectedSchool(ItemStack stack) {
         CompoundTag tag = stack.getTag();
-        return tag == null ? 0 : Math.floorMod(tag.getInt(SCHOOL_KEY), SCHOOLS.length);
+        return tag == null ? 0 : Math.floorMod(tag.getInt(SCHOOL_KEY), SchoolFeatureRegistry.legacyCount());
     }
 
     public static int selectedMode(ItemStack stack) {
@@ -64,9 +61,9 @@ public final class ArcaneChalkItem extends Item {
                 player.displayClientMessage(Component.literal("Arcane Chalk: "
                         + (mode == 0 ? "school glyph" : mode == 1 ? "connecting line" : "erase")), true);
             } else {
-                int school = (selectedSchool(stack) + 1) % SCHOOLS.length;
+                int school = (selectedSchool(stack) + 1) % SchoolFeatureRegistry.legacyCount();
                 tag.putInt(SCHOOL_KEY, school);
-                player.displayClientMessage(Component.literal("Arcane Chalk: " + SCHOOLS[school]), true);
+                player.displayClientMessage(Component.literal("Arcane Chalk: " + SchoolFeatureRegistry.legacyPath(school)), true);
             }
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
@@ -133,13 +130,19 @@ public final class ArcaneChalkItem extends Item {
     }
 
     @Override public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("School: " + SCHOOLS[selectedSchool(stack)])
+        tooltip.add(Component.literal("School: " + SchoolFeatureRegistry.legacyPath(selectedSchool(stack)))
                 .withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.literal("Mode: " + switch (selectedMode(stack)) {
             case 1 -> "Connection"; case 2 -> "Eraser"; default -> "Glyph";
         }).withStyle(ChatFormatting.LIGHT_PURPLE));
         tooltip.add(Component.literal("Right-click air: school | Sneak + right-click air: mode")
                 .withStyle(ChatFormatting.GRAY));
+        long unimplemented = SchoolFeatureRegistry.discovered().stream()
+                .filter(school -> !school.hasChalkGlyph()).count();
+        if (unimplemented > 0) {
+            tooltip.add(Component.literal(unimplemented + " discovered addon school(s) await chalk artwork and gameplay support")
+                    .withStyle(ChatFormatting.YELLOW));
+        }
         tooltip.add(Component.literal("Sneak + click central chalk: preview missing symbols")
                 .withStyle(ChatFormatting.GRAY));
     }
