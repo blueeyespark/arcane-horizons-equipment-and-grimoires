@@ -2,6 +2,7 @@ package com.blueeyespark.schoolequipment.school;
 
 import com.blueeyespark.schoolequipment.bridge.IronSpellBridge;
 import com.blueeyespark.schoolequipment.bridge.SchoolDescriptor;
+import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -57,6 +58,13 @@ public final class SchoolFeatureRegistry {
         for (SchoolDescriptor school : IronSpellBridge.INSTANCE.schools()) {
             if (school != null && school.id() != null)
                 found.putIfAbsent(school.id(), describe(school.id()));
+        }
+        // Server bridge refresh can lag a client-side tooltip. The live Iron
+        // school registry is authoritative on both logical sides once loaded.
+        // Do not promote discovered addon schools to functional support.
+        for (var school : SchoolRegistry.REGISTRY.get().getValues()) {
+            if (school != null && school.getId() != null)
+                found.putIfAbsent(school.getId(), describe(school.getId()));
         }
         return found.values().stream()
             .sorted(Comparator.comparing(s -> s.id().toString())).toList();
