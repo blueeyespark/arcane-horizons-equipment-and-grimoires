@@ -11,7 +11,7 @@ on:
       - feature/forgotten-chapel-generation
       - feature/realm-settlement-and-ritual-integration
       - feature/academy-capital-and-addon-extensions
-      - feature/forgotten-chapel-generation
+
   workflow_dispatch:
 
 permissions:
@@ -41,6 +41,8 @@ jobs:
         run: python tools/check_school_feature_registry.py
       - name: Validate Forgotten Chapel structure and incomplete ritual
         run: python tools/check_forgotten_chapel.py
+      - name: Validate academy capital assignments and optional addon extensions
+        run: python tools/check_academy_capital.py
       - name: Validate academy, sanctuaries and chalk datapack patterns
         run: python tools/check_realm_settlement_chalk.py
       - name: Validate Arcane Chalk assets and recipes
