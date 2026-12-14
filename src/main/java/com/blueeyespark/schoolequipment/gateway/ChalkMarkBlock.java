@@ -48,38 +48,41 @@ public final class ChalkMarkBlock extends Block {
                                             Player player, InteractionHand hand, BlockHitResult hit) {
         if (!player.getItemInHand(hand).isEmpty()) return InteractionResult.PASS;
         if (!level.isClientSide && level instanceof ServerLevel server) {
-            if (state.getValue(STROKE) != ChalkStroke.GLYPH || state.getValue(SCHOOL) != 5) {
+            ChalkRitualPattern.Pattern pattern = ChalkRitualPattern.Pattern.forCenter(state);
+            if (pattern == null) {
                 player.displayClientMessage(Component.literal(
-                    "Use the central Evocation glyph to inspect this ritual."), true);
+                    "Inspect a central Evocation or Nature glyph to examine its ritual."), true);
             } else {
-                ChalkRitualPattern.Inspection result = ChalkRitualPattern.inspect(server, pos);
+                ChalkRitualPattern.Inspection result =
+                    ChalkRitualPattern.inspect(server, pos, pattern);
                 if (result.complete()) {
-                    // Offhand catalyst distinguishes an actual ward from a free
-                    // inspection; empty-handed players may still inspect safely.
-                    if (player instanceof ServerPlayer caster &&
-                            caster.getOffhandItem().is(Items.AMETHYST_SHARD)) {
-                        ChalkConvergenceWard.attempt(server, pos, caster);
+                    boolean catalystReady = switch (pattern) {
+                        case CONVERGENCE_WARD -> player.getOffhandItem().is(Items.AMETHYST_SHARD);
+                        case RESTORATION_BLOOM -> player.getOffhandItem().is(Items.EMERALD);
+                    };
+                    if (catalystReady && player instanceof ServerPlayer caster) {
+                        ChalkConvergenceWard.attempt(server, pos, caster, pattern);
                         return InteractionResult.CONSUME;
                     }
+                    String catalystName = pattern == ChalkRitualPattern.Pattern.CONVERGENCE_WARD
+                        ? "an amethyst shard (75 mana)" : "an emerald (90 mana)";
                     player.displayClientMessage(Component.literal(
-                        "The formation is complete. Hold an amethyst shard in your offhand, "
-                        + "then inspect again to cast Convergence Ward (75 mana)."), false);
+                        pattern.displayName() + " is complete. Put " + catalystName
+                        + " in your offhand and inspect again to activate."), false);
                     server.sendParticles(ParticleTypes.ENCHANT, pos.getX() + 0.5,
                         pos.getY() + 0.3, pos.getZ() + 0.5, 32, 1.0, 0.15, 1.0, 0.05);
                     server.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME,
                         SoundSource.BLOCKS, 1.0F, 1.1F);
                 } else {
-                    // Occultism-inspired guide feedback: particles mark missing
-                    // glyph sockets and broken line positions for a short moment.
-                    // No world blocks or player-built structures are changed.
                     for (BlockPos missingPos : result.missingPositions()) {
                         server.sendParticles(ParticleTypes.END_ROD,
                             missingPos.getX() + 0.5, missingPos.getY() + 0.16,
                             missingPos.getZ() + 0.5, 6, 0.14, 0.05, 0.14, 0.012);
                     }
                     player.displayClientMessage(Component.literal(
-                        "Ritual integrity " + result.correct() + "/" + result.required()
-                          + ". Missing: " + String.join("; ", result.missing())), false);
+                        pattern.displayName() + " integrity " + result.correct() + "/"
+                        + result.required() + ". Missing: "
+                        + String.join("; ", result.missing())), false);
                 }
             }
         }
