@@ -31,6 +31,7 @@ public final class ArcaneChalkItem extends Item {
     private static final String SCHOOL_KEY = "ArcaneChalkSchool";
     private static final String SCHOOL_ID_KEY = "ArcaneChalkSchoolId";
     private static final String MODE_KEY = "ArcaneChalkMode";
+    private static final String MODE_SCHEMA_KEY = "ArcaneChalkModeSchema";
     private final int tier;
 
     public ArcaneChalkItem(int tier) {
@@ -59,7 +60,12 @@ public final class ArcaneChalkItem extends Item {
 
     public static int selectedMode(ItemStack stack) {
         CompoundTag tag = stack.getTag();
-        return tag == null ? 0 : Math.floorMod(tag.getInt(MODE_KEY), 5);
+        if (tag == null) return 0;
+        int stored = tag.getInt(MODE_KEY);
+        // V1 item NBT used mode 2 for ERASE. Preserve existing tool behavior
+        // until that player explicitly cycles to the new five-mode schema.
+        if (tag.getInt(MODE_SCHEMA_KEY) < 2 && stored == 2) return 4;
+        return Math.floorMod(stored, 5);
     }
 
     /** Right-click air cycles schools; sneak + right-click air cycles glyph/line/eraser. */
@@ -70,6 +76,7 @@ public final class ArcaneChalkItem extends Item {
             if (player.isShiftKeyDown()) {
                 int mode = (selectedMode(stack) + 1) % 5;
                 tag.putInt(MODE_KEY, mode);
+                tag.putInt(MODE_SCHEMA_KEY, 2);
                 player.displayClientMessage(Component.literal("Arcane Chalk: "
                         + (switch (mode) { case 0 -> "school glyph"; case 1 -> "connecting line"; case 2 -> "quarter arc"; case 3 -> "small circle"; default -> "erase"; })), true);
             } else {
