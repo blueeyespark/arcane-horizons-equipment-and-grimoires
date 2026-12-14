@@ -35,3 +35,26 @@ Source study references:
 
 ## Test boundaries
 CI static validation checks JSON and expected registered resource names, then Java 17 `check build` and existing Gateway headless GameTests. The V1 repair pattern still requires dedicated runtime interaction tests. A passing compilation is not proof of all rituals or completed visual assets. No experimental JAR is installed into the owner's modpack or main SMP automatically.
+
+## Playable Convergence Ward extension (2026-12-14)
+
+A completed nine-mark school formation now supports one genuine, server-authoritative ritual with an immediate cooperative benefit.
+
+- Leave **main hand empty** and hold **one amethyst shard in the offhand**; click the completed central **Evocation chalk glyph**.
+- Requires **75 mana** from the caster through Iron's Spells `MagicData` (creative players exempt).
+- Server validates all nine correctly oriented chalk markings and the caster's ingredient/mana before applying an effect.
+- Consumes **one amethyst shard** on success (unless creative).
+- Gives **Absorption II for 45 seconds** to players within **8 blocks** of the center, not mobs.
+- Plays enchantment/end-rod particles and beacon sound; the same formation has a **60-second cooldown**.
+- Clicking the central inscription with empty hands and no offhand catalyst still **inspects** it without charging mana or ingredients.
+- This only affects `chalk_mark` formations; it **does not alter or automatically activate the Gateway portal**.
+- Known V1 limitation: cooldowns exist in memory per loaded server level, so restarting the server resets them; ritual consumptions and buffs are not saved as a separate ritual ledger. This is acceptable for this small prototype but warrants persistent anti-abuse controls for future major ceremonies.
+- A successful CI build and existing Gateway tests do **not** prove actual spell mana transaction acceptance, catalyst offhand interaction, multiplayer range, correct block visuals or survival effects. Validate with live players before release.
+
+### Ward smoke-test
+1. Assemble and verify nine chalk marks (Evocation center; properly oriented cardinal connectors; Fire north, Ice east, Lightning south, Holy west).
+2. With no catalyst, inspect: completion reported, but no effect or material consumed.
+3. With an amethyst shard in **offhand** and empty main hand, activate. Verify **75 mana**, **1 shard**, particle and sound feedback, and 45-second Absorption II for nearby players.
+4. Try insufficient mana, missing chalk line, wrong glyph and no ingredient: verify no free effect or consumed shard.
+5. Try within 60 seconds: verify cooldown, no extra cost and no re-application. Try after cooldown: ensure it reactivates.
+6. Have a player stand >8 blocks away; confirm they get no new effect. Repeat on a dedicated server and after reconnect.
