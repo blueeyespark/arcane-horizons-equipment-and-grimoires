@@ -62,3 +62,24 @@ A completed nine-mark school formation now supports one genuine, server-authorit
 ## Missing-mark particle guidance (2026-12-14)
 
 The inspection now records exact missing world positions for each required school glyph and connecting line. Right-clicking an incomplete Evocation center shows a short burst of pale End Rod particles **at the missing positions**, in addition to the diagnostic message. This does not place or alter blocks, copy Occultism assets or spend ingredients/mana. The preview only highlights positions in already-loaded chunks; a missing/unloaded region is reported but not force-loaded. Live multiplayer and client-render tests are still required to confirm legibility and particle density.
+
+## Second real ritual and reusable school formation validator — 2026-12-14
+
+This branch now uses a single `ChalkRitualPattern.Pattern` enum for multiple nine-mark formations, instead of assuming every circle is an Evocation Ward. The inspector validates the selected center, each of the four directional glyphs and each connecting line (including orientation). The block interaction automatically selects the ritual by the central glyph, so each formation can display the exact missing strokes.
+
+| Ritual | Center | North | East | South | West | Offhand catalyst | Mana | Effect | Cooldown |
+|---|---|---|---|---|---|---|---|---|---|
+| Convergence Ward | Evocation | Fire | Ice | Lightning | Holy | Amethyst shard | 75 | Nearby players: Absorption II for 45s | 60s |
+| Restoration Bloom | Nature | Holy | Nature | Ice | Evocation | Emerald | 90 | Nearby players: Regeneration II for 25s | 75s |
+
+Four **straight** chalk lines must connect each cardinal glyph to the center, properly aligned north/south vs east/west. These are compact **5×5 test patterns**, not completed full-size circles. Both use the existing nine rune symbols and the same chalk items, and neither requires a Master Grimoire.
+
+Shared casting pipeline:
+- Validates a completed formation, the correct offhand catalyst, distance to center, no spectator casting, required Iron mana and a per-circle cooldown.
+- Debits the caster's mana before consuming one catalyst in survival. No effect is awarded on insufficient mana or failed debit.
+- Applies area buffs only to non-spectator players within eight blocks; it does not modify player saves or existing Gateway runestones.
+- All effects use server-side particles and sound. Missing-mark hints work for both central glyphs.
+- Existing 1-minute shared cooldown still resets after server restart. More elaborate rituals will require persistent ledger/cooldown storage.
+- Tests must explicitly exercise both centers, catalysts, patterns and 60/75s cooldowns; the existing Gateway GameTests alone don't demonstrate correct runtime casting.
+
+The modpack branch is maintained separately by the owner's VS Code workflow. Its pinned pack is 0.5.0-iron-schools, 97 installed archives, Minecraft 1.20.1 / Forge 47.4.10 / Iron's Spells 3.15.6, 25 observed schools and 445 enabled spells at its last dedicated server verification. These are **external pack facts**, not proof that the current chalk branch has been integrated or game-tested in that pack. The second ritual supports the nine original Gateway schools; integration with all 25 addon schools is **not implemented** yet.
