@@ -42,6 +42,11 @@ public final class GatewayDimensionTravel {
         return data;
     }
 
+    /** Read-only diagnostics for a player's persistent academy chamber. */
+    public static String assignedChamber(ServerPlayer player) {
+        return travelData(player).getString("AssignedGatewayChamberId");
+    }
+
     @SubscribeEvent
     public static void clonePlayer(PlayerEvent.Clone event) {
         if (!(event.getOriginal() instanceof ServerPlayer original)
