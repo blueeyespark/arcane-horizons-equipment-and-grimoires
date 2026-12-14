@@ -3,6 +3,7 @@ package com.blueeyespark.schoolequipment.gateway;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -77,6 +78,31 @@ public final class ArcaneChalkItem extends Item {
         if (player == null || context.getClickedFace() != Direction.UP) return InteractionResult.PASS;
         ItemStack stack = context.getItemInHand();
         BlockPos clicked = context.getClickedPos();
+        // Inspection shortcut: sneak + click existing chalk to examine a ritual
+        // without replacing or erasing a marking, and without consuming durability.
+        if (player.isShiftKeyDown() && level.getBlockState(clicked).is(GatewayRunestones.CHALK_MARK.get())) {
+            if (!level.isClientSide && level instanceof net.minecraft.server.level.ServerLevel server) {
+                ChalkRitualPattern.Pattern pattern =
+                    ChalkRitualPattern.Pattern.forCenter(level.getBlockState(clicked));
+                if (pattern == null) {
+                    player.displayClientMessage(Component.literal(
+                        "Inspect a center Evocation or Nature glyph to see ritual requirements."), true);
+                } else {
+                    ChalkRitualPattern.Inspection inspection =
+                        ChalkRitualPattern.inspect(server, clicked, pattern);
+                    player.displayClientMessage(Component.literal(
+                        pattern.displayName() + " integrity " + inspection.correct() + "/"
+                            + inspection.required() + (inspection.complete() ? " — complete"
+                            : ". Missing: " + String.join("; ", inspection.missing()))), false);
+                    for (BlockPos p : inspection.missingPositions()) {
+                        server.sendParticles(ParticleTypes.END_ROD,
+                            p.getX() + 0.5, p.getY() + 0.16, p.getZ() + 0.5,
+                            6, 0.14, 0.05, 0.14, 0.012);
+                    }
+                }
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         BlockPos target = level.getBlockState(clicked).is(GatewayRunestones.CHALK_MARK.get())
                 ? clicked : clicked.above();
         BlockState prior = level.getBlockState(target);
@@ -112,7 +138,9 @@ public final class ArcaneChalkItem extends Item {
         tooltip.add(Component.literal("Mode: " + switch (selectedMode(stack)) {
             case 1 -> "Connection"; case 2 -> "Eraser"; default -> "Glyph";
         }).withStyle(ChatFormatting.LIGHT_PURPLE));
-        tooltip.add(Component.literal("Right-click air: next school | Sneak + right-click air: change mode")
+        tooltip.add(Component.literal("Right-click air: school | Sneak + right-click air: mode")
+                .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("Sneak + click central chalk: preview missing symbols")
                 .withStyle(ChatFormatting.GRAY));
     }
 }
