@@ -144,7 +144,7 @@ def main():
         for r in rows:
             if r['status']==status:lines.append('| '+' | '.join(value.replace('|','/').replace('\n',' ') for value in [str(r['source_row']),r['identity'] or r['name'],r['reference_archive'] or 'Original archive not verified',r['reason']])+' |')
         lines.append('')
-    (args.out/'ALL_IRON_ADDON_REVIEW.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
+    (args.out/'ALL_IRON_ADDON_REVIEW.md').write_text('\n'.join(lines).rstrip()+'\n',encoding='utf8')
     print(json.dumps({'source_rows':len(rows),'statuses':result['counts'],'reference_errors':len(errors)}))
 
 if __name__=='__main__':main()

@@ -15,6 +15,7 @@ def main():
     parser.add_argument('--lock', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--previous-lock', type=Path, help='Review every new archive relative to this prior accepted lock instead of the fixed fantasy batch')
+    parser.add_argument('--retire', action='append', default=[], help='Exact explicitly retired archive from the previous lock')
     args = parser.parse_args()
     lock = json.loads(args.lock.read_text(encoding='utf8'))
     records = {r['filename']: r for r in lock['mods']}
@@ -28,7 +29,8 @@ def main():
     if args.previous_lock:
         old = json.loads(args.previous_lock.read_text(encoding='utf8'))
         previous = {r['filename']: r['sha512'] for r in old['mods']}
-        assert all(records[name]['sha512'] == digest for name, digest in previous.items())
+        assert previous.keys()-records.keys() == set(args.retire)
+        assert all(records[name]['sha512'] == digest for name, digest in previous.items() if name not in args.retire)
         names = [name for name in records if name not in previous]
     rows = [dict(filename=name, sha256=records[name]['sha256'],
                  **inspect_addon(verified(records[name]), types)) for name in names]

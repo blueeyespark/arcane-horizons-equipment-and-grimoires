@@ -373,4 +373,3 @@ Partner magic systems may be considered later; their bridges are retained in the
 |---|---|---|---|
 | 116 | pufferfish_unofficial_additions | pufferfish_unofficial_additions-1.20.1-2.2.4-all.jar | Keep separate from the Iron addon count. |
 | 156 | ws_effect_lib | ws_effect_lib-1.4.jar | Keep separate from the Iron addon count. |
-
