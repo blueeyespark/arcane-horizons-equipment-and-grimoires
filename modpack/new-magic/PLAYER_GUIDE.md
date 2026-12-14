@@ -1,4 +1,4 @@
-# New Magic Mod Pack - foundation 0.1.0
+# New Magic Mod Pack - Iron expansion 0.3.0
 
 Minecraft 1.20.1 / Forge 47.4.10. A medieval fantasy adventure built around
 Iron's Spells 'n Spellbooks, with Arcane Horizons Equipment & Grimoires.
@@ -53,3 +53,23 @@ it is not a CurseForge import ZIP or a public release. The CurseForge profile
 named 'new magic mod pack' is installed directly for the owner's current use.
 See GitHub's modpack/new-magic folder and the active foundation PR for exact
 versions, hashes, test results and the shared roadmap.
+
+## Evening expansion
+
+The next batch adds Simply Swords, Iron's Spells Enchantments, Spell Actionbar,
+more YUNG's structures/bridges, nature/explorer compasses, Brewin' and Chewin',
+Decorative Blocks, Macaw's doors/windows/fences, Amendments, Enchantment
+Descriptions and Traveler's Titles, with their required libraries. The core runtime and installed foundation are preserved (the launcher uses the
+verified official CurseForge Searchables build). New structures are found in
+newly generated areas; existing worlds are not reset or repainted.
+
+Legendary Spellbooks 0.4.1 and Farmer's Respite 2.1.2 are held after runtime
+failures in this selection. Their original archives were not patched. The
+working batch is recorded in GitHub's EVENING_UPDATE.md and current lock.
+
+## More Iron magic
+
+This build adds Paladin Spells, Elegant Spells, Acolyte and Eldritch Arcana.
+Keep collecting scrolls and earning your Grimoire progression. Addon presence
+does not mean every rune attunement or spell interaction has passed playtesting.
+Report a spell/rune issue with its item ID and addon version.

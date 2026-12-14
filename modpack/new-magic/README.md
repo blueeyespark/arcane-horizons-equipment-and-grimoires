@@ -9,6 +9,9 @@ starts now, while public publication and final launch scope remain future work.
 
 Working profile/title: **new magic mod pack / New Magic Mod Pack**. No final
 marketing title has been approved. Initial pack version: **0.1.0-foundation**.
+Current expansion: **0.3.0-iron-expansion**, 82 archives (25 additions to the installed foundation).
+See [the expansion handoff](EVENING_UPDATE.md) for accepted inputs, held candidates,
+and the verified official Searchables build variant preserved from the launcher.
 
 ## First playable foundation
 
@@ -45,7 +48,7 @@ pack plan/tools/lock, not third-party mod binaries.
 | State | Work |
 |---|---|
 | Done, local foundation checks | Curate first mod set; verify official archive provenance/hashes; check all declared dependency ranges using Maven; run production Forge server startup, Overworld and actual loaded Forgotten Realm chunk probe, save and stop. Exact results live in `VERIFICATION.json`. |
-| Done, installation | Populate only the empty owner-selected new profile after checks; verify installed hashes; preserve existing custom binds and saves; record `INSTALLATION.json`. Installation is not client acceptance. |
+| Done, installation | Install the checked foundation and guarded additive expansion in the owner-selected new profile; verify installed hashes; preserve custom binds and saves; record `INSTALLATION.json`. Installation is not client acceptance. |
 | Started | Owner survival/client playtest, real combat/casting, keybind readability and input conflicts, structure density/loot, long-session performance, save/reload and multiplayer. |
 | New | Authored quest/research onboarding, pacing from apprentice to Grimoire/Gateway, biome-specific resources and exploration rewards, optional shaders, more curated Iron integrations and themed encounter/equipment content. |
 | Deferred compatibility | Magic from the East 1.1.3 and Tempest Almanac 0.21.5 need newer Iron declarations; test a separate planned runtime upgrade before adding them. Do not upgrade the shared current target silently. |
@@ -107,3 +110,31 @@ The local .mrpack supports Modrinth-format launchers. It is not a CurseForge
 import ZIP. A CurseForge publication manifest, artwork, permissions/source audit,
 release quest progression, player testing and explicit owner publication approval
 are later release work. Do not infer approval to publish from local installation.
+
+## Additive evening updates
+
+`expand_evening.py` stages the curated candidate batch and official dependencies.
+It must not update accepted foundation inputs. The final lock excludes candidates
+that failed runtime checks. `apply_expansion.py` compares the current installed
+profile against the previous accepted lock, requires every old hash to remain,
+backs up the old pack records/options and installs only new archives. It never
+updates old jars, rewrites saves, changes core versions or overwrites controls.
+Current receipts and verification are the latest build; initial foundation
+receipts are preserved as `FOUNDATION_INSTALLATION.json` and
+`FOUNDATION_VERIFICATION.json`, as well as Git history.
+
+## Current Iron expansion
+
+Paladin Spells 1.1.1, Elegant Spells 1.0.0, Acolyte (filename 1.0.0; metadata
+1.0.3), and Eldritch Arcana 1.0.0 extend the four initial content addons.
+Iron Enchantments and Spell Actionbar are also included. Exact-version server
+acceptance and outstanding casting/rune/client checks are separated in
+[IRON_ADDON_STATUS.md](IRON_ADDON_STATUS.md). `expand_iron.py` stages these
+originals from reference profiles; `fetch_locked.py` replays the final lock.
+The two staging helpers select candidates; they are not acceptance or update commands.
+
+The latest shared March direction prioritizes Forgotten Realm terrain and
+structures before original equipment production. See the
+[March milestone](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/blob/main/docs/MARCH_2027_MODPACK_MILESTONE.md).
+Parallel terrain/ruins/chalk branches are not silently installed in this pack;
+it retains the tested Gateway 13 artifact until an integrated successor passes.

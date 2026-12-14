@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "forge": "47.4.10",
+    "minecraft": "1.20.1",
+    "side": "both",
+    "declared_conflicts": [],
+    "unresolved": [],
+    "version_checks": 137,
+    "declared_constraints_satisfied": true,
+    "runtime_compatible": "not established by metadata",
+    "active_top_level_jars": 57,
+    "metadata_warnings": [],
+    "scope": "Static declared metadata only. Does not solve nested selection, verify code APIs, execute foreign mods or certify gameplay."
+  },
+  "smoke": {
+    "recipe_errors": [],
+    "server_ready": true,
+    "realm_chunk_loaded_and_block_confirmed": true,
+    "exit_code": 0,
+    "fatal_markers": [],
+    "passed": true,
+    "server_mod_count": 48,
+    "client_pack_mod_count": 57,
+    "elapsed_seconds": 99.6,
+    "log_sha256": "feea733eb1d2219f551c2d12f9f54d43264e80fde2996c18eec27c3d4cbc0dc5",
+    "scope": "Production Forge dedicated-server startup and disposable world/realm chunk generation, save and shutdown. Client rendering, combat balance and live multiplayer remain pending."
+  },
+  "previous_fresh_world_pass": true,
+  "known_nonfatal_log_findings": [
+    "Vanilla Allay vibration NBT selector warning in first fresh structure generation; provider not established. No recipe parse errors in final selection."
+  ],
+  "client_acceptance": "pending",
+  "public_release": "not published"
+}

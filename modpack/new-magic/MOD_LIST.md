@@ -1,8 +1,10 @@
-# Foundation mod inventory
+# Current mod inventory - 0.3.0-iron-expansion
 
-Exact original archives in `pack.lock.json`. Client-only archives are omitted only from the dedicated-server test.
+82 locked archives. Exact source URLs and hashes are in `pack.lock.json`.
 
-| Mod | Version | Role | Source |
+The official CurseForge Searchables variant already present in the profile is preserved; see `SEARCHABLES_PROVENANCE.json`. All other foundation archives retain their original hashes.
+
+| Mod / archive | Version | Role | Source |
 |---|---|---|---|
 | Iron's Spells 'n Spellbooks | 1.20.1-3.15.6 | magic | [project](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) |
 | Iron's Lib | 1.20.1-1.0.2 | library | [project](https://www.curseforge.com/minecraft/mc-mods/irons-lib) |
@@ -32,7 +34,7 @@ Exact original archives in `pack.lock.json`. Client-only archives are omitted on
 | Artifacts | 9.5.19 | exploration | [project](https://www.curseforge.com/minecraft/mc-mods/artifacts) |
 | AppleSkin | 2.5.1+mc1.20.1 | interface | [project](https://www.curseforge.com/minecraft/mc-mods/appleskin) |
 | Mouse Tweaks | 2.25.1 | interface | [project](https://www.curseforge.com/minecraft/mc-mods/mouse-tweaks) |
-| Embeddium | 0.3.31+mc1.20.1 | client-performance | [project](https://www.curseforge.com/minecraft/mc-mods/embeddium) |
+| Embeddium, Rubidium (Embeddium) | 0.3.31+mc1.20.1, 0.7.1 | client-performance | [project](https://www.curseforge.com/minecraft/mc-mods/embeddium) |
 | ModernFix | 5.26.2+mc1.20.1 | performance | [project](https://www.curseforge.com/minecraft/mc-mods/modernfix) |
 | Jade | 11.13.3+forge | interface | [project](https://modrinth.com/mod/nvQzSEkH) |
 | Waystones | 14.1.21 | exploration | [project](https://modrinth.com/mod/LOpKHB2A) |
@@ -43,7 +45,7 @@ Exact original archives in `pack.lock.json`. Client-only archives are omitted on
 | EntityCulling | 1.12.3 | client-performance | [project](https://modrinth.com/mod/NNAgCjsB) |
 | Clumps | 12.0.0.4 | performance | [project](https://modrinth.com/mod/Wnxd13zP) |
 | Controlling | 12.0.2 | interface | [project](https://modrinth.com/mod/xv94TkTM) |
-| Searchables | 1.0.3 | library | [project](https://modrinth.com/mod/fuuu3xnx) |
+| Searchables | 1.0.3 | library | [project](https://www.curseforge.com/minecraft/mc-mods/searchables) |
 | Xaero's Minimap | 26.6.0 | interface | [project](https://modrinth.com/mod/1bokaNcj) |
 | Xaero's World Map | 1.47.0 | interface | [project](https://modrinth.com/mod/NcUtCpym) |
 | YUNG's API | 1.20-Forge-4.0.6 | library | [project](https://modrinth.com/mod/Ua7DFN59) |
@@ -61,3 +63,28 @@ Exact original archives in `pack.lock.json`. Client-only archives are omitted on
 | Corpse | 1.20.1-1.0.23 | recovery | [project](https://modrinth.com/mod/WrpuIfhw) |
 | Arcane Horizons: Equipment & Grimoires | 5.1.0-gateway.13-dev | arcane-horizons | [project](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/7) |
 | Just Enough Items | 15.20.0.129 | interface | [project](https://modrinth.com/mod/u6dRKJwZ) |
+| Iron's Spell's Enchantments | 1.0.6 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/irons-spells-enchantments-irons-spells-addon) |
+| Spell Actionbar | 1.1.7 | interface | [project](https://www.curseforge.com/minecraft/mc-mods/spellactionbar) |
+| Simply Swords | 1.70.2-1.20.1 | equipment | [project](https://modrinth.com/mod/bK3Ubu9p) |
+| Fzzy Config | 0.7.7+1.20.1+forge | library | [project](https://modrinth.com/mod/hYykXjDp) |
+| kotlinforforge-4.13.0-all.jar | language provider (see filename) | library | [project](https://modrinth.com/mod/ordsPcFz) |
+| Simply Tooltips | 0.1.5-1.20.1 | library | [project](https://modrinth.com/mod/6avVoBVB) |
+| YUNG's Better Nether Fortresses | 1.20-Forge-2.0.6 | structures | [project](https://modrinth.com/mod/Z2mXHnxP) |
+| YUNG's Better Ocean Monuments | 1.20-Forge-3.0.4 | structures | [project](https://modrinth.com/mod/3dT9sgt4) |
+| YUNG's Better Jungle Temples | 1.20-Forge-2.0.5 | structures | [project](https://modrinth.com/mod/z9Ve58Ih) |
+| YUNG's Bridges | 1.20-Forge-4.0.3 | structures | [project](https://modrinth.com/mod/Ht4BfYp6) |
+| Nature's Compass | 1.20.1-1.12.0-forge | exploration | [project](https://modrinth.com/mod/fPetb5Kh) |
+| Explorer's Compass | 1.20.1-1.4.0-forge | exploration | [project](https://modrinth.com/mod/RV1qfVQ8) |
+| Brewin' And Chewin' | 1.20.1-3.2.1 | farming | [project](https://modrinth.com/mod/hIu9KJTT) |
+| Decorative Blocks | 4.1.3 | building | [project](https://modrinth.com/mod/t6BIRVZn) |
+| Macaw's Doors | 1.1.5 | building | [project](https://modrinth.com/mod/kNxa8z3e) |
+| Macaw's Windows | 2.4.2 | building | [project](https://modrinth.com/mod/C7I0BCni) |
+| Macaw's Fences and Walls | 1.2.1 | building | [project](https://modrinth.com/mod/GmwLse2I) |
+| Amendments | 1.20-2.2.6 | building | [project](https://modrinth.com/mod/6iTJugQR) |
+| EnchantmentDescriptions | 17.1.21 | interface | [project](https://modrinth.com/mod/UVtY3ZAC) |
+| Bookshelf | 20.2.15 | library | [project](https://modrinth.com/mod/uy4Cnpcm) |
+| Traveler's Titles | 1.20-Forge-4.0.2 | interface | [project](https://modrinth.com/mod/JtifUr64) |
+| Paladin Spells - Iron's Spells 'n Spellbooks Addon | 1.20.1-1.1.1 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/paladin-spells-irons-spells-addon) |
+| Elegant spells | 1.0.0 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/elegant-spells) |
+| Acolyte | 1.0.3 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/acolyte) |
+| Eldritch Arcana | 1.0.0 | iron-addon | [project](https://www.curseforge.com/minecraft/mc-mods/eldritch-arcana-irons-spells-n-spellbooks-addon) |

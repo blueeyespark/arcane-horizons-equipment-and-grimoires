@@ -1,14 +1,15 @@
 {
+  "version": "0.3.0-iron-expansion",
   "metadata": {
     "forge": "47.4.10",
     "minecraft": "1.20.1",
     "side": "both",
     "declared_conflicts": [],
     "unresolved": [],
-    "version_checks": 137,
+    "version_checks": 209,
     "declared_constraints_satisfied": true,
     "runtime_compatible": "not established by metadata",
-    "active_top_level_jars": 57,
+    "active_top_level_jars": 82,
     "metadata_warnings": [],
     "scope": "Static declared metadata only. Does not solve nested selection, verify code APIs, execute foreign mods or certify gameplay."
   },
@@ -19,16 +20,17 @@
     "exit_code": 0,
     "fatal_markers": [],
     "passed": true,
-    "server_mod_count": 48,
-    "client_pack_mod_count": 57,
-    "elapsed_seconds": 99.6,
-    "log_sha256": "feea733eb1d2219f551c2d12f9f54d43264e80fde2996c18eec27c3d4cbc0dc5",
+    "server_mod_count": 71,
+    "client_pack_mod_count": 82,
+    "elapsed_seconds": 128.0,
+    "log_sha256": "1c948d358d9d284ac11bf68a01bbf9d951eeab8a97a1fbac46438b13189d8587",
     "scope": "Production Forge dedicated-server startup and disposable world/realm chunk generation, save and shutdown. Client rendering, combat balance and live multiplayer remain pending."
   },
-  "previous_fresh_world_pass": true,
   "known_nonfatal_log_findings": [
-    "Vanilla Allay vibration NBT selector warning in first fresh structure generation; provider not established. No recipe parse errors in final selection."
+    "Vanilla Allay vibration NBT selector warning during structure generation.",
+    "IronsLib Patreon background callback can log network/shutdown errors; process exited 0 after world save."
   ],
   "client_acceptance": "pending",
-  "public_release": "not published"
+  "public_release": "not published",
+  "date": "2026-12-14"
 }

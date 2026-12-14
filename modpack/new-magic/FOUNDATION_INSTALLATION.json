@@ -1,0 +1,22 @@
+{
+  "profile": "new magic mod pack",
+  "pack_version": "0.1.0-foundation",
+  "minecraft": "1.20.1",
+  "forge": "47.4.10",
+  "iron": "1.20.1-3.15.6",
+  "installed_mod_archives": 57,
+  "all_installed_hashes_match_lock": true,
+  "previous_mod_archives": 0,
+  "backup_directory": "pack-backups/foundation-20261212-221819",
+  "existing_custom_keybindings_preserved": true,
+  "new_defaults": {
+    "key_key.school_equipment_complements.open_grimoire": "key.keyboard.h",
+    "key_key.school_equipment_complements.open_storage": "key.keyboard.j",
+    "key_key.school_equipment_complements.bind_book": "key.keyboard.g",
+    "key_key.school_equipment_complements.cycle_page": "key.mouse.5",
+    "key_key.school_equipment_complements.previous_page": "key.mouse.4"
+  },
+  "saves_modified": false,
+  "live_client_acceptance": "pending",
+  "pack_lock_sha256": "09fe34e2ceaa279dea1a1a9203fcfc4cbf5dd9c0bd39e1ec1b13d38ba3230634"
+}
