@@ -1,4 +1,7 @@
 # Forgotten Realm — Academy-Centered World Masterplan (Design Proposal)
+
+> **Scope update — 2026-12-14:** The owner subsequently proposed a stronger academy-only dimension: the school itself is the entire explorable world, containing dungeons, mysteries, secrets and school-specific wings. The older outer-wilderness/nine-region design below is retained as historical context, **not** the current design target for new realms. See [Academy-Only Pivot](FORGOTTEN_REALM_ACADEMY_ONLY_PIVOT_2026-12-14.md). Preserve the legacy biome IDs and existing worlds during migration.
+
 **Date:** 2026-12-14
 **Status:** owner-requested design refinement; **NOT implemented or release-approved**.
 **Target:** Minecraft Java Forge 1.20.1, integrated into Arcane Horizons: Equipment & Grimoires (`school_equipment_complements`), not a separate dimension/modpack project.
