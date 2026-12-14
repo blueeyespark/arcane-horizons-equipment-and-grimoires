@@ -40,6 +40,8 @@ jobs:
         run: python tools/check_school_feature_registry.py
       - name: Validate Forgotten Chapel structure and incomplete ritual
         run: python tools/check_forgotten_chapel.py
+      - name: Validate academy, sanctuaries and chalk datapack patterns
+        run: python tools/check_realm_settlement_chalk.py
       - name: Validate Arcane Chalk assets and recipes
         run: python tools/check_arcane_chalk.py
       - name: Validate project inputs
