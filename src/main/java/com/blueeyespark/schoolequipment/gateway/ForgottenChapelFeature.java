@@ -52,14 +52,8 @@ public final class ForgottenChapelFeature extends Feature<NoneFeatureConfigurati
                         origin.getZ() + z);
                 BlockState ground = level.getBlockState(groundPos);
                 if (ground.isAir() || !ground.getFluidState().isEmpty()) return false;
-                if (level.getBlockState(groundPos.above()).isAir()
-                        && level.getBlockState(groundPos.above(2)).isAir()) {
-                    // A floor one or two blocks above neighbouring ground is
-                    // acceptable; underwater and hollow terrain are not.
-                } else {
-                    // No tree canopy or pre-existing structure can be replaced.
-                    return false;
-                }
+                // Tall grass and other replaceable plants are acceptable;
+                // only solid obstructions, fluids or existing buildings fail.
                 for (int y = 1; y <= 9; y++) {
                     BlockState occupied = level.getBlockState(groundPos.above(y));
                     if (!occupied.canBeReplaced() || !occupied.getFluidState().isEmpty())
