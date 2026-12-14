@@ -59,7 +59,7 @@ public final class ArcaneChalkItem extends Item {
 
     public static int selectedMode(ItemStack stack) {
         CompoundTag tag = stack.getTag();
-        return tag == null ? 0 : Math.floorMod(tag.getInt(MODE_KEY), 3);
+        return tag == null ? 0 : Math.floorMod(tag.getInt(MODE_KEY), 5);
     }
 
     /** Right-click air cycles schools; sneak + right-click air cycles glyph/line/eraser. */
@@ -68,10 +68,10 @@ public final class ArcaneChalkItem extends Item {
         if (!level.isClientSide) {
             CompoundTag tag = stack.getOrCreateTag();
             if (player.isShiftKeyDown()) {
-                int mode = (selectedMode(stack) + 1) % 3;
+                int mode = (selectedMode(stack) + 1) % 5;
                 tag.putInt(MODE_KEY, mode);
                 player.displayClientMessage(Component.literal("Arcane Chalk: "
-                        + (mode == 0 ? "school glyph" : mode == 1 ? "connecting line" : "erase")), true);
+                        + (switch (mode) { case 0 -> "school glyph"; case 1 -> "connecting line"; case 2 -> "quarter arc"; case 3 -> "small circle"; default -> "erase"; })), true);
             } else {
                 var schools = SchoolFeatureRegistry.discovered();
                 if (!schools.isEmpty()) {
@@ -136,11 +136,11 @@ public final class ArcaneChalkItem extends Item {
         boolean drawn = prior.is(GatewayRunestones.CHALK_MARK.get())
                 || prior.is(GatewayRunestones.SCHOOL_CHALK_INSCRIPTION.get());
         int mode = selectedMode(stack);
-        if (mode == 2 && !drawn) return InteractionResult.FAIL;
-        if (mode != 2 && !drawn && !prior.canBeReplaced()) return InteractionResult.FAIL;
+        if (mode == 4 && !drawn) return InteractionResult.FAIL;
+        if (mode != 4 && !drawn && !prior.canBeReplaced()) return InteractionResult.FAIL;
         if (!player.mayInteract(level, target) || !player.mayUseItemAt(target, Direction.UP, stack))
             return InteractionResult.FAIL;
-        if (mode != 2 && !GatewayRunestones.CHALK_MARK.get().defaultBlockState().canSurvive(level, target))
+        if (mode != 4 && !GatewayRunestones.CHALK_MARK.get().defaultBlockState().canSurvive(level, target))
             return InteractionResult.FAIL;
         // Existing addon marks survive missing providers, but new inscriptions
         // may only be placed when the provider actually registered this ID.
@@ -151,7 +151,7 @@ public final class ArcaneChalkItem extends Item {
             return InteractionResult.FAIL;
         }
         if (level.isClientSide) return InteractionResult.SUCCESS;
-        if (mode == 2) {
+        if (mode == 4) {
             level.removeBlock(target, false);
         } else {
             ResourceLocation selected = selectedSchoolId(stack);
@@ -164,7 +164,12 @@ public final class ArcaneChalkItem extends Item {
                 BlockState mark = GatewayRunestones.CHALK_MARK.get().defaultBlockState()
                         .setValue(ChalkMarkBlock.SCHOOL, legacyIndex.orElse(0))
                         .setValue(ChalkMarkBlock.STROKE,
-                                mode == 0 ? ChalkStroke.GLYPH : ChalkStroke.LINE)
+                                switch (mode) {
+                                    case 0 -> ChalkStroke.GLYPH;
+                                    case 2 -> ChalkStroke.ARC;
+                                    case 3 -> ChalkStroke.CIRCLE;
+                                    default -> ChalkStroke.LINE;
+                                })
                         .setValue(HorizontalDirectionalBlock.FACING, player.getDirection());
                 level.setBlock(target, mark, 3);
             }
@@ -181,7 +186,7 @@ public final class ArcaneChalkItem extends Item {
         tooltip.add(Component.literal("School: " + selectedSchoolId(stack))
                 .withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.literal("Mode: " + switch (selectedMode(stack)) {
-            case 1 -> "Connection"; case 2 -> "Eraser"; default -> "Glyph";
+            case 1 -> "Connection"; case 2 -> "Arc"; case 3 -> "Circle"; case 4 -> "Eraser"; default -> "Glyph";
         }).withStyle(ChatFormatting.LIGHT_PURPLE));
         tooltip.add(Component.literal("Right-click air: school | Sneak + right-click air: mode")
                 .withStyle(ChatFormatting.GRAY));
