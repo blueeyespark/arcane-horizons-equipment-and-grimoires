@@ -73,4 +73,14 @@ assert "SCHOOL_CHALK_INSCRIPTION" in registry and "BLOCK_ENTITIES.register(bus)"
 assert "SchoolFeatureRegistry.find(selectedSchoolId(stack))" in chalk_item
 assert "SchoolFeatureRegistry.legacyIndex(selected)" in chalk_item
 assert "SchoolChalkInscriptionBlockEntity" in chalk_item
+# New arrival sanctuary leaves player return-ticket code in GatewayDimensionTravel untouched.
+arrival=(source/"gateway/GatewayArrival.java").read_text()
+arrival_builder=(source/"gateway/GatewayArrivalSanctuaryBuilder.java").read_text()
+assert "GatewayArrivalSanctuaryBuilder.build(realm, center)" in arrival
+assert "data.center = center; data.setDirty();" in arrival
+assert "GatewayRunestones.GATEWAY_VEIL" in arrival_builder
+assert "SchoolFeatureRegistry.legacySchools()" in arrival_builder
+assert "ForgeRegistries.BLOCKS" in arrival_builder
+assert "return center.offset(0, 1, 2);" in arrival
+assert "Blocks.DEEPSLATE_BRICK_STAIRS" in arrival_builder
 print("Academy, nine sanctuaries and reloadable chalk ritual definitions validated statically.")
