@@ -7,6 +7,7 @@ on:
       - feature/forgotten-realm-ancient-ruins
       - feature/arcane-chalk-ritual-writing
       - feature/chalk-realm-surface-phase
+      - feature/shared-school-feature-registry
   workflow_dispatch:
 
 permissions:
@@ -32,6 +33,8 @@ jobs:
         run: python tools/check_forgotten_realm_prototype.py
       - name: Check nine school-specific ground palettes
         run: python tools/check_forgotten_surface_palette.py
+      - name: Validate shared magic-school coverage contract
+        run: python tools/check_school_feature_registry.py
       - name: Validate Arcane Chalk assets and recipes
         run: python tools/check_arcane_chalk.py
       - name: Validate project inputs
