@@ -89,6 +89,28 @@ public final class LivingAcademySectors extends SavedData {
         return new Result(false, "No safe empty academy sector is available nearby. No blocks were changed.");
     }
 
+    /**
+     * Controlled exploration hook. A new neighboring sector is assembled only
+     * when a player approaches a corridor frontier on the correct floor.
+     */
+    public Result expandNear(ServerLevel level, BlockPos academyOrigin, BlockPos feet) {
+        if (built.size() >= LIMIT) return new Result(false, "Academy playtest has reached its sector cap.");
+        int relX=feet.getX()-academyOrigin.getX();
+        int relZ=feet.getZ()-academyOrigin.getZ();
+        if (Math.abs(feet.getY()-(academyOrigin.getY()+1)) > 2) return new Result(false,"Not on the main academy floor.");
+        int gx=Math.round((float)relX / STEP),gz=Math.round((float)relZ / STEP);
+        if (gx==0 && gz==0) {
+            if(Math.abs(relZ)<=2 && Math.abs(relX)>=12) return build(level,academyOrigin,relX>0?1:-1,0);
+            if(Math.abs(relX)<=2 && Math.abs(relZ)>=12) return build(level,academyOrigin,0,relZ>0?1:-1);
+            return new Result(false,"Not near an academy expansion frontier.");
+        }
+        if(!built.contains(id(gx,gz))) return new Result(false,"Sector not yet constructed.");
+        int dx=relX-gx*STEP,dz=relZ-gz*STEP;
+        if(Math.abs(dz)<=2 && Math.abs(dx)>=5) return build(level,academyOrigin,gx+(dx>0?1:-1),gz);
+        if(Math.abs(dx)<=2 && Math.abs(dz)>=5) return build(level,academyOrigin,gx,gz+(dz>0?1:-1));
+        return new Result(false,"Not near a sector corridor frontier.");
+    }
+
     /** An operator can target one vacant grid cell for test layout control. */
     public Result build(ServerLevel level, BlockPos anchor, int gx, int gz) {
         if (gx == 0 && gz == 0) return new Result(false,"The permanent Gateway Ward cannot be overwritten.");
@@ -139,7 +161,7 @@ public final class LivingAcademySectors extends SavedData {
         BlockPos from=anchor.offset(parent[0]*STEP,0,parent[1]*STEP);
         // Both endpoints are occupied by floor/door of already generated
         // structures, so check ONLY the undeveloped walkway gap.
-        int start=(parent[0]==0 && parent[1]==0)?19:9;
+        int start=(parent[0]==0 && parent[1]==0)?17:9;
         int end=STEP-9;
         for(int step=start;step<=end;step++)
             for(int cross=-2;cross<=2;cross++)
