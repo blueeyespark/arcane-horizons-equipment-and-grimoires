@@ -28,7 +28,7 @@ public final class AcademyAddonExtensions extends SimpleJsonResourceReloadListen
     private static final int MAX = 256;
     public static final AcademyAddonExtensions INSTANCE = new AcademyAddonExtensions();
 
-    public enum Kind { SCHOOL_EXHIBIT, ACADEMY_WING, OUTER_RUIN, DUNGEON, SANCTUARY_TRIAL }
+    public enum Kind { SCHOOL_EXHIBIT, ACADEMY_WING, ACADEMY_STUDIO, SECRET_ROOM, ACADEMY_DUNGEON, TRIAL_CHAMBER, UNDERCROFT, OUTER_RUIN, DUNGEON, SANCTUARY_TRIAL }
 
     public record Extension(ResourceLocation id, ResourceLocation school,
                             Kind kind, ResourceLocation structure, String requiredMod,
