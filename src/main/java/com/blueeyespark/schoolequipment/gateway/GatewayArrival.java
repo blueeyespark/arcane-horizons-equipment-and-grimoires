@@ -71,6 +71,9 @@ public final class GatewayArrival extends SavedData {
                 BlockPos safe = GatewayDimensionTravel.findSafe(realm, feet);
                 if (safe != null) return safe;
             }
+            // Fail closed: never generate a replacement capital over a
+            // missing/blocked saved anchor or silently change personal rooms.
+            return GatewayDimensionTravel.findSafe(realm, feet);
         }
         for (int attempt = 0; attempt < 32; attempt++) {
             int x = attempt * 48;
