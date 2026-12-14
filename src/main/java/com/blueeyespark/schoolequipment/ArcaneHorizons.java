@@ -115,6 +115,7 @@ public final class ArcaneHorizons {
 
    private void commands(RegisterCommandsEvent event) {
       ArcaneHorizonsCommands.register(event);
+      com.blueeyespark.schoolequipment.command.AcademyCommands.register(event);
       GrimoireAdminCommands.register(event);
       InsightCommands.register(event);
       LoadoutProfileCommands.register(event);
