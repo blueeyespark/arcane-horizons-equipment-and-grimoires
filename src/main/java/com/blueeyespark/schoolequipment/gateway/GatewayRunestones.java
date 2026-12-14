@@ -38,6 +38,10 @@ public final class GatewayRunestones {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create((IForgeRegistry)ForgeRegistries.BLOCKS, (String)"school_equipment_complements");
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create((IForgeRegistry)ForgeRegistries.ITEMS, (String)"school_equipment_complements");
     public static final RegistryObject<Block> ARCANE_GLYPH = BLOCKS.register("arcane_glyph", ArcaneGlyphBlock::new);
+    public static final RegistryObject<Block> CHALK_MARK = BLOCKS.register("chalk_mark", ChalkMarkBlock::new);
+    public static final RegistryObject<Item> ARCANE_CHALK = ITEMS.register("arcane_chalk", () -> new ArcaneChalkItem(0));
+    public static final RegistryObject<Item> INFUSED_CHALK = ITEMS.register("infused_chalk", () -> new ArcaneChalkItem(1));
+    public static final RegistryObject<Item> ANCIENT_CHALK = ITEMS.register("ancient_chalk", () -> new ArcaneChalkItem(2));
     public static final RegistryObject<Item> ARCANE_GLYPH_ITEM = ITEMS.register("arcane_glyph", () -> new BlockItem((Block)ARCANE_GLYPH.get(), new Item.Properties()));
     public static final RegistryObject<Block> GATEWAY_VEIL = BLOCKS.register("gateway_veil", GatewayManaRitual.VeilBlock::new);
     public static final RegistryObject<Block> MANA_FOCUS = BLOCKS.register("gateway_mana_focus", GatewayManaRitual.FocusBlock::new);
