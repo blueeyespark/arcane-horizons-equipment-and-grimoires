@@ -7,7 +7,7 @@ The owner's product-wide parity rule uses the Master Grimoire's separate per-sch
 
 ## Implemented now
 - `school/SchoolFeatureRegistry.java`: one shared catalogue preserving the nine **legacy** `irons_spellbooks:<school>` school IDs, their order, chalk blockstate index values, and display labels. `legacySchool(int)`, `legacyIndex(ResourceLocation)` and `legacyPath(int)` preserve existing chalk blockstates and item NBT.
-- The catalogue enumerates addon school IDs observed by the existing `IronSpellBridge.INSTANCE.schools()` registry census after native registry refresh. Each addon identity is namespaced rather than guessed from a mod file name.
+- The catalogue enumerates addon school IDs observed by the existing `IronSpellBridge.INSTANCE.schools()` registry census **and** the live `SchoolRegistry.REGISTRY` on either logical side (including client tooltips). Each addon identity is namespaced rather than guessed from a mod file name.
 - School capabilities are explicit: legacy nine have existing chalk glyph and rune block coverage; newly discovered addon schools are marked `DISCOVERED_NOT_IMPLEMENTED`. No invented addon rune items, fictitious glyphs, incomplete block registrations, or claim of 25 ready-to-use chalk glyphs.
 - `ArcaneChalkItem` now uses the shared immutable mapping instead of its own array. It discloses pending addon schools in its tooltip.
 - `GatewayRunestones` uses the shared legacy IDs to register the **same nine block and item resource locations**. Existing Gateway art, charge states and saved-world IDs are untouched.
