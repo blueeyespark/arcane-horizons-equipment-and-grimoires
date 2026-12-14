@@ -10,7 +10,7 @@ SCHOOL_PALETTES={
     "storm_peaks":("stormrock_ground","minecraft:tuff"),
     "radiant_lands":("sunlit_ground","minecraft:calcite"),
     "crimson_expanse":("crimson_ground","minecraft:crimson_nylium"),
-    "arcane_plains":("amethyst_ground","minecraft:amethyst_block"),
+    "arcane_plains":("amethyst_ground","minecraft:calcite"),
     "astral_frontier":("astral_ground","minecraft:end_stone"),
     "verdant_wilds":("verdant_ground","minecraft:moss_block"),
     "forbidden_wastes":("forbidden_ground","minecraft:sculk")
