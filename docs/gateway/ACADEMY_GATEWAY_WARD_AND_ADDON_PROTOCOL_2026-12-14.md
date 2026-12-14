@@ -43,6 +43,15 @@ Accepted `kind`: `school_exhibit`, `academy_wing`, `outer_ruin`, `dungeon`, `san
 
 `AcademyAddonExtensions` reads and validates all available datapack entries on server reload, queries installed mod providers, and checks genuinely registered school IDs through `SchoolFeatureRegistry`. It **indexes eligible expansion candidates**. This does **not** automatically place, register or render an addon building, loot, NPC, dungeon, glyph, or boss. Actual structure placement must follow as a second system: resolve registered structure/template pools, apply spacing/piece limits/biome restrictions, handle absent providers and protect existing world chunks. This prevents missing optional JARs from corrupting worlds or creating invisible structures.
 
+## In-game diagnostics
+
+On a test server, two read-only commands now expose rollout state:
+
+- `/arcane_horizons academy chamber` — your saved room assignment and the four built room IDs, without teleporting, rerolling or changing world blocks.
+- `/arcane_horizons academy addons` — number of datapack definitions and genuinely provider/school-compatible candidates (shows up to 40). Explicitly notes that these are still design definitions, not generated structures.
+
+These commands help validate whether optional addons are detected, without distributing or modifying any third-party addon files.
+
 ## Cross-system parity
 
 General school systems follow `SCHOOL_COMPATIBILITY_POLICY.md`: every *supported* registered school should get comparable visual identity, research, recipes and useful interactions. The original nine convergence points are a lore-specific exception. Addon-school chalk currently stores namespaced school IDs with placeholder models and does not yet cast addon-specific rituals. The Master Grimoire's per-school page approach is the architectural reference.
