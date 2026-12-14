@@ -41,8 +41,8 @@ public final class ChalkRitualPattern {
             this.cardinalSchools = cardinalSchools;
         }
         public String displayName() { return displayName; }
-        public int centerSchool() { return centerSchool; }
-        public int cardinalSchool(int index) { return cardinalSchools[index]; }
+        public int centerSchool() { return ChalkRitualDefinitions.INSTANCE.layout(this).center(); }
+        public int cardinalSchool(int index) { return ChalkRitualDefinitions.INSTANCE.layout(this).at(index); }
 
         public static Pattern forCenter(BlockState state) {
             if (!state.is(GatewayRunestones.CHALK_MARK.get())
@@ -50,7 +50,7 @@ public final class ChalkRitualPattern {
                 return null;
             int school = state.getValue(ChalkMarkBlock.SCHOOL);
             for (Pattern pattern : values())
-                if (pattern.centerSchool == school) return pattern;
+                if (pattern.centerSchool() == school) return pattern;
             return null;
         }
     }
