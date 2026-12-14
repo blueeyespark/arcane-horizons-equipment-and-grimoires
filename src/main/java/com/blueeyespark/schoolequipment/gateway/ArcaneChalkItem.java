@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.List;
 
 /**
- * One tool interface with three progression tiers and nine school identities.
+ * One tool interface with three progression tiers and discovered school identities.
  * All gameplay changes are authoritative on the server; the client only predicts success.
  */
 public final class ArcaneChalkItem extends Item {
@@ -142,6 +142,14 @@ public final class ArcaneChalkItem extends Item {
             return InteractionResult.FAIL;
         if (mode != 2 && !GatewayRunestones.CHALK_MARK.get().defaultBlockState().canSurvive(level, target))
             return InteractionResult.FAIL;
+        // Existing addon marks survive missing providers, but new inscriptions
+        // may only be placed when the provider actually registered this ID.
+        if (mode == 0 && SchoolFeatureRegistry.find(selectedSchoolId(stack)).isEmpty()) {
+            if (!level.isClientSide)
+                player.displayClientMessage(Component.literal(
+                    "That school is not currently registered; choose another chalk school."), true);
+            return InteractionResult.FAIL;
+        }
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (mode == 2) {
             level.removeBlock(target, false);
