@@ -2,6 +2,8 @@ package com.blueeyespark.schoolequipment.gateway;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -121,6 +123,30 @@ public final class ForgottenChapelFeature extends Feature<NoneFeatureConfigurati
         set(level, origin, 3, 0, -4, light);
         set(level, origin, -4, 4, 0, light);
         set(level, origin, 4, 4, 0, light);
+
+        // An ancient, *incomplete* four-school ritual. East connection is
+        // intentionally missing; explorers must draw it with Arcane Chalk
+        // and can inspect the center for the precise repair location.
+        // Save-compatible symbols: Evocation=5, Fire=0, Ice=1,
+        // Lightning=2 and Holy=3. The pattern is a non-destructive puzzle.
+        BlockState chalkBase = GatewayRunestones.CHALK_MARK.get().defaultBlockState();
+        set(level, origin, 0, 0, 0, chalkBase
+                .setValue(ChalkMarkBlock.STROKE, ChalkStroke.GLYPH)
+                .setValue(ChalkMarkBlock.SCHOOL, 5));
+        int[][] glyphPositions = {{0, -2, 0}, {2, 0, 1}, {0, 2, 2}, {-2, 0, 3}};
+        for (int[] glyph : glyphPositions)
+            set(level, origin, glyph[0], 0, glyph[1], chalkBase
+                    .setValue(ChalkMarkBlock.STROKE, ChalkStroke.GLYPH)
+                    .setValue(ChalkMarkBlock.SCHOOL, glyph[2]));
+        set(level, origin, 0, 0, -1, chalkBase
+                .setValue(ChalkMarkBlock.STROKE, ChalkStroke.LINE)
+                .setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
+        set(level, origin, 0, 0, 1, chalkBase
+                .setValue(ChalkMarkBlock.STROKE, ChalkStroke.LINE)
+                .setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
+        set(level, origin, -1, 0, 0, chalkBase
+                .setValue(ChalkMarkBlock.STROKE, ChalkStroke.LINE)
+                .setValue(HorizontalDirectionalBlock.FACING, Direction.EAST));
 
         // Approach stones make the entrance recognizable at ground level.
         for (int z = RADIUS + 1; z <= RADIUS + 2; z++)
