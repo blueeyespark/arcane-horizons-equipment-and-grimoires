@@ -103,6 +103,9 @@ public final class ArcaneHorizons {
       long pendingGlyphs = schoolCoverage.stream().filter(school -> !school.hasChalkGlyph()).count();
       LOGGER.info("Arcane Horizons school feature census: {} visible identities; {} legacy chalk/rune identities; {} addon identities awaiting unique symbols and behavior (no universal addon support claimed)",
           schoolCoverage.size(), schoolCoverage.size() - pendingGlyphs, pendingGlyphs);
+      var realmExtensions = com.blueeyespark.schoolequipment.gateway.AcademyAddonExtensions.INSTANCE;
+      LOGGER.info("Academy extension catalog: {} definitions, {} school/provider-compatible candidates (pending worldgen implementation)",
+          realmExtensions.all().size(), realmExtensions.available().size());
       for (String problem : GrimoireValidation.check()) LOGGER.warn("Master Grimoire validation: {}", problem);
    }
 
@@ -124,6 +127,7 @@ public final class ArcaneHorizons {
    private void addReloadListeners(AddReloadListenerEvent event) {
       event.addListener(FieldResearchDefinitions.INSTANCE);
       event.addListener(com.blueeyespark.schoolequipment.gateway.ChalkRitualDefinitions.INSTANCE);
+      event.addListener(com.blueeyespark.schoolequipment.gateway.AcademyAddonExtensions.INSTANCE);
       event.addListener(com.blueeyespark.schoolequipment.research.ResearchContractDefinitions.INSTANCE);
       event.addListener(com.blueeyespark.schoolequipment.research.ResearchLeadDefinitions.INSTANCE);
       event.addListener(com.blueeyespark.schoolequipment.research.CaseFileDefinitions.INSTANCE);
