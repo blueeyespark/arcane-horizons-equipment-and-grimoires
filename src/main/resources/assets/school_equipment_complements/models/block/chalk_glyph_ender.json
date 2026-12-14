@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "cutout",
+  "textures": {
+    "particle": "minecraft:block/white_concrete",
+    "mark": "school_equipment_complements:block/ender_runestone_2"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0.035,
+        0
+      ],
+      "to": [
+        16,
+        0.035,
+        16
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark"
+        }
+      }
+    }
+  ]
+}
