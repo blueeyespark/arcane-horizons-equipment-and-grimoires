@@ -38,13 +38,7 @@ public final class GatewayArrival extends SavedData {
             if (floor + 6 >= realm.getMaxBuildHeight()) continue;
             BlockPos center = new BlockPos(x, floor, 0);
             if (!clearVolume(realm, center)) continue;
-            for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++)
-                realm.setBlock(center.offset(dx, 0, dz), Blocks.POLISHED_DEEPSLATE.defaultBlockState(), 3);
-            for (int dx = -1; dx <= 1; dx++) for (int dy = 1; dy <= 3; dy++)
-                realm.setBlock(center.offset(dx, dy, 0), GatewayRunestones.GATEWAY_VEIL.get().defaultBlockState(), 3);
-            for (int dx = -2; dx <= 2; dx++) for (int dy = 1; dy <= 4; dy++)
-                if (Math.abs(dx) == 2 || dy == 4)
-                    realm.setBlock(center.offset(dx, dy, 0), Blocks.CHISELED_DEEPSLATE.defaultBlockState(), 3);
+            GatewayArrivalSanctuaryBuilder.build(realm, center);
             data.center = center; data.setDirty();
             return center.offset(0, 1, 2);
         }
@@ -52,7 +46,7 @@ public final class GatewayArrival extends SavedData {
     }
 
     private static boolean clearVolume(ServerLevel level, BlockPos center) {
-        for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) for (int dy = 0; dy <= 5; dy++) {
+        for (int dx = -6; dx <= 6; dx++) for (int dz = -6; dz <= 6; dz++) for (int dy = 0; dy <= 6; dy++) {
             BlockPos pos = center.offset(dx, dy, dz);
             if (!level.getWorldBorder().isWithinBounds(pos) || !level.getBlockState(pos).isAir()) return false;
         }
