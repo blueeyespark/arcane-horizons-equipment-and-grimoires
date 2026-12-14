@@ -17,7 +17,7 @@ REQUIRED = {
     "storm_peaks": ("storm_conductor", "stormrock_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
     "radiant_lands": ("radiant_obelisk", "sunlit_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
     "crimson_expanse": ("crimson_monolith", "crimson_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
-    "arcane_plains": ("arcane_amethyst_spire", "amethyst_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
+    "arcane_plains": ("arcane_amethyst_spire", "amethyst_ground", "forgotten_ruin", "forgotten_chapel", "forgotten_crystal_cluster", "forgotten_tree",),
     "astral_frontier": ("astral_column", "astral_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
     "verdant_wilds": ("verdant_lantern_column", "verdant_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
     "forbidden_wastes": ("forbidden_obelisk", "forbidden_ground", "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree",),
@@ -42,9 +42,9 @@ def check() -> None:
             configured = read(ROOT / "configured_feature" / f"{feature}.json")
             placed = read(ROOT / "placed_feature" / f"{feature}.json")
             assert placed["feature"] == ref, feature
-            assert configured["type"] in {"minecraft:block_column", "minecraft:disk", "school_equipment_complements:forgotten_ruin", "school_equipment_complements:forgotten_crystal_cluster", "school_equipment_complements:forgotten_tree"}, feature
+            assert configured["type"] in {"minecraft:block_column", "minecraft:disk", "school_equipment_complements:forgotten_ruin", "school_equipment_complements:forgotten_crystal_cluster", "school_equipment_complements:forgotten_tree", "school_equipment_complements:forgotten_chapel"}, feature
             assert "config" in configured, feature
-            if configured["type"] in {"school_equipment_complements:forgotten_ruin", "school_equipment_complements:forgotten_crystal_cluster", "school_equipment_complements:forgotten_tree"}:
+            if configured["type"] in {"school_equipment_complements:forgotten_ruin", "school_equipment_complements:forgotten_crystal_cluster", "school_equipment_complements:forgotten_tree", "school_equipment_complements:forgotten_chapel"}:
                 assert configured["config"] == {}, feature
             elif configured["type"] == "minecraft:block_column":
                 assert configured["config"]["layers"], feature
