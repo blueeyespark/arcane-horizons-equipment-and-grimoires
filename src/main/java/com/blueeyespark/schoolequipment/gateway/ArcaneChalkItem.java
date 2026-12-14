@@ -1,6 +1,7 @@
 package com.blueeyespark.schoolequipment.gateway;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.resources.ResourceLocation;
 import com.blueeyespark.schoolequipment.school.SchoolFeatureRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,6 +29,7 @@ import java.util.List;
  */
 public final class ArcaneChalkItem extends Item {
     private static final String SCHOOL_KEY = "ArcaneChalkSchool";
+    private static final String SCHOOL_ID_KEY = "ArcaneChalkSchoolId";
     private static final String MODE_KEY = "ArcaneChalkMode";
     private final int tier;
 
@@ -43,6 +45,16 @@ public final class ArcaneChalkItem extends Item {
     public static int selectedSchool(ItemStack stack) {
         CompoundTag tag = stack.getTag();
         return tag == null ? 0 : Math.floorMod(tag.getInt(SCHOOL_KEY), SchoolFeatureRegistry.legacyCount());
+    }
+
+    /** V1 items without namespaced NBT retain their original nine-school choice. */
+    public static ResourceLocation selectedSchoolId(ItemStack stack) {
+        CompoundTag tag = stack.getTag();
+        if (tag != null && tag.contains(SCHOOL_ID_KEY, 8)) {
+            ResourceLocation id = ResourceLocation.tryParse(tag.getString(SCHOOL_ID_KEY));
+            if (id != null) return id;
+        }
+        return SchoolFeatureRegistry.legacySchool(selectedSchool(stack));
     }
 
     public static int selectedMode(ItemStack stack) {
@@ -61,9 +73,19 @@ public final class ArcaneChalkItem extends Item {
                 player.displayClientMessage(Component.literal("Arcane Chalk: "
                         + (mode == 0 ? "school glyph" : mode == 1 ? "connecting line" : "erase")), true);
             } else {
-                int school = (selectedSchool(stack) + 1) % SchoolFeatureRegistry.legacyCount();
-                tag.putInt(SCHOOL_KEY, school);
-                player.displayClientMessage(Component.literal("Arcane Chalk: " + SchoolFeatureRegistry.legacyPath(school)), true);
+                var schools = SchoolFeatureRegistry.discovered();
+                if (!schools.isEmpty()) {
+                    ResourceLocation current = selectedSchoolId(stack);
+                    int index = -1;
+                    for (int i = 0; i < schools.size(); i++)
+                        if (schools.get(i).id().equals(current)) { index = i; break; }
+                    ResourceLocation chosen = schools.get((index + 1) % schools.size()).id();
+                    tag.putString(SCHOOL_ID_KEY, chosen.toString());
+                    SchoolFeatureRegistry.legacyIndex(chosen).ifPresent(v -> tag.putInt(SCHOOL_KEY, v));
+                    boolean legacy = SchoolFeatureRegistry.legacyIndex(chosen).isPresent();
+                    player.displayClientMessage(Component.literal("Arcane Chalk: " + chosen
+                        + (legacy ? "" : " [experimental addon inscription]")), true);
+                }
             }
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
@@ -77,6 +99,13 @@ public final class ArcaneChalkItem extends Item {
         BlockPos clicked = context.getClickedPos();
         // Inspection shortcut: sneak + click existing chalk to examine a ritual
         // without replacing or erasing a marking, and without consuming durability.
+        if (player.isShiftKeyDown() &&
+                level.getBlockState(clicked).is(GatewayRunestones.SCHOOL_CHALK_INSCRIPTION.get())) {
+            if (!level.isClientSide && level.getBlockEntity(clicked) instanceof SchoolChalkInscriptionBlockEntity mark)
+                player.displayClientMessage(Component.literal("School glyph: " + mark.schoolId()
+                    + " (experimental addon format; ritual recipes pending)"), false);
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (player.isShiftKeyDown() && level.getBlockState(clicked).is(GatewayRunestones.CHALK_MARK.get())) {
             if (!level.isClientSide && level instanceof net.minecraft.server.level.ServerLevel server) {
                 ChalkRitualPattern.Pattern pattern =
@@ -100,10 +129,12 @@ public final class ArcaneChalkItem extends Item {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        BlockPos target = level.getBlockState(clicked).is(GatewayRunestones.CHALK_MARK.get())
-                ? clicked : clicked.above();
+        boolean clickedMark = level.getBlockState(clicked).is(GatewayRunestones.CHALK_MARK.get())
+                || level.getBlockState(clicked).is(GatewayRunestones.SCHOOL_CHALK_INSCRIPTION.get());
+        BlockPos target = clickedMark ? clicked : clicked.above();
         BlockState prior = level.getBlockState(target);
-        boolean drawn = prior.is(GatewayRunestones.CHALK_MARK.get());
+        boolean drawn = prior.is(GatewayRunestones.CHALK_MARK.get())
+                || prior.is(GatewayRunestones.SCHOOL_CHALK_INSCRIPTION.get());
         int mode = selectedMode(stack);
         if (mode == 2 && !drawn) return InteractionResult.FAIL;
         if (mode != 2 && !drawn && !prior.canBeReplaced()) return InteractionResult.FAIL;
@@ -115,11 +146,20 @@ public final class ArcaneChalkItem extends Item {
         if (mode == 2) {
             level.removeBlock(target, false);
         } else {
-            BlockState mark = GatewayRunestones.CHALK_MARK.get().defaultBlockState()
-                    .setValue(ChalkMarkBlock.SCHOOL, selectedSchool(stack))
-                    .setValue(ChalkMarkBlock.STROKE, mode == 0 ? ChalkStroke.GLYPH : ChalkStroke.LINE)
-                    .setValue(HorizontalDirectionalBlock.FACING, player.getDirection());
-            level.setBlock(target, mark, 3);
+            ResourceLocation selected = selectedSchoolId(stack);
+            var legacyIndex = SchoolFeatureRegistry.legacyIndex(selected);
+            if (mode == 0 && legacyIndex.isEmpty()) {
+                level.setBlock(target, GatewayRunestones.SCHOOL_CHALK_INSCRIPTION.get().defaultBlockState(), 3);
+                if (level.getBlockEntity(target) instanceof SchoolChalkInscriptionBlockEntity mark)
+                    mark.setSchoolId(selected);
+            } else {
+                BlockState mark = GatewayRunestones.CHALK_MARK.get().defaultBlockState()
+                        .setValue(ChalkMarkBlock.SCHOOL, legacyIndex.orElse(0))
+                        .setValue(ChalkMarkBlock.STROKE,
+                                mode == 0 ? ChalkStroke.GLYPH : ChalkStroke.LINE)
+                        .setValue(HorizontalDirectionalBlock.FACING, player.getDirection());
+                level.setBlock(target, mark, 3);
+            }
         }
         level.playSound(null, target, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 0.45f,
                 1.0f + (float) tier * 0.12f);
@@ -130,7 +170,7 @@ public final class ArcaneChalkItem extends Item {
     }
 
     @Override public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("School: " + SchoolFeatureRegistry.legacyPath(selectedSchool(stack)))
+        tooltip.add(Component.literal("School: " + selectedSchoolId(stack))
                 .withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.literal("Mode: " + switch (selectedMode(stack)) {
             case 1 -> "Connection"; case 2 -> "Eraser"; default -> "Glyph";
@@ -143,6 +183,8 @@ public final class ArcaneChalkItem extends Item {
             tooltip.add(Component.literal(unimplemented + " discovered addon school(s) await chalk artwork and gameplay support")
                     .withStyle(ChatFormatting.YELLOW));
         }
+        tooltip.add(Component.literal("Addon glyphs preserve school IDs; unique art/rituals are pending")
+                .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("Sneak + click central chalk: preview missing symbols")
                 .withStyle(ChatFormatting.GRAY));
     }
