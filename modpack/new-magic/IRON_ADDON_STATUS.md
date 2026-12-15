@@ -1,6 +1,6 @@
 # Iron content — Done / Started / New
 
-Current roster: **0.7.0-expanded-runtime-repair**, 212 archives. See [the runtime repair](RUNTIME_REPAIR_0_7.md) for current acceptance and pending work. The following research summary describes the preceding **0.6.0-reference-addons** roster of 115 archives, including 33 direct
+Current roster: **0.8.0-medieval-iron-expansion**, **227 archives**. See [the expansion](MEDIEVAL_IRON_EXPANSION_0_8.md) for the five added Iron addons, medieval content, held candidates and remaining tests. The client, disposable world, JEI and inventory passed; individual casts and rune routes remain pending. The following research summary describes the preceding **0.6.0-reference-addons** roster of 115 archives, including 33 direct
 Iron content addons. The [reference build plan](REFERENCE_ADDON_BUILD_PLAN.md)
 accounts for 196 review rows and 175 collected original archives from all 13
 reference packs; rows include support libraries, excluded content and leads.

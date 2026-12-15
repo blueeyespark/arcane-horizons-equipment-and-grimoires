@@ -1,40 +1,38 @@
-AH_CASTING_BRIDGE_APPLIED com/gabri/magicteam/mixin/AbstractSpellCallContextMixin handlers=1
-AH_CASTING_BRIDGE_APPLIED com/starguardian/mixin/NemesisArmorMixin handlers=1
-AH_CASTING_BRIDGE_APPLIED net/norevy/irons_chronomancy/mixin/BorrowedRegenerationEffectMixin handlers=1
-AH_CASTING_BRIDGE_APPLIED cn/blockforge/generated/mod246e6364/mixin/OriginRarityTooltipMixin handlers=1
-AH_CASTING_BRIDGE_APPLIED com/inolia_zaicek/order_quarter_spell/mixin/TemporalServerWorldTickMixin handlers=1
-AH_CASTING_BRIDGE_APPLIED org/ironspellsoul/mixin/AbstractSpellMixin handlers=1
-AH_OSMIUM_CURIO_ADAPTER_APPLIED com/Osmium/OsmiumsMagic/regi/ModItems constructors=15
-[10:44:10] [Render thread/INFO] [Arcane Horizons/]: AH_SPIRIT_RENDERER_NATIVE_AUTO latest
-[10:44:57] [Render thread/INFO] [Arcane Horizons/]: AH_CLIENT_SCREEN net.minecraftforge.client.gui.LoadingErrorScreen buttons=[Open Mods Folder, Open latest.log, Proceed to main menu]
-[10:45:37] [Render thread/INFO] [Arcane Horizons/]: AH_CLIENT_SCREEN com.github.alexthe666.iceandfire.client.gui.IceAndFireMainMenu buttons=[Singleplayer, Multiplayer, Minecraft Realms, Mods, Language, Options..., Quit Game, Accessibility, Copyright Mojang AB. Do not distribute!, W, T, Q, Spellfarer's Journal]
-[10:46:15] [Render thread/INFO] [Arcane Horizons/]: AH_CLIENT_SCREEN net.minecraft.client.gui.screens.worldselection.SelectWorldScreen buttons=[Play Selected World, Create New World, Edit, Delete, Re-Create, Cancel]
-[10:47:19] [Server thread/INFO] [Arcane Horizons/]: AH_RESTRICTIONS_RECIPES_READY 13854 unique recipes; 0 replaced manuscripts
-[10:47:22] [Render thread/INFO] [Arcane Horizons/]: AH_CLIENT_SCREEN net.minecraft.client.gui.screens.LevelLoadingScreen buttons=[]
-[10:47:30] [Server thread/INFO] [minecraft/MinecraftServer]: ArcanePackCheck joined the game
-[10:52:25] [Render thread/INFO] [Arcane Horizons/]: AH_CLIENT_SCREEN net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen buttons=[<, >, , , , ]
-[10:53:14] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/iss_csw:pocket_dimension
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/soulmysticism:blazing_purgatory_6
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/tickinghours:chrono_realm
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/soulmysticism:endless_library
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/soulmysticism:blazing_purgatory_2
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/origin_and_finality:color_realm
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/soulmysticism:blazing_purgatory_4
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/school_equipment_complements:forgotten_realm
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/tickinghours:dream_realm
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/aether:the_aether
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/breathtaking_magic:huanhuajing_v8
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/esoteric_spell:esoteric_trial_ground
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/blue_skies:everdawn
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/soulmysticism:blazing_purgatory_1
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/soulmysticism:blazing_purgatory_3
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/irons_spellbooks:pocket_dimension
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/blue_skies:everbright
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/esoteric_spell:origin_realm
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/tickinghours:heartwood
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/soulmysticism:blazing_purgatory_5
-[10:53:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/twilightforest:twilight_forest
+[11:52:56] [Render thread/INFO] [Arcane Horizons/]: AH_CLIENT_SCREEN net.minecraftforge.client.gui.LoadingErrorScreen buttons=[Open Mods Folder, Open latest.log, Proceed to main menu]
+[11:53:15] [Render thread/INFO] [Arcane Horizons/]: AH_CLIENT_SCREEN com.github.alexthe666.iceandfire.client.gui.IceAndFireMainMenu buttons=[Singleplayer, Multiplayer, Minecraft Realms, Mods, Language, Options..., Quit Game, Accessibility, Copyright Mojang AB. Do not distribute!, W, T, Q, Spellfarer's Journal]
+[11:53:17] [Render thread/INFO] [Arcane Horizons/]: AH_CLIENT_SCREEN net.minecraft.client.gui.screens.worldselection.SelectWorldScreen buttons=[Play Selected World, Create New World, Edit, Delete, Re-Create, Cancel]
+[11:53:38] [Render thread/INFO] [Arcane Horizons/]: AH_CLIENT_SCREEN net.minecraft.client.gui.screens.worldselection.CreateWorldScreen buttons=[Create New World, Cancel, Game Mode: Creative, Difficulty: Normal, Allow Cheats: ON]
+[11:54:29] [Server thread/INFO] [Arcane Horizons/]: AH_RESTRICTIONS_RECIPES_READY 15226 unique recipes; 0 replaced manuscripts
+[11:54:29] [Server thread/INFO] [Arcane Horizons/]: Master Grimoire compatibility census: 66 schools, 1395 enabled spells from 60 namespaces, 499 candidate books/containers, 79 registered orb types, adaptive orb tier ENHANCED
+[11:54:34] [Render thread/INFO] [Arcane Horizons/]: AH_CLIENT_SCREEN net.minecraft.client.gui.screens.LevelLoadingScreen buttons=[]
+[11:54:42] [Server thread/INFO] [minecraft/MinecraftServer]: ArcanePackCheck joined the game
+[12:01:50] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI took 7.117 min
+[12:01:55] [Render thread/INFO] [Arcane Horizons/]: AH_CLIENT_SCREEN com.misanthropy.linggango.class_enhancement.client.ClassScreen buttons=[Random, Confirm]
+[12:02:35] [Render thread/INFO] [Arcane Horizons/]: AH_CLIENT_SCREEN net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen buttons=[<, >, , , , ]
+[12:03:19] [Render thread/INFO] [Arcane Horizons/]: AH_CLIENT_SCREEN net.minecraft.client.gui.screens.inventory.MerchantScreen buttons=[, , , , , , ]
+[12:03:57] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/blue_skies:everdawn
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/tickinghours:chrono_realm
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/iss_csw:pocket_dimension
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/blue_skies:everbright
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/origin_and_finality:color_realm
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/tickinghours:heartwood
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/soulmysticism:blazing_purgatory_5
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/twilightforest:twilight_forest
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/soulmysticism:blazing_purgatory_6
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/soulmysticism:blazing_purgatory_4
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/school_equipment_complements:forgotten_realm
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/soulmysticism:blazing_purgatory_1
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/breathtaking_magic:huanhuajing_v8
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/irons_spellbooks:pocket_dimension
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/soulmysticism:endless_library
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/deeperdarker:otherside
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/soulmysticism:blazing_purgatory_2
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/tickinghours:dream_realm
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/esoteric_spell:esoteric_trial_ground
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/aether:the_aether
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/soulmysticism:blazing_purgatory_3
+[12:03:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/esoteric_spell:origin_realm

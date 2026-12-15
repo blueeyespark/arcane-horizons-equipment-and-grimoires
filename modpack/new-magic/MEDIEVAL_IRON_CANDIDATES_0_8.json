@@ -1,0 +1,150 @@
+[
+  {
+    "project": "atlas-additions",
+    "status": "held",
+    "reason": "Published input references absent Iron SimpleAttributeCurio; requires its own native adapter acceptance"
+  },
+  {
+    "project": "wizard-samurai-irons-spells-addon",
+    "status": "held",
+    "reason": "Published input references absent Iron SimpleAttributeCurio; requires its own native adapter acceptance"
+  },
+  {
+    "project": "arcanists-equipage",
+    "status": "held",
+    "reason": "Published 1.0.2 recipes reference unregistered elementus_arcane item IDs; not installed"
+  },
+  {
+    "project": "alshanexs-familiars",
+    "role": "iron-addon",
+    "status": "installed; startup, world and JEI checked",
+    "selected_archives": [
+      "alshanex_familiars-1.20.1_v4.1.0.jar",
+      "familiarslib-1.20.1-1.9.jar"
+    ],
+    "added": [],
+    "gameplay_acceptance": "pending"
+  },
+  {
+    "project": "somake-spells",
+    "role": "iron-addon",
+    "status": "installed; startup, world and JEI checked",
+    "selected_archives": [
+      "somakespells-1.0.9-1.20.1.jar"
+    ],
+    "added": [],
+    "gameplay_acceptance": "pending"
+  },
+  {
+    "project": "magic-from-the-east",
+    "role": "iron-addon",
+    "status": "installed; startup, world and JEI checked",
+    "selected_archives": [
+      "iss_magicfromtheeast-1.20.1-1.1.3.jar"
+    ],
+    "added": [],
+    "gameplay_acceptance": "pending"
+  },
+  {
+    "project": "deeper-and-darker-spellbooks",
+    "role": "iron-addon",
+    "status": "installed; startup, world and JEI checked",
+    "selected_archives": [
+      "darkermagic-1.4.0-1.20.1.jar"
+    ],
+    "added": [],
+    "gameplay_acceptance": "pending"
+  },
+  {
+    "project": "galosphere-spellbooks",
+    "role": "iron-addon",
+    "status": "installed; startup, world and JEI checked",
+    "selected_archives": [
+      "galosphere_spellbooks-1.1.3.jar"
+    ],
+    "added": [],
+    "gameplay_acceptance": "pending"
+  },
+  {
+    "project": "galosphere",
+    "role": "world",
+    "status": "installed; startup, world and JEI checked",
+    "selected_archives": [
+      "Galosphere-1.20.1-1.5.1-Forge.jar"
+    ],
+    "added": [
+      "Galosphere-1.20.1-1.5.1-Forge.jar"
+    ],
+    "gameplay_acceptance": "pending"
+  },
+  {
+    "project": "born-in-chaos",
+    "role": "encounters",
+    "status": "installed; startup, world and JEI checked",
+    "selected_archives": [
+      "born_in_chaos_[Forge]1.20.1_1.7.5.jar"
+    ],
+    "added": [],
+    "gameplay_acceptance": "pending"
+  },
+  {
+    "project": "medieval-buildings",
+    "role": "structures",
+    "status": "installed; startup, world and JEI checked",
+    "selected_archives": [
+      "medieval_buildings-1.20.1-1.1.3-forge.jar"
+    ],
+    "added": [],
+    "gameplay_acceptance": "pending"
+  },
+  {
+    "project": "medieval-buildings-nether-edition",
+    "role": "structures",
+    "status": "installed; startup, world and JEI checked",
+    "selected_archives": [
+      "medieval_buildings_nether_edition-1.20.1-1.0.2-forge.jar"
+    ],
+    "added": [],
+    "gameplay_acceptance": "pending"
+  },
+  {
+    "project": "medieval-buildings-end-edition",
+    "role": "structures",
+    "status": "installed; startup, world and JEI checked",
+    "selected_archives": [
+      "forge-medievalend-1.0.1.jar"
+    ],
+    "added": [],
+    "gameplay_acceptance": "pending"
+  },
+  {
+    "project": "epic-knights-shields-armor-and-weapons",
+    "role": "equipment",
+    "status": "installed; startup, world and JEI checked",
+    "selected_archives": [
+      "epic-knights-1.20.1-forge-10.15.jar"
+    ],
+    "added": [],
+    "gameplay_acceptance": "pending"
+  },
+  {
+    "project": "medieval-paintings",
+    "role": "building",
+    "status": "installed; startup, world and JEI checked",
+    "selected_archives": [
+      "medieval_paintings-forge-1.20-1.20.6-7.1.jar"
+    ],
+    "added": [],
+    "gameplay_acceptance": "pending"
+  },
+  {
+    "project": "the-lost-castle",
+    "role": "structures",
+    "status": "installed; startup, world and JEI checked",
+    "selected_archives": [
+      "tlc_forge-1.0.3-R-1.20.X.jar"
+    ],
+    "added": [],
+    "gameplay_acceptance": "pending"
+  }
+]

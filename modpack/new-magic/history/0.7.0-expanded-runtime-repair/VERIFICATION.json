@@ -1,0 +1,107 @@
+{
+  "pack_version": "0.7.0-expanded-runtime-repair",
+  "minecraft": "1.20.1",
+  "forge": "47.4.28",
+  "iron": "1.20.1-3.16.4",
+  "irons_lib": "1.20.1-2.4.0",
+  "archives": 212,
+  "owner_artifact": "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.15-dev.jar",
+  "owner_sha256": "07824ee725fe674374ea3e370f0b6704266dd982ac11ecb97ae156b75c388fe8",
+  "source_sha256": "69f477b3b862193eb11537696e6ceeccc2c0b382718052eb448ea536f6206825",
+  "native_tests": [
+    {
+      "profile": "medieval-upgraded-47.4.28",
+      "passed": true,
+      "expected_tests": 1,
+      "reported_pass_counts": [
+        1
+      ],
+      "source_sha256": "69f477b3b862193eb11537696e6ceeccc2c0b382718052eb448ea536f6206825",
+      "gradle_exit_code": 0
+    },
+    {
+      "profile": "upgraded-47.4.28-iron-3.16.4",
+      "passed": true,
+      "expected_tests": 127,
+      "reported_pass_counts": [
+        127
+      ],
+      "source_sha256": "69f477b3b862193eb11537696e6ceeccc2c0b382718052eb448ea536f6206825",
+      "gradle_exit_code": 0
+    },
+    {
+      "profile": "historical-full-3.4.0",
+      "passed": true,
+      "expected_tests": 46,
+      "reported_pass_counts": [
+        46
+      ],
+      "source_sha256": "69f477b3b862193eb11537696e6ceeccc2c0b382718052eb448ea536f6206825",
+      "gradle_exit_code": 0
+    }
+  ],
+  "total_native_tests": 174,
+  "casting_engine_checks": [
+    {
+      "target": "com.starguardian.mixin.NemesisArmorMixin",
+      "addon": "starguardian-1.0.6.jar",
+      "original_sha256": "21a91cac1609e9b47afd5ce53e00b666c1ef3b7284503534dba9b2569a91ebaa",
+      "script_sha256": "7079c691918e9778b97d4f0f1d6d148a09b74950206be3cd1d95948feb4b002f",
+      "passed": true,
+      "result": "[10:41:44.930] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher null starting: java version 17.0.19 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0 \nAH_CASTING_BRIDGE_APPLIED com/starguardian/mixin/NemesisArmorMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED com/starguardian/mixin/NemesisArmorMixin.starguardian$applyNemesisPenetration\nPASS production Forge script: 1 caller classes, 1 handlers, 3 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.",
+      "scope": "Original input, production Forge script, bytecode/frame analysis, idempotence and unsupported-signature rejection. No foreign archive written."
+    },
+    {
+      "target": "org.ironspellsoul.mixin.AbstractSpellMixin",
+      "addon": "iron_spell_soul-1.20.1.2.jar",
+      "original_sha256": "52088cdb7237efb6e486350859f3351b5dad329058296868aabc1b1e5bb800ef",
+      "script_sha256": "7079c691918e9778b97d4f0f1d6d148a09b74950206be3cd1d95948feb4b002f",
+      "passed": true,
+      "result": "[10:41:51.078] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher null starting: java version 17.0.19 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0 \nAH_CASTING_BRIDGE_APPLIED org/ironspellsoul/mixin/AbstractSpellMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED org/ironspellsoul/mixin/AbstractSpellMixin.ironSpellSoul$checkManaCost\nPASS production Forge script: 1 caller classes, 1 handlers, 4 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.",
+      "scope": "Original input, production Forge script, bytecode/frame analysis, idempotence and unsupported-signature rejection. No foreign archive written."
+    },
+    {
+      "target": "cn.blockforge.generated.mod246e6364.mixin.OriginRarityTooltipMixin",
+      "addon": "origin_and_finality-0.0.7-fix.jar",
+      "original_sha256": "8a871b37b58f82d2e667baabf8bd07d71824344d80a91bf55e829098c9736a74",
+      "script_sha256": "7079c691918e9778b97d4f0f1d6d148a09b74950206be3cd1d95948feb4b002f",
+      "passed": true,
+      "result": "[10:39:30.925] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher null starting: java version 17.0.19 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0 \nAH_CASTING_BRIDGE_APPLIED cn/blockforge/generated/mod246e6364/mixin/OriginRarityTooltipMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED cn/blockforge/generated/mod246e6364/mixin/OriginRarityTooltipMixin.origin$showScrollRarity\nPASS production Forge script: 1 caller classes, 1 handlers, 3 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.",
+      "scope": "Original input, production Forge script, bytecode/frame analysis, idempotence and unsupported-signature rejection. No foreign archive written."
+    }
+  ],
+  "optional_provider_engine": {
+    "passed": true,
+    "classes": 6,
+    "method_frame_analyses": 117,
+    "negative_controls": 6,
+    "log_sha256": "3b62b180357a3581d4b06dcf2e5f59e84b1aadaeed893e644f0dc23b63f37c09",
+    "script_sha256": "bd12146ce5b5ed84517478f324b0a34a1f31366e0b2d9affb1393697e2ff68e9"
+  },
+  "client": {
+    "passed_startup": true,
+    "disposable_world_joined": true,
+    "inventory_jei_check": "passed; see acceptance markers",
+    "synthetic_offline_identity": true,
+    "archive_count": 212,
+    "log_sha256": "55af9f70ccd1604e35b646ac0f3add762f2cae05ca94fb0361fd0eab604b406f",
+    "scope": "Isolated client and disposable save only; no player-profile saves opened"
+  },
+  "static_preflight": {
+    "declared_conflicts": 0,
+    "nested_ambiguities": 40,
+    "encoding_warnings": 1,
+    "note": "Native Forge selects top-level Curios 5.14.1 and LDLib 1.0.52.a; ambiguous embedded candidates are not runtime loading errors."
+  },
+  "nonfatal_warning": "Thaumic Skyfall Iron integration 2.0.3 resource-pack metadata; Forge permits proceeding",
+  "pending": [
+    "JEI recipe indexing performance",
+    "all-addon casting and summoned-entity rendering",
+    "balance and progression",
+    "saved-world migration",
+    "multiplayer",
+    "complete world-generation coverage"
+  ],
+  "no_foreign_archives_patched": true,
+  "other_profiles_unchanged": true
+}

@@ -1,6 +1,6 @@
 {
   "name": "New Magic Mod Pack",
-  "version": "0.7.0-expanded-runtime-repair",
+  "version": "0.8.0-medieval-iron-expansion",
   "minecraft": "1.20.1",
   "forge": "47.4.28",
   "iron": "1.20.1-3.16.4",
@@ -5332,6 +5332,392 @@
       "project_url": "https://modrinth.com/mod/I94FeWYD",
       "downloads": [
         "https://cdn.modrinth.com/data/I94FeWYD/versions/4opC9DbH/hazennstuff-watered-down-edition-1.1.2.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "iss_magicfromtheeast-1.20.1-1.1.3.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "iss_magicfromtheeast",
+          "version": "1.20.1-1.1.3",
+          "displayName": "ISS: Magic From The East"
+        }
+      ],
+      "sha1": "309d44c2b0e96947979440ce58da9e246cc10612",
+      "sha512": "4f3db3bd2ef6e1e1faef00c48de7c5f3387577ea927359784b130e8fbddb3ede3bae2ef934ec5be564959cbd8610895fe02ca72fc370e120292ca67fe4f26f1c",
+      "sha256": "38b3e52d3a9b6fa3d4ea61bad1aef6d7ae22ca8c16fb0518712d96ef54b553bb",
+      "size": 1688810,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "NfYqagMx",
+      "version_id": "5aPgYRFx",
+      "project_url": "https://modrinth.com/mod/NfYqagMx",
+      "downloads": [
+        "https://cdn.modrinth.com/data/NfYqagMx/versions/5aPgYRFx/iss_magicfromtheeast-1.20.1-1.1.3.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "darkermagic-1.4.0-1.20.1.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "darkermagic",
+          "version": "1.4.0-1.20.1",
+          "displayName": "Deeper and Darker: Spellbooks"
+        }
+      ],
+      "sha1": "01b93ec052af69f2f868dc91be627bf6c8525a9d",
+      "sha512": "70880a419ab7ac4d641240b94067d483e7429508d75d61172f9c67a566f7e5850691f7d9cf1fd2a968bdcf971390844c32a7786b19bf08c6c3d3339542cfc8e6",
+      "sha256": "86d7625ba859b7aaad3f72e4e2d7457dbf90850000996c70724535bfbd8d0665",
+      "size": 143228,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "bY4q13Xr",
+      "version_id": "CtfadGQa",
+      "project_url": "https://modrinth.com/mod/bY4q13Xr",
+      "downloads": [
+        "https://cdn.modrinth.com/data/bY4q13Xr/versions/CtfadGQa/darkermagic-1.4.0-1.20.1.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "deeperdarker-forge-1.20.1-1.3.3.jar",
+      "category": "world",
+      "mods": [
+        {
+          "modId": "deeperdarker",
+          "version": "1.3.3",
+          "displayName": "Deeper and Darker"
+        }
+      ],
+      "sha1": "12f95fa85c62123140d1962702a97a3bb746bbf5",
+      "sha512": "fcf08e2d1bfb0bf40120f426826b25e6d483a83cf7f04d221798bcc8cb46cedb9065dc5c0d33213f5c708cebd0081aba4ca7265fcd96c76b16d2f99bd4297aae",
+      "sha256": "d07dc6155e0b751c7d1ec26dabb7284a41798c85e48b0d809fd1254e489ed455",
+      "size": 17844266,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "fnAffV0n",
+      "version_id": "e2oirgc2",
+      "project_url": "https://modrinth.com/mod/fnAffV0n",
+      "downloads": [
+        "https://cdn.modrinth.com/data/fnAffV0n/versions/e2oirgc2/deeperdarker-forge-1.20.1-1.3.3.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "galosphere_spellbooks-1.1.3.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "galosphere_spellbooks",
+          "version": "1.1.3",
+          "displayName": "Galosphere Spellbooks"
+        }
+      ],
+      "sha1": "89229c0d196fb21adec3a61b3cdaf5550a31db9f",
+      "sha512": "9d74e3f7344588dccecbf7a4789168682e15fae7b14819c45b3add53c7eb61a13e5660347d5939c9d5453eac9d28ddda89ae5067b8d2777c5f4f3d37014f9eb7",
+      "sha256": "5c731bd11688b843e158de0dba778779e2f8814c90144a1fd4dceec8d487af21",
+      "size": 34813,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "39Nrer0H",
+      "version_id": "fuhU1R22",
+      "project_url": "https://modrinth.com/mod/39Nrer0H",
+      "downloads": [
+        "https://cdn.modrinth.com/data/39Nrer0H/versions/fuhU1R22/galosphere_spellbooks-1.1.3.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "medieval_buildings-1.20.1-1.1.3-forge.jar",
+      "category": "structures",
+      "mods": [
+        {
+          "modId": "medieval_buildings",
+          "version": "1.1.3",
+          "displayName": "Medieval Buildings"
+        }
+      ],
+      "sha1": "e9beed6998e6805acbbdd0fd10f4e873dde6a269",
+      "sha512": "cc5d26063c3c3cc2392bb84af29c78679f606cf9e9d5068a3c1304aaf1f9067f1c576bc3b4a24f1f35924f7386c747766c1360003f9efbdd53cf68de10eed5ab",
+      "sha256": "1e45593b718dbdb04a4ab228cf165afc27840e605bc44a65e0b0730b1ec1c178",
+      "size": 313635,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "sc9lpPiU",
+      "version_id": "lZ65XLzB",
+      "project_url": "https://modrinth.com/mod/sc9lpPiU",
+      "downloads": [
+        "https://cdn.modrinth.com/data/sc9lpPiU/versions/lZ65XLzB/medieval_buildings-1.20.1-1.1.3-forge.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "medieval_buildings_nether_edition-1.20.1-1.0.2-forge.jar",
+      "category": "structures",
+      "mods": [
+        {
+          "modId": "medieval_nether",
+          "version": "1.0.2",
+          "displayName": "Medieval Buildings [The Nether Edition]"
+        }
+      ],
+      "sha1": "5c6c11ef678a500bdf1fb35e8e82739a71765f3e",
+      "sha512": "936600ae997102f5f1f2a207da6fb2aa393075066031cfaa1dd9373c26f0a10af263cc11e03aee1934dfbc6af75fcd30aeddc4f9f2aa6671b92fc01857ba14ad",
+      "sha256": "e77e6c39641335f584f3310d701ac85491d54088ce9740643484c94b1d6550a4",
+      "size": 722849,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "9zKI9xOD",
+      "version_id": "ZucveU10",
+      "project_url": "https://modrinth.com/mod/9zKI9xOD",
+      "downloads": [
+        "https://cdn.modrinth.com/data/9zKI9xOD/versions/ZucveU10/medieval_buildings_nether_edition-1.20.1-1.0.2-forge.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "forge-medievalend-1.0.1.jar",
+      "category": "structures",
+      "mods": [
+        {
+          "modId": "medievalend",
+          "version": "1.0.1",
+          "displayName": "Medieval Buildings [The End Edition]"
+        }
+      ],
+      "sha1": "11e2b53ec5c85ee01fe689ea9ebd695ee0ceb299",
+      "sha512": "54a775af0b3b68b2d44227cddf06b062412e5bff6622507fd8cc600a234aca27afbfd17a5e5a94dee44a380a2f518a42cf67a850a27d2c09fddee940aa1b5b5e",
+      "sha256": "f65d1a3defd3d9d56d498ee79b6eeda8ec91193e6c2f989581e23f8069f4499f",
+      "size": 169369,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "bq6nqeOx",
+      "version_id": "GtiP8x44",
+      "project_url": "https://modrinth.com/mod/bq6nqeOx",
+      "downloads": [
+        "https://cdn.modrinth.com/data/bq6nqeOx/versions/GtiP8x44/forge-medievalend-1.0.1.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "epic-knights-1.20.1-forge-10.15.jar",
+      "category": "equipment",
+      "mods": [
+        {
+          "modId": "magistuarmory",
+          "version": "10.15",
+          "displayName": "Epic-Knights: Shields, Armor and Weapons"
+        }
+      ],
+      "sha1": "8f6019735436fb5a0056916e25f62b363baddafa",
+      "sha512": "7ee5bb4a9ec80a2dd443846ed330b3c38b251e2a43c090900ac25aee3103672d0e11dd488b058d4b68e4177fec25e91373bf62b48c24648659b3fcd48c78fe5e",
+      "sha256": "5923859b45f6f0f8236f09980f1ead9b48ae9824872a429153d928fd10d5835d",
+      "size": 2904252,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "L6jvzao4",
+      "version_id": "gJ59URg4",
+      "project_url": "https://modrinth.com/mod/L6jvzao4",
+      "downloads": [
+        "https://cdn.modrinth.com/data/L6jvzao4/versions/gJ59URg4/epic-knights-1.20.1-forge-10.15.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "medieval_paintings-forge-1.20-1.20.6-7.1.jar",
+      "category": "building",
+      "mods": [
+        {
+          "modId": "medieval_paintings",
+          "version": "7.1",
+          "displayName": "Medieval Paintings"
+        }
+      ],
+      "sha1": "a5c86f1ca9f350c1b0a97e8842a9b78abb0d1d14",
+      "sha512": "c325612e575b49c80c5e1768b3bc8386c0a6e3d94ff0fa1a12ad6ca65c7a9357b8d28cf9d25906393c69d0fb63670385b897a838a4432930312f993e197255fa",
+      "sha256": "614b6ddd23f18a30b513a6d908b57e31d4b362e287736a6901bf809a86da9e0e",
+      "size": 904574,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "mfHP09ru",
+      "version_id": "NkI41eIP",
+      "project_url": "https://modrinth.com/mod/mfHP09ru",
+      "downloads": [
+        "https://cdn.modrinth.com/data/mfHP09ru/versions/NkI41eIP/medieval_paintings-forge-1.20-1.20.6-7.1.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "tlc_forge-1.0.3-R-1.20.X.jar",
+      "category": "structures",
+      "mods": [
+        {
+          "modId": "tlc",
+          "version": "1.0.2",
+          "displayName": "The Lost Castle"
+        }
+      ],
+      "sha1": "20bdd3e3f8084cf724ebd4fa09f835b5ea693a7c",
+      "sha512": "8d51bd2bbff1e14e6e88bb563c6a00e57d864bebb89a006d86825b266e6a1416fad99e848f44d90d8f770d7bfb4677f36e9199624d7e955be353f8822218dbd2",
+      "sha256": "bb7da52ed3f577b7b1d16bd97951d1cc15552195cc494a7efe35d109198d9878",
+      "size": 713860,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "FGlHZl7X",
+      "version_id": "hbZaVz0H",
+      "project_url": "https://modrinth.com/mod/FGlHZl7X",
+      "downloads": [
+        "https://cdn.modrinth.com/data/FGlHZl7X/versions/hbZaVz0H/tlc_forge-1.0.3-R-1.20.X.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "alshanex_familiars-1.20.1_v4.1.0.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "alshanex_familiars",
+          "version": "1.20.1_v4.1.0",
+          "displayName": "Alshanex Familiars Mod"
+        }
+      ],
+      "sha1": "05a382db554e70911a63733760240643aca4f18a",
+      "sha512": "28997211475ebefd8c34d83f91c2ba13f6af050aeefff67bdf7e0805e908d5cd060f35137f85ee1833747e54cf6d7c0efdb9f06f616e22cfd8db71a705377bf4",
+      "sha256": "3393bf9d90e7a4368e078afd72660d3e19209375f18584a9a60b841aaa4475ae",
+      "size": 23147233,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1171602,
+      "file_id": 9052384,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/alshanexs-familiars",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9052/384/alshanex_familiars-1.20.1_v4.1.0.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "familiarslib-1.20.1-1.9.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "familiarslib",
+          "version": "1.20.1-1.9",
+          "displayName": "FamiliarsLib"
+        }
+      ],
+      "sha1": "5c31870aed9bdaecafd332c66883fd17342d81c0",
+      "sha512": "603b62ef44b491412975f310823983348ce21e13aea663a39d7016a93665031631130c36fa5c1da0fdac515d33d953d79c56ffe2cfd6c36e943f623eebaa4fca",
+      "sha256": "a9fab7cff07ff2300e3f20a7a07f5941ce61a1e28e63ebf400d51851ff2cea4f",
+      "size": 338429,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1316458,
+      "file_id": 9052376,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/familiarslib",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9052/376/familiarslib-1.20.1-1.9.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "somakespells-1.0.9-1.20.1.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "somakespells",
+          "version": "1.0.9",
+          "displayName": "SomakeSpells"
+        }
+      ],
+      "sha1": "6aee05681c7db5acfaf5da40da4dcb79fb92bb8a",
+      "sha512": "b7deb0ce3cc06f3a2a118c8c5b7cbff7b9fd6b2ea0639675037560b9724848b1dd065d00c38bad3fb94c2541fc8f14eb7b5c5a58b2cafb14cf0b9de047c49b28",
+      "sha256": "21a614217b40413c95098e85a5f6dd0568d39318e045659c8c60ccb90a21ea0f",
+      "size": 2592225,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1461634,
+      "file_id": 8867158,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/somake-spells-irons-spells-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8867/158/somakespells-1.0.9-1.20.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "born_in_chaos_[Forge]1.20.1_1.7.5.jar",
+      "category": "encounters",
+      "mods": [
+        {
+          "modId": "born_in_chaos_v1",
+          "version": "1.7.5",
+          "displayName": "Born in Chaos "
+        }
+      ],
+      "sha1": "4d616e1ccef4c55e14b04ca63228d826f4fdda5e",
+      "sha512": "8b889b43dcbdb4882a4144d41b49f7e14f567abe24041cc9577082fa6f653795796966d203bb2870c55419ee24aaa15a743ae17dc515a33d24e60f3619f5a27f",
+      "sha256": "9f242f4f3330f3d0d985f5f3ce9a92fe09016ff9c6162252f201d17009b28d7d",
+      "size": 11839865,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 686437,
+      "file_id": 7917933,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/born-in-chaos",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7917/933/born_in_chaos_%5bForge%5d1.20.1_1.7.5.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "Galosphere-1.20.1-1.5.1-Forge.jar",
+      "category": "world",
+      "mods": [
+        {
+          "modId": "galosphere",
+          "version": "1.5.0",
+          "displayName": "Galosphere"
+        }
+      ],
+      "sha1": "98a519299dc397b576621ac6d446104e4d583433",
+      "sha512": "35d92b123ee9ba3a6819bf4b19192d1f94c22c021d319f3cfebac8ff2cf2f64a85f49eefa50fc0bc8c895855ddcf3bb647c1aa4899d967160a7a55c958e7f86d",
+      "sha256": "38e23b9c90e5bd5b8945f0e275bde6c48bb48ac9d5836ca029da094765d3510b",
+      "size": 35562693,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "Kn7xyQ1v",
+      "version_id": "9uwzhJXB",
+      "project_url": "https://modrinth.com/mod/Kn7xyQ1v",
+      "downloads": [
+        "https://cdn.modrinth.com/data/Kn7xyQ1v/versions/9uwzhJXB/Galosphere-1.20.1-1.5.1-Forge.jar"
       ],
       "version_type": "release",
       "official_hash_verified": true

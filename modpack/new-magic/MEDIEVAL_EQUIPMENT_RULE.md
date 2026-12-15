@@ -53,3 +53,11 @@ player drops, saved-item NBT and bounded snapshot encoding. Production smoke
 checks the reobfuscated jar, all four resolved Cataclysm IDs, operator commands,
 data loading and a disposable Forgotten Realm chunk. Client visibility,
 rendering and live multiplayer remain playtest items.
+
+## 0.8 New Magic profile addition
+
+The 0.8 pack-authored default also includes Born in Chaos' Pumpkin Pistol,
+`born_in_chaos_v1:pumpkinhandgun`. This uses the same native configurable rule,
+including recipe, use, loot, shop and client visibility enforcement. The global
+operator on/off commands restore or suppress all configured IDs. Provider files
+are preserved. Existing per-world server settings remain authoritative.

@@ -1,37 +1,44 @@
 {
   "profile": "new magic mod pack",
-  "version": "0.7.0-expanded-runtime-repair",
+  "pack_version": "0.8.0-medieval-iron-expansion",
   "minecraft": "1.20.1",
   "forge": "47.4.28",
   "iron": "1.20.1-3.16.4",
-  "previous_archives": 205,
-  "installed_archives": 212,
+  "previous_archives": 212,
+  "installed_mod_archives": 227,
+  "added_archives": 15,
   "added_files": [
-    "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.15-dev.jar",
-    "irons_spellbooks-1.20.1-3.16.4.jar",
-    "irons_lib-1.20.1-2.4.0.jar",
-    "lodestone-1.20.1-1.6.4.1.jar",
-    "ldlib-forge-1.20.1-1.0.52.a.jar",
-    "Vampirism-1.20.1-1.10.17.jar",
-    "occultism-1.20.1-1.158.0.jar",
-    "SmartBrainLib-forge-1.20.1-1.15.jar",
-    "modonomicon-1.20.1-forge-1.79.3.jar",
-    "photon-forge-1.20.1-1.1.17.jar",
-    "Patchouli-1.20.1-85-FORGE.jar",
-    "hazennstuff-watered-down-edition-1.1.2.jar"
+    "iss_magicfromtheeast-1.20.1-1.1.3.jar",
+    "darkermagic-1.4.0-1.20.1.jar",
+    "deeperdarker-forge-1.20.1-1.3.3.jar",
+    "galosphere_spellbooks-1.1.3.jar",
+    "medieval_buildings-1.20.1-1.1.3-forge.jar",
+    "medieval_buildings_nether_edition-1.20.1-1.0.2-forge.jar",
+    "forge-medievalend-1.0.1.jar",
+    "epic-knights-1.20.1-forge-10.15.jar",
+    "medieval_paintings-forge-1.20-1.20.6-7.1.jar",
+    "tlc_forge-1.0.3-R-1.20.X.jar",
+    "alshanex_familiars-1.20.1_v4.1.0.jar",
+    "familiarslib-1.20.1-1.9.jar",
+    "somakespells-1.0.9-1.20.1.jar",
+    "born_in_chaos_[Forge]1.20.1_1.7.5.jar",
+    "Galosphere-1.20.1-1.5.1-Forge.jar"
   ],
-  "backed_up_files": [
-    "Patchouli-1.20.1-84.1-FORGE.jar",
-    "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.14-dev.jar",
-    "hazennstuff-watered-down-edition-1.0.3.jar",
-    "irons_lib-1.20.1-1.0.2.jar",
-    "irons_spellbooks-1.20.1-3.15.6.jar"
-  ],
-  "retained_input_hashes_unchanged": true,
+  "previous_archive_hashes_unchanged": true,
+  "retained_archive_hashes_unchanged": true,
+  "retired_archives": 0,
+  "retired_files": [],
   "all_installed_hashes_match_lock": true,
-  "original_content_addons_preserved": true,
-  "player_saves_and_configs_modified": false,
-  "launcher_loader_updated": true,
-  "backup_directory": "pack-backups/runtime-repair-20261215-105325",
-  "pack_lock_sha256": "56c9b4d7375a5602d8d47f184b8c7f721f20008e492d24af3a39c4e82c83b916"
+  "player_saves_and_existing_world_configs_modified": false,
+  "custom_controls_modified": false,
+  "replaced_pack_authored_defaults": [
+    "defaultconfigs/school_equipment_complements-medieval-server.toml"
+  ],
+  "authored_defaults": {
+    "defaultconfigs/school_equipment_complements-medieval-server.toml": "b5eb88aabc7a35a616b6e7edfff230ae8de0c55b9a50d7ba3f867b978aa5af71e2755afb58d406199329bfabad70d942ef23c9f76a02485bd7c75f1304946490"
+  },
+  "existing_custom_configs_preserved": true,
+  "backup_directory": "pack-backups/evening-20261215-120424",
+  "live_client_acceptance": "pending",
+  "pack_lock_sha256": "323331a61f739a85465f7ba87be95519419a45600a0844f626b553cf4e15cb6c"
 }

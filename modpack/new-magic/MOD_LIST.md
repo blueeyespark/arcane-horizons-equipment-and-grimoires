@@ -1,6 +1,6 @@
-# Current mod inventory — 0.7.0-expanded-runtime-repair
+# Current mod inventory — 0.8.0-medieval-iron-expansion
 
-212 exact archives. Published download URLs and SHA1/SHA256/SHA512 hashes are in `pack.lock.json`. See `RUNTIME_REPAIR_0_7.md` and `VERIFICATION.json` for acceptance scope. No foreign archive is patched.
+227 exact archives. This batch preserves the prior 212 hashes and adds 15 original jars. See `MEDIEVAL_IRON_EXPANSION_0_8.md`, `VERIFICATION.json` and the exact URLs/hashes in `pack.lock.json`.
 
 | Mod / archive | Version | Role | Source |
 |---|---|---|---|
@@ -216,3 +216,18 @@
 | wizardshelp (`wizardshelp-1.2.2.jar`) | 1.2.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/wizards-help-irons-spells-n-spellbooks-addon) |
 | Patchouli (`Patchouli-1.20.1-85-FORGE.jar`) | 1.20.1-85-FORGE | library | [Source](https://modrinth.com/mod/nU0bVIaL) |
 | Hazen 'n Stuff (`hazennstuff-watered-down-edition-1.1.2.jar`) | 1.1.2 | iron-addon | [Source](https://modrinth.com/mod/I94FeWYD) |
+| ISS: Magic From The East (`iss_magicfromtheeast-1.20.1-1.1.3.jar`) | 1.20.1-1.1.3 | iron-addon | [Source](https://modrinth.com/mod/NfYqagMx) |
+| Deeper and Darker: Spellbooks (`darkermagic-1.4.0-1.20.1.jar`) | 1.4.0-1.20.1 | iron-addon | [Source](https://modrinth.com/mod/bY4q13Xr) |
+| Deeper and Darker (`deeperdarker-forge-1.20.1-1.3.3.jar`) | 1.3.3 | world | [Source](https://modrinth.com/mod/fnAffV0n) |
+| Galosphere Spellbooks (`galosphere_spellbooks-1.1.3.jar`) | 1.1.3 | iron-addon | [Source](https://modrinth.com/mod/39Nrer0H) |
+| Medieval Buildings (`medieval_buildings-1.20.1-1.1.3-forge.jar`) | 1.1.3 | structures | [Source](https://modrinth.com/mod/sc9lpPiU) |
+| Medieval Buildings [The Nether Edition] (`medieval_buildings_nether_edition-1.20.1-1.0.2-forge.jar`) | 1.0.2 | structures | [Source](https://modrinth.com/mod/9zKI9xOD) |
+| Medieval Buildings [The End Edition] (`forge-medievalend-1.0.1.jar`) | 1.0.1 | structures | [Source](https://modrinth.com/mod/bq6nqeOx) |
+| Epic-Knights: Shields, Armor and Weapons (`epic-knights-1.20.1-forge-10.15.jar`) | 10.15 | equipment | [Source](https://modrinth.com/mod/L6jvzao4) |
+| Medieval Paintings (`medieval_paintings-forge-1.20-1.20.6-7.1.jar`) | 7.1 | building | [Source](https://modrinth.com/mod/mfHP09ru) |
+| The Lost Castle (`tlc_forge-1.0.3-R-1.20.X.jar`) | 1.0.2 | structures | [Source](https://modrinth.com/mod/FGlHZl7X) |
+| Alshanex Familiars Mod (`alshanex_familiars-1.20.1_v4.1.0.jar`) | 1.20.1_v4.1.0 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/alshanexs-familiars) |
+| FamiliarsLib (`familiarslib-1.20.1-1.9.jar`) | 1.20.1-1.9 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/familiarslib) |
+| SomakeSpells (`somakespells-1.0.9-1.20.1.jar`) | 1.0.9 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/somake-spells-irons-spells-addon) |
+| Born in Chaos  (`born_in_chaos_[Forge]1.20.1_1.7.5.jar`) | 1.7.5 | encounters | [Source](https://www.curseforge.com/minecraft/mc-mods/born-in-chaos) |
+| Galosphere (`Galosphere-1.20.1-1.5.1-Forge.jar`) | 1.5.0 | world | [Source](https://modrinth.com/mod/Kn7xyQ1v) |

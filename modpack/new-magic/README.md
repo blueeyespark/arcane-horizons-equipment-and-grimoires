@@ -9,7 +9,7 @@ starts now, while public publication and final launch scope remain future work.
 
 Working profile/title: **new magic mod pack / New Magic Mod Pack**. No final
 marketing title has been approved. Initial pack version: **0.1.0-foundation**.
-Current expansion: **0.7.0-expanded-runtime-repair**, 212 locked archives, Forge **47.4.28**, Iron **3.16.4**, IronsLib **2.4.0**, Gateway **15**. The owner approved upgrading this profile while retaining all added addons. See [the runtime repair](RUNTIME_REPAIR_0_7.md), current verification and installation receipts. Earlier roster counts below are historical.
+Current expansion: **0.8.0-medieval-iron-expansion**, **227 locked archives**, Forge **47.4.28**, Iron **3.16.4**, IronsLib **2.4.0**, Gateway **15**. The [medieval Iron expansion](MEDIEVAL_IRON_EXPANSION_0_8.md) adds 15 originals while preserving every archive from the repaired baseline. See current verification and installation receipts. Earlier roster counts below are historical.
 See [the reference-pack build plan](REFERENCE_ADDON_BUILD_PLAN.md) for every collected input and outstanding gate, and [the native equipment rule](MEDIEVAL_EQUIPMENT_RULE.md) for the reversible Cataclysm weapon setting.
 See [the Iron-first roadmap](IRON_FOCUS_ROADMAP.md) and [full inventory review](ALL_IRON_ADDON_REVIEW.md).
 See [the theme selection](THEME_SELECTION_2026-12-14.md) for the preceding compatibility-list batch.
@@ -55,7 +55,7 @@ pack plan/tools/lock, not third-party mod binaries.
 | Done, installation | Install the checked foundation and guarded additive expansion in the owner-selected new profile; verify installed hashes; preserve custom binds and saves; record `INSTALLATION.json`. Installation is not client acceptance. |
 | Started | Owner survival/client playtest, real combat/casting, keybind readability and input conflicts, structure density/loot, long-session performance, save/reload and multiplayer. |
 | New | Authored quest/research onboarding, pacing from apprentice to Grimoire/Gateway, biome-specific resources and exploration rewards, optional shaders, more curated Iron integrations and themed encounter/equipment content. |
-| Deferred compatibility | Magic from the East 1.1.3 and Tempest Almanac 0.21.5 need newer Iron declarations; test a separate planned runtime upgrade before adding them. Do not upgrade the shared current target silently. |
+| Runtime upgrade completed in this profile | The 0.7 runtime upgrade and 0.8 expansion admit newer-Iron candidates, including Magic from the East. Shared default/Yay pins remain unchanged. |
 | Deferred broken input | Farmer's Spell 1.0.7 original archive registers a lava_chicken recipe for an absent item. Excluded after startup review; Farmer's Delight remains. No foreign jar was patched. |
 | Deferred pending acceptance | Wind rune two-path attunement is still issue #5; the pack includes Wind for continued development but does not claim that issue is finished. |
 
