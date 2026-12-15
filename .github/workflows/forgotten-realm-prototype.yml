@@ -44,6 +44,8 @@ jobs:
         run: python tools/check_forgotten_chapel.py
       - name: Validate academy capital assignments and optional addon extensions
         run: python tools/check_academy_capital.py
+      - name: Validate shared Gateway links and safe return network
+        run: python tools/check_academy_portal_network.py
       - name: Validate growing Living Academy playtest sectors
         run: python tools/check_living_academy_playtest.py
       - name: Validate academy, sanctuaries and chalk datapack patterns
