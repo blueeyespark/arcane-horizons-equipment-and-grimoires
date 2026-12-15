@@ -11,7 +11,7 @@ The existing discoverable Arcane Plains **Forgotten Academy outpost** has a libr
 1. Find the **Eight Foundations** book inside a library chest. It lists the eight public schools, questions a missing ninth founder, and hints that the southern garden leads below the scholar's residence.
 2. Explore the garden and descend the existing hidden staircase into the catacombs.
 3. Recover the **Scholar's Fragments** book from the research cache. Its eyewitness notes establish that the ninth school's suppression predates the official calamity and name the **Veiled Athenaeum**, without claiming the true culprit is known.
-4. Collect the existing modest resource cache. This is **lore and exploration**, not an automatic spell unlock, boss key or progression bypass.
+4. Collect the existing modest resource cache, plus **two Common Ink** from Iron's Spells whenever the correct item is present in the active game registry. This rewards normal spellcrafting progression rather than bypassing it. The reward is still small: this is not a high-tier boss vault.
 
 This uses readable vanilla written books and existing worldgen features. It adds **no extra mandatory mods**, doesn't fabricate Iron's loot or replace its scroll/ink/Anvil systems, and doesn't alter already generated chunks. Previously discovered outposts do not automatically receive the books.
 
@@ -24,7 +24,7 @@ At the lower archive, use an **existing compatible Iron's wizard/undead mob** an
 Reuse Arcane Chalk's missing line in the courtyard and the mod's original ritual rule. Include an in-world hint and a non-spell emergency path so combat-focused players can still finish exploration. Never require an exact school spell to proceed, and never let players accidentally destroy the central return Gateway.
 
 ### C. Honest rewarding discoveries
-Treasure should use existing Iron's scrolls/inks or ingredients *with real registry and loot-table validation*, plus maps to further ruins. Avoid adding another mana bar, level tree or bonus spellcrafting system.
+The first underground cache now uses a guarded lookup for `irons_spellbooks:common_ink`; next, move to reviewed loot tables that use existing Iron's scrolls/inks or ingredients *with exact registry and loot-table validation*, plus maps to further ruins. Avoid adding another mana bar, level tree or bonus spellcrafting system.
 
 ### D. Great Eight sanctuaries and the Ninth
 Each of eight official departments has a distinctive training room at the central academy and a much larger school sanctuary in its region. The forbidden Ninth is one secret, carefully authored branch through the Veiled Athenaeum and Forbidden Wastes, unlocked through optional accumulated historical evidence. Do not force the Ninth storyline to unlock basic exploration or normal Iron's mechanics.
