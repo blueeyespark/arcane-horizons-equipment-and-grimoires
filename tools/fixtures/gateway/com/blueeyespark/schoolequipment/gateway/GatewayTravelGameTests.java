@@ -162,6 +162,13 @@ public final class GatewayTravelGameTests {
         var gate=AcademyPortalLinks.identify(h.getLevel(),sharedSource);
         h.assertTrue(gate!=null && ar.equals(links.assigned(gate.source())),
                 "Source Gateway-to-room relation was not saved");
+        GatewayDimensionTravel.travelData(a).remove("cooldown");
+        GatewayDimensionTravel.travelData(b).remove("cooldown");
+        returnViaCourt(a);
+        returnViaCourt(b);
+        h.assertTrue(a.serverLevel()==h.getLevel() && b.serverLevel()==h.getLevel()
+                && a.blockPosition().equals(b.blockPosition()),
+                "Same-source party did not return to one shared Overworld landing");
         a.discard();b.discard();h.succeed();
     }
     @GameTest(template="ritual_arena",timeoutTicks=400)
