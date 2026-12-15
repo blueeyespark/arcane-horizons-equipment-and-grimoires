@@ -66,24 +66,40 @@ public final class AcademyPortalLinks extends SavedData {
     }
 
     /**
-     * Every veil block in the same connected plane resolves to one stable
-     * source key. Scan a bounded, loaded 11x15 vertical section to recognize
-     * the same ritual doorway regardless of which block a player touches.
+     * Identify an individual connected veil component, not the player who
+     * steps into it. Bounded BFS visits no more than 128 loaded portal blocks,
+     * avoiding an expensive cubic scan on every portal-collision tick.
      */
     public static GateId identify(ServerLevel level, BlockPos touched) {
         if (!level.getBlockState(touched).is(GatewayRunestones.GATEWAY_VEIL.get()))
             return null;
+        java.util.ArrayDeque<BlockPos> pending=new java.util.ArrayDeque<>();
+        java.util.HashSet<BlockPos> seen=new java.util.HashSet<>();
         BlockPos root=touched;
-        for(int dx=-5;dx<=5;dx++) for(int dy=-7;dy<=7;dy++) for(int dz=-5;dz<=5;dz++) {
-            BlockPos p=touched.offset(dx,dy,dz);
-            if(!level.hasChunkAt(p) || !level.getBlockState(p).is(GatewayRunestones.GATEWAY_VEIL.get()))
-                continue;
-            if(Math.abs(p.getX()-touched.getX())>5 || Math.abs(p.getZ()-touched.getZ())>5)
-                continue;
-            if(p.getY()<root.getY() || (p.getY()==root.getY() &&
-                    (p.getX()<root.getX() || (p.getX()==root.getX() && p.getZ()<root.getZ()))))
-                root=p;
+        pending.add(touched);
+        seen.add(touched);
+        while(!pending.isEmpty() && seen.size()<=128) {
+            BlockPos current=pending.removeFirst();
+            if(current.getY()<root.getY() || (current.getY()==root.getY() &&
+                    (current.getX()<root.getX() ||
+                    (current.getX()==root.getX() && current.getZ()<root.getZ()))))
+                root=current;
+            for(Direction side: Direction.values()) {
+                BlockPos next=current.relative(side);
+                // Refuse to merge distant, artificially adjacent gateways
+                // into one bound source ID.
+                if(Math.abs(next.getX()-touched.getX())>12
+                        || Math.abs(next.getY()-touched.getY())>12
+                        || Math.abs(next.getZ()-touched.getZ())>12
+                        || seen.contains(next) || !level.hasChunkAt(next)) continue;
+                if(level.getBlockState(next).is(GatewayRunestones.GATEWAY_VEIL.get())) {
+                    seen.add(next);
+                    pending.addLast(next);
+                }
+            }
         }
+        // Oversized/malformed connected veils cannot register a stable link.
+        if(!pending.isEmpty()) return null;
         return new GateId(level.dimension().location().toString()+"@"+root.asLong(),root);
     }
 
