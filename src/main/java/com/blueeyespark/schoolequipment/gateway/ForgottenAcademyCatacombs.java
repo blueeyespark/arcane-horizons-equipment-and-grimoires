@@ -77,6 +77,13 @@ public final class ForgottenAcademyCatacombs {
             chest.setItem(2, new ItemStack(Items.LAPIS_LAZULI, 5));
             chest.setItem(3, new ItemStack(Items.ECHO_SHARD, 1));
             chest.setItem(4, ForgottenAcademyJournals.buriedJournal());
+            // Reward existing Iron's progression rather than creating a new
+            // currency. Registry guard also handles test profiles which
+            // intentionally omit optional content.
+            var commonInk=net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                    new net.minecraft.resources.ResourceLocation("irons_spellbooks","common_ink"));
+            if(commonInk!=null && commonInk!=Items.AIR)
+                chest.setItem(5,new ItemStack(commonInk,2));
             chest.setChanged();
         }
         return true;
