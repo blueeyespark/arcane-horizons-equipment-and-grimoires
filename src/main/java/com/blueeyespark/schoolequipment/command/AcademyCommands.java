@@ -1,6 +1,7 @@
 package com.blueeyespark.schoolequipment.command;
 
 import com.blueeyespark.schoolequipment.gateway.AcademyAddonExtensions;
+import com.blueeyespark.schoolequipment.gateway.AcademyPortalLinks;
 import com.blueeyespark.schoolequipment.gateway.AcademyGatewayWard;
 import com.blueeyespark.schoolequipment.gateway.GatewayArrival;
 import com.blueeyespark.schoolequipment.gateway.GatewayDimensionTravel;
@@ -21,8 +22,10 @@ public final class AcademyCommands {
                     var player = ctx.getSource().getPlayerOrException();
                     String assigned = GatewayDimensionTravel.assignedChamber(player);
                     ctx.getSource().sendSuccess(() -> Component.literal(assigned.isEmpty()
-                        ? "No academy chamber assigned. First successful portal entry will choose one."
-                        : "Your saved academy arrival chamber: " + assigned), false);
+                        ? "No legacy personal chamber assignment. Destinations are now shared by source Gateway."
+                        : "Legacy saved personal chamber: " + assigned + " (not used for new portal routing)"), false);
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Last linked destination: " + GatewayDimensionTravel.lastChamber(player)), false);
                     ctx.getSource().sendSuccess(() -> Component.literal(
                         "Four starting gateway chambers: " + String.join(", ",
                             AcademyGatewayWard.CHAMBERS.stream().map(AcademyGatewayWard.Chamber::id).toList())), false);
@@ -58,6 +61,38 @@ public final class AcademyCommands {
                         "Living Academy playtest: " + count + "/48 permanently generated sectors. "
                         + "Walk to the end of a public corridor to generate another, or ask an operator to use /arcane_horizons academy expand."), false);
                     return count+1;
+                }))
+                .then(Commands.literal("recall").executes(ctx -> {
+                    var player=ctx.getSource().getPlayerOrException();
+                    if(!GatewayDimensionTravel.recallToAcademy(player)) {
+                        ctx.getSource().sendFailure(Component.literal("No safe central Academy return is available."));
+                        return 0;
+                    }
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "The Academy has brought you safely back to its public Gateway court."),false);
+                    return 1;
+                }))
+                .then(Commands.literal("leave").executes(ctx -> {
+                    var player=ctx.getSource().getPlayerOrException();
+                    if(!player.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM)) {
+                        ctx.getSource().sendFailure(Component.literal("You are not inside the Forgotten Realm."));
+                        return 0;
+                    }
+                    GatewayDimensionTravel.requestReturnHome(player);
+                    return 1;
+                }))
+                .then(Commands.literal("links").executes(ctx -> {
+                    var player=ctx.getSource().getPlayerOrException();
+                    if(!player.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM)) {
+                        ctx.getSource().sendFailure(Component.literal("Check this inside the Forgotten Realm."));
+                        return 0;
+                    }
+                    var saved=AcademyPortalLinks.get(player.serverLevel());
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Academy portal network: " + saved.entranceCount()
+                        + " shared entrance links and " + saved.exitCount()
+                        + " discovered Overworld exit links."),false);
+                    return 1;
                 }))
                 .then(Commands.literal("expand").requires(s -> s.hasPermission(2))
                     .executes(ctx -> expand(ctx.getSource())))));
