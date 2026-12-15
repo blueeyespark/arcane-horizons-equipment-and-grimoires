@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""The Great Eight first expedition static source contracts (not a runtime proof)."""
+from pathlib import Path
+p=Path(__file__).resolve().parents[1]
+root=p/"src/main/java/com/blueeyespark/schoolequipment/gateway"
+journal=(root/"ForgottenAcademyJournals.java").read_text()
+outpost=(root/"ForgottenAcademySettlementFeature.java").read_text()
+catacombs=(root/"ForgottenAcademyCatacombs.java").read_text()
+assert 'Items.WRITTEN_BOOK' in journal
+assert 'Component.Serializer.toJson' in journal
+assert 'public static ItemStack libraryNotice()' in journal
+assert 'public static ItemStack buriedJournal()' in journal
+for school in ("Fire","Ice","Lightning","Holy","Blood","Evocation","Ender","Nature"):
+    assert school in journal, school
+assert 'Veiled Athenaeum' in journal
+assert 'Night of Severance' in journal
+assert 'The records conflict' in journal
+assert 'ForgottenAcademyJournals.libraryNotice()' in outpost
+assert 'ForgottenAcademyJournals.buriedJournal()' in catacombs
+assert 'center.offset(2, 0, -8)' in outpost
+assert 'center.offset(-2, -8, 5)' in catacombs
+assert 'ForgottenAcademyCatacombs.generate(world, center)' in outpost
+assert 'Blocks.FLOWERING_AZALEA' in outpost
+print("Focused Great Eight -> garden -> underground Ninth School clues are wired.")
