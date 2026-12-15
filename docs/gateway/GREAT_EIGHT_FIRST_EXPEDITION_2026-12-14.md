@@ -50,3 +50,20 @@ The underground research archive now places an **optional single-mob magical gua
 **QA outstanding:** walk to the research cache using an actual client and confirm the monster is not spawning in walls, that the spawner can be safely disabled, that Iron's spell projectiles work in the room, and that the staircase and chest are reachable without fighting. Static CI does not prove any of these in-game behaviors. The fallback is primarily intended to make temporary dependency profiles resilient.
 
 The future design may replace this spawner with an authored staged encounter with cover, exit sightlines, and verified Iron's equipment drops. Do not add more enemies until this small encounter passes.
+
+## December 15 gameplay increment — An approachable first spellcasting lesson
+
+The library's **Eight Foundations** book now includes a fourth page with explicit instructions for the *existing* Arcane Chalk courtyard circle (the missing **north connection**) and its inspection control. The library chest also gives one normal Arcane Chalk item. This is a free starter tutorial, not a new magic progression branch. Completing the ritual is optional; players can still investigate the underground archive.
+
+The underground archive now has two **low cracked-deepslate cover blocks** at `(-2,-8,8)` and `(2,-8,9)`, with recessed sea-lantern wall lights at `(-4,-6,7)` and `(4,-6,10)`. The middle staircase route and the journal chest are intentionally left open. Its spawner now resolves the `irons_spellbooks:necromancer` entity by **registry membership** instead of assuming a vanilla fallback entity. A Forge GameTest checks the actual placed spawner block entity, declared entity ID, and low spawn limits.
+
+This still needs direct first-person tests for stair geometry, sightlines, entity AI/spells, ritual guidance and accessibility of all loot. It is a *small first combat room* rather than a complete main academy or a complete Ninth School sanctuary.
+
+## Finalized playtest checklist for this slice
+
+1. On a disposable new world, locate a *newly generated* Arcane Plains outpost. Confirm the academy library chest contains the written journal **and one Arcane Chalk**.
+2. Read page four; use Arcane Chalk's school-independent line mode and inspection controls around the courtyard's missing north line. Confirm this does not block travel if ignored.
+3. Descend the garden stair without breaking solid blocks, jumping into inaccessible gaps, or encountering water/lava. Reach the cache and read the buried manuscript.
+4. Check that low cover and two wall lights remain placed. Fight the existing Iron's Necromancer using two different spell schools; ensure ranged spells have viable line of sight.
+5. Verify the archive spawner uses at most one creature per spawn cycle and caps nearby entities, and that players can mine/disable it.
+6. After logging out and rejoining, verify the research cache, player inventory and existing Gateway links persist. Previously generated chunks should remain unchanged.
