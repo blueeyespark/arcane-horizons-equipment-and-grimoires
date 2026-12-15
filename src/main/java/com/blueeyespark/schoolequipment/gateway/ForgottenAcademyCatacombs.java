@@ -66,6 +66,12 @@ public final class ForgottenAcademyCatacombs {
         level.setBlock(origin.offset(-2, -8, 9), Blocks.CANDLE.defaultBlockState(), 2);
         level.setBlock(origin.offset(2, -8, 9), Blocks.CANDLE.defaultBlockState(), 2);
 
+        // One optional guarded lesson: a restrained spellcasting foe uses an
+        // existing Iron's Spells entity, never an invented progression system.
+        // Keeping the spawner on the far eastern side leaves both the stairs
+        // and the chest accessible even if a player avoids the fight.
+        ForgottenAcademyEncounter.placeArchiveGuardian(level, origin.offset(2,-8,7));
+
         // This supplies a usable early exploration reward, without inventing
         // spell-addon items or granting secret ritual progression for free.
         BlockPos cache = origin.offset(-2, -8, 5);
