@@ -19,7 +19,8 @@ public final class ForgottenAcademyJournals {
         return book("Eight Foundations", "Academy Archivist",
             "The Great Eight endure: Fire, Ice, Lightning, Holy, Blood, Evocation, Ender and Nature. Their halls remain open to every scholar.",
             "An older registry lists nine seats at the founding table. The ninth name has been removed. Do not mistake an absence in the records for an absence in history.",
-            "Garden maintenance notice: the southern courtyard stair leads below the old scholar's house. The research cache was never recovered.");
+            "Garden maintenance: the southern courtyard stairs descend to the buried scholar's archive. The central glyph circle has one broken connection to the north.",
+            "An apprentice's note: use Arcane Chalk in CONNECTION mode for the missing northern line. Sneak-click the center glyph with chalk to inspect the pattern. The old archive may still open even if you ignore the ritual.");
     }
 
     public static ItemStack buriedJournal() {
