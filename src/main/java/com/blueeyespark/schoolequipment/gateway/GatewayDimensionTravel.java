@@ -215,7 +215,12 @@ public final class GatewayDimensionTravel {
             BlockPos sourceGate=BlockPos.of(ticket.getLong("sourcePortalRoot"));
             // Broken gates must not route a traveler to an unrelated ledge
             // just because a nearby solid block happens to exist.
-            if(target.hasChunkAt(sourceGate)
+            // Source chunk may unload while the party explores for hours;
+            // request the recorded chunk instead of incorrectly discarding
+            // its stable physical portal location on return.
+            if(target.getWorldBorder().isWithinBounds(sourceGate)
+                    && sourceGate.getY()>=target.getMinBuildHeight()
+                    && sourceGate.getY()<target.getMaxBuildHeight()
                     && target.getBlockState(sourceGate).is(GatewayRunestones.GATEWAY_VEIL.get()))
                 landing = findSafe(target,sourceGate);
         }
