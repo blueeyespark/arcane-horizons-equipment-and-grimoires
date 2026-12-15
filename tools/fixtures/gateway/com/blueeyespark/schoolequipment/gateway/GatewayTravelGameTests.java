@@ -73,7 +73,7 @@ public final class GatewayTravelGameTests {
                 && buried.is(net.minecraft.world.item.Items.WRITTEN_BOOK),
                 "The expedition clues are not readable written books");
         h.assertTrue(library.getTag()!=null &&
-                library.getTag().getList("pages",8).size()==3,
+                library.getTag().getList("pages",8).size()==4,
                 "Library expedition clue missing pages");
         h.assertTrue(buried.getTag()!=null &&
                 buried.getTag().getList("pages",8).size()==3,
