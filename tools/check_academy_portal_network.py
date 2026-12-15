@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Static contracts for shared Gateway links and safe navigation.
+Does not substitute for Forge GameTests or two-player save/reload testing.
+"""
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]/"src/main/java/com/blueeyespark/schoolequipment"
+link=(root/"gateway/AcademyPortalLinks.java").read_text()
+travel=(root/"gateway/GatewayDimensionTravel.java").read_text()
+veil=(root/"gateway/GatewayManaRitual.java").read_text()
+cmd=(root/"command/AcademyCommands.java").read_text()
+sectors=(root/"gateway/LivingAcademySectors.java").read_text()
+for token in (
+    "extends SavedData", "entranceChambers", "discoveredOverworldExits",
+    "public static GateId identify", "java.util.ArrayDeque<BlockPos>",
+    "seen.size()<=128", "public boolean assignIfAbsent", "setDirty()",
+    "public boolean rememberExit", "putLong(\"feet\",feet.asLong())",
+):
+    assert token in link, token
+assert "GatewayDimensionTravel.onPortalCollision(player, pos)" in veil
+assert "public static void onPortalCollision(ServerPlayer player, BlockPos touchedVeil)" in travel
+assert "AcademyPortalLinks.get(realm)" in travel
+assert "links.assigned(gate.source())" in travel
+assert "links.assignIfAbsent(gate.source(), resolved.proposedChamberId())" in travel
+assert travel.index("if (player.serverLevel() != realm) return;") < travel.index("links.assignIfAbsent")
+assert "existingChamber" not in travel, "Per-player room choice must not control source portal routing"
+assert "public static boolean recallToAcademy(ServerPlayer player)" in travel
+assert "public static void requestReturnHome(ServerPlayer player)" in travel
+assert "leaveViaDiscoveredPortal" in travel
+assert "links.rememberExit(gate.source(),landing)" in travel
+assert travel.index("if(player.serverLevel()!=world) return;") < travel.index("links.rememberExit")
+assert "findSafe(world,target)" in travel
+for command in ('"recall"','"leave"','"links"'):
+    assert f"Commands.literal({command})" in cmd, command
+assert "GatewayRunestones.GATEWAY_VEIL.get().defaultBlockState()" in sectors
+assert "Forgotten Crypt" in sectors
+print("Portal identity, shared destination persistence, safe recall, discovered exit contracts passed.")
