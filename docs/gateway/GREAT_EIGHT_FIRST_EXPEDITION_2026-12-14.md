@@ -42,3 +42,11 @@ Each detected compatible addon is opt-in data-driven exploration enrichment. A s
 
 ## Priority rule
 Only add an idea when it improves spellcasting gameplay, satisfying exploration, dungeon quality, believable lore, replayability, or safe group travel. If it adds a new progression meter, huge systems maintenance, or empty filler, reject or defer it.
+
+## Build increment: First spellcaster encounter
+
+The underground research archive now places an **optional single-mob magical guardian spawner** near the east wall, off the chest-and-stair route. It uses the existing `irons_spellbooks:necromancer` entity ID if registered by the installed Iron's Spells release, or a vanilla Skeleton when that registry entry is unavailable. The spawner is configured with a delayed first spawn, limited spawn count and maximum nearby entities. This is a **small reusable combat obstacle**, not a new boss or an invented magic system.
+
+**QA outstanding:** walk to the research cache using an actual client and confirm the monster is not spawning in walls, that the spawner can be safely disabled, that Iron's spell projectiles work in the room, and that the staircase and chest are reachable without fighting. Static CI does not prove any of these in-game behaviors. The fallback is primarily intended to make temporary dependency profiles resilient.
+
+The future design may replace this spawner with an authored staged encounter with cover, exit sightlines, and verified Iron's equipment drops. Do not add more enemies until this small encounter passes.
