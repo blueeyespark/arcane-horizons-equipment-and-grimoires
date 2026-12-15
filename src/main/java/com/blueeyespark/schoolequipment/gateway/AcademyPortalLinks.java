@@ -133,6 +133,7 @@ public final class AcademyPortalLinks extends SavedData {
     }
 
     public BlockPos exit(String source) { return discoveredOverworldExits.get(source); }
+    public boolean canAddExit() { return discoveredOverworldExits.size() < MAX; }
 
     public boolean rememberExit(String source,BlockPos feet) {
         if(source==null || source.isBlank() || feet==null) return false;
