@@ -137,6 +137,10 @@ public final class ForgottenAcademySettlementFeature extends Feature<NoneFeature
         put(world, center, 2, 0, -8, Blocks.CHEST.defaultBlockState());
         if (world.getBlockEntity(journalChest) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
             chest.setItem(0, ForgottenAcademyJournals.libraryNotice());
+            // Give a new player the tool to try the optional garden ritual
+            // without requiring a scavenger hunt before the first lesson.
+            chest.setItem(1, new net.minecraft.world.item.ItemStack(
+                    GatewayRunestones.ARCANE_CHALK.get()));
             chest.setChanged();
         }
         put(world, center, -5, 3, -9, LAMP);
