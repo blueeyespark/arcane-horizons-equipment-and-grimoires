@@ -84,6 +84,36 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
     @GameTest(template="ritual_arena")
+    public static void academyArchiveEncounterUsesExistingSpawnerWithoutWorldgenMobSpawn(GameTestHelper h) {
+        var level=h.getLevel();
+        BlockPos pos=h.absolutePos(new BlockPos(7,2,7));
+        var before=level.getBlockState(pos);
+        try {
+            level.setBlock(pos,Blocks.AIR.defaultBlockState(),3);
+            ForgottenAcademyEncounter.placeArchiveGuardian(level,pos);
+            h.assertTrue(level.getBlockState(pos).is(Blocks.SPAWNER),
+                    "The archive did not place its guarded encounter spawner");
+            h.assertTrue(level.getBlockEntity(pos) instanceof
+                    net.minecraft.world.level.block.entity.SpawnerBlockEntity,
+                    "Archive spawner block entity missing");
+            CompoundTag saved=level.getBlockEntity(pos).saveWithFullMetadata();
+            CompoundTag spawnData=saved.getCompound("SpawnData");
+            var id=spawnData.getCompound("entity").getString("id");
+            var expected=net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.containsKey(
+                    ForgottenAcademyEncounter.NECROMANCER)
+                    ? ForgottenAcademyEncounter.NECROMANCER.toString() : "minecraft:skeleton";
+            h.assertTrue(expected.equals(id),"Archive encounter registered incorrect guardian: "+id);
+            h.assertTrue(saved.getShort("SpawnCount")==1
+                    && saved.getShort("MaxNearbyEntities")<=2
+                    && saved.getShort("RequiredPlayerRange")<=10,
+                    "Archive combat encounter ignored its spawn limits");
+        } finally {
+            level.setBlock(pos,before,3);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="ritual_arena")
     public static void solidDryLandingOnly(GameTestHelper h) {
         BlockPos p=floor(h);var l=h.getLevel();
         h.assertTrue(GatewayDimensionTravel.safeFeet(l,p),"Safe stone floor rejected");
