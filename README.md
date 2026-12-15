@@ -4,6 +4,9 @@ A Minecraft 1.20.1 Forge mod that expands Iron's Spells with the Master
 Grimoire, Arcane Horizons Index, spell research, equipment upgrades, storage,
 and optional addon integrations.
 
+Read [the current mod, upgrade and modpack handoff](CURRENT_PROGRESS.md) for the
+active branch, actual jar downloads, 227-mod inventory and remaining work.
+
 This repository contains the shared Java sources and resources, both native
 Iron API source families, development tools, test fixtures, art sources, and
 preserved historical evidence. Build caches, generated files, worlds, and

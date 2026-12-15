@@ -1,0 +1,5 @@
+07824ee725fe674374ea3e370f0b6704266dd982ac11ecb97ae156b75c388fe8  arcane_horizons_equipment_and_grimoires-5.1.0-gateway.15-dev.jar
+5431785814b5bee702c2dbc9deade74287a5c418d96dab197a31dde0b31bac88  New-Magic-Mod-Pack-0.8.0-medieval-iron-expansion.mrpack
+9b288b1806e6e662b6bb4c439803172a7413937f9c8a29fe594e7c272e91b4a0  New-Magic-0.8.0-ALL-227-ACTUAL-JARS.zip
+21ac7a13cf6dfc9c1f5608e181ef00fabcba6f85bb74f194cfade7080a810c66  ACTUAL_JARS.json
+8e76e1cc8f729b2165fdcdc447b82f8bfc5a7d41f9e11dba8c33bad68eacf40e  MOD_JARS.tsv
