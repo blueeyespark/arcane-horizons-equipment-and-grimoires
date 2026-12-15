@@ -66,6 +66,24 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
     @GameTest(template="ritual_arena")
+    public static void greatEightLoreBooksCarryReadableClues(GameTestHelper h) {
+        var library=ForgottenAcademyJournals.libraryNotice();
+        var buried=ForgottenAcademyJournals.buriedJournal();
+        h.assertTrue(library.is(net.minecraft.world.item.Items.WRITTEN_BOOK)
+                && buried.is(net.minecraft.world.item.Items.WRITTEN_BOOK),
+                "The expedition clues are not readable written books");
+        h.assertTrue(library.getTag()!=null &&
+                library.getTag().getList("pages",8).size()==3,
+                "Library expedition clue missing pages");
+        h.assertTrue(buried.getTag()!=null &&
+                buried.getTag().getList("pages",8).size()==3,
+                "Ninth School manuscript missing pages");
+        h.assertTrue("Eight Foundations".equals(library.getTag().getString("title"))
+                && "Scholar's Fragments".equals(buried.getTag().getString("title")),
+                "Archive book titles changed unexpectedly");
+        h.succeed();
+    }
+    @GameTest(template="ritual_arena")
     public static void solidDryLandingOnly(GameTestHelper h) {
         BlockPos p=floor(h);var l=h.getLevel();
         h.assertTrue(GatewayDimensionTravel.safeFeet(l,p),"Safe stone floor rejected");
