@@ -51,3 +51,12 @@ Make the portal network an intentional feature of the ever-growing campus:
 | Removed addon | Normal base campus and Gateway return functions still usable |
 
 **Verification status:** source committed with static CI contracts. Client-side, dedicated-server and add/remove-mod tests have not been performed in this chat. Do not call this a fully tested or final released dimension.
+
+## Final safety and save-compatibility refinements in this slice
+
+- The original Overworld `Mana Focus` is now the preferred **stable physical identity** for a crafted Gateway. Simply reactivating the same ritual veil should not reroll its destination; naturally generated gates with no focus still use connected veil-block coordinates.
+- A party returning through a standard Academy Gateway first targets the **shared physical source gate** (within a validated world border), then falls back to its original personal return coordinates if that source was removed or damaged. The source chunk is loaded safely when checking the return, because players can be far away for hours.
+- The portal-link registry has an explicit capacity guard: if no new persistent link can be saved, arrival falls back to the stable public court, while discovered exits reject an unrecordable new link rather than silently sending people to different random Overworld locations.
+- The survival **Academy Recall Sigil** exists with a temporary vanilla-item icon and a recipe using paper, amethyst shards and an ender pearl. Final custom art is an open polish task.
+- The updated Forge Gateway GameTest fixture checks same-source group entry/return, lost-player recall, serialized discovered exit links, source-focus identity across portal reactivation and broken-anchor refusal. CI verification does not replace real multiplayer playtesting.
+
