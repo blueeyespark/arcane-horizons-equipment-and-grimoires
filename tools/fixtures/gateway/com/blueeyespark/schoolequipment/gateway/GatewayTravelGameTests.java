@@ -193,6 +193,40 @@ public final class GatewayTravelGameTests {
     }
 
     @GameTest(template="ritual_arena",timeoutTicks=400)
+    public static void discoveredCryptPortalRemembersOverworldExit(GameTestHelper h) {
+        BlockPos original=floor(h);
+        var traveler=player(h);
+        enter(traveler);
+        var realm=traveler.serverLevel();
+        h.assertTrue(realm.dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM),
+                "Could not enter Forgotten Realm");
+        BlockPos anchor=GatewayArrival.existingAcademyOrigin(realm);
+        h.assertTrue(anchor!=null,"New academy anchor missing");
+        BlockPos distantPortal=anchor.offset(100,1,0);
+        var former=realm.getBlockState(distantPortal);
+        realm.setBlock(distantPortal,
+                GatewayRunestones.GATEWAY_VEIL.get().defaultBlockState(),3);
+        try {
+            var link=AcademyPortalLinks.identify(realm,distantPortal);
+            h.assertTrue(link!=null,"Could not identify distant source portal");
+            var network=AcademyPortalLinks.get(realm);
+            h.assertTrue(network.rememberExit(link.source(),original),
+                    "Could not save fixed discovered Overworld landing");
+            GatewayDimensionTravel.travelData(traveler).remove("cooldown");
+            GatewayDimensionTravel.onPortalCollision(traveler,distantPortal);
+            h.assertTrue(traveler.serverLevel()==h.getLevel()
+                    && traveler.blockPosition().equals(original),
+                    "Discovered portal failed to use saved Overworld endpoint");
+            CompoundTag persisted=network.save(new CompoundTag());
+            h.assertTrue(original.equals(AcademyPortalLinks.load(persisted).exit(link.source())),
+                    "Exit coordinate was lost during SaveData serialization");
+        } finally {
+            realm.setBlock(distantPortal,former,3);
+            traveler.discard();
+        }
+        h.succeed();
+    }
+    @GameTest(template="ritual_arena",timeoutTicks=400)
     public static void brokenArrivalFailsClosedWithoutOverwriting(GameTestHelper h) {
         var realm=h.getLevel().getServer().getLevel(GatewayDimensionTravel.FORGOTTEN_REALM);
         BlockPos first=GatewayArrival.getOrCreate(realm);
