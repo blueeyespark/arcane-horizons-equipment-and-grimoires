@@ -45,6 +45,15 @@ public final class MedievalEquipmentGameTests {
         var saved = crossbow.save(new net.minecraft.nbt.CompoundTag());
         var crossbowRecipe = new ResourceLocation("minecraft", "crossbow");
         var manager = level.getRecipeManager();
+        var slotId = UUID.randomUUID();
+        var curioModifier = com.blueeyespark.schoolequipment.compat.OsmiumAttributeCurio.modifiersForSlot(
+            net.minecraft.world.entity.ai.attributes.Attributes.LUCK,
+            new net.minecraft.world.entity.ai.attributes.AttributeModifier(UUID.randomUUID(), "native curio control", 3.5,
+                net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION), slotId)
+            .get(net.minecraft.world.entity.ai.attributes.Attributes.LUCK).iterator().next();
+        helper.assertTrue(curioModifier.getId().equals(slotId) && curioModifier.getAmount() == 3.5
+            && curioModifier.getOperation() == net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION,
+            "Osmium curio adapter lost its attribute amount, operation or slot identity");
         helper.assertTrue(new ItemStack(Items.DIAMOND_SWORD).is(net.minecraft.tags.TagKey.create(
             net.minecraft.core.registries.Registries.ITEM, new ResourceLocation("minecraft", "swords"))),
             "Forge sword tag bridge missing for original Majo enchantments");
@@ -53,6 +62,22 @@ public final class MedievalEquipmentGameTests {
             "Majo compatibility tag treats swords as an item instead of a tag");
         try {
             MedievalEquipmentConfig.ENABLED.set(false);
+            helper.assertTrue(!com.blueeyespark.schoolequipment.compat.RestrictionsRecipeCompatibility.schoolRecipePath(new ResourceLocation("cursed_school", "curse"))
+                .equals(com.blueeyespark.schoolequipment.compat.RestrictionsRecipeCompatibility.schoolRecipePath(new ResourceLocation("cursespells", "curse"))),
+                "Different addon schools collided on a manuscript recipe ID");
+            helper.assertTrue(com.blueeyespark.schoolequipment.compat.RestrictionsRecipeCompatibility.schoolRecipePath(new ResourceLocation("irons_spellbooks", "fire")).equals("fire"),
+                "Core manuscript recipe identity changed");
+            var manuscriptId = new ResourceLocation("irons_restrictions", "native_control_manuscript");
+            var firstManuscript = manuscript(manuscriptId, Items.PAPER);
+            var replacementManuscript = manuscript(manuscriptId, Items.BOOK);
+            var isolatedRecipes = new net.minecraft.world.item.crafting.RecipeManager();
+            boolean vanillaRejected = false;
+            try { isolatedRecipes.replaceRecipes(List.of(firstManuscript, replacementManuscript)); }
+            catch (IllegalStateException expected) { vanillaRejected = true; }
+            helper.assertTrue(vanillaRejected, "Vanilla duplicate-recipe rejection was weakened");
+            com.blueeyespark.schoolequipment.compat.RestrictionsRecipeCompatibility.replaceGenerated(isolatedRecipes, List.of(firstManuscript, replacementManuscript));
+            helper.assertTrue(isolatedRecipes.getRecipes().size() == 1 && isolatedRecipes.byKey(manuscriptId).orElseThrow().getResultItem(level.registryAccess()).is(Items.BOOK),
+                "Scoped manuscript regeneration did not replace its previous definition");
             var nativeOffer = com.blueeyespark.schoolequipment.grimoire.GrimoireRelicShop.offers().stream()
                 .filter(offer -> offer.kind() == com.blueeyespark.schoolequipment.grimoire.GrimoireRelicShop.Kind.WEAPON).findFirst().orElseThrow();
             helper.assertTrue(com.blueeyespark.schoolequipment.grimoire.GrimoireRelicShop.find(nativeOffer.itemId()).isPresent(), "Baseline provider weapon offer unavailable");
@@ -67,6 +92,8 @@ public final class MedievalEquipmentGameTests {
             helper.assertTrue(com.blueeyespark.schoolequipment.grimoire.GrimoireRelicShop.find(nativeOffer.itemId()).isEmpty(), "Cached shop lookup sold blocked equipment");
             helper.assertTrue(com.blueeyespark.schoolequipment.grimoire.GrimoireRelicShop.offers().stream().noneMatch(offer -> offer.itemId().equals(nativeOffer.itemId())), "Shop view exposed blocked equipment");
             helper.assertTrue(manager.byKey(crossbowRecipe).isEmpty(), "Recipe ID lookup bypassed policy");
+            helper.assertTrue(com.blueeyespark.schoolequipment.compat.RestrictionsRecipeCompatibility.rawSnapshot(manager).stream().anyMatch(recipe -> recipe.getId().equals(crossbowRecipe)),
+                "Recipe regeneration lost an original hidden by the reversible equipment rule");
             helper.assertTrue(manager.getRecipes().stream().noneMatch(MedievalEquipmentPolicy::isRecipeBlocked), "Recipe collection bypassed policy");
             helper.assertTrue(manager.getAllRecipesFor(RecipeType.CRAFTING).stream().noneMatch(MedievalEquipmentPolicy::isRecipeBlocked), "Typed recipe collection bypassed policy");
             var grid = new net.minecraft.world.inventory.TransientCraftingContainer(new net.minecraft.world.inventory.AbstractContainerMenu(null, 0) {
@@ -125,6 +152,10 @@ public final class MedievalEquipmentGameTests {
             MedievalEquipmentConfig.BLOCKED_ITEMS.set(previousItems);
             MedievalEquipmentConfig.ENABLED.set(previousEnabled);
         }
+    }
+    private static net.minecraft.world.item.crafting.ShapelessRecipe manuscript(ResourceLocation id, net.minecraft.world.item.Item result) {
+        return new net.minecraft.world.item.crafting.ShapelessRecipe(id, "", net.minecraft.world.item.crafting.CraftingBookCategory.MISC,
+            new ItemStack(result), net.minecraft.core.NonNullList.of(net.minecraft.world.item.crafting.Ingredient.EMPTY, net.minecraft.world.item.crafting.Ingredient.of(Items.PAPER)));
     }
     private static it.unimi.dsi.fastutil.objects.ObjectArrayList<ItemStack> loot(GameTestHelper helper) {
         var level = helper.getLevel();

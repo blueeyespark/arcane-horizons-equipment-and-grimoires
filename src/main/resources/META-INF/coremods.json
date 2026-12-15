@@ -1,4 +1,5 @@
 {
+  "arcane_horizons_client_integrations": "coremods/arcane_horizons_client_integrations.js",
   "arcane_horizons_traveloptics_compat": "coremods/arcane_horizons_traveloptics_compat.js",
   "arcane_horizons_spell_atlas_startup_compat": "coremods/arcane_horizons_spell_atlas_startup_compat.js",
   "arcane_horizons_casting_composition": "coremods/arcane_horizons_casting_composition.js",

@@ -41,6 +41,7 @@ public final class MedievalEquipmentPolicy {
     }
     private static volatile Snapshot clientSnapshot;
     private static final ThreadLocal<Boolean> INSPECTING_RESULT = ThreadLocal.withInitial(() -> false);
+    private static final ThreadLocal<Boolean> READING_RECIPE_DATA = ThreadLocal.withInitial(() -> false);
     private static final Map<MinecraftServer, Snapshot> SENT = new WeakHashMap<>();
     private MedievalEquipmentPolicy() {}
 
@@ -87,13 +88,20 @@ public final class MedievalEquipmentPolicy {
             && rule.items().contains(ForgeRegistries.ITEMS.getKey(stack.getItem()));
     }
     public static boolean isRecipeBlocked(Recipe<?> recipe) {
-        if (!effectiveSnapshot().enabled() || INSPECTING_RESULT.get()) return false;
+        if (!effectiveSnapshot().enabled() || INSPECTING_RESULT.get() || READING_RECIPE_DATA.get()) return false;
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         RegistryAccess access = server == null ? RegistryAccess.EMPTY : server.registryAccess();
         INSPECTING_RESULT.set(true);
         try { return isBlocked(recipe.getResultItem(access)); }
         catch (RuntimeException | LinkageError unavailableDynamicResult) { return false; }
         finally { INSPECTING_RESULT.remove(); }
+    }
+    /** A provider rebuilding recipe data must retain originals hidden from player views. */
+    public static Collection<Recipe<?>> rawRecipeSnapshot(net.minecraft.world.item.crafting.RecipeManager manager) {
+        boolean previous = READING_RECIPE_DATA.get();
+        READING_RECIPE_DATA.set(true);
+        try { return List.copyOf(manager.getRecipes()); }
+        finally { if (previous) READING_RECIPE_DATA.set(true); else READING_RECIPE_DATA.remove(); }
     }
     public static void rightClick(PlayerInteractEvent.RightClickItem event) {
         if (!event.getLevel().isClientSide && isBlocked(event.getItemStack(), serverSnapshot())) event.setCanceled(true);

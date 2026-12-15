@@ -1,5 +1,30 @@
 /* Shared caller repair. Keep addon jars and native handler policies unchanged. */
 var CAST_CONTRACTS = {
+  "cn/blockforge/generated/mod246e6364/mixin/OriginRarityTooltipMixin": [
+    {
+      "name": "origin$showScrollRarity",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/SpellRarity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/network/chat/MutableComponent;",
+      "target": "Lio/redspace/ironsspellbooks/api/spells/SpellRarity;getDisplayName()Lnet/minecraft/network/chat/MutableComponent;",
+      "fallbacks": 1
+    }
+  ],
+  "org/ironspellsoul/mixin/AbstractSpellMixin": [
+    {
+      "name": "ironSpellSoul$checkManaCost",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;IILio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;Lnet/minecraft/world/entity/player/Player;)I",
+      "target": "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;getManaCost(I)I",
+      "fallbacks": 1
+    }
+  ],
+  "com/starguardian/mixin/NemesisArmorMixin": [
+    {
+      "name": "starguardian$applyNemesisPenetration",
+      "descriptor": "(FFFLnet/minecraft/world/damagesource/DamageSource;F)F",
+      "target": "Lnet/minecraft/world/damagesource/CombatRules;getDamageAfterAbsorb(FFF)F",
+      "callName": "m_19272_",
+      "fallbacks": 1
+    }
+  ],
   "net/norevy/irons_chronomancy/mixin/BorrowedRegenerationEffectMixin": [
     {
       "name": "chrono$ongoingRegeneration",
@@ -183,11 +208,14 @@ function initializeCoreMod() {
         }
         code.add(new MethodInsnNode(O.INVOKEINTERFACE, OP, 'call', '([Ljava/lang/Object;)Ljava/lang/Object;', true));
         if (result.getSort() === Type.VOID) { code.add(new InsnNode(O.POP)); code.add(new InsnNode(O.RETURN)); }
-        else {
-            var owner = result.getSort() === Type.BOOLEAN ? 'java/lang/Boolean' : 'java/lang/Integer';
+        else if (result.getSort() === Type.OBJECT || result.getSort() === Type.ARRAY) {
+            code.add(new TypeInsnNode(O.CHECKCAST, result.getInternalName()));
+            code.add(new InsnNode(O.ARETURN));
+        } else {
+            var owner = result.getSort() === Type.BOOLEAN ? 'java/lang/Boolean' : result.getSort() === Type.FLOAT ? 'java/lang/Float' : 'java/lang/Integer';
             code.add(new TypeInsnNode(O.CHECKCAST, owner));
-            code.add(new MethodInsnNode(O.INVOKEVIRTUAL, owner, result.getSort() === Type.BOOLEAN ? 'booleanValue' : 'intValue', '()' + result.getDescriptor(), false));
-            code.add(new InsnNode(O.IRETURN));
+            code.add(new MethodInsnNode(O.INVOKEVIRTUAL, owner, result.getSort() === Type.BOOLEAN ? 'booleanValue' : result.getSort() === Type.FLOAT ? 'floatValue' : 'intValue', '()' + result.getDescriptor(), false));
+            code.add(new InsnNode(result.getOpcode(O.IRETURN)));
         }
         method.maxLocals = slot + 1; method.maxStack = 8;
         return method;
@@ -219,7 +247,7 @@ function initializeCoreMod() {
             slot += inputs[p].getSize();
         }
         var result = Type.getReturnType(desc);
-        if (result.getSort() !== Type.VOID && result.getSort() !== Type.BOOLEAN && result.getSort() !== Type.INT) return null;
+        if (result.getSort() !== Type.VOID && result.getSort() !== Type.BOOLEAN && result.getSort() !== Type.INT && result.getSort() !== Type.FLOAT && result.getSort() !== Type.OBJECT && result.getSort() !== Type.ARRAY) return null;
         var extended = '(';
         for (var param = 0; param < parameters.length; param++) {
             if (param === inputs.length) extended += 'L' + OP + ';';

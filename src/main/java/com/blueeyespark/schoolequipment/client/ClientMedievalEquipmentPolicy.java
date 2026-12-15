@@ -9,6 +9,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
@@ -22,9 +23,27 @@ public final class ClientMedievalEquipmentPolicy {
     /** Optional JEI/REI adapter installs a callback only while its runtime is live. */
     public static Runnable ingredientRefresh;
     private static MedievalEquipmentPolicy.Snapshot last;
+    private static boolean reportedTitle;
+    private static final boolean STARTUP_PROBE = Boolean.getBoolean("arcane.clientStartupProbe");
+    private static net.minecraft.client.gui.screens.Screen probeScreen;
     private ClientMedievalEquipmentPolicy() {}
+    @SubscribeEvent public static void screen(ScreenEvent.Opening event) {
+        if (!reportedTitle && event.getNewScreen() instanceof net.minecraft.client.gui.screens.TitleScreen) {
+            reportedTitle = true;
+            org.slf4j.LoggerFactory.getLogger("Arcane Horizons").info("AH_CLIENT_TITLE_READY");
+        }
+    }
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
+        if (STARTUP_PROBE) {
+            var screen = Minecraft.getInstance().screen;
+            if (screen != null && screen != probeScreen) {
+                probeScreen = screen;
+                var buttons = screen.children().stream().filter(child -> child instanceof net.minecraft.client.gui.components.AbstractButton)
+                    .map(child -> ((net.minecraft.client.gui.components.AbstractButton) child).getMessage().getString()).toList();
+                org.slf4j.LoggerFactory.getLogger("Arcane Horizons").info("AH_CLIENT_SCREEN {} buttons={}", screen.getClass().getName(), buttons);
+            }
+        }
         var current = MedievalEquipmentPolicy.effectiveSnapshot();
         if (current.equals(last)) return;
         last = current;

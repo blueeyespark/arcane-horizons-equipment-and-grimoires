@@ -9,7 +9,7 @@ starts now, while public publication and final launch scope remain future work.
 
 Working profile/title: **new magic mod pack / New Magic Mod Pack**. No final
 marketing title has been approved. Initial pack version: **0.1.0-foundation**.
-Current expansion: **0.6.0-reference-addons**, 115 active archives (18 new originals and Gateway 14 replacing Gateway 13 from the 97-archive build).
+Current expansion: **0.7.0-expanded-runtime-repair**, 212 locked archives, Forge **47.4.28**, Iron **3.16.4**, IronsLib **2.4.0**, Gateway **15**. The owner approved upgrading this profile while retaining all added addons. See [the runtime repair](RUNTIME_REPAIR_0_7.md), current verification and installation receipts. Earlier roster counts below are historical.
 See [the reference-pack build plan](REFERENCE_ADDON_BUILD_PLAN.md) for every collected input and outstanding gate, and [the native equipment rule](MEDIEVAL_EQUIPMENT_RULE.md) for the reversible Cataclysm weapon setting.
 See [the Iron-first roadmap](IRON_FOCUS_ROADMAP.md) and [full inventory review](ALL_IRON_ADDON_REVIEW.md).
 See [the theme selection](THEME_SELECTION_2026-12-14.md) for the preceding compatibility-list batch.

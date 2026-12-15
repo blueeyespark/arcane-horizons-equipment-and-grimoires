@@ -34,9 +34,11 @@ public final class ForgeCastingScriptCheck {
         try(var reader=Files.newBufferedReader(Path.of(args[0]))){engine.eval(reader);}
         Bindings definitions=(Bindings)((Invocable)engine).invokeFunction("initializeCoreMod");
         int classes=0,handlers=0,methods=0,negative=0;
+        String selected=System.getProperty("ah.script.target");
         for(Object definition:definitions.values()) {
             Bindings config=(Bindings)definition,target=(Bindings)config.get("target");
             String name=(String)target.get("name"),entry=name.replace('.','/')+".class";
+            if(selected!=null&&!selected.equals(name))continue;
             byte[] original=null;
             for(int i=2;i<args.length;i++)try(JarFile jar=new JarFile(args[i])) {
                 var item=jar.getJarEntry(entry);if(item!=null)original=jar.getInputStream(item).readAllBytes();
@@ -71,7 +73,7 @@ public final class ForgeCastingScriptCheck {
             Path output=Path.of(args[1]).resolve(entry);Files.createDirectories(output.getParent());Files.write(output,transformed);
             classes++;handlers+=expected;negative++;
         }
-        if(classes!=7||handlers!=9)throw new IllegalStateException("Incomplete native caller coverage");
+        if(classes!=(selected==null?10:1)||handlers!=(selected==null?12:1))throw new IllegalStateException("Incomplete native caller coverage");
         System.out.println("PASS production Forge script: "+classes+" caller classes, "+handlers+" handlers, "+methods+" method analyses, "+negative+" unsupported-signature controls; idempotence and original methods preserved.");
     }
 }

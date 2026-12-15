@@ -1,6 +1,6 @@
 # Iron content — Done / Started / New
 
-Current roster: **0.6.0-reference-addons**, 115 archives, including 33 direct
+Current roster: **0.7.0-expanded-runtime-repair**, 212 archives. See [the runtime repair](RUNTIME_REPAIR_0_7.md) for current acceptance and pending work. The following research summary describes the preceding **0.6.0-reference-addons** roster of 115 archives, including 33 direct
 Iron content addons. The [reference build plan](REFERENCE_ADDON_BUILD_PLAN.md)
 accounts for 196 review rows and 175 collected original archives from all 13
 reference packs; rows include support libraries, excluded content and leads.

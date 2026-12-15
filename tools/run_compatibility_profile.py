@@ -6,6 +6,8 @@ import argparse,hashlib,json,os,re,subprocess,time,tomllib,zipfile
 from check_pack_versions import maven_probe
 ROOT=Path(__file__).resolve().parents[1]
 PROFILES={
+ "upgraded-47.4.28-iron-3.16.4":dict(forge="47.4.28",iron="1.20.1-3.16.4",lib="1.20.1-2.4.0",portable=True,iron_modrinth="cBUZsds9",lib_modrinth="GxKHQobH",expected_tests=127),
+ "medieval-upgraded-47.4.28":dict(forge="47.4.28",iron="1.20.1-3.16.4",lib="1.20.1-2.4.0",portable=True,iron_modrinth="cBUZsds9",lib_modrinth="GxKHQobH",namespaces="school_equipment_medieval",expected_tests=1),
  "medieval-47.4.10-iron-3.15.6":dict(forge="47.4.10",iron="1.20.1-3.15.6",lib="1.20.1-1.0.2",portable=True,namespaces="school_equipment_medieval",expected_tests=1),
  "gateway-47.4.10-iron-3.15.6":dict(forge="47.4.10",iron="1.20.1-3.15.6",lib="1.20.1-1.0.2",portable=True,namespaces="school_equipment_gateway",init_script="tools/gateway_fixture.gradle",expected_tests=11),
  "yay-47.4.10-iron-3.15.6":dict(forge="47.4.10",iron="1.20.1-3.15.6",lib="1.20.1-1.0.2",portable=True,expected_tests=127),
@@ -78,6 +80,7 @@ def main():
  argv=[str(wrappers[0]),"runGameTestServer","-Pforge_version="+spec["forge"],"-PironSpellsVersion="+spec["iron"],"-PgameTestWorkDir="+str(directory),"-PincludeSpecs=false","-PincludeIcy=false","-PincludeEcho=false","-PincludeVoidManifest=false"]
  if spec.get("iron_modrinth"):argv.append("-PironModrinthVersion="+spec["iron_modrinth"])
  if spec.get("caelus_modrinth"):argv.append("-PcaelusModrinthVersion="+spec["caelus_modrinth"])
+ if spec.get("lib_modrinth"):argv.append("-PironLibModrinthVersion="+spec["lib_modrinth"])
  if spec.get("init_script"):argv.extend(["--init-script",spec["init_script"]])
  if spec["lib"]:argv.append("-PironLibVersion="+spec["lib"])
  else:argv.append("-PincludeIronLib=false")
