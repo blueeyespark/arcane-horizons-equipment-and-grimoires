@@ -90,8 +90,12 @@ public final class GatewayDimensionTravel {
         // players entering the same gate must arrive at the SAME place.
         AcademyPortalLinks links = AcademyPortalLinks.get(realm);
         String assignedChamber = links.assigned(gate.source());
+        // At a full registry, use the shared public court rather than
+        // assigning different unsaved random destinations to the same gate.
         GatewayArrival.Arrival resolved = GatewayArrival.resolveForPlayer(
-                realm, assignedChamber == null ? "" : assignedChamber, player.getRandom());
+                realm, assignedChamber != null ? assignedChamber
+                        : links.canAddEntrance() ? "" : "unmapped_gateway",
+                player.getRandom());
         BlockPos arrival = resolved == null ? null : resolved.feet();
         if (arrival == null) {
             data.putLong("cooldown", now + COOLDOWN_TICKS);
