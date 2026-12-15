@@ -131,6 +131,14 @@ public final class ForgottenAcademySettlementFeature extends Feature<NoneFeature
             put(world, center, 4, 0, z, Blocks.BOOKSHELF.defaultBlockState());
         }
         put(world, center, 0, 0, -9, Blocks.ENCHANTING_TABLE.defaultBlockState());
+        // Discoverable expedition journal: a readable lead from the public
+        // library to the garden staircase and its underground research cache.
+        BlockPos journalChest = center.offset(2, 0, -8);
+        put(world, center, 2, 0, -8, Blocks.CHEST.defaultBlockState());
+        if (world.getBlockEntity(journalChest) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
+            chest.setItem(0, ForgottenAcademyJournals.libraryNotice());
+            chest.setChanged();
+        }
         put(world, center, -5, 3, -9, LAMP);
         put(world, center, 5, 3, -9, LAMP);
 
