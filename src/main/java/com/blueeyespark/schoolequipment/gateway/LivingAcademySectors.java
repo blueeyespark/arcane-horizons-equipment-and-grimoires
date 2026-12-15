@@ -16,7 +16,7 @@ import net.minecraft.world.level.saveddata.SavedData;
  * First testable Living Academy sector system. These are deliberately small,
  * author-controlled pieces, not the final worldgen/jigsaw implementation.
  *
- * Sectors generate ONLY on an operator's request in a disposable test world.
+ * Sectors generate on guarded exploration frontier triggers or operator requests.
  * Every build is preflighted against occupied space and saved before returning.
  * Player buildings and existing sector floors are never intentionally replaced.
  */
@@ -121,7 +121,11 @@ public final class LivingAcademySectors extends SavedData {
         if (!connected(gx,gz)) return new Result(false,"Sector must connect to the existing academy.");
         BlockPos center = anchor.offset(gx * STEP, 0, gz * STEP);
         int chosen = Math.floorMod((int)(level.getSeed() ^ (gx * 8749L) ^ (gz * 2411L)), THEMES.length);
+        // Preserve the authored first tour, then guarantee outdoor spaces
+        // on a regular cadence. A saved sector never changes its theme.
         if (built.size() < THEMES.length) chosen = built.size();
+        else if (built.size() % 5 == 0) chosen = 1;
+        else if (built.size() % 7 == 0) chosen = 4;
         if (!emptySite(level, center)) return new Result(false,"The target site is occupied or unsafe; no changes made.");
         int[] parent = parent(gx,gz);
         if (parent == null || !clearConnector(level, anchor, gx, gz, parent)) return new Result(false, "The joining corridor is blocked; no changes made.");
@@ -191,7 +195,7 @@ public final class LivingAcademySectors extends SavedData {
                                        int gx,int gz,int[] parent) {
         int dx=gx-parent[0],dz=gz-parent[1];
         BlockPos from=anchor.offset(parent[0]*STEP,0,parent[1]*STEP);
-        int start=(parent[0]==0 && parent[1]==0)?19:9;
+        int start=(parent[0]==0 && parent[1]==0)?17:9;
         for(int step=start;step<=STEP-9;step++)
             for(int cross=-2;cross<=2;cross++) {
                 BlockPos p=from.offset(dx*step+(-dz)*cross,0,dz*step+dx*cross);
