@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -18,10 +18,10 @@ public final class ForgottenAcademyEncounter {
             new ResourceLocation("irons_spellbooks","necromancer");
     private ForgottenAcademyEncounter() {}
 
-    public static void placeArchiveGuardian(WorldGenLevel level, BlockPos pos) {
-        EntityType<?> wizard = ForgeRegistries.ENTITY_TYPES.getValue(NECROMANCER);
-        EntityType<?> guardian = wizard != null && wizard != EntityType.PIG
-                ? wizard : EntityType.SKELETON;
+    public static void placeArchiveGuardian(ServerLevelAccessor level, BlockPos pos) {
+        EntityType<?> guardian = ForgeRegistries.ENTITY_TYPES.containsKey(NECROMANCER)
+                ? ForgeRegistries.ENTITY_TYPES.getValue(NECROMANCER) : EntityType.SKELETON;
+        if (guardian == null) guardian = EntityType.SKELETON;
         if(!level.getBlockState(pos).isAir()) return;
         level.setBlock(pos,Blocks.SPAWNER.defaultBlockState(),2);
         if(!(level.getBlockEntity(pos) instanceof SpawnerBlockEntity spawner)) return;
