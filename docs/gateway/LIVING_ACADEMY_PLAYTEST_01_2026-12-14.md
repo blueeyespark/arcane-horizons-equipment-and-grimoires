@@ -44,3 +44,18 @@
 CI workflow `.github/workflows/forgotten-realm-prototype.yml` checks `tools/check_living_academy_playtest.py`, previous Gateway/chalk/realm validators, Java 17 portable `check build`, and a Forge headless Gateway GameTest, then uploads the **candidate JAR** in GitHub Actions artifacts.
 
 Only use a JAR from a green workflow run on `feature/living-academy-playtest-01`. Do not install in Yay, live SMP saves, or publish to CurseForge before separately validated compatibility and owner approval.
+
+## Polish pass — 2026-12-14
+
+After the first green Forge playtest CI run, the exploration architecture received a focused usability pass:
+
+- The first Gateway-to-sector bridge now includes the previously missing central threshold blocks, and the original end fence is opened only once a safe adjoining sector exists.
+- New worlds keep the approved nine-runestone central ritual floor; the academy public road does not replace it.
+- Public corridors have their four cardinal exploration arms and perimeter guardrails, so unexplored ends are recognizable.
+- Once the authored first tour of thirteen themes is complete, the theme scheduler forces an outdoor Cherry Courtyard regularly (every fifth additional placement) with an occasional conservatory, instead of risking long streaks of enclosed rooms.
+- Courtyards include additional planted beds, rooted dirt, low flower gardens and a small walled ornamental water basin off the central crossing. The main paths remain dry and accessible.
+- The player-modified parent wall must retain expected academy-generated blocks before a new connecting door is cut through it, or expansion is rejected.
+- The initial 48-sector cap and **metadata-only** addon catalog remain unchanged.
+
+**QA checks to prioritize:** inspect first north/south/east/west bridge openings, verify the old Gateway circle is intact, and approach the new outdoor courtyard from both adjacent sectors. Ensure the planter/fountain leaves exit paths clear. Repeat after saving and restarting. These are source-level improvements and still require in-client acceptance.
+
