@@ -261,6 +261,29 @@ public final class LivingAcademySectors extends SavedData {
             level.setBlock(center.offset(-5,3,-4),Blocks.CHERRY_LEAVES.defaultBlockState(),3);
             level.setBlock(center.offset(5,1,5),Blocks.COMPOSTER.defaultBlockState(),3);
             level.setBlock(center.offset(4,1,5),Blocks.BARREL.defaultBlockState(),3);
+            // The cherry court has four small planted beds around an open
+            // central crossing, making it a usable outdoor stop rather than
+            // a roofless copy of an ordinary classroom.
+            for (int x : new int[]{-6,6}) {
+                for (int z : new int[]{-3,0,3}) {
+                    level.setBlock(center.offset(x,0,z),
+                            Blocks.ROOTED_DIRT.defaultBlockState(),3);
+                    level.setBlock(center.offset(x,1,z),
+                            Blocks.FLOWERING_AZALEA.defaultBlockState(),3);
+                }
+            }
+            // A modest water feature in a garden corner; no unsafe water
+            // crossing is required to reach any of the four exits.
+            if(theme==1) {
+                for(int x=3;x<=5;x++)for(int z=-5;z<=-3;z++)
+                    level.setBlock(center.offset(x,0,z),
+                        Blocks.STONE_BRICKS.defaultBlockState(),3);
+                level.setBlock(center.offset(4,0,-4),
+                    Blocks.WATER.defaultBlockState(),3);
+                for(int x : new int[]{3,5})for(int z : new int[]{-5,-3})
+                    level.setBlock(center.offset(x,1,z),
+                        Blocks.MOSS_CARPET.defaultBlockState(),3);
+            }
         } else {
             // Starter modules contain usable facilities, not empty boxes.
             switch(theme) {
