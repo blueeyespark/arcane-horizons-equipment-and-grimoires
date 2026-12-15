@@ -100,6 +100,10 @@ public final class GatewayDimensionTravel {
         }
         CompoundTag ticket = new CompoundTag();
         ticket.putString("dimension", player.serverLevel().dimension().location().toString());
+        // Preserve both the exact departure coordinates AND the physical
+        // source doorway. Shared source portals should lead the party back to
+        // one stable landing, not to each person's pixel-level entry offset.
+        ticket.putLong("sourcePortalRoot",gate.root().asLong());
         ticket.putDouble("x", player.getX()); ticket.putDouble("y", player.getY()); ticket.putDouble("z", player.getZ());
         ticket.putFloat("yaw", player.getYRot()); ticket.putFloat("pitch", player.getXRot());
         player.teleportTo(realm, arrival.getX() + .5, arrival.getY(), arrival.getZ() + .5, player.getYRot(), player.getXRot());
@@ -193,7 +197,13 @@ public final class GatewayDimensionTravel {
         // Old prototypes only recorded Overworld coordinates.
         if (target == null && !ticket.contains("dimension") && !ticket.isEmpty()) target = player.server.overworld();
         BlockPos landing = null;
-        if (target != null && target != player.serverLevel() && finiteCoordinates(ticket))
+        // Prefer the actual source gate (same landing for an entire party).
+        // Fallback to the original personal ticket for legacy journeys and
+        // broken/removed source gateways without changing anyone's data.
+        if(target != null && target != player.serverLevel()
+                && ticket.contains("sourcePortalRoot",4))
+            landing = findSafe(target,BlockPos.of(ticket.getLong("sourcePortalRoot")));
+        if (landing == null && target != null && target != player.serverLevel() && finiteCoordinates(ticket))
             landing = findSafe(target, BlockPos.containing(ticket.getDouble("x"), ticket.getDouble("y"), ticket.getDouble("z")));
         boolean fallback = landing == null;
         if (fallback) {
