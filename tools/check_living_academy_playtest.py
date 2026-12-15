@@ -20,6 +20,11 @@ assert 'built.add(key)' in sectors
 assert 'Cherry Courtyard' in sectors and 'Grand Library' in sectors
 assert 'Forgotten Crypt' in sectors and 'Fire Foundry' in sectors
 assert 'Blocks.CHERRY_LEAVES' in sectors and 'Blocks.FLOWERING_AZALEA' in sectors
+assert 'built.size() % 5 == 0' in sectors
+assert 'Blocks.ROOTED_DIRT' in sectors and 'Blocks.WATER.defaultBlockState()' in sectors
+assert 'int start=(parent[0]==0 && parent[1]==0)?17:9;' in sectors
+assert 'step==17 && Math.abs(cross)<=1' in sectors
+
 assert 'private static boolean clearConnector' in sectors
 assert 'private static void buildConnector' in sectors
 assert 'public Result expandNear' in sectors
