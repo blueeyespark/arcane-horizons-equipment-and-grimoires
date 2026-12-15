@@ -306,6 +306,15 @@ public final class LivingAcademySectors extends SavedData {
                         level.setBlock(center.offset(-5,1,z),Blocks.COBWEB.defaultBlockState(),3);
                     level.setBlock(center.offset(4,1,-4),Blocks.CHEST.defaultBlockState(),3);
                     level.setBlock(center.offset(-3,1,-3),Blocks.CHISELED_DEEPSLATE.defaultBlockState(),3);
+                    // The first discoverable distant return portal. It
+                    // routes to its OWN remembered Overworld landing rather
+                    // than teleporting everybody to their entry coordinates.
+                    // Kept away from all four corridor approach lanes.
+                    for(int y=1;y<=2;y++)
+                        level.setBlock(center.offset(5,y,0),
+                                GatewayRunestones.GATEWAY_VEIL.get().defaultBlockState(),3);
+                    level.setBlock(center.offset(5,3,0),Blocks.CHISELED_DEEPSLATE.defaultBlockState(),3);
+                    level.setBlock(center.offset(4,1,-1),Blocks.SOUL_LANTERN.defaultBlockState(),3);
                 }
                 case 5 -> {
                     level.setBlock(center.offset(-4,1,-4),Blocks.MAGMA_BLOCK.defaultBlockState(),3);
