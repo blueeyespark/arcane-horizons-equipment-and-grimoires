@@ -1,0 +1,44 @@
+# Forgotten Realm — Great Eight First Expedition
+**Development concept / playtest notes — December 14, 2026**
+
+## Core identity and scope
+The Realm is a fun Iron's Spells 'n Spellbooks adventure dimension. The academy formally teaches the Great Eight (Fire, Ice, Lightning, Holy, Blood, Evocation, Ender, Nature). Its forbidden Eldritch department once operated as a legitimate ninth school. The Night of Severance remains an *unanswered historical mystery*, never proof that every Eldritch student was villainous. The complete nine-rune Gateway ritual remains unchanged. Addon schools are optional *Emerging Arts* unknown to the old institution, not additions to the original eight or nine.
+
+The main world is an explorable magical realm with nine distinct biomes, ruins and school sanctuaries; a single great academy is its stable home hub. The endless classroom grid from PR #18 remains an experimental artifact, not approved final world design.
+
+## This development slice actually adds
+The existing discoverable Arcane Plains **Forgotten Academy outpost** has a library, open garden and underground research cache. It now forms a small, real two-book expedition:
+1. Find the **Eight Foundations** book inside a library chest. It lists the eight public schools, questions a missing ninth founder, and hints that the southern garden leads below the scholar's residence.
+2. Explore the garden and descend the existing hidden staircase into the catacombs.
+3. Recover the **Scholar's Fragments** book from the research cache. Its eyewitness notes establish that the ninth school's suppression predates the official calamity and name the **Veiled Athenaeum**, without claiming the true culprit is known.
+4. Collect the existing modest resource cache. This is **lore and exploration**, not an automatic spell unlock, boss key or progression bypass.
+
+This uses readable vanilla written books and existing worldgen features. It adds **no extra mandatory mods**, doesn't fabricate Iron's loot or replace its scroll/ink/Anvil systems, and doesn't alter already generated chunks. Previously discovered outposts do not automatically receive the books.
+
+## Design concepts to develop NEXT (not implemented here)
+
+### A. The first real magical encounter
+At the lower archive, use an **existing compatible Iron's wizard/undead mob** and designed environmental cover rather than a health-bloated custom boss. Resolve the registry name against actual installed dependencies before spawning, and never spawn mobs into unloaded chunks. Aim for 2–4 minute combat where different spell schools are useful.
+
+### B. One authentic spell-focused puzzle
+Reuse Arcane Chalk's missing line in the courtyard and the mod's original ritual rule. Include an in-world hint and a non-spell emergency path so combat-focused players can still finish exploration. Never require an exact school spell to proceed, and never let players accidentally destroy the central return Gateway.
+
+### C. Honest rewarding discoveries
+Treasure should use existing Iron's scrolls/inks or ingredients *with real registry and loot-table validation*, plus maps to further ruins. Avoid adding another mana bar, level tree or bonus spellcrafting system.
+
+### D. Great Eight sanctuaries and the Ninth
+Each of eight official departments has a distinctive training room at the central academy and a much larger school sanctuary in its region. The forbidden Ninth is one secret, carefully authored branch through the Veiled Athenaeum and Forbidden Wastes, unlocked through optional accumulated historical evidence. Do not force the Ninth storyline to unlock basic exploration or normal Iron's mechanics.
+
+### E. Emerging Arts
+Each detected compatible addon is opt-in data-driven exploration enrichment. A school-adding addon may receive a rare foreign research campsite or ruin; an addon that merely extends spells of an established school should enrich that department instead. No automatic empty wings, arbitrary new worldgen biomes or removal of old structures when an addon is uninstalled.
+
+## Acceptance gates
+- Java 17 portable Gradle `check build` succeeds and headless Gateway GameTest accepts books with actual NBT pages.
+- Visit a **fresh** generated Arcane Plains outpost with real client, find both books, verify garden staircase accessible and cache reachable without breaking blocks.
+- Confirm the Great Eight lore reads naturally and does not reveal Night of Severance answer.
+- Verify world save/reload persistence and no retroactive edits to pre-existing outposts.
+- Test same-source portal group travel, recall and leave under previous experimental PR changes, before promoting any of them.
+- This branch is a **vertical-slice experiment**, not permission to merge the endless academy grid or release to CurseForge.
+
+## Priority rule
+Only add an idea when it improves spellcasting gameplay, satisfying exploration, dungeon quality, believable lore, replayability, or safe group travel. If it adds a new progression meter, huge systems maintenance, or empty filler, reject or defer it.
