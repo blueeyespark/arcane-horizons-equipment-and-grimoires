@@ -201,8 +201,14 @@ public final class GatewayDimensionTravel {
         // Fallback to the original personal ticket for legacy journeys and
         // broken/removed source gateways without changing anyone's data.
         if(target != null && target != player.serverLevel()
-                && ticket.contains("sourcePortalRoot",4))
-            landing = findSafe(target,BlockPos.of(ticket.getLong("sourcePortalRoot")));
+                && ticket.contains("sourcePortalRoot",4)) {
+            BlockPos sourceGate=BlockPos.of(ticket.getLong("sourcePortalRoot"));
+            // Broken gates must not route a traveler to an unrelated ledge
+            // just because a nearby solid block happens to exist.
+            if(target.hasChunkAt(sourceGate)
+                    && target.getBlockState(sourceGate).is(GatewayRunestones.GATEWAY_VEIL.get()))
+                landing = findSafe(target,sourceGate);
+        }
         if (landing == null && target != null && target != player.serverLevel() && finiteCoordinates(ticket))
             landing = findSafe(target, BlockPos.containing(ticket.getDouble("x"), ticket.getDouble("y"), ticket.getDouble("z")));
         boolean fallback = landing == null;
