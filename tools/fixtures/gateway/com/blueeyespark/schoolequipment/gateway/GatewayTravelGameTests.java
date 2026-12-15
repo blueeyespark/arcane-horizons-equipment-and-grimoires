@@ -142,6 +142,50 @@ public final class GatewayTravelGameTests {
     }
 
     @GameTest(template="ritual_arena",timeoutTicks=400)
+    public static void samePhysicalPortalLinksPartyToOneRoom(GameTestHelper h) {
+        floor(h);
+        var a=player(h);
+        var b=player(h);
+        BlockPos sharedSource=a.blockPosition().above(2);
+        h.getLevel().setBlock(sharedSource,
+                GatewayRunestones.GATEWAY_VEIL.get().defaultBlockState(),3);
+        GatewayDimensionTravel.onPortalCollision(a,sharedSource);
+        GatewayDimensionTravel.onPortalCollision(b,sharedSource);
+        h.assertTrue(a.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM)
+                && b.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM),
+                "Shared physical source failed to admit party");
+        String ar=GatewayDimensionTravel.lastChamber(a);
+        String br=GatewayDimensionTravel.lastChamber(b);
+        h.assertTrue(!ar.isBlank() && ar.equals(br),
+                "One physical portal sent party members to different academy rooms");
+        var links=AcademyPortalLinks.get(a.serverLevel());
+        var gate=AcademyPortalLinks.identify(h.getLevel(),sharedSource);
+        h.assertTrue(gate!=null && ar.equals(links.assigned(gate.source())),
+                "Source Gateway-to-room relation was not saved");
+        a.discard();b.discard();h.succeed();
+    }
+    @GameTest(template="ritual_arena",timeoutTicks=400)
+    public static void lostExplorerCanRecallAndKeepReturnTicket(GameTestHelper h) {
+        floor(h);
+        var a=player(h);
+        enter(a);
+        h.assertTrue(a.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM),
+                "Portal entry failed");
+        CompoundTag ticket=GatewayDimensionTravel.travelData(a).getCompound("return").copy();
+        var realm=a.serverLevel();
+        var anchor=GatewayArrival.existingAcademyOrigin(realm);
+        h.assertTrue(anchor!=null,"No version-1 Academy recall anchor");
+        a.setPos(anchor.getX()+180.5,anchor.getY()+1,anchor.getZ()+180.5);
+        h.assertTrue(GatewayDimensionTravel.recallToAcademy(a),
+                "Lost explorer could not recall to academy");
+        h.assertTrue(a.serverLevel()==realm && a.blockPosition().distSqr(anchor)<128,
+                "Recall missed central school or left realm");
+        h.assertTrue(ticket.equals(GatewayDimensionTravel.travelData(a).getCompound("return")),
+                "Recall changed departure world ticket");
+        a.discard();h.succeed();
+    }
+
+    @GameTest(template="ritual_arena",timeoutTicks=400)
     public static void brokenArrivalFailsClosedWithoutOverwriting(GameTestHelper h) {
         var realm=h.getLevel().getServer().getLevel(GatewayDimensionTravel.FORGOTTEN_REALM);
         BlockPos first=GatewayArrival.getOrCreate(realm);
