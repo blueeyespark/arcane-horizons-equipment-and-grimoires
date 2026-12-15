@@ -66,6 +66,19 @@ public final class ForgottenAcademyCatacombs {
         level.setBlock(origin.offset(-2, -8, 9), Blocks.CANDLE.defaultBlockState(), 2);
         level.setBlock(origin.offset(2, -8, 9), Blocks.CANDLE.defaultBlockState(), 2);
 
+        // Two broken low barricades let casters use cover and flank rather
+        // than trading spells in an empty stone box. Preserve the x=0 stair
+        // corridor and the chest approach at (-2,-8,5).
+        level.setBlock(origin.offset(-2,-8,8),
+                Blocks.CRACKED_DEEPSLATE_BRICKS.defaultBlockState(),2);
+        level.setBlock(origin.offset(2,-8,9),
+                Blocks.CRACKED_DEEPSLATE_BRICKS.defaultBlockState(),2);
+        // Subtle archive navigation lights; do not spawn mobs into blackness.
+        level.setBlock(origin.offset(-3,-6,7),
+                Blocks.SOUL_LANTERN.defaultBlockState(),2);
+        level.setBlock(origin.offset(3,-6,10),
+                Blocks.SOUL_LANTERN.defaultBlockState(),2);
+
         // One optional guarded lesson: a restrained spellcasting foe uses an
         // existing Iron's Spells entity, never an invented progression system.
         // Keeping the spawner on the far eastern side leaves both the stairs
