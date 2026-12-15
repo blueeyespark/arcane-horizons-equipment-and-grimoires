@@ -1,0 +1,6 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "#forge:tools/swords", "required": false }
+  ]
+}

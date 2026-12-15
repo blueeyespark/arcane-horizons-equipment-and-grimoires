@@ -4,6 +4,7 @@
   "package": "com.blueeyespark.schoolequipment.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "MedievalRecipePolicyMixin",
     "LecternGrimoireMixin",
     "OakskinLessonCastMixin",
     "OakskinLessonReductionMixin",

@@ -17,7 +17,8 @@ def data_diagnostics(lines,lock):
   entity_attribute_diagnostics=attributes,unreviewed_entity_attribute_diagnostics=[s for s in attributes if s not in allowed])
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--server',type=Path,required=True);p.add_argument('--staging',type=Path,required=True);p.add_argument('--lock',type=Path,required=True);p.add_argument('--java',type=Path,required=True);p.add_argument('--timeout',type=int,default=360);p.add_argument('--level-name',default='world');p.add_argument('--reuse-mods',action='store_true');a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--server',type=Path,required=True);p.add_argument('--staging',type=Path,required=True);p.add_argument('--lock',type=Path,required=True);p.add_argument('--java',type=Path,required=True);p.add_argument('--timeout',type=int,default=360);p.add_argument('--level-name',default='world');p.add_argument('--reuse-mods',action='store_true');p.add_argument('--require-log-marker',action='append',default=[]);p.add_argument('--check-medieval-toggle',action='store_true');a=p.parse_args()
+ if a.check_medieval_toggle:a.require_log_marker.extend(['Medieval equipment rule: OFF. 4 configured items.', 'Medieval equipment rule: ON. 4 configured items.'])
  server=a.server.resolve();lock=json.loads(a.lock.read_text());mods=server/'mods';mods.mkdir(exist_ok=True)
  if list(mods.glob('*.jar')):
   expected={r['filename']:r['sha512'] for r in lock['mods'] if r['server']!='unsupported'}
@@ -41,6 +42,7 @@ def main():
    log.write(line);log.flush();lines.append(line)
    if 'Done (' in line and not ready:
     ready=True;print('SERVER_READY',flush=True)
+    if a.check_medieval_toggle:proc.stdin.write('arcane-medieval off\narcane-medieval on\n');proc.stdin.flush()
     proc.stdin.write('execute in school_equipment_complements:forgotten_realm run forceload add 0 0\n');proc.stdin.flush()
     def probe_realm():
      for attempt in range(60):
@@ -54,8 +56,12 @@ def main():
  text=''.join(lines);fatal=[s for s in ['Failed to load registries','Encountered an unexpected exception','LoadingFailedException','MixinApplyError','ModLoadingException','NoSuchMethodError'] if s in text]
  diagnostics=data_diagnostics(lines,lock)
  data_ok=not any(diagnostics[k] for k in ['recipe_errors','registry_data_errors','advancement_errors','unreviewed_entity_attribute_diagnostics'])
+ missing_markers=[marker for marker in a.require_log_marker if marker not in text]
+ script_errors=[line.strip() for line in lines if ('/ERROR]' in line and 'KubeJS' in line) or any(marker in line for marker in ['Error loading KubeJS script','Unknown event ', 'ARCANE_MEDIEVAL_POLICY_FAILED'])]
  result=dict(**diagnostics,server_ready=ready,realm_chunk_loaded_and_block_confirmed=generated,exit_code=code,fatal_markers=fatal,
-  passed=ready and generated and code==0 and not fatal and data_ok,server_mod_count=len(selected),client_pack_mod_count=len(lock['mods']),
+  required_log_markers=a.require_log_marker,missing_log_markers=missing_markers,script_errors=script_errors,
+  medieval_toggle_on_off_verified=a.check_medieval_toggle and not missing_markers,
+  passed=ready and generated and code==0 and not fatal and data_ok and not missing_markers and not script_errors,server_mod_count=len(selected),client_pack_mod_count=len(lock['mods']),
   elapsed_seconds=round(time.monotonic()-started,1),log_sha256=hashlib.sha256((server/'smoke-console.log').read_bytes()).hexdigest(),
   scope='Production Forge dedicated-server startup and disposable world/realm chunk generation, save and shutdown. Client rendering, combat balance and live multiplayer remain pending.')
  (server/'SMOKE_RESULT.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8');print(json.dumps(result,indent=2))

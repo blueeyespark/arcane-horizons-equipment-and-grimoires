@@ -1,0 +1,31 @@
+{
+  "profile": "new magic mod pack",
+  "pack_version": "0.5.0-iron-schools",
+  "minecraft": "1.20.1",
+  "forge": "47.4.10",
+  "iron": "1.20.1-3.15.6",
+  "previous_archives": 90,
+  "installed_mod_archives": 97,
+  "added_archives": 8,
+  "added_files": [
+    "eclipse_arcana-1.20.1-1.2.0.jar",
+    "order_quarter_spell-1.0.4.jar",
+    "universal_spell-1.0.4-all.jar",
+    "hyper_n_hieis_shenanigans-forge-1.20.1-1.0.1.jar",
+    "pactmagic-1.20.1-forge-1.0.0.jar",
+    "iceandfire-2.1.13-1.20.1-beta-5.jar",
+    "citadel-2.6.3-1.20.1.jar",
+    "ice_and_fire_spellbooks-2.3.2-1.20.1.jar"
+  ],
+  "previous_archive_hashes_unchanged": false,
+  "retained_archive_hashes_unchanged": true,
+  "retired_archives": 1,
+  "retired_files": [
+    "Frozen_Dominion_Spells-forge-1.20.1-1.0.4.jar"
+  ],
+  "all_installed_hashes_match_lock": true,
+  "saves_config_and_custom_controls_modified": false,
+  "backup_directory": "pack-backups/evening-20261214-125825",
+  "live_client_acceptance": "pending",
+  "pack_lock_sha256": "87e7947d8ebb1b5ce0c004232f1d53af010df36b3eee7a9b5623e01c0cb65acd"
+}

@@ -6,8 +6,10 @@ import argparse,hashlib,json,os,re,subprocess,time,tomllib,zipfile
 from check_pack_versions import maven_probe
 ROOT=Path(__file__).resolve().parents[1]
 PROFILES={
+ "medieval-47.4.10-iron-3.15.6":dict(forge="47.4.10",iron="1.20.1-3.15.6",lib="1.20.1-1.0.2",portable=True,namespaces="school_equipment_medieval",expected_tests=1),
+ "gateway-47.4.10-iron-3.15.6":dict(forge="47.4.10",iron="1.20.1-3.15.6",lib="1.20.1-1.0.2",portable=True,namespaces="school_equipment_gateway",init_script="tools/gateway_fixture.gradle",expected_tests=11),
  "yay-47.4.10-iron-3.15.6":dict(forge="47.4.10",iron="1.20.1-3.15.6",lib="1.20.1-1.0.2",portable=True,expected_tests=127),
- "historical-full-3.4.0":dict(forge="47.2.20",iron="1.20.1-3.4.0",lib=None,portable=True,historical=True,expected_tests=46),
+ "historical-full-3.4.0":dict(forge="47.2.20",iron="1.20.1-3.4.0",lib=None,portable=True,historical=True,iron_modrinth="5N3s3wn6",caelus_modrinth="fs9CeXYZ",expected_tests=46),
  "historical-full-3.4.0.11":dict(forge="47.4.0",iron="1.20.1-3.4.0.11",lib=None,portable=True,historical=True,expected_tests=46),
  "core-47.4.28":dict(forge="47.4.28",iron="1.20.1-3.16.3",lib="1.20.1-2.2.0",portable=True,expected_tests=127),
  "expanded-47.4.28":dict(forge="47.4.28",iron="1.20.1-3.16.3",lib="1.20.1-2.2.0",portable=False,expected_tests=1962),
@@ -74,11 +76,14 @@ def main():
  if not wrappers or not jdks:parser.error("Local Gradle 8.8 and Java 17 are required")
  suffix=a.profile+"-"+str(time.time_ns());directory=ROOT/"build/compatibility-runs"/suffix;directory.mkdir(parents=True)
  argv=[str(wrappers[0]),"runGameTestServer","-Pforge_version="+spec["forge"],"-PironSpellsVersion="+spec["iron"],"-PgameTestWorkDir="+str(directory),"-PincludeSpecs=false","-PincludeIcy=false","-PincludeEcho=false","-PincludeVoidManifest=false"]
+ if spec.get("iron_modrinth"):argv.append("-PironModrinthVersion="+spec["iron_modrinth"])
+ if spec.get("caelus_modrinth"):argv.append("-PcaelusModrinthVersion="+spec["caelus_modrinth"])
+ if spec.get("init_script"):argv.extend(["--init-script",spec["init_script"]])
  if spec["lib"]:argv.append("-PironLibVersion="+spec["lib"])
  else:argv.append("-PincludeIronLib=false")
  if spec.get("content"):argv.extend(["-PincludeContentBatch=true","-PgameTestNamespaces=school_equipment_complements,school_equipment_content"])
  if spec.get("historical"):argv.extend(["-PportableRuntime=true","-PgameTestNamespaces=school_equipment_iron34"])
- elif spec["portable"]:argv.extend(["-PportableRuntime=true","-PgameTestNamespaces=school_equipment_portability"])
+ elif spec["portable"]:argv.extend(["-PportableRuntime=true","-PgameTestNamespaces="+spec.get("namespaces","school_equipment_portability")])
  if a.offline:argv.append("--offline")
  env=dict(os.environ,JAVA_HOME=str(jdks[0].parent.parent));before=source_hash()
  with (directory/"gradle.log").open("w",encoding="utf-8") as stream:run=subprocess.run(argv,cwd=ROOT,env=env,stdout=stream,stderr=subprocess.STDOUT)

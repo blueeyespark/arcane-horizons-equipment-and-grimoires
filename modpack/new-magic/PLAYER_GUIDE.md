@@ -1,4 +1,4 @@
-# New Magic Mod Pack - Iron schools 0.5.0
+# New Magic Mod Pack - Reference addons 0.6.0
 
 Minecraft 1.20.1 / Forge 47.4.10. A medieval fantasy adventure built around
 Iron's Spells 'n Spellbooks, with Arcane Horizons Equipment & Grimoires.
@@ -11,7 +11,7 @@ shelter, food and exploration. Find or craft Iron's early spell gear, collect
 scrolls, explore ruins, and grow your spell collection. Grimoire creation is an
 end-game goal; this pack does not give you every spell or a finished book.
 
-The first foundation includes extra Iron spells, Wind, frozen-themed spells,
+The foundation includes extra Iron spells and Wind,
 YUNG's dungeons and landmarks, Towns and Towers, guarded villages, Biomes
 O' Plenty, Mowzie encounters, magical artifacts, farming/cooking, medieval
 furniture and roofs/bridges, small ships, waystones and backpacks.
@@ -94,3 +94,31 @@ Frozen Dominion 1.0.4 is held because its animation references do not match the
 current Iron runtime. Its original jar is kept in the profile backup. Existing
 worlds containing its items/spells need a deliberate restore/migration decision;
 this update does not test save migration or rewrite player worlds.
+
+## More reference-pack magic
+
+This build adds Spirit Mediumship, Ward Rings, Apex Arcana, Arcane Spell Sword,
+Elemental Reactions, Hazen N' Stuff's original watered-down edition, Magic Team,
+Magic NPCs, Majo enchantments, Mine and Spells, Naruto Jutsu, ScrollShelf,
+Seven Deadly Sins and Summon Guard. Arcane Essence Plus and three support
+libraries complete the selected roster. Iron stays the main magic system;
+Grimoire scroll learning, rune access and survival balance still need playtesting.
+
+## Optional medieval weapon rule
+
+Arcane Horizons now contains the rule that disables Cataclysm's laser Gatling,
+two assault shoulder weapons and meat shredder. This pack enables it for new
+worlds. Other mods' jars/configs are untouched and saved weapons are preserved.
+An operator can use `/arcane-medieval status`, `/arcane-medieval on` or
+`/arcane-medieval off`. Turning it off restores normal use and acquisition.
+Reopen crafting screens after changing it. The server's setting controls clients.
+
+The own configuration is `school_equipment_complements-medieval-server.toml`
+inside the world's `serverconfig` folder. Its `blockedItems` list is editable.
+See [the equipment rule](MEDIEVAL_EQUIPMENT_RULE.md) for exact IDs and behavior.
+Both clients and servers need Gateway 14 for its updated network protocol.
+
+Elemental Synergies and Covenant of the Seven are held for incomplete provider
+dependencies, as are previously recorded native/API gaps. The original-input
+catalog retains all remaining leads and reasons; their presence in a reference
+pack does not establish support in this pack.

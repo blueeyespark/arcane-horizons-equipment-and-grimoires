@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-14",
+  "interlace": {
+    "recipe_errors": [
+      "[13:08:37] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe iss_csw:goety/super_vindicator_servant: com.google.gson.JsonSyntaxException: Invalid or unsupported recipe type 'goety:ritual'",
+      "[13:08:38] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe iss_csw:goety/mithril_golem: com.google.gson.JsonSyntaxException: Invalid or unsupported recipe type 'goety:ritual'",
+      "[13:08:38] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe iss_csw:compat/irons_restrictions/fusion: com.google.gson.JsonSyntaxException: Unknown item 'irons_restrictions:fragment'"
+    ],
+    "registry_data_errors": [
+      "[13:08:35] [Worker-Main-4/ERROR] [minecraft/TagLoader]: Couldn't load tag goety:tesseract_medium as it is missing following references: iss_csw:spell_warder_servent (from iss_csw-0.3.7.jar)",
+      "[13:08:35] [Worker-Main-4/ERROR] [minecraft/TagLoader]: Couldn't load tag iss_csw:vindicator as it is missing following references: goety:vindicator_servant (from iss_csw-0.3.7.jar)",
+      "[13:08:35] [Worker-Main-4/ERROR] [minecraft/TagLoader]: Couldn't load tag iss_csw:redstone_golem as it is missing following references: goety:redstone_golem (from iss_csw-0.3.7.jar)"
+    ],
+    "advancement_errors": [],
+    "entity_attribute_diagnostics": [
+      "cataclysm_spellbooks:extended_death_laser_beam has no attributes",
+      "cataclysm_spellbooks:extended_laser_beam has no attributes"
+    ],
+    "unreviewed_entity_attribute_diagnostics": [],
+    "server_ready": true,
+    "realm_chunk_loaded_and_block_confirmed": true,
+    "exit_code": 0,
+    "fatal_markers": [],
+    "passed": false,
+    "server_mod_count": 90,
+    "client_pack_mod_count": 101,
+    "elapsed_seconds": 162.4,
+    "log_sha256": "3c0495885e666fa8445ea721f46e90f5954c6877833b99370d82bc009469f567",
+    "scope": "Production Forge dedicated-server startup and disposable world/realm chunk generation, save and shutdown. Client rendering, combat balance and live multiplayer remain pending."
+  },
+  "failures": {
+    "covenant-orbs-and-majo-sword-tag.json": {
+      "recipe_errors": [
+        "[18:00:11] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe covenant_of_the_seven:aqua_blasphemy: com.google.gson.JsonSyntaxException: Unknown item 'traveloptics:aqua_upgrade_orb'",
+        "[18:00:11] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe covenant_of_the_seven:geo_blasphemy: com.google.gson.JsonSyntaxException: Unknown item 'gtbcs_geomancy_plus:geo_upgrade_orb'",
+        "[18:00:11] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe covenant_of_the_seven:eldritch_blasphemy: com.google.gson.JsonSyntaxException: Unknown item 'traveloptics:eldritch_upgrade_orb'",
+        "[18:00:11] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe covenant_of_the_seven:wind_blasphemy: com.google.gson.JsonSyntaxException: Unknown item 'aeromancy_plus:wind_upgrade_orb'"
+      ],
+      "registry_data_errors": [
+        "[18:00:09] [Worker-Main-7/ERROR] [minecraft/TagLoader]: Couldn't load tag majospellenchantment:mana_reaper_compatible as it is missing following references: minecraft:swords (from MajoSpellEnchantment-Forge-1.20.1-1.2.0.jar)"
+      ],
+      "advancement_errors": [],
+      "entity_attribute_diagnostics": [
+        "cataclysm_spellbooks:extended_death_laser_beam has no attributes",
+        "cataclysm_spellbooks:extended_laser_beam has no attributes"
+      ],
+      "unreviewed_entity_attribute_diagnostics": [],
+      "server_ready": true,
+      "realm_chunk_loaded_and_block_confirmed": true,
+      "exit_code": 0,
+      "fatal_markers": [],
+      "required_log_markers": [
+        "Medieval equipment policy: enabled=true, 4 configured items resolved"
+      ],
+      "missing_log_markers": [],
+      "script_errors": [],
+      "passed": false,
+      "server_mod_count": 105,
+      "client_pack_mod_count": 116,
+      "elapsed_seconds": 154.1,
+      "log_sha256": "d1c318649082bef20813fae216bcac83f0a28879b6b8170b4f1a01781050f493",
+      "scope": "Production Forge dedicated-server startup and disposable world/realm chunk generation, save and shutdown. Client rendering, combat balance and live multiplayer remain pending."
+    },
+    "elemental-synergies-traveloptics-missing.json": {
+      "recipe_errors": [],
+      "registry_data_errors": [],
+      "advancement_errors": [],
+      "entity_attribute_diagnostics": [],
+      "unreviewed_entity_attribute_diagnostics": [],
+      "server_ready": false,
+      "realm_chunk_loaded_and_block_confirmed": false,
+      "exit_code": 0,
+      "fatal_markers": [
+        "ModLoadingException"
+      ],
+      "required_log_markers": [
+        "Medieval equipment policy: enabled=true, 4 configured items resolved"
+      ],
+      "missing_log_markers": [
+        "Medieval equipment policy: enabled=true, 4 configured items resolved"
+      ],
+      "script_errors": [],
+      "passed": false,
+      "server_mod_count": 107,
+      "client_pack_mod_count": 118,
+      "elapsed_seconds": 41.4,
+      "log_sha256": "5840fba6cb2c8aa866a3488f709ea35ebc89e3e34af6b6c4b17523d495aed7ac",
+      "scope": "Production Forge dedicated-server startup and disposable world/realm chunk generation, save and shutdown. Client rendering, combat balance and live multiplayer remain pending."
+    },
+    "majo-literal-item-reference.json": {
+      "recipe_errors": [],
+      "registry_data_errors": [
+        "[18:06:10] [Worker-Main-2/ERROR] [minecraft/TagLoader]: Couldn't load tag majospellenchantment:mana_reaper_compatible as it is missing following references: minecraft:swords (from MajoSpellEnchantment-Forge-1.20.1-1.2.0.jar)"
+      ],
+      "advancement_errors": [],
+      "entity_attribute_diagnostics": [
+        "cataclysm_spellbooks:extended_death_laser_beam has no attributes",
+        "cataclysm_spellbooks:extended_laser_beam has no attributes"
+      ],
+      "unreviewed_entity_attribute_diagnostics": [],
+      "server_ready": true,
+      "realm_chunk_loaded_and_block_confirmed": true,
+      "exit_code": 0,
+      "fatal_markers": [],
+      "required_log_markers": [
+        "Medieval equipment policy: enabled=true, 4 configured items resolved",
+        "Medieval equipment rule: OFF. 4 configured items.",
+        "Medieval equipment rule: ON. 4 configured items."
+      ],
+      "missing_log_markers": [],
+      "script_errors": [],
+      "medieval_toggle_on_off_verified": true,
+      "passed": false,
+      "server_mod_count": 104,
+      "client_pack_mod_count": 115,
+      "elapsed_seconds": 158.3,
+      "log_sha256": "84fbff668eab1dfaa82e46bbb5e92ca82dfbbba80c5529ac11f99714fcd5e8c3",
+      "scope": "Production Forge dedicated-server startup and disposable world/realm chunk generation, save and shutdown. Client rendering, combat balance and live multiplayer remain pending."
+    }
+  },
+  "scope": "Failed candidate acceptance evidence retained separately from the final passed roster. No foreign archive was patched."
+}

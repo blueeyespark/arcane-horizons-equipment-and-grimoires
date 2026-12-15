@@ -1,12 +1,12 @@
 # Full Iron inventory review
 
-Reviewed **all 301 saved source rows plus 12 current-workspace supplements** against pack `0.5.0-iron-schools`. These include duplicate projects, versions, research leads and supporting mods, not that many unique accepted addons.
+Reviewed **all 301 saved source rows plus 13 current-workspace supplements** against pack `0.6.0-reference-addons`. These include duplicate projects, versions, research leads and supporting mods, not that many unique accepted addons.
 
 Every row is preserved in `ALL_IRON_ADDON_REVIEW.csv` and the evidence JSON. Theme candidates are not blanket compatibility approvals. Current core stays Forge 47.4.10 / Iron 3.15.6 / IronsLib 1.0.2.
 
 Partner magic systems may be considered later; their bridges are retained in the queue. Original archive verification, direct native API review, production startup and per-spell/client/rune acceptance are distinct gates. No Grimoire progression overhaul is enabled implicitly.
 
-## Done: installed; gameplay pending (31 source rows)
+## Done: installed; gameplay pending (48 source rows)
 
 | Row | Source identity / name | Exact reference | Gate |
 |---|---|---|---|
@@ -15,32 +15,49 @@ Partner magic systems may be considered later; their bridges are retained in the
 | 26 | codinglitchs_sorcery | codinglitchs_sorcery-1.20.1-1.0.0.jar | Installed 1.20.1-1.0.0. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 45 | eclipse_arcana | eclipse_arcana-1.20.1-1.2.0.jar | Installed 1.20.1-1.2.0. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 48 | eldritch_arcana | eldritch_arcana-1.0.0.jar | Installed 1.0.0. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 49 | elemental_reactions | elemental_reactions-1.3.4.jar | Installed 1.3.4. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 53 | esoteric_spell | esoteric_spell-1.3.71-all.jar | Installed 1.3.71. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 63 | grandsigil | grandsigil-1.20.1-forge-1.4.0.jar | Installed 1.4.0. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 65 | hyper_n_hieis_shenanigans | hyper_n_hieis_shenanigans-forge-1.20.1-1.0.1.jar | Installed 1.0.1. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 67 | ice_and_fire_spellbooks | ice_and_fire_spellbooks-2.3.2-1.20.1.jar | Installed 2.3.2-1.20.1. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
-| 81 | irons_spellbooks | irons_spellbooks-1.20.1-3.16.3.jar | Installed 1.20.1-3.15.6. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 81 | irons_spellbooks | irons_spellbooks-1.20.1-3.15.6.jar | Installed 1.20.1-3.15.6. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 87 | irons_spells_delight | irons_spells_delight-1.1.41.jar | Installed 1.1.41. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 88 | irons_spells_enchantments | irons_spells_enchantments-1.0.6.jar | Installed 1.0.6. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 100 | magic_team | magic_team-2.3.1.jar | Installed 2.3.1. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 101 | magicnpcs | magicnpcs-0.9.1.jar | Installed 0.9.1. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 104 | narutojutsu | NarutoJutsu-1.20.1-1.3.0.jar | Installed 1.3.0. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 109 | order_quarter_spell | order_quarter_spell-1.0.4.jar | Installed 1.0.4. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 111 | pactmagic | pactmagic-1.20.1-forge-1.0.0.jar | Installed 1.0.0. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 112 | paladin_spells | paladin_spells-1.20.1-1.1.1.jar | Installed 1.20.1-1.1.1. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 119 | sarps_spells | sarps_spells-0.0.2-beta.jar | Installed 0.0.2-beta. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
-| 120 | school_equipment_complements | arcane_horizons_equipment_and_grimoires-5.6.228-dev.jar | Installed 5.1.0-gateway.13-dev. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 120 | school_equipment_complements | arcane_horizons_equipment_and_grimoires-5.1.0-gateway.13-dev.jar | Installed 5.1.0-gateway.14-dev. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 121 | sevendeadlysins | sevendeadlysins-1.2.0-forge-1.20.1.jar | Installed 1.2.0. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 127 | spell_actionbar | spell_actionbar-1.1.7-forge-1.20.1.jar | Installed 1.1.7. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 131 | spells_gone_wrong | spells_gone_wrong-1.20.1-2.0.2.jar | Installed 1.20.1-2.0.2. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 132 | spirit_mediumship_spell | spirit_mediumship_spell-1.4.1-all.jar | Installed 1.4.1. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 135 | summon_guard | summon_guard-1.20.1-forge-1.2.0.jar | Installed 1.2.0. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 142 | universal_spell | universal_spell-1.0.4-all.jar | Installed 1.0.4. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 151 | wind_spellbooks | wind_spellbooks-1.20.1-1.0.3.jar | Installed 1.0.3. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
-| 159 | irons-spells-n-spellbooks | irons_spellbooks-1.20.1-3.16.3.jar | Installed 1.20.1-3.15.6. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 155 | wre | wre-1.0.0-forge-1.20.1.jar | Installed 1.0.0. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 159 | irons-spells-n-spellbooks | irons_spellbooks-1.20.1-3.15.6.jar | Installed 1.20.1-3.15.6. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 164 | winds-spellbooks | wind_spellbooks-1.20.1-1.0.3.jar | Installed 1.0.3. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 165 | spells-gone-wrong | spells_gone_wrong-1.20.1-2.0.2.jar | Installed 1.20.1-2.0.2. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 174 | paladin-spells-irons-spells-addon | paladin_spells-1.20.1-1.1.1.jar | Installed 1.20.1-1.1.1. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 184 | ice-and-fire-spellbooks | ice_and_fire_spellbooks-2.3.2-1.20.1.jar | Installed 2.3.2-1.20.1. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 186 | cataclysm-spellbooks | cataclysm_spellbooks-1.2.9-1.20.1-all.jar | Installed 1.2.9-1.20.1. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 191 | hazen-n-stuff | hazennstuff-watered-down-edition-1.1.2.jar | Installed 1.0.3. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 215 | magic-team | magic_team-2.3.1.jar | Installed 2.3.1. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 222 | an-assortment-of-spells | sarps_spells-0.0.2-beta.jar | Installed 0.0.2-beta. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 264 | Eclipse Arcana | eclipse_arcana-1.20.1-1.2.0.jar | Installed 1.20.1-1.2.0. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 265 | Apex Arcana | grandsigil-1.20.1-forge-1.4.0.jar | Installed 1.4.0. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 296 | Order Quarter Spell | order_quarter_spell-1.0.4.jar | Installed 1.0.4. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 297 | Arcane Spell Sword | arcane_spell_sword-1.0.6.jar | Installed 1.0.6. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 304 | draconic_spells | draconic_spells-1.6.jar | Installed 1.6. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 | 306 | elegant_spells | elegant_spells-1.0.0-forge-1.20.1.jar | Installed 1.0.0. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 308 | gtbcs_spell_lib | gtbcs_spell_lib-2.2.0-1.20.1.jar | Installed 2.2.0-1.20.1. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 311 | majospellenchantment | MajoSpellEnchantment-Forge-1.20.1-1.2.0.jar | Installed 1.20.1-1.2.0. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 312 | mine_and_spells | mine_and_spells-0.60.jar | Installed ${file.jarVersion}. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
+| 313 | scrollshelf | scrollshelf-1.20.1-1.0.5.jar | Installed 1.0.5. Only the current lock has recorded acceptance; other source/reference versions are not implied tested. |
 
 ## Held: declared runtime mismatch (55 source rows)
 
@@ -102,13 +119,14 @@ Partner magic systems may be considered later; their bridges are retained in the
 | 269 | Iron & Nouveau | irons-nouveau-0.17.22-mc1.20.1-forge.jar | Exact reference metadata rejects current dependency version(s); do not lower floors or silently upgrade core. |
 | 298 | Somake Spells | somakespells-1.0.9-1.20.1-fixaltar.jar | Exact reference metadata rejects current dependency version(s); do not lower floors or silently upgrade core. |
 
-## Held: documented gate (15 source rows)
+## Held: documented gate (16 source rows)
 
 | Row | Source identity / name | Exact reference | Gate |
 |---|---|---|---|
 | 6 | allthewizardgear | allthewizardgear-1.20.1-1.1.12.jar | Material/template acquisition absent; original code compatibility alone is insufficient. |
 | 8 | antimagic | antimagic-1.0.0.jar | Original-input model isolation is explicitly deferred. |
-| 22 | bielgg_spells | bielgg_spells-1.5-patchwork.jar | Reference filename is patchwork; requires verified original provenance and composition review. |
+| 22 | bielgg_spells | bielgg_spells-1.5-patchwork.jar | Published patchwork original collected; complete TravelOptics/Roaring provider composition has not passed. |
+| 29 | covenant_of_the_seven | covenant_of_the_seven-1.0.3.jar | Original 1.0.3 has four missing orb recipe ingredients from TravelOptics, Geomancy Plus and Aeromancy Plus. |
 | 47 | elder_tales | elder_tales-1.5.1.jar | Current reference entry has no verified upstream download/fingerprint; verify official original first. |
 | 54 | farmers_spell | farmers_spell-1.0.7-1.20.1.jar | Missing-item recipe and historical native-field findings remain held. |
 | 57 | frozen_dominion_spells | Frozen_Dominion_Spells-forge-1.20.1-1.0.4.jar | 1.0.4 FrostShacklesSpell references two animation fields absent from Iron 3.15.6; held with backup until original-input compatibility is verified. |
@@ -118,7 +136,7 @@ Partner magic systems may be considered later; their bridges are retained in the
 | 98 | legendary_spellbooks | legendary_spellbooks-1.20.1+forge-0.4.1.jar | Current 0.4.1 production dependency/mixin failures remain held. |
 | 110 | overlord_spells | overlord_spells-1.20.1-1.5.0.jar | Prior native review found absent ParticleHelper.SOUL_FIRE on Iron 3.15.6. |
 | 182 | farmers-spell | farmers_spell-1.0.7-1.20.1.jar | Missing-item recipe and historical native-field findings remain held. |
-| 193 | bielggs-spells-addon | bielgg_spells-1.5-patchwork.jar | Reference filename is patchwork; requires verified original provenance and composition review. |
+| 193 | bielggs-spells-addon | bielgg_spells-1.5-patchwork.jar | Published patchwork original collected; complete TravelOptics/Roaring provider composition has not passed. |
 | 233 | elder-tales | elder_tales-1.5.1.jar | Current reference entry has no verified upstream download/fingerprint; verify official original first. |
 | 266 | Overlord Spells | overlord_spells-1.20.1-1.5.0.jar | Prior native review found absent ParticleHelper.SOUL_FIRE on Iron 3.15.6. |
 
@@ -240,20 +258,19 @@ Partner magic systems may be considered later; their bridges are retained in the
 | 300 | Ars n Spells current release review | Original archive not verified | Verify official archive, direct Iron linkage, partner scope and runtime before selecting. |
 | 301 | Dreamless | Original archive not verified | Verify official archive, direct Iron linkage, partner scope and runtime before selecting. |
 
-## New: partner/library needed (42 source rows)
+## New: partner/library needed (41 source rows)
 
 | Row | Source identity / name | Exact reference | Gate |
 |---|---|---|---|
 | 3 | aether_chronicles | aether_chronicles-1.0.1.jar | Theme candidate; required providers absent: aether, nitrogen_internals, cumulus_menus. Review complete provider scope and originals. |
 | 5 | alexs_caves_spellbooks | alexs_caves_spellbooks-1.2.0.jar | Theme candidate; required providers absent: alexscaves. Review complete provider scope and originals. |
-| 13 | armor_of_remnants | armor_of_remnants-1.20.1-1.0.6.jar | Theme candidate; required providers absent: catalytic_library, attributeslib, traveloptics. Review complete provider scope and originals. |
+| 13 | armor_of_remnants | armor_of_remnants-1.20.1-1.0.6.jar | Theme candidate; required providers absent: catalytic_library, traveloptics. Review complete provider scope and originals. |
 | 14 | ars_n_spells | ars_n_spells-3.3.7.jar | Theme candidate; required providers absent: ars_nouveau. Review complete provider scope and originals. |
 | 15 | ars_nouveau_spellbooks | ars_nouveau_spellbooks-1.0.4.jar | Theme candidate; required providers absent: ars_nouveau. Review complete provider scope and originals. |
 | 18 | ashen_grimoire | ashen_grimoire-0.3.1-forge-1.20.1.jar | Theme candidate; required providers absent: occultism. Review complete provider scope and originals. |
 | 20 | better_spellcasting | better_spellcasting-1.20.1-1.2.0.jar | Theme candidate; required providers absent: bettercombat. Review complete provider scope and originals. |
 | 23 | bks_weapon_arts | bks_weapon_arts-1.3.1.jar | Theme candidate; required providers absent: epicfight. Review complete provider scope and originals. |
 | 27 | constructs_casting | constructs_casting-2.2.5.jar | Theme candidate; required providers absent: tconstruct. Review complete provider scope and originals. |
-| 29 | covenant_of_the_seven | covenant_of_the_seven-1.0.3.jar | Theme candidate; required providers absent: attributeslib, gtbcs_spell_lib. Review complete provider scope and originals. |
 | 35 | dacxirons | dacxirons-1.5.4.jar | Theme candidate; required providers absent: dungeons_and_combat. Review complete provider scope and originals. |
 | 37 | darkermagic | darkermagic-1.3.1-1.20.1-ver.b.jar | Theme candidate; required providers absent: deeperdarker. Review complete provider scope and originals. |
 | 38 | dnmmod | dnmmod-1.1.2-1.20.1.jar | Theme candidate; required providers absent: chilib. Review complete provider scope and originals. |
@@ -271,7 +288,7 @@ Partner magic systems may be considered later; their bridges are retained in the
 | 113 | pandace_ratarcana | rats_and_magic-1.0.7.jar | Theme candidate; required providers absent: rats, vampirism. Review complete provider scope and originals. |
 | 114 | pandace_ratlantean | rats_and_magic-1.0.7.jar | Theme candidate; required providers absent: rats, traveloptics. Review complete provider scope and originals. |
 | 134 | stones_irons_bridge | stones_irons_bridge_1.20.1_forge_1.0.2.1.jar | Theme candidate; required providers absent: stones. Review complete provider scope and originals. |
-| 140 | traveloptics | traveloptics-6.3.0-1.20.1.jar | Theme candidate; required providers absent: alexscaves, attributeslib. Review complete provider scope and originals. |
+| 140 | traveloptics | traveloptics-6.3.0-1.20.1.jar | Theme candidate; required providers absent: alexscaves. Review complete provider scope and originals. |
 | 143 | vampire_spells_addon | vampire_spells_addon-forge-1.20.1-0.0.9.jar | Theme candidate; required providers absent: vampirism. Review complete provider scope and originals. |
 | 152 | witchbroomcompat | witchbroomcompat-1.0.1.jar | Theme candidate; required providers absent: majobroom. Review complete provider scope and originals. |
 | 168 | vampirism-irons-spells-compatibility | vampire_spells_addon-forge-1.20.1-0.0.9.jar | Theme candidate; required providers absent: vampirism. Review complete provider scope and originals. |
@@ -287,12 +304,11 @@ Partner magic systems may be considered later; their bridges are retained in the
 | 299 | Ars Nouveau Spellbooks | ars_nouveau_spellbooks-1.0.4.jar | Theme candidate; required providers absent: ars_nouveau. Review complete provider scope and originals. |
 | 302 | alignment | Alignments 1.20.1 -  1.0.8.jar | Theme candidate; required providers absent: origins. Review complete provider scope and originals. |
 
-## New: verify Iron relationship (2 source rows)
+## New: verify Iron relationship (1 source rows)
 
 | Row | Source identity / name | Exact reference | Gate |
 |---|---|---|---|
 | 237 | mm-arcane | mmarcane-1.4+1.20.1-forge.jar | Local metadata does not establish this as an Iron addon. Check original code/registry integration before selecting as Iron content. |
-| 297 | Arcane Spell Sword | arcane_spell_sword-1.0.6.jar | Local metadata does not establish this as an Iron addon. Check original code/registry integration before selecting as Iron content. |
 
 ## Optional: UI/tooling review (18 source rows)
 
@@ -334,38 +350,23 @@ Partner magic systems may be considered later; their bridges are retained in the
 | 204 | projecte-emc-for-irons-spellbooks | irons_spellbooks_emc-0.2.0+forge-1.20.1.jar | Gun/industrial/EMC integration is outside this Iron-first medieval selection. |
 | 221 | barrelspell | barrelspell-2.1.jar | Gun/industrial/EMC integration is outside this Iron-first medieval selection. |
 | 236 | spelltrigger | Original archive not verified | Gun/industrial/EMC integration is outside this Iron-first medieval selection. |
-| 313 | simplyenemy | simplyenemy-1.0.0.jar | Gun/industrial/EMC integration is outside this Iron-first medieval selection. |
+| 314 | simplyenemy | simplyenemy-1.0.0.jar | Gun/industrial/EMC integration is outside this Iron-first medieval selection. |
 
-## Started: exact candidate screening (26 source rows)
+## Started: exact candidate screening (11 source rows)
 
 | Row | Source identity / name | Exact reference | Gate |
 |---|---|---|---|
 | 2 | advs_spells_arts | advs_spells_arts-1.0.0.a-forge-1.20.1.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
-| 49 | elemental_reactions | elemental_reactions-1.3.4.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
-| 63 | grandsigil | grandsigil-1.20.1-forge-1.4.0.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
 | 90 | irons_spells_mob_type_fix_1790741835 | irons_spells_mob_type_fix-1.0.0.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
 | 93 | iss_csw | iss_csw-0.3.7.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
-| 100 | magic_team | magic_team-2.3.1.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
-| 101 | magicnpcs | magicnpcs-0.9.1.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
 | 103 | myspellsaddon | cc core sng-1.20.1-3.0.7.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
-| 104 | narutojutsu | NarutoJutsu-1.20.1-1.3.0.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
-| 121 | sevendeadlysins | sevendeadlysins-1.2.0-forge-1.20.1.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
-| 132 | spirit_mediumship_spell | spirit_mediumship_spell-1.4.1-all.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
-| 135 | summon_guard | summon_guard-1.20.1-forge-1.2.0.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
-| 155 | wre | wre-1.0.0-forge-1.20.1.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
-| 191 | hazen-n-stuff | hazennstuff-watered-down-edition-1.1.2.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
 | 213 | slimes-and-slimebooks | slimes_and_slimebooks-1.0.2.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
-| 215 | magic-team | magic_team-2.3.1.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
 | 248 | caverns-chasms-spellbooks | caverns_and_chasms_spellbooks-1.1.1.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
-| 265 | Apex Arcana | grandsigil-1.20.1-forge-1.4.0.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
 | 303 | ambidexterity | ISS_Ambidexterity-1.20.1-1.0.2.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
 | 305 | efiscompat | efiscompat-2.6.0.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
 | 307 | goetyironlink | GoetyIronLink-Forge-1.0.5.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
-| 308 | gtbcs_spell_lib | gtbcs_spell_lib-2.2.0-1.20.1.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
 | 309 | irons_spells_balancing | irons_spells_balancing-1.0.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
 | 310 | magic_schools | OP_UIS_magic_schools_1.19.2_1.20.1_1.21.1.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
-| 311 | majospellenchantment | MajoSpellEnchantment-Forge-1.20.1-1.2.0.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
-| 312 | mine_and_spells | mine_and_spells-0.60.jar | Thematic/local candidate; metadata is not original-input/API/gameplay acceptance. |
 
 ## Supporting mod; not Iron content (2 source rows)
 

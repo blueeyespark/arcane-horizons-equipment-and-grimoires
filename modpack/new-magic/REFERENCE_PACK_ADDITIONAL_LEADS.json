@@ -1,0 +1,861 @@
+{
+  "iron": "1.20.1-3.15.6",
+  "native_sha256": "61996bb3cdb9601d83376f81295967f19a6f036563bb5a0e0f672967344a6fa7",
+  "new_archive_leads": 26,
+  "rows": [
+    {
+      "filename": "Arcane_EssencePlus.jar",
+      "sha256": "c703437e7e615e0761fcce15c5e91a8588109318184cbd261c9e03305ea96100",
+      "mods": [
+        {
+          "id": "arcaneessenceblock",
+          "version": "1.0.0",
+          "name": "ArcaneEssenceBlock",
+          "description": ""
+        }
+      ],
+      "profiles": [
+        "1.20.1 Clockwork Server SMP  edit",
+        "1.20.1 Clockwork Server SMP  gpt  edit_",
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6",
+        "yay",
+        "yay  test pack"
+      ],
+      "relationship": "Data-only/embedded/source claim; not established as standalone Iron content",
+      "reason": "Data-only Iron recipes/storage; verify source and review acquisition before importing.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": false,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "ars_extensions-1.2.4.jar",
+      "sha256": "49edeb569261e2ce7009d3177df0a87817df69df05176cc26438e8f791332000",
+      "mods": [
+        {
+          "id": "ars_extensions",
+          "version": "1.2.4",
+          "name": "Ars Extensions",
+          "description": "Add Ars Extensions(NEW)!"
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6"
+      ],
+      "relationship": "Direct Iron code reference; optional integration/content role needs review",
+      "reason": "Ars partner extension with optional Iron code; later partner-system scope, not independent Iron content.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": true,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "authentic_wizardry-2.0.0.jar",
+      "sha256": "adf55a393cb8985f1ebde1a972ae8ba642553484e4584b12ab5c8e839f69214b",
+      "mods": [
+        {
+          "id": "authentic_wizardry",
+          "version": "1.0.0",
+          "name": "Authentic Wizardry",
+          "description": ""
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6"
+      ],
+      "relationship": "Data-only/embedded/source claim; not established as standalone Iron content",
+      "reason": "Data-only changes; review original source and progression rules first.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": false,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "berezka_api_for_irons_spellbooks-1.0.0-forge-1.20.1.jar",
+      "sha256": "920c4a55896ae2c95482562eaa2828aa2761a529de95f7d770bb85207b3f2b86",
+      "mods": [
+        {
+          "id": "berezka_api_for_irons_spellbooks",
+          "version": "1.0.0",
+          "name": "Berezka API for Irons spellbooks",
+          "description": ""
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6"
+      ],
+      "relationship": "Data-only/embedded/source claim; not established as standalone Iron content",
+      "reason": "Support/worldgen API rather than a spell-content addon; exact resource/native-lane review needed.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": false,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "Blood-Smeltery-1.20.1-1.2.1a.jar",
+      "sha256": "326b62244b336f7616323c5104c225207f541eefa589e768ecd98bc1f2ece4bc",
+      "mods": [
+        {
+          "id": "bloodsmeltery",
+          "version": "1.2.1",
+          "name": "Blood Smeltery",
+          "description": "Add integration between Tinker's Construct and Blood Magic"
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6"
+      ],
+      "relationship": "Data-only/embedded/source claim; not established as standalone Iron content",
+      "reason": "Data-level integration in another content system; partner and recipe review needed.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": false,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "chilib-1.4.0-1.20.1.jar",
+      "sha256": "c589987aebd0d3410b28473f0cf3fb1eb07e5aa53d0ef93be8a44071bfc13701",
+      "mods": [
+        {
+          "id": "chilib",
+          "version": "1.4.0-1.20.1",
+          "name": "Chi's Lib",
+          "description": "It's lib."
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6"
+      ],
+      "relationship": "Data-only/embedded/source claim; not established as standalone Iron content",
+      "reason": "Support library, not a standalone Iron spell addon.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": false,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "craftlevel-1.0.1.jar",
+      "sha256": "6bc6f10f20005b5755bc58be7ace3511d275f3cf7de43fcf11bc78b83720316e",
+      "mods": [
+        {
+          "id": "craftlevel",
+          "version": "1.0.0",
+          "name": "Craft Level",
+          "description": "Craft Level brings a full RPG progression system to Minecraft. Earn LP (Life Points) by slaying hostile mobs and level up to improve your stats: max health, regeneration, defense and magic attack. Each level also grants Skill Points to customize your build with upgrades like max mana, damage, strength, critical chance and more."
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6"
+      ],
+      "relationship": "Data-only/embedded/source claim; not established as standalone Iron content",
+      "reason": "Data/progression changes need design review.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": false,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "efs_iss-1.0.3.jar",
+      "sha256": "d7f7a0405ff5b1c859513ff4baf54238b18542fb43d7d3a84a1629f4ec328aca",
+      "mods": [
+        {
+          "id": "efs_iss",
+          "version": "1.0.3",
+          "name": "Epic Fight Skill - Iron's Spells 'n Spellbooks",
+          "description": ""
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4"
+      ],
+      "relationship": "Direct Iron code reference; optional integration/content role needs review",
+      "reason": "Combat/animation framework integration; review required framework scope before selecting.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": true,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "elemental_synergies-1.0.4-free-trial-edition-without-cs.jar",
+      "sha256": "ba4de3132add695c1ffb0e203dd25694ee3be07fbe6048a9e7ef60076cbae007",
+      "mods": [
+        {
+          "id": "elemental_synergies",
+          "version": "1.0.4",
+          "name": "Elemental Synergies",
+          "description": "The Backport of Elemental Synergies."
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4"
+      ],
+      "relationship": "Direct Iron code reference; optional integration/content role needs review",
+      "reason": "Thematic elemental integration lead; verify original API, registry identities and damage/balance behavior.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": true,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "familiarslib-1.20.1-1.9.jar",
+      "sha256": "a9fab7cff07ff2300e3f20a7a07f5941ce61a1e28e63ebf400d51851ff2cea4f",
+      "mods": [
+        {
+          "id": "familiarslib",
+          "version": "1.20.1-1.9",
+          "name": "FamiliarsLib",
+          "description": "Utility lib for the Alshanex Familiars mod, allows to make your own familiars and much more!."
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4"
+      ],
+      "relationship": "Direct Iron code reference; optional integration/content role needs review",
+      "reason": "Library for later familiar-provider integration; do not count as another content addon.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": true,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "goety-2.5.59.2.jar",
+      "sha256": "d8136cfb7ef70736c7125f9837b1d5938225bd231513a2332f92655216e40e89",
+      "mods": [
+        {
+          "id": "goety",
+          "version": "2.5.59.2",
+          "name": "Goety",
+          "description": "Goety adds a bunch of new Mobs that can help or hinder players and a magic system that can provides a player a different way of combat!\n"
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6"
+      ],
+      "relationship": "Data-only/embedded/source claim; not established as standalone Iron content",
+      "reason": "Standalone magic partner with optional data integration; other magic is later scope.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": false,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "GoetyTwilight-1.20.1Forge-1.2.0.jar",
+      "sha256": "67d2b262d2aa3e5d14a09673b2dba2eb1096baa19d60596f3eaa55b633e2a3d3",
+      "mods": [
+        {
+          "id": "goetytwilight",
+          "version": "1.2.0",
+          "name": "Goety Twilight",
+          "description": ""
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4"
+      ],
+      "relationship": "Direct Iron code reference; optional integration/content role needs review",
+      "reason": "Multi-provider partner bridge; later Goety/Twilight scope.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": true,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "inkchantery-1.3.8.jar",
+      "sha256": "37865e01f02ff922ded706fa33e4bed5833572c63e60f10d7241565ed7441380",
+      "mods": [
+        {
+          "id": "inkchantery",
+          "version": "1.0.0",
+          "name": "Inkchantery",
+          "description": ""
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6"
+      ],
+      "relationship": "Data-only/embedded/source claim; not established as standalone Iron content",
+      "reason": "Ink/progression recipe changes require design review.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": false,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "irons_easy_scroll_forge-1.0.jar",
+      "sha256": "00361ca6223c61e42db2aa92a9b488b1f3bffaa697b48f74644b13d6d7f7cef2",
+      "mods": [
+        {
+          "id": "irons_easyscroll_forge",
+          "version": "1.0",
+          "name": "Irons EasyScroll Forge",
+          "description": ""
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6"
+      ],
+      "relationship": "Data-only/embedded/source claim; not established as standalone Iron content",
+      "reason": "Scroll acquisition recipe changes require design review.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": false,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "irons_restrictions-1.20.1-1.4.0.jar",
+      "sha256": "7187572861ab79e60037cdf0c5add37c6f76cf7b6de04098a43049d1f94a5d7d",
+      "mods": [
+        {
+          "id": "irons_restrictions",
+          "version": "1.20.1-1.4.0",
+          "name": "Irons Spells 'n Spellbooks Restrictions",
+          "description": "Ever wanted to restrict the spells a player can use?\nThis is the place for you!"
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4"
+      ],
+      "relationship": "Direct Iron code reference; optional integration/content role needs review",
+      "reason": "Additional school/learning gate implementation; reconcile with our ritual/absorption rules first.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": true,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "lla_rings-1.1.0-forge-1.20.1.jar",
+      "sha256": "83efa2225d7daeabe40866b1110b0cbd9281e18a6ed8d581966ec7f75ab94fcc",
+      "mods": [
+        {
+          "id": "lla_rings",
+          "version": "1.0.0",
+          "name": "LLA_Rings",
+          "description": ""
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6"
+      ],
+      "relationship": "Data-only/embedded/source claim; not established as standalone Iron content",
+      "reason": "Data-only equipment/recipe integration; inspect actual partner and acquisition before selecting.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": false,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "modulargolems-2.7.4.jar",
+      "sha256": "2422def36a2be3a6bfdc60632cd57e47702cfacdf52ffa2d7c1f17821c9ea5c4",
+      "mods": [
+        {
+          "id": "modulargolems",
+          "version": "2.7.4",
+          "name": "Modular Golems",
+          "description": "This mod adds golems that can be crafted with different materials in a Tinker-like playstyle.\n"
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6"
+      ],
+      "relationship": "Data-only/embedded/source claim; not established as standalone Iron content",
+      "reason": "Partner content/framework with embedded or claimed integration; review with Golem Magicka, not an extra standalone Iron addon.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": false,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "Monolith-1.20.1-1.1.0-r23.jar",
+      "sha256": "cfdbd43499f09efd2471cffdeb1507df890714a49a1da16c97f4b5822832d296",
+      "mods": [
+        {
+          "id": "idealpackcore",
+          "version": "1.1.0",
+          "name": "Monolith",
+          "description": "Monolith 1.1.0 December Rollup for the Forge 1.20.1 pack: the proven consolidation baseline plus safe Spore/TFMG worldgen, CreateBiomass repair, petroleum superheat and ignition hazards, long-distance Create fluid-network optimization, and centralized Pollution of the Realms control. Thermodynamics is maintained as a separate external mod.\n"
+        },
+        {
+          "id": "pack_compatibility_bridge",
+          "version": "1.1.0",
+          "name": "Pack Compatibility Bridge (bundled in Monolith)",
+          "description": "Pack-specific compatibility diagnostics and safe optional integration coordination."
+        },
+        {
+          "id": "ardas_trim_compatibility",
+          "version": "1.3.1",
+          "name": "Arda's Trim Compatibility (bundled in Monolith)",
+          "description": "Adds armor trims and trim-powered effects to the Sculkerite and Warden armor sets from Arda's Sculks."
+        },
+        {
+          "id": "bioadd",
+          "version": "0.0.6",
+          "name": "Bio add (bundled in Monolith)",
+          "description": "add some fun with biomancy"
+        },
+        {
+          "id": "musket_fire",
+          "version": "1.0.0",
+          "name": "Musket Fire (bundled in Monolith)",
+          "description": "When muskets fire, they actually fire."
+        },
+        {
+          "id": "mr_limbo_dimensiondatapack",
+          "version": "2.9.8.5",
+          "name": "LIMBO Dimension Datapack (bundled in Monolith)",
+          "description": "Adds the LIMBO-inspired dimension, survival mechanics, structures, loot, and functions."
+        },
+        {
+          "id": "leashablevillagers",
+          "version": "1.2",
+          "name": "Leashable Villagers (bundled in Monolith)",
+          "description": "Allows villagers to be leashed."
+        },
+        {
+          "id": "newagealexscaves",
+          "version": "1.0.1-idealpack",
+          "name": "Create: New Age / Alex's Caves Integration (Monolith fixed)",
+          "description": "Preserves the 1.20.1 integration while targeting Create: New Age 1.1.7f's current nuclear package."
+        },
+        {
+          "id": "illagershostility",
+          "version": "1.0.0-idealpack",
+          "name": "Illagers' Hostility (Monolith optimized)",
+          "description": "Raiders and monsters fight each other; witches support raiders. Event-driven implementation for Monolith."
+        },
+        {
+          "id": "create_high_pressure",
+          "version": "1.1.0-idealpack",
+          "name": "Create: High Pressure (Monolith lightweight)",
+          "description": "Preserves the original three item IDs and five recipes without MCreator runtime/network scaffolding."
+        },
+        {
+          "id": "mr_msm_betterexplosions",
+          "version": "1.0.0-idealpack",
+          "name": "MSM Better Explosions (Monolith optimized)",
+          "description": "Replaces per-tick datapack command scans with direct tracked-projectile collision checks."
+        },
+        {
+          "id": "alexs__aves_and__reate_recipes",
+          "version": "1.1.0-idealpack",
+          "name": "Alex's Caves and Create Recipes (bundled in Monolith)",
+          "description": "Create processing recipes using Alex's Caves materials."
+        },
+        {
+          "id": "createoplenty",
+          "version": "3.0-idealpack",
+          "name": "Create O' Plenty (Monolith lightweight)",
+          "description": "Preserves Create/Biomes O' Plenty recipes, tags, and sandpaper IDs with a minimal runtime registration layer."
+        },
+        {
+          "id": "canonnukes",
+          "version": "3.0.0",
+          "name": "Create: Nuclear Shell (bundled in Monolith)",
+          "description": "Nuclear artillery shell integration for Create: Big Cannons, bundled without development-only art files."
+        }
+      ],
+      "profiles": [
+        "yay",
+        "yay  test pack"
+      ],
+      "relationship": "Data-only/embedded/source claim; not established as standalone Iron content",
+      "reason": "Multi-mod Monolith carrier with industrial/weapon and pack-specific data. Do not copy the bundle into the medieval Iron pack.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": false,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "Monolith-1.20.1-1.1.0-r24.jar",
+      "sha256": "2079980304e44f9886faffabe9131ca77c24b3d21ac9b11bc14c841167e79ead",
+      "mods": [
+        {
+          "id": "idealpackcore",
+          "version": "1.1.0",
+          "name": "Monolith",
+          "description": "Monolith 1.1.0 December Rollup for the Forge 1.20.1 pack: the proven consolidation baseline plus safe Spore/TFMG worldgen, CreateBiomass repair, petroleum superheat and ignition hazards, long-distance Create fluid-network optimization, and centralized Pollution of the Realms control. Thermodynamics is maintained as a separate external mod.\n"
+        },
+        {
+          "id": "pack_compatibility_bridge",
+          "version": "1.1.0",
+          "name": "Pack Compatibility Bridge (bundled in Monolith)",
+          "description": "Pack-specific compatibility diagnostics and safe optional integration coordination."
+        },
+        {
+          "id": "ardas_trim_compatibility",
+          "version": "1.3.1",
+          "name": "Arda's Trim Compatibility (bundled in Monolith)",
+          "description": "Adds armor trims and trim-powered effects to the Sculkerite and Warden armor sets from Arda's Sculks."
+        },
+        {
+          "id": "bioadd",
+          "version": "0.0.6",
+          "name": "Bio add (bundled in Monolith)",
+          "description": "add some fun with biomancy"
+        },
+        {
+          "id": "musket_fire",
+          "version": "1.0.0",
+          "name": "Musket Fire (bundled in Monolith)",
+          "description": "When muskets fire, they actually fire."
+        },
+        {
+          "id": "mr_limbo_dimensiondatapack",
+          "version": "2.9.8.5",
+          "name": "LIMBO Dimension Datapack (bundled in Monolith)",
+          "description": "Adds the LIMBO-inspired dimension, survival mechanics, structures, loot, and functions."
+        },
+        {
+          "id": "leashablevillagers",
+          "version": "1.2",
+          "name": "Leashable Villagers (bundled in Monolith)",
+          "description": "Allows villagers to be leashed."
+        },
+        {
+          "id": "newagealexscaves",
+          "version": "1.0.1-idealpack",
+          "name": "Create: New Age / Alex's Caves Integration (Monolith fixed)",
+          "description": "Preserves the 1.20.1 integration while targeting Create: New Age 1.1.7f's current nuclear package."
+        },
+        {
+          "id": "illagershostility",
+          "version": "1.0.0-idealpack",
+          "name": "Illagers' Hostility (Monolith optimized)",
+          "description": "Raiders and monsters fight each other; witches support raiders. Event-driven implementation for Monolith."
+        },
+        {
+          "id": "create_high_pressure",
+          "version": "1.1.0-idealpack",
+          "name": "Create: High Pressure (Monolith lightweight)",
+          "description": "Preserves the original three item IDs and five recipes without MCreator runtime/network scaffolding."
+        },
+        {
+          "id": "mr_msm_betterexplosions",
+          "version": "1.0.0-idealpack",
+          "name": "MSM Better Explosions (Monolith optimized)",
+          "description": "Replaces per-tick datapack command scans with direct tracked-projectile collision checks."
+        },
+        {
+          "id": "alexs__aves_and__reate_recipes",
+          "version": "1.1.0-idealpack",
+          "name": "Alex's Caves and Create Recipes (bundled in Monolith)",
+          "description": "Create processing recipes using Alex's Caves materials."
+        },
+        {
+          "id": "createoplenty",
+          "version": "3.0-idealpack",
+          "name": "Create O' Plenty (Monolith lightweight)",
+          "description": "Preserves Create/Biomes O' Plenty recipes, tags, and sandpaper IDs with a minimal runtime registration layer."
+        },
+        {
+          "id": "canonnukes",
+          "version": "3.0.0",
+          "name": "Create: Nuclear Shell (bundled in Monolith)",
+          "description": "Nuclear artillery shell integration for Create: Big Cannons, bundled without development-only art files."
+        }
+      ],
+      "profiles": [
+        "1.20.1 Clockwork Server SMP  edit",
+        "1.20.1 Clockwork Server SMP  gpt  edit_"
+      ],
+      "relationship": "Data-only/embedded/source claim; not established as standalone Iron content",
+      "reason": "Multi-mod Monolith carrier with industrial/weapon and pack-specific data. Do not copy the bundle into the medieval Iron pack.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": false,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "power_of_the_void-0.3.4-BETA.jar",
+      "sha256": "9305fbe5a24c58068dd3969776a4f6e223c4fe1c82f5fc83b6e43bf5d22381e9",
+      "mods": [
+        {
+          "id": "power_of_the_void",
+          "version": "0.3.4-BETA",
+          "name": "Power of the Void",
+          "description": "Add spells inspired by Warframe."
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6"
+      ],
+      "relationship": "Direct Iron code reference; optional integration/content role needs review",
+      "reason": "Preserved missing native particle/API findings on the 3.15 family; hold pending exact original acceptance.",
+      "direct_native_findings": [
+        {
+          "source": "org/yunz21/powerofthevoid/spells/orokin/ThermalSunderFireSpell",
+          "kind": "missing_native_class",
+          "owner": "io/redspace/ironsspellbooks/network/spell/ClientboundParticleShockwave"
+        },
+        {
+          "source": "org/yunz21/powerofthevoid/spells/orokin/ThermalSunderFireSpell",
+          "kind": "missing_native_field",
+          "owner": "io/redspace/ironsspellbooks/registries/ParticleRegistry",
+          "name": "FIRE_PARTICLE",
+          "descriptor": "Lnet/minecraftforge/registries/RegistryObject;"
+        },
+        {
+          "source": "org/yunz21/powerofthevoid/spells/orokin/ThermalSunderNewSpell",
+          "kind": "missing_native_class",
+          "owner": "io/redspace/ironsspellbooks/network/spell/ClientboundParticleShockwave"
+        },
+        {
+          "source": "org/yunz21/powerofthevoid/spells/orokin/ThermalSunderNewSpell",
+          "kind": "missing_native_field",
+          "owner": "io/redspace/ironsspellbooks/registries/ParticleRegistry",
+          "name": "FIRE_PARTICLE",
+          "descriptor": "Lnet/minecraftforge/registries/RegistryObject;"
+        },
+        {
+          "source": "org/yunz21/powerofthevoid/spells/orokin/ThermalSunderSpell",
+          "kind": "missing_native_class",
+          "owner": "io/redspace/ironsspellbooks/network/spell/ClientboundParticleShockwave"
+        },
+        {
+          "source": "org/yunz21/powerofthevoid/spells/orokin/ThermalSunderSpell",
+          "kind": "missing_native_field",
+          "owner": "io/redspace/ironsspellbooks/registries/ParticleRegistry",
+          "name": "FIRE_PARTICLE",
+          "descriptor": "Lnet/minecraftforge/registries/RegistryObject;"
+        }
+      ],
+      "parse_errors": [],
+      "native_scan_performed": true,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "scrollshelf-1.20.1-1.0.5.jar",
+      "sha256": "24f14c39106eb5d519bb52d58db5d51d0a2d6cdc54fd23c315a5ba1c4da2e271",
+      "mods": [
+        {
+          "id": "scrollshelf",
+          "version": "1.0.5",
+          "name": "ScrollShelf",
+          "description": ""
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6"
+      ],
+      "relationship": "Direct Iron code reference; optional integration/content role needs review",
+      "reason": "Strong themed scroll/bookshelf lead from direct Iron code; official original, container behavior and acquisition still need checks.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": true,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "spell_reaction-1.0.9.jar",
+      "sha256": "6b355b05883692bec318ddeaf10423bdf3199b217979aa04fbe234ff850e0422",
+      "mods": [
+        {
+          "id": "spell_reaction",
+          "version": "1.0.9",
+          "name": "Spell Reaction",
+          "description": "Let the Patchouli Book guide your Tetra mod journey."
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6"
+      ],
+      "relationship": "Direct Iron code reference; optional integration/content role needs review",
+      "reason": "Direct Iron/data references but placeholder description; inspect actual mechanics/partner scope before selecting.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": true,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "spellbooks_attributes_reforged-1.0.0-all.jar",
+      "sha256": "e3d55540f30ab8687d277c5cd217e45f2d129e5a5767fa0e45a02923b8c4eac8",
+      "mods": [
+        {
+          "id": "spellbooks_attributes_reforged",
+          "version": "1.0.0",
+          "name": "\u94c1\u9b54\u6cd5\u5c5e\u6027\uff1a\u91cd\u94f8",
+          "description": "Null."
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6"
+      ],
+      "relationship": "Direct Iron code reference; optional integration/content role needs review",
+      "reason": "Attribute bridge; verify original source and avoid double-applying equipment/orb stats.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": true,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "spellbooks_craft-1.0.1-forge-1.20.1.jar",
+      "sha256": "9881f1b125e7126b11b7c7491d04b20108482810be7d9e14279a4731939b9778",
+      "mods": [
+        {
+          "id": "spellbooks_craft",
+          "version": "1.0.1",
+          "name": "Spells 'n Spellbooks crafted",
+          "description": ""
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6"
+      ],
+      "relationship": "Data-only/embedded/source claim; not established as standalone Iron content",
+      "reason": "Book acquisition recipes may conflict with end-game progression; design review required.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": false,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "wizard_terra_cuiros-1.4.99.jar",
+      "sha256": "c14064b6cf0488e744df45fe117fc027c86f56ddc2bc1bd400e372b7900debc5",
+      "mods": [
+        {
+          "id": "wizard_terra_cuiros",
+          "version": "1.4.99",
+          "name": "Wizard Terra Curios",
+          "description": "Add Wizard Terra Curios!"
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4",
+        "magic play test 5",
+        "magic play test 6"
+      ],
+      "relationship": "Direct Iron code reference; optional integration/content role needs review",
+      "reason": "Requires absent Confluence partner (declared upper version bound); later partner scope.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": true,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    },
+    {
+      "filename": "wynncasting-1.0.1.jar",
+      "sha256": "c5640853e5b8384da209cb3a9474adef0d45be63408be7fb71d379dbcd688060",
+      "mods": [
+        {
+          "id": "wynncasting",
+          "version": "1.0.1",
+          "name": "WynnCasting Mod",
+          "description": "Example mod description.\nNewline characters can be used and will be replaced properly."
+        }
+      ],
+      "profiles": [
+        "magic play test",
+        "magic play test 2",
+        "magic play test 3",
+        "magic play test 4"
+      ],
+      "relationship": "Direct Iron code reference; optional integration/content role needs review",
+      "reason": "Alternative casting/input bridge; client controls and existing learning/casting rules need review.",
+      "direct_native_findings": [],
+      "parse_errors": [],
+      "native_scan_performed": true,
+      "original_provenance": "Not established by this read-only reference scan; verify published original before installation."
+    }
+  ],
+  "scope": "Physical archive matches absent from the saved-list/installed-ID mapping. Not that many unique content addons; optional bridges, libraries, data-only changes and carriers remain separate. No reference jar is edited or installed."
+}

@@ -1,6 +1,6 @@
 {
   "name": "New Magic Mod Pack",
-  "version": "0.5.0-iron-schools",
+  "version": "0.6.0-reference-addons",
   "minecraft": "1.20.1",
   "forge": "47.4.10",
   "iron": "1.20.1-3.15.6",
@@ -1362,23 +1362,23 @@
       "official_hash_verified": true
     },
     {
-      "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.13-dev.jar",
+      "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.14-dev.jar",
       "category": "arcane-horizons",
       "mods": [
         {
           "modId": "school_equipment_complements",
-          "version": "5.1.0-gateway.13-dev",
+          "version": "5.1.0-gateway.14-dev",
           "displayName": "Arcane Horizons: Equipment & Grimoires"
         }
       ],
-      "sha1": "bdc41aff367b99fd50dc96fbeeabd5e94e4340e0",
-      "sha512": "edc6ff7722b0c4f8a1da0d07cf0ec53bc74b42916ef4aa8e991e3c5bea4bc2d6d4e8de8a974958d56b71ccb9223e049ecd5932a8be9fa6a7c01117f5fd8f1775",
-      "sha256": "1e58c6a60fdd9e95320d777697901d66cbde1ae57850c554f37c113638560595",
-      "size": 5603066,
+      "sha1": "c863980820c0b46a0f5c6cf0db07366f4fc794c6",
+      "sha512": "0d571ff24fe90af28185d5c9731071a70259fd0bfb251f04015b124fe35c12c3eb56c33969386eafbb37dd104e26e628fcf7c8084f594c4038474f9ca7fd781c",
+      "sha256": "9011e9182510749d5ac4f15d5d8579184d2faeab3e066c9ffa0331b6b47442cc",
+      "size": 5628549,
       "client": "required",
       "server": "required",
       "source": "owner-development",
-      "project_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/7",
+      "project_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/9",
       "downloads": [],
       "official_hash_verified": true
     },
@@ -2445,6 +2445,456 @@
         "https://edge.forgecdn.net/files/7413/433/ice_and_fire_spellbooks-2.3.2-1.20.1.jar"
       ],
       "official_hash_verified": true
+    },
+    {
+      "filename": "spirit_mediumship_spell-1.4.1-all.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "spirit_mediumship_spell",
+          "version": "1.4.1",
+          "displayName": "Spirit Mediumship Spell"
+        }
+      ],
+      "sha1": "052f021c27f1615939130c30892b2c987199af01",
+      "sha512": "497e5c755b710b632ff41a18e493db03c2227a91f6ae55449e20f9b3ae647e75b4c006fae28c9eebd3e35c235e8f3f87a308002546cd439c2f36954b25e1fa3e",
+      "sha256": "1a5c3a123d26175f7ce52de712979c43e3c5cc1a3c7a59bd7a3b232e95019fd7",
+      "size": 4637462,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1592838,
+      "file_id": 9125292,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/sms-spirit-mediumship-spell-irons-spells-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9125/292/spirit_mediumship_spell-1.4.1-all.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "wre-1.0.0-forge-1.20.1.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "wre",
+          "version": "1.0.0",
+          "displayName": "Ward Ring Extension for Iron's Spells 'n Spellbooks"
+        }
+      ],
+      "sha1": "2dfd0f9cf764148ed8c6424dedf0adcb553e3c90",
+      "sha512": "d62e9752fef8e7de4ca6961e439917fa795ec1d2045bbd363677b5e9fe77615d30960254cc275b42120036e5ff8787ae3e93b70b1a49b4b9826e1ce089095729",
+      "sha256": "164ad8a8b4e180ec3c1e727247d279f9d5172e1a5393cd761a880c1d6ad0f0b3",
+      "size": 86901,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1182089,
+      "file_id": 6099816,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/ward-ring-extension-for-irons-spells-n-spellbooks",
+      "downloads": [
+        "https://edge.forgecdn.net/files/6099/816/wre-1.0.0-forge-1.20.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "grandsigil-1.20.1-forge-1.4.0.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "grandsigil",
+          "version": "1.4.0",
+          "displayName": "Apex Arcana"
+        }
+      ],
+      "sha1": "2e60319d8d0e9e2b0d93f19fce7ae059f4152dd2",
+      "sha512": "d81a225246214f4e5b0223648888b37832ab63990646b07dd8dbe34e16b57ba538142cd3fe8ae71293b951670cf96188e8e30d09753b19d75110e768d93eed9f",
+      "sha256": "a09ea66d0ff8985503d9fffde45279fa9f522d3598b3b7efa17cfa904ea0b739",
+      "size": 2966808,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1677981,
+      "file_id": 9206749,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/apex-arcana-irons-spells-n-spellbooks-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9206/749/grandsigil-1.20.1-forge-1.4.0.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "Arcane_EssencePlus.jar",
+      "category": "magic-materials",
+      "mods": [
+        {
+          "modId": "arcaneessenceblock",
+          "version": "1.0.0",
+          "displayName": "ArcaneEssenceBlock"
+        }
+      ],
+      "sha1": "a446c9c4a0ce26db56f0aa5eec636d2b2ab90916",
+      "sha512": "1f0fb19307094b20e0c12a52fb2f7ef7e39fde6e7dc7456b47a38f38a2577db0ee5631ec749660801dcd5b77bb0dcdd4252bf0a2467daa57d94fe6c25a84c655",
+      "sha256": "c703437e7e615e0761fcce15c5e91a8588109318184cbd261c9e03305ea96100",
+      "size": 25930,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1083218,
+      "file_id": 5624554,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/irons-spell-books-arcane-essence-blocks",
+      "downloads": [
+        "https://edge.forgecdn.net/files/5624/554/Arcane_EssencePlus.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "arcane_spell_sword-1.0.6.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "arcane_spell_sword",
+          "version": "1.0.6",
+          "displayName": "Arcane Spell Sword"
+        }
+      ],
+      "sha1": "19d75836f2f04e2c5b1f63fd7d38dfba8b83ece2",
+      "sha512": "b2deb4c215f972e9eee9f6076024bd8db17fff6f3b60b5cfbaf6eb74d44723de9f7397db2f68078daf94cdae9d597a2cc222704f1b97d62c81fcb21431a13fd4",
+      "sha256": "4cfc6f8e727e9c10416dd2e2f35e3b544e3e68eedc84f5be37ca134845b61866",
+      "size": 492502,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1564662,
+      "file_id": 8301246,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/ass-arcane-spell-sword",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8301/246/arcane_spell_sword-1.0.6.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "elemental_reactions-1.3.4.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "elemental_reactions",
+          "version": "1.3.4",
+          "displayName": "Elemental Reactions"
+        }
+      ],
+      "sha1": "b3bb13eb22611d9f86c426151f236bbbf412d8fb",
+      "sha512": "f9f1d8417a7b74b2011445253e03be5ecbcbdfd5752a95a6eec55375d368944493c950cf935904fd440a830b30ee40800daa331b4d8d12e6b54f6fa2ff90c1d1",
+      "sha256": "a76a27a1d45b4a18bd4735e1d54732a4118563e9dd60f21287379a5b5df93079",
+      "size": 124790,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1695082,
+      "file_id": 9200991,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/elemental-reactions-iss-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9200/991/elemental_reactions-1.3.4.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "gtbcs_spell_lib-2.2.0-1.20.1.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "gtbcs_spell_lib",
+          "version": "2.2.0-1.20.1",
+          "displayName": "GTBC's SpellLib"
+        }
+      ],
+      "sha1": "753917963574a7087fa10999b7646e2efe5772b2",
+      "sha512": "9fd0d41d81b49784dfa1b1f6d5bf338859062086a2161edfc14a83c76196618f86a604be1fcd92c90b1b599b38c6b9cdfb752bec1ce4cfb20327f26fe609576e",
+      "sha256": "3eae2c21132d69d7d6e764f357671f3f01847d34dcd08649abb1e9fab2f3aaf3",
+      "size": 293807,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1194714,
+      "file_id": 8824662,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/gtbcs-spelllib",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8824/662/gtbcs_spell_lib-2.2.0-1.20.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "hazennstuff-watered-down-edition-1.0.3.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "hazennstuff",
+          "version": "1.0.3",
+          "displayName": "Hazen 'n Stuff"
+        }
+      ],
+      "sha1": "deac48de12e66a233395995d217138002a1db063",
+      "sha512": "7bb092616504d538c318d4645f2b448207f0ccfecf4bb312a8216aa764e2ccf5a9bf86f2db408880aed4c44b276b2cfc4f466fdbeb0ebe2b29c5929970f4ece5",
+      "sha256": "a5bcdc9af2c964e3d51561eeec0accd88258f6a4ba3820489da9a394a33bde30",
+      "size": 641957,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1231627,
+      "file_id": 7186423,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/hazen-n-stuff",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7186/423/hazennstuff-watered-down-edition-1.0.3.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "magic_team-2.3.1.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "magic_team",
+          "version": "2.3.1",
+          "displayName": "Magic Team"
+        }
+      ],
+      "sha1": "3fbf191646132c979c9845e2429776098a0e48c6",
+      "sha512": "628cdc104d7eed572bcf482ed3e6580529edf9b0dd932cf39220da888c79405312c3914e09a6cb0c9e2add7f969cefeda2e6be34aaee00ecdfb3b8efb551616d",
+      "sha256": "72d841b82ff4f9851b90f4faa925061025f90823790bd6e2587a220a69ce1892",
+      "size": 41443,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1539693,
+      "file_id": 8078086,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/magic-team",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8078/86/magic_team-2.3.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "magicnpcs-0.9.1.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "magicnpcs",
+          "version": "0.9.1",
+          "displayName": "Magic NPCs"
+        }
+      ],
+      "sha1": "5a3d916b481973fc3ba538b743927a14e5568995",
+      "sha512": "54f6d399ef1eba747fdfaa1013bfa5ae2a0075a9f2e599cc11fd07e1118c9da63a58b89423fb62eee8452c43633562550f316b2aa32efc77ce5b8e108c215c9f",
+      "sha256": "aa97075e91a1e42f36f126e8401bea3ad807bdc7cf44e107826d4dc9466f84da",
+      "size": 607114,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1578876,
+      "file_id": 8869484,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/magic-npcs",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8869/484/magicnpcs-0.9.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "MajoSpellEnchantment-Forge-1.20.1-1.2.0.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "majospellenchantment",
+          "version": "1.20.1-1.2.0",
+          "displayName": "Majo's Spell Enchantment"
+        }
+      ],
+      "sha1": "24c8507f13d67ddc35ccf3ed3c8c31fd5ded605c",
+      "sha512": "069713b309aeb916cc267ea1c7c0840d5078728f63f61eb8f8f91e04435763489494ebd7996575efdfc84ca3abfd5272a1632382309e54ede25f903b647c1384",
+      "sha256": "5c5440ea44bdf7717fd646017330ce89ee8ac2bb91d49a7a9415c3f534128e02",
+      "size": 91026,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1318486,
+      "file_id": 7887990,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/majo-spell-enchantment",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7887/990/MajoSpellEnchantment-Forge-1.20.1-1.2.0.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "mine_and_spells-0.60.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "mine_and_spells",
+          "version": "${file.jarVersion}",
+          "displayName": "Mine & Spells Bridge"
+        }
+      ],
+      "sha1": "b1d0ed34f50a8d819f1701b208459e58a6740df7",
+      "sha512": "45db1dc27436029a3313862035689e4357f3b9252a0a08b22bbbaea5ba7c0636847965a487aca4aa6d553bf3be2c66ab7d3a1c4d665376ce442736e6154c2802",
+      "sha256": "d7463d3e246ffc81fff9ef85bf1b3d8353d791aaba2641fb8160f9013538445f",
+      "size": 43700,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1349192,
+      "file_id": 7119964,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/mine-and-spells",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7119/964/mine_and_spells-0.60.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "NarutoJutsu-1.20.1-1.3.0.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "narutojutsu",
+          "version": "1.3.0",
+          "displayName": "Naruto Jutsu - Iron's Spells Addon"
+        }
+      ],
+      "sha1": "aeef6ee1afd461cef2a5645b4916621ba2e2a003",
+      "sha512": "12c8b76b0372408900aa79021bd379ab6ac2ede855609409e56ce23be165b3c770b1d08163f5ca09469aa509a034bb4571c4477d56ca86cd6818b0ed67981552",
+      "sha256": "6ecd37a576e06495117b28955b1d464f4b8f7a2fa2219ebbfbb56b38ccd34f59",
+      "size": 2628794,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1782288,
+      "file_id": 9548067,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/naruto-jutsu-irons-spells-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9548/67/NarutoJutsu-1.20.1-1.3.0.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "scrollshelf-1.20.1-1.0.5.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "scrollshelf",
+          "version": "1.0.5",
+          "displayName": "ScrollShelf"
+        }
+      ],
+      "sha1": "fcbff37b290eff4f8f2d4cdfd27070f3e9286caf",
+      "sha512": "e11a5d000d514cb8c0adc55676a7f7a6840be7cecb588b298f41c897d0bbcd1421c22df0fe0975a24c9532a66291fc9956a1a5d7cb43a32d3c14166ba038a3f4",
+      "sha256": "24f14c39106eb5d519bb52d58db5d51d0a2d6cdc54fd23c315a5ba1c4da2e271",
+      "size": 373436,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1695523,
+      "file_id": 8978651,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/scrollshelf",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8978/651/scrollshelf-1.20.1-1.0.5.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "sevendeadlysins-1.2.0-forge-1.20.1.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "sevendeadlysins",
+          "version": "1.2.0",
+          "displayName": "Seven Deadly Sins [Dragonfyre RPG]"
+        }
+      ],
+      "sha1": "a43f1947a0ba3254f26d1abd509f8e21b65dec9d",
+      "sha512": "991b94973d358983a3d0a63ccb5352bb07e262fc3930cefd6d6b827caa323d3ccdc3059d487230935d246a3c8221e1aa1fc04a77129a2bca45cbaba0eea0b769",
+      "sha256": "1bfd71c49e7ef0c158768e59f8c5478ce513b4e0ef166917c2d5b013a447dae0",
+      "size": 104504,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1728917,
+      "file_id": 9072532,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/seven-deadly-sins-original-sin-awakening",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9072/532/sevendeadlysins-1.2.0-forge-1.20.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "summon_guard-1.20.1-forge-1.2.0.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "summon_guard",
+          "version": "1.2.0",
+          "displayName": "Summon Guard"
+        }
+      ],
+      "sha1": "b042fe5b1b56b56dedf50db91c266e58f00c4a7b",
+      "sha512": "b9d651a6d3d8ece426237ba150b3400cb53b7c42304f8d15dd6ae8120496ccb20656d2f0cab5e30f45a28159b8398d880b42d7f5f2335ee5ec9c07533bcb8b21",
+      "sha256": "abb8ae931fd53ec9adb571f65e6fb02dc539e0d8ac77f18f9fe525fdd013a53c",
+      "size": 10407,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1745374,
+      "file_id": 9192397,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/summon-guard-irons-spells-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9192/397/summon_guard-1.20.1-forge-1.2.0.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "ApothicAttributes-1.20.1-1.3.7.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "attributeslib",
+          "version": "1.3.7",
+          "displayName": "Apothic Attributes"
+        }
+      ],
+      "sha1": "1dc0744d17f0861fe6b067798d39abce9d8e0e86",
+      "sha512": "d0b7a9dac9e0d34cdec49afd9a3c9f5382dcfac69b18a7c7a600d4537cf2653368a00333389c8e7c9fdacf952e0e4f921464309e257a3dd992f1ba26f4ce6836",
+      "sha256": "68487b11c0d4e2f67a85f2b04bf65e99ac15294f2923f4391f83e9542293187a",
+      "size": 227511,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 898963,
+      "file_id": 5634071,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/apothic-attributes",
+      "downloads": [
+        "https://edge.forgecdn.net/files/5634/71/ApothicAttributes-1.20.1-1.3.7.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "Placebo-1.20.1-8.6.3.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "placebo",
+          "version": "8.6.3",
+          "displayName": "Placebo"
+        }
+      ],
+      "sha1": "e85f53de2e582a79ce25ff1df1e7b5b5fc08440f",
+      "sha512": "c23990465e26336f476c3b05a897bcf0c8660ae7338756b325f6bf81d0dee34b609474c62293f394acac818637ab03f92c776d104c8b8e86f3786395f5c4d623",
+      "sha256": "1cdf906cfbcbb5e5be2ef1bb721f79a24b01bd2ac559c8cdbfb7693f62421571",
+      "size": 282474,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 283644,
+      "file_id": 6274231,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/placebo",
+      "downloads": [
+        "https://edge.forgecdn.net/files/6274/231/Placebo-1.20.1-8.6.3.jar"
+      ],
+      "official_hash_verified": true
     }
   ],
   "deferred": [
@@ -2483,6 +2933,14 @@
     {
       "project": "Frozen Dominion Spells 1.0.4",
       "reason": "FrostShacklesSpell references SpellAnimations.ONE_HANDED_RAY_SHOOT and ONE_HANDED_RAY_CHARGE absent from Iron 3.15.6. Held after complete installed-addon symbol review; original kept in profile backup."
+    },
+    {
+      "project": "ADV's Spell Arts 1.0.0.a",
+      "reason": "Original references absent ParticleRegistry.BLOOD_PARTICLE and ClientboundParticleShockwave on Iron 3.15.6. Hold before installation; metadata was insufficient."
+    },
+    {
+      "project": "Interlace SpellWeaves 0.3.7",
+      "reason": "Production test failed three recipes and three tags requiring undeclared Goety/Iron Restrictions composition, including a self entity reference. Hold until complete providers or corrected original release pass."
     }
   ]
 }

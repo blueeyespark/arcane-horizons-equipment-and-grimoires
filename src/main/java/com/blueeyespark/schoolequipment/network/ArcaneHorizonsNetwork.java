@@ -5,7 +5,7 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class ArcaneHorizonsNetwork {
-   private static final String VERSION = "101";
+   private static final String VERSION = "102";
    private static boolean registered;
    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation("school_equipment_complements", "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
@@ -15,6 +15,7 @@ public final class ArcaneHorizonsNetwork {
    public static synchronized void register() {
       if (!registered) {
          registered = true;
+         CHANNEL.registerMessage(101,MedievalPolicySnapshotPacket.class,MedievalPolicySnapshotPacket::encode,MedievalPolicySnapshotPacket::decode,MedievalPolicySnapshotPacket::handle,java.util.Optional.of(net.minecraftforge.network.NetworkDirection.PLAY_TO_CLIENT));
          CHANNEL.registerMessage(99,ArchiveUpgradeRequestPacket.class,ArchiveUpgradeRequestPacket::encode,ArchiveUpgradeRequestPacket::decode,IndexPacketGate.wrap(ArchiveUpgradeRequestPacket.class,ArchiveUpgradeRequestPacket::handle),java.util.Optional.of(net.minecraftforge.network.NetworkDirection.PLAY_TO_SERVER));
          CHANNEL.registerMessage(100,ArchiveUpgradeSnapshotPacket.class,ArchiveUpgradeSnapshotPacket::encode,ArchiveUpgradeSnapshotPacket::decode,ArchiveUpgradeSnapshotPacket::handle,java.util.Optional.of(net.minecraftforge.network.NetworkDirection.PLAY_TO_CLIENT));
          CHANNEL.registerMessage(97,IndexFeatureRequestPacket.class,IndexFeatureRequestPacket::encode,IndexFeatureRequestPacket::decode,IndexFeatureRequestPacket::handle,java.util.Optional.of(net.minecraftforge.network.NetworkDirection.PLAY_TO_SERVER));

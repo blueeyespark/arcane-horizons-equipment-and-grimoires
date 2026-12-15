@@ -1,6 +1,17 @@
 # Iron content — Done / Started / New
 
-December 14, 2026; this table applies to the **exact 0.5.0 pack lock**, Iron 3.15.6,
+Current roster: **0.6.0-reference-addons**, 115 archives, including 33 direct
+Iron content addons. The [reference build plan](REFERENCE_ADDON_BUILD_PLAN.md)
+accounts for 196 review rows and 175 collected original archives from all 13
+reference packs; rows include support libraries, excluded content and leads.
+The [native equipment rule](MEDIEVAL_EQUIPMENT_RULE.md) implements the owner's
+reversible Cataclysm weapon restriction inside Arcane Horizons. Current receipts
+are `VERIFICATION.json` and `INSTALLATION.json`. Client/casting/rune/multiplayer
+acceptance remains pending.
+
+## Preceding 0.5.0 batch
+
+December 14, 2026; this preceding table applies to the **exact 0.5.0 pack lock**, Iron 3.15.6,
 IronsLib 1.0.2 and Arcane Horizons Gateway 13. It does not replace the wider six-pack
 compatibility history. Presence in a reference pack alone is not acceptance here.
 

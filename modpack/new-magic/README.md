@@ -9,9 +9,10 @@ starts now, while public publication and final launch scope remain future work.
 
 Working profile/title: **new magic mod pack / New Magic Mod Pack**. No final
 marketing title has been approved. Initial pack version: **0.1.0-foundation**.
-Current expansion: **0.5.0-iron-schools**, 97 active archives (8 additions and 1 backed-up retirement from the 90-archive build).
+Current expansion: **0.6.0-reference-addons**, 115 active archives (18 new originals and Gateway 14 replacing Gateway 13 from the 97-archive build).
+See [the reference-pack build plan](REFERENCE_ADDON_BUILD_PLAN.md) for every collected input and outstanding gate, and [the native equipment rule](MEDIEVAL_EQUIPMENT_RULE.md) for the reversible Cataclysm weapon setting.
 See [the Iron-first roadmap](IRON_FOCUS_ROADMAP.md) and [full inventory review](ALL_IRON_ADDON_REVIEW.md).
-See [the theme selection](THEME_SELECTION_2026-12-14.md) for the latest compatibility-list choices.
+See [the theme selection](THEME_SELECTION_2026-12-14.md) for the preceding compatibility-list batch.
 See [the expansion handoff](EVENING_UPDATE.md) for accepted inputs, held candidates,
 and the verified official Searchables build variant preserved from the launcher.
 

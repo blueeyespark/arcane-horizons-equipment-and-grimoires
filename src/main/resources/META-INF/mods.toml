@@ -87,6 +87,12 @@ versionRange="[0,)"
 ordering="AFTER"
 side="BOTH"
 [[dependencies.school_equipment_complements]]
+modId="majospellenchantment"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.school_equipment_complements]]
 modId="kubejs"
 mandatory=false
 versionRange="[0,)"

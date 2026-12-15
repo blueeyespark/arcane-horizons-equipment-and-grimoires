@@ -40,6 +40,12 @@ public final class GrimoireRelicShop {
    }
 
    public static List<Offer> offers() {
+      var base = baseOffers();
+      var rule = com.blueeyespark.schoolequipment.policy.MedievalEquipmentPolicy.effectiveSnapshot();
+      return rule.enabled() ? base.stream().filter(offer -> !rule.items().contains(offer.itemId())).toList() : base;
+   }
+
+   private static List<Offer> baseOffers() {
       List<Offer> cached = cachedOffers;
       if (cached != null) return cached;
       synchronized (GrimoireRelicShop.class) {
@@ -105,11 +111,13 @@ public final class GrimoireRelicShop {
 
    public static Optional<Offer> find(ResourceLocation itemId) {
       if (itemId == null || isForbiddenMasterBook(BuiltInRegistries.ITEM.get(itemId), itemId)) return Optional.empty();
+      var policy = com.blueeyespark.schoolequipment.policy.MedievalEquipmentPolicy.effectiveSnapshot();
+      if (policy.enabled() && policy.items().contains(itemId)) return Optional.empty();
       var index = cachedIndex;
       if (index == null) synchronized (GrimoireRelicShop.class) {
          if (cachedIndex == null) {
             java.util.Map<ResourceLocation, Offer> built = new java.util.HashMap<>();
-            for (Offer offer : offers()) built.put(offer.itemId(), offer);
+            for (Offer offer : baseOffers()) built.put(offer.itemId(), offer);
             cachedIndex = java.util.Map.copyOf(built);
          }
          index = cachedIndex;

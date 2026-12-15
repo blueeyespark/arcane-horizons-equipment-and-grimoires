@@ -1,15 +1,16 @@
 {
-  "version": "0.5.0-iron-schools",
+  "version": "0.6.0-reference-addons",
+  "date": "2026-12-14",
   "metadata": {
     "forge": "47.4.10",
     "minecraft": "1.20.1",
     "side": "both",
     "declared_conflicts": [],
     "unresolved": [],
-    "version_checks": 256,
+    "version_checks": 304,
     "declared_constraints_satisfied": true,
     "runtime_compatible": "not established by metadata",
-    "active_top_level_jars": 97,
+    "active_top_level_jars": 115,
     "metadata_warnings": [],
     "scope": "Static declared metadata only. Does not solve nested selection, verify code APIs, execute foreign mods or certify gameplay."
   },
@@ -26,33 +27,494 @@
     "realm_chunk_loaded_and_block_confirmed": true,
     "exit_code": 0,
     "fatal_markers": [],
+    "required_log_markers": [
+      "Medieval equipment policy: enabled=true, 4 configured items resolved",
+      "Medieval equipment rule: OFF. 4 configured items.",
+      "Medieval equipment rule: ON. 4 configured items."
+    ],
+    "missing_log_markers": [],
+    "script_errors": [],
+    "medieval_toggle_on_off_verified": true,
     "passed": true,
-    "server_mod_count": 86,
-    "client_pack_mod_count": 97,
-    "elapsed_seconds": 139.5,
-    "log_sha256": "bf0ba62dac81014a52b0ace55332dd6eefb22fe220946f80a10291b950695b72",
+    "server_mod_count": 104,
+    "client_pack_mod_count": 115,
+    "elapsed_seconds": 179.6,
+    "log_sha256": "1870389bc57b24b8138a40a9eb7444ace3262d9053a1f36cec35da4e515109d2",
     "scope": "Production Forge dedicated-server startup and disposable world/realm chunk generation, save and shutdown. Client rendering, combat balance and live multiplayer remain pending."
   },
-  "known_nonfatal_log_findings": [
-    "Vanilla Allay vibration NBT selector warning during structure generation.",
-    "IronsLib Patreon background callback can log network/shutdown errors; process exited 0 after world save.",
-    "YUNG API BlockStateRandomizer reports gold_ore total probability over 1 during generation; generation still completes.",
-    "Fresh candidate provider boss config defaults were generated/corrected by Forge; no player config was modified.",
-    "Fresh-world generation logged a server tick delay; not a long-session performance acceptance.",
-    "Two Cataclysm non-living beam entity attribute diagnostics; exact original pair and verified parent types in PROJECTILE_DIAGNOSTICS.json. Unknown entity attribute diagnostics fail the smoke gate."
-  ],
-  "client_acceptance": "pending",
-  "public_release": "not published",
-  "date": "2026-12-14",
+  "native_checks": {
+    "medieval": {
+      "profile": "medieval-47.4.10-iron-3.15.6",
+      "forge": "47.4.10",
+      "iron": "1.20.1-3.15.6",
+      "lib": "1.20.1-1.0.2",
+      "portable": true,
+      "namespaces": "school_equipment_medieval",
+      "expected_tests": 1,
+      "passed": true,
+      "reported_pass_counts": [
+        1
+      ],
+      "test_failures": [],
+      "gradle_exit_code": 0,
+      "source_unchanged": true,
+      "source_sha256": "18b7ad79ff3e642ba09fed71577987708383ff20eb45f9d456e3754ad03437e6",
+      "native_preflight": {
+        "passed": true,
+        "archives": [
+          {
+            "mod": "irons_spellbooks",
+            "version": "1.20.1-3.15.6",
+            "path": "irons_spellbooks-1.20.1-3.15.6.jar",
+            "sha256": "61996bb3cdb9601d83376f81295967f19a6f036563bb5a0e0f672967344a6fa7",
+            "dependencies": [
+              {
+                "modId": "forge",
+                "mandatory": true,
+                "versionRange": "[47.4.0,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "playeranimator",
+                "mandatory": true,
+                "versionRange": "[1.0.2-rc1+1.20,)",
+                "ordering": "AFTER",
+                "side": "BOTH"
+              },
+              {
+                "modId": "geckolib",
+                "mandatory": true,
+                "versionRange": "[1.20.1:4.8.2,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "curios",
+                "mandatory": true,
+                "versionRange": "[5.14.1+1.20.1,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "irons_lib",
+                "mandatory": true,
+                "versionRange": "[1.20.1-1,1.20.1-2)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              }
+            ]
+          },
+          {
+            "mod": "irons_lib",
+            "version": "1.20.1-1.0.2",
+            "path": "irons_lib-1.20.1-1.0.2.jar",
+            "sha256": "7c1afcd2772aa1ced0c30678a6bf1bf9c605a482d18e2b03d51152e05d4a2800",
+            "dependencies": [
+              {
+                "modId": "forge",
+                "mandatory": true,
+                "versionRange": "[47.4.0,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "geckolib",
+                "mandatory": true,
+                "versionRange": "[1.20.1:4.8.2,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "mod": "irons_spellbooks",
+            "dependency": "forge",
+            "range": "[47.4.0,)",
+            "installed": "47.4.10",
+            "accepted": "true"
+          },
+          {
+            "mod": "irons_spellbooks",
+            "dependency": "irons_lib",
+            "range": "[1.20.1-1,1.20.1-2)",
+            "installed": "1.20.1-1.0.2",
+            "accepted": "true"
+          },
+          {
+            "mod": "irons_lib",
+            "dependency": "forge",
+            "range": "[47.4.0,)",
+            "installed": "47.4.10",
+            "accepted": "true"
+          }
+        ],
+        "issues": [],
+        "scope": "Check the selected Iron/IronsLib native Forge, Minecraft and mutual ranges.\nOther addon dependencies and Jar-in-Jar selection remain runtime concerns.\n"
+      },
+      "scope": "Core fixture only",
+      "live_client_full_pack": "pending",
+      "log_sha256": "0adf687b564ccb627fc2bcf2221678ac03ee3eaff28a84f769b0c5696d2b7df1"
+    },
+    "modern": {
+      "profile": "yay-47.4.10-iron-3.15.6",
+      "forge": "47.4.10",
+      "iron": "1.20.1-3.15.6",
+      "lib": "1.20.1-1.0.2",
+      "portable": true,
+      "expected_tests": 127,
+      "passed": true,
+      "reported_pass_counts": [
+        127
+      ],
+      "test_failures": [],
+      "gradle_exit_code": 0,
+      "source_unchanged": true,
+      "source_sha256": "18b7ad79ff3e642ba09fed71577987708383ff20eb45f9d456e3754ad03437e6",
+      "native_preflight": {
+        "passed": true,
+        "archives": [
+          {
+            "mod": "irons_spellbooks",
+            "version": "1.20.1-3.15.6",
+            "path": "irons_spellbooks-1.20.1-3.15.6.jar",
+            "sha256": "61996bb3cdb9601d83376f81295967f19a6f036563bb5a0e0f672967344a6fa7",
+            "dependencies": [
+              {
+                "modId": "forge",
+                "mandatory": true,
+                "versionRange": "[47.4.0,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "playeranimator",
+                "mandatory": true,
+                "versionRange": "[1.0.2-rc1+1.20,)",
+                "ordering": "AFTER",
+                "side": "BOTH"
+              },
+              {
+                "modId": "geckolib",
+                "mandatory": true,
+                "versionRange": "[1.20.1:4.8.2,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "curios",
+                "mandatory": true,
+                "versionRange": "[5.14.1+1.20.1,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "irons_lib",
+                "mandatory": true,
+                "versionRange": "[1.20.1-1,1.20.1-2)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              }
+            ]
+          },
+          {
+            "mod": "irons_lib",
+            "version": "1.20.1-1.0.2",
+            "path": "irons_lib-1.20.1-1.0.2.jar",
+            "sha256": "7c1afcd2772aa1ced0c30678a6bf1bf9c605a482d18e2b03d51152e05d4a2800",
+            "dependencies": [
+              {
+                "modId": "forge",
+                "mandatory": true,
+                "versionRange": "[47.4.0,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "geckolib",
+                "mandatory": true,
+                "versionRange": "[1.20.1:4.8.2,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "mod": "irons_spellbooks",
+            "dependency": "forge",
+            "range": "[47.4.0,)",
+            "installed": "47.4.10",
+            "accepted": "true"
+          },
+          {
+            "mod": "irons_spellbooks",
+            "dependency": "irons_lib",
+            "range": "[1.20.1-1,1.20.1-2)",
+            "installed": "1.20.1-1.0.2",
+            "accepted": "true"
+          },
+          {
+            "mod": "irons_lib",
+            "dependency": "forge",
+            "range": "[47.4.0,)",
+            "installed": "47.4.10",
+            "accepted": "true"
+          }
+        ],
+        "issues": [],
+        "scope": "Check the selected Iron/IronsLib native Forge, Minecraft and mutual ranges.\nOther addon dependencies and Jar-in-Jar selection remain runtime concerns.\n"
+      },
+      "scope": "Core fixture only",
+      "live_client_full_pack": "pending",
+      "log_sha256": "ac943c5736c1174a03b56e43d00e1348fbc032b13d3dd4510ebebe9b48196686"
+    },
+    "historical": {
+      "profile": "historical-full-3.4.0",
+      "forge": "47.2.20",
+      "iron": "1.20.1-3.4.0",
+      "lib": null,
+      "portable": true,
+      "historical": true,
+      "iron_modrinth": "5N3s3wn6",
+      "caelus_modrinth": "fs9CeXYZ",
+      "expected_tests": 46,
+      "passed": true,
+      "reported_pass_counts": [
+        46
+      ],
+      "test_failures": [],
+      "gradle_exit_code": 0,
+      "source_unchanged": true,
+      "source_sha256": "18b7ad79ff3e642ba09fed71577987708383ff20eb45f9d456e3754ad03437e6",
+      "native_preflight": {
+        "passed": true,
+        "archives": [
+          {
+            "mod": "irons_spellbooks",
+            "version": "1.20.1-3.4.0",
+            "path": "irons_spellbooks-1.20.1-3.4.0.jar",
+            "sha256": "9b57312cd5407ba5c84f88484f54baec344fa8b06e6d09dde41b5daae109591e",
+            "dependencies": [
+              {
+                "modId": "forge",
+                "mandatory": true,
+                "versionRange": "[47.0.46,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "playeranimator",
+                "mandatory": true,
+                "versionRange": "[1.0.2-rc1+1.20,)",
+                "ordering": "AFTER",
+                "side": "BOTH"
+              },
+              {
+                "modId": "geckolib",
+                "mandatory": true,
+                "versionRange": "[1.20.1:4.4.5,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "curios",
+                "mandatory": true,
+                "versionRange": "[5.4.7+1.20.1,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "caelus",
+                "mandatory": true,
+                "versionRange": "[3.1.0+1.20,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "minecraft",
+                "mandatory": true,
+                "versionRange": "[1.20,1.21)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "mod": "irons_spellbooks",
+            "dependency": "forge",
+            "range": "[47.0.46,)",
+            "installed": "47.2.20",
+            "accepted": "true"
+          },
+          {
+            "mod": "irons_spellbooks",
+            "dependency": "minecraft",
+            "range": "[1.20,1.21)",
+            "installed": "1.20.1",
+            "accepted": "true"
+          }
+        ],
+        "issues": [],
+        "scope": "Check the selected Iron/IronsLib native Forge, Minecraft and mutual ranges.\nOther addon dependencies and Jar-in-Jar selection remain runtime concerns.\n"
+      },
+      "scope": "Historical full-mod fixture with native-family tests",
+      "live_client_full_pack": "pending",
+      "log_sha256": "604788300dc19679d24685d7e8d2e964ae3d6002a9d01d355653f9f4e8f7c914"
+    },
+    "gateway": {
+      "profile": "gateway-47.4.10-iron-3.15.6",
+      "forge": "47.4.10",
+      "iron": "1.20.1-3.15.6",
+      "lib": "1.20.1-1.0.2",
+      "portable": true,
+      "namespaces": "school_equipment_gateway",
+      "init_script": "tools/gateway_fixture.gradle",
+      "expected_tests": 11,
+      "passed": true,
+      "reported_pass_counts": [
+        11
+      ],
+      "test_failures": [],
+      "gradle_exit_code": 0,
+      "source_unchanged": true,
+      "source_sha256": "18b7ad79ff3e642ba09fed71577987708383ff20eb45f9d456e3754ad03437e6",
+      "native_preflight": {
+        "passed": true,
+        "archives": [
+          {
+            "mod": "irons_spellbooks",
+            "version": "1.20.1-3.15.6",
+            "path": "irons_spellbooks-1.20.1-3.15.6.jar",
+            "sha256": "61996bb3cdb9601d83376f81295967f19a6f036563bb5a0e0f672967344a6fa7",
+            "dependencies": [
+              {
+                "modId": "forge",
+                "mandatory": true,
+                "versionRange": "[47.4.0,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "playeranimator",
+                "mandatory": true,
+                "versionRange": "[1.0.2-rc1+1.20,)",
+                "ordering": "AFTER",
+                "side": "BOTH"
+              },
+              {
+                "modId": "geckolib",
+                "mandatory": true,
+                "versionRange": "[1.20.1:4.8.2,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "curios",
+                "mandatory": true,
+                "versionRange": "[5.14.1+1.20.1,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "irons_lib",
+                "mandatory": true,
+                "versionRange": "[1.20.1-1,1.20.1-2)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              }
+            ]
+          },
+          {
+            "mod": "irons_lib",
+            "version": "1.20.1-1.0.2",
+            "path": "irons_lib-1.20.1-1.0.2.jar",
+            "sha256": "7c1afcd2772aa1ced0c30678a6bf1bf9c605a482d18e2b03d51152e05d4a2800",
+            "dependencies": [
+              {
+                "modId": "forge",
+                "mandatory": true,
+                "versionRange": "[47.4.0,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "geckolib",
+                "mandatory": true,
+                "versionRange": "[1.20.1:4.8.2,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "mod": "irons_spellbooks",
+            "dependency": "forge",
+            "range": "[47.4.0,)",
+            "installed": "47.4.10",
+            "accepted": "true"
+          },
+          {
+            "mod": "irons_spellbooks",
+            "dependency": "irons_lib",
+            "range": "[1.20.1-1,1.20.1-2)",
+            "installed": "1.20.1-1.0.2",
+            "accepted": "true"
+          },
+          {
+            "mod": "irons_lib",
+            "dependency": "forge",
+            "range": "[47.4.0,)",
+            "installed": "47.4.10",
+            "accepted": "true"
+          }
+        ],
+        "issues": [],
+        "scope": "Check the selected Iron/IronsLib native Forge, Minecraft and mutual ranges.\nOther addon dependencies and Jar-in-Jar selection remain runtime concerns.\n"
+      },
+      "scope": "Core fixture only",
+      "live_client_full_pack": "pending",
+      "log_sha256": "df6983ae9b326347dcc213dd053c894b4db9d3ed24902093999c713c40e01aaf"
+    }
+  },
+  "total_native_tests": 185,
+  "owner_jar": {
+    "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.14-dev.jar",
+    "sha256": "9011e9182510749d5ac4f15d5d8579184d2faeab3e066c9ffa0331b6b47442cc",
+    "network_protocol": 102
+  },
   "static_iron_symbols": {
     "receipt": "INSTALLED_IRON_SYMBOL_REVIEW.json",
-    "current_content_addon_archives": 19,
+    "current_content_addon_archives": 33,
     "review_findings": 0,
-    "parse_errors": 0,
-    "retired_gap_receipt": "PRE_RETIREMENT_IRON_SYMBOL_REVIEW.json",
-    "scope": "Direct Iron symbols only; not other-provider API, gameplay, client or rune acceptance."
+    "parse_errors": 0
   },
   "runtime_grimoire_census": [
-    "25 schools, 445 enabled spells from 15 namespaces, 133 candidate books/containers, 19 registered orb types, adaptive orb tier BASE"
-  ]
+    "25 schools, 526 enabled spells from 18 namespaces, 159 candidate books/containers, 20 registered orb types, adaptive orb tier BASE"
+  ],
+  "installed_hashes_match_lock": true,
+  "authored_default_hashes": {
+    "defaultconfigs/school_equipment_complements-medieval-server.toml": "6cf7b04299d809e8d8657dd0cc9c7842a3cc70de6419572cd464d90e93a47e3297bdacef3bfbe710df0383fcdb8b6017bdf0c1391da47094b85964830979203c"
+  },
+  "export": {
+    "filename": "New-Magic-Mod-Pack-0.6.0-reference-addons.mrpack",
+    "sha256": "1f6844ea8f59fc3cd6a649891c51c820e9a5f8c1eb0d66042209c5f31c19598f",
+    "third_party_binaries_embedded": false
+  },
+  "client_acceptance": "pending",
+  "live_multiplayer": "pending",
+  "public_release": "not published",
+  "known_nonfatal_log_findings": [
+    "Two pre-reviewed nonliving Cataclysm Spellbooks beam attribute diagnostics; exact original pair in PROJECTILE_DIAGNOSTICS.json.",
+    "Optional absent provider mixin targets and upstream missing minVersion/refmap metadata warnings remain logged; production startup and clean data gates passed.",
+    "Fresh-world generation logged server tick delays; not a long-session performance acceptance."
+  ],
+  "scope": "Exact original archives, static metadata/native screening, native fixtures and production server startup/world save are verified. All-spell casting, rune mapping, client visibility/rendering, multiplayer, balance and saved-world migration remain separate acceptance."
 }
