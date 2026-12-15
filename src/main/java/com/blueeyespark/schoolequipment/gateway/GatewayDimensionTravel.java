@@ -47,6 +47,11 @@ public final class GatewayDimensionTravel {
         return travelData(player).getString("AssignedGatewayChamberId");
     }
 
+    /** The last room actually visited, used by diagnostics only. */
+    public static String lastChamber(ServerPlayer player) {
+        return travelData(player).getString("LastGatewayChamberId");
+    }
+
     @SubscribeEvent
     public static void clonePlayer(PlayerEvent.Clone event) {
         if (!(event.getOriginal() instanceof ServerPlayer original)
