@@ -59,3 +59,16 @@ After the first green Forge playtest CI run, the exploration architecture receiv
 
 **QA checks to prioritize:** inspect first north/south/east/west bridge openings, verify the old Gateway circle is intact, and approach the new outdoor courtyard from both adjacent sectors. Ensure the planter/fountain leaves exit paths clear. Repeat after saving and restarting. These are source-level improvements and still require in-client acceptance.
 
+
+## Portal network / emergency navigation follow-up
+
+**Source Gateways now identify the arrival**, not the player. Multiple travelers entering one physical source portal are routed to a single saved room. The formerly randomized personal room choice is kept as historical data for existing player saves but is no longer authoritative for new physical gate mappings.
+
+Test-safe return routes:
+- `/arcane_horizons academy recall` — non-operator command: safely teleport to the public Academy court without losing the original return ticket.
+- **Academy Recall Sigil** — survival-craftable equivalent of recall: shape **P / AEA / P** (rows ` P `, `AEA`, ` P `), with P=paper, A=amethyst shard, E=ender pearl. Right-click inside the Forgotten Realm to return to the court; item remains in hand. The temporary icon reuses vanilla Ender Eye art pending original art approval.
+- `/arcane_horizons academy leave` — non-operator emergency exit that uses the player's original source-portal landing, personal ticket as fallback, and last-resort safe Overworld spawn.
+- `/arcane_horizons academy links` — show how many source Gateway and crypt exit links have been remembered.
+- The Forgotten Crypt sector includes a discoverable 2-block **ancient return veil**. It chooses a safe, persistent Overworld surface landing and later sends every user of that same crypt gate to that destination. A real Overworld receiving-gateway structure is still future work.
+
+**Acceptance warning:** Test the same source gate with two players, their return location, Sigil crafting/use, returning from far-away academy areas, portal exit persistence across restart, and blocking the Overworld landing. Realm generation itself remains a limited 48-sector prototype, **not** the full polished dimension.
