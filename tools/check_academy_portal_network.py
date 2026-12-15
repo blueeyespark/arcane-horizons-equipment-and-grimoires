@@ -33,4 +33,18 @@ for command in ('"recall"','"leave"','"links"'):
     assert f"Commands.literal({command})" in cmd, command
 assert "GatewayRunestones.GATEWAY_VEIL.get().defaultBlockState()" in sectors
 assert "Forgotten Crypt" in sectors
+sigil=(root/"gateway/AcademyRecallSigilItem.java").read_text()
+registry=(root/"gateway/GatewayRunestones.java").read_text()
+resources=Path(__file__).resolve().parents[1]/"src/main/resources"
+assert 'public final class AcademyRecallSigilItem extends Item' in sigil
+assert 'GatewayDimensionTravel.recallToAcademy(server)' in sigil
+assert 'ACADEMY_RECALL_SIGIL = ITEMS.register("academy_recall_sigil"' in registry
+import json
+recipe=json.loads((resources/"data/school_equipment_complements/recipes/academy_recall_sigil.json").read_text())
+model=json.loads((resources/"assets/school_equipment_complements/models/item/academy_recall_sigil.json").read_text())
+lang=json.loads((resources/"assets/school_equipment_complements/lang/en_us.json").read_text())
+assert recipe["result"]["item"]=="school_equipment_complements:academy_recall_sigil"
+assert model["parent"]=="minecraft:item/generated"
+assert lang["item.school_equipment_complements.academy_recall_sigil"]=="Academy Recall Sigil"
+
 print("Portal identity, shared destination persistence, safe recall, discovered exit contracts passed.")
