@@ -161,6 +161,12 @@ public final class GatewayDimensionTravel {
         AcademyPortalLinks links=AcademyPortalLinks.get(player.serverLevel());
         BlockPos target=links.exit(gate.source());
         boolean newLink=target==null;
+        if(newLink && !links.canAddExit()) {
+            player.displayClientMessage(Component.literal(
+                "This gateway network has reached its safe link limit. Use /arcane_horizons academy leave."),false);
+            data.putLong("cooldown",now+COOLDOWN_TICKS);
+            return;
+        }
         BlockPos landing=null;
         if(target!=null) landing=findSafe(world,target);
         if(newLink) {
