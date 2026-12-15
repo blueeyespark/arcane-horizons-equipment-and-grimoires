@@ -104,6 +104,7 @@ public final class AcademyPortalLinks extends SavedData {
     }
 
     public String assigned(String source) { return entranceChambers.get(source); }
+    public boolean canAddEntrance() { return entranceChambers.size() < MAX; }
 
     /** Store only after a successful teleport. Existing source links never reroll. */
     public boolean assignIfAbsent(String source,String room) {
