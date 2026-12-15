@@ -50,6 +50,8 @@ public final class GatewayRunestones {
     public static final RegistryObject<Item> ARCANE_CHALK = ITEMS.register("arcane_chalk", () -> new ArcaneChalkItem(0));
     public static final RegistryObject<Item> INFUSED_CHALK = ITEMS.register("infused_chalk", () -> new ArcaneChalkItem(1));
     public static final RegistryObject<Item> ANCIENT_CHALK = ITEMS.register("ancient_chalk", () -> new ArcaneChalkItem(2));
+    public static final RegistryObject<Item> ACADEMY_RECALL_SIGIL = ITEMS.register("academy_recall_sigil",
+            () -> new AcademyRecallSigilItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> ARCANE_GLYPH_ITEM = ITEMS.register("arcane_glyph", () -> new BlockItem((Block)ARCANE_GLYPH.get(), new Item.Properties()));
     public static final RegistryObject<Block> GATEWAY_VEIL = BLOCKS.register("gateway_veil", GatewayManaRitual.VeilBlock::new);
     public static final RegistryObject<Block> MANA_FOCUS = BLOCKS.register("gateway_mana_focus", GatewayManaRitual.FocusBlock::new);
