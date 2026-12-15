@@ -24,4 +24,11 @@ assert 'center.offset(2, 0, -8)' in outpost
 assert 'origin.offset(-2, -8, 5)' in catacombs
 assert 'ForgottenAcademyCatacombs.generate(world, center)' in outpost
 assert 'Blocks.FLOWERING_AZALEA' in outpost
+encounter=(root/"ForgottenAcademyEncounter.java").read_text()
+assert 'irons_spellbooks","necromancer' in encounter
+assert "SpawnerBlockEntity" in encounter
+assert 'SpawnData' in encounter and 'SpawnCount' in encounter
+assert 'MaxNearbyEntities' in encounter
+assert 'EntityType.SKELETON' in encounter
+assert 'ForgottenAcademyEncounter.placeArchiveGuardian' in catacombs
 print("Focused Great Eight -> garden -> underground Ninth School clues are wired.")
