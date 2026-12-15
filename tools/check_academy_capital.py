@@ -30,7 +30,9 @@ assert 'return new Arrival(publicFeet, null, true)' in arrival
 assert 'resolved = GatewayArrival.resolveForPlayer' in travel
 assert 'AssignedGatewayChamberId' in travel
 assert 'if (player.serverLevel() != realm) return;' in travel
-assert travel.index('if (player.serverLevel() != realm) return;') < travel.index('data.putString("AssignedGatewayChamberId"')
+assert travel.index('if (player.serverLevel() != realm) return;') < travel.index('links.assignIfAbsent(gate.source(), resolved.proposedChamberId())')
+assert 'AcademyPortalLinks.get(realm)' in travel
+assert 'AcademyPortalLinks.identify(player.serverLevel(), touchedVeil)' in travel
 assert 'data.put("return", ticket);' in travel
 assert 'data.remove("return")' in travel
 assert 'data.remove("cooldown")' in travel
