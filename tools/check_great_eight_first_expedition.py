@@ -17,6 +17,9 @@ assert 'Night of Severance' in journal
 assert 'The records conflict' in journal
 assert 'ForgottenAcademyJournals.libraryNotice()' in outpost
 assert 'ForgottenAcademyJournals.buriedJournal()' in catacombs
+assert 'new ResourceLocation' in catacombs or 'new net.minecraft.resources.ResourceLocation' in catacombs
+assert '"irons_spellbooks","common_ink"' in catacombs
+assert 'commonInk!=Items.AIR' in catacombs
 assert 'center.offset(2, 0, -8)' in outpost
 assert 'origin.offset(-2, -8, 5)' in catacombs
 assert 'ForgottenAcademyCatacombs.generate(world, center)' in outpost
