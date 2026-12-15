@@ -18,7 +18,7 @@ assert 'The records conflict' in journal
 assert 'ForgottenAcademyJournals.libraryNotice()' in outpost
 assert 'ForgottenAcademyJournals.buriedJournal()' in catacombs
 assert 'center.offset(2, 0, -8)' in outpost
-assert 'center.offset(-2, -8, 5)' in catacombs
+assert 'origin.offset(-2, -8, 5)' in catacombs
 assert 'ForgottenAcademyCatacombs.generate(world, center)' in outpost
 assert 'Blocks.FLOWERING_AZALEA' in outpost
 print("Focused Great Eight -> garden -> underground Ninth School clues are wired.")
