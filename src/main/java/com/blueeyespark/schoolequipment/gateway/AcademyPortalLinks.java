@@ -100,7 +100,23 @@ public final class AcademyPortalLinks extends SavedData {
         }
         // Oversized/malformed connected veils cannot register a stable link.
         if(!pending.isEmpty()) return null;
-        return new GateId(level.dimension().location().toString()+"@"+root.asLong(),root);
+
+        // A crafted convergence Gateway keeps its Mana Focus in the world
+        // when the veil is reset. Prefer that durable block as the source
+        // identity, so opening the same portal with a slightly different
+        // veil shape does not accidentally reroll its destination.
+        BlockPos stableSource=root;
+        BlockPos focusCandidate=null;
+        for(int dx=-5;dx<=5;dx++) for(int dz=-2;dz<=2;dz++)
+            for(int dy=-2;dy<=1;dy++) {
+                BlockPos p=root.offset(dx,dy,dz);
+                if(!level.hasChunkAt(p) || !level.getBlockState(p).is(GatewayRunestones.MANA_FOCUS.get()))
+                    continue;
+                if(focusCandidate==null || p.distSqr(touched)<focusCandidate.distSqr(touched))
+                    focusCandidate=p;
+            }
+        if(focusCandidate!=null) stableSource=focusCandidate;
+        return new GateId(level.dimension().location().toString()+"@"+stableSource.asLong(),root);
     }
 
     public String assigned(String source) { return entranceChambers.get(source); }
