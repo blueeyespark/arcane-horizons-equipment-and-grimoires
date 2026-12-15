@@ -192,6 +192,30 @@ public final class GatewayTravelGameTests {
         a.discard();h.succeed();
     }
 
+    @GameTest(template="ritual_arena")
+    public static void sourceGatewayFocusSurvivesVeilReactivation(GameTestHelper h) {
+        BlockPos focus=h.absolutePos(new BlockPos(10,2,10));
+        BlockPos first=focus.above();
+        var level=h.getLevel();
+        var originalFocus=level.getBlockState(focus);
+        var originalVeil=level.getBlockState(first);
+        var originalExtra=level.getBlockState(first.east());
+        try {
+            level.setBlock(focus,GatewayRunestones.MANA_FOCUS.get().defaultBlockState(),3);
+            level.setBlock(first,GatewayRunestones.GATEWAY_VEIL.get().defaultBlockState(),3);
+            var a=AcademyPortalLinks.identify(level,first);
+            h.assertTrue(a!=null,"Missing source portal key");
+            level.setBlock(first.east(),GatewayRunestones.GATEWAY_VEIL.get().defaultBlockState(),3);
+            var b=AcademyPortalLinks.identify(level,first.east());
+            h.assertTrue(b!=null && b.source().equals(a.source()),
+                    "Reshaping a veil at the same Mana Focus rerolled portal identity");
+        } finally {
+            level.setBlock(first.east(),originalExtra,3);
+            level.setBlock(first,originalVeil,3);
+            level.setBlock(focus,originalFocus,3);
+        }
+        h.succeed();
+    }
     @GameTest(template="ritual_arena",timeoutTicks=400)
     public static void discoveredCryptPortalRemembersOverworldExit(GameTestHelper h) {
         BlockPos original=floor(h);
