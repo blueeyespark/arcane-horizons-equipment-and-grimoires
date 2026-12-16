@@ -1,0 +1,101 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "cutout",
+  "textures": {
+    "particle": "minecraft:block/quartz_block",
+    "mark": "minecraft:block/quartz_block"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0.035,
+        5
+      ],
+      "to": [
+        3,
+        0.035,
+        9
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0.035,
+        9
+      ],
+      "to": [
+        4,
+        0.035,
+        11
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        0.035,
+        11
+      ],
+      "to": [
+        6,
+        0.035,
+        13
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        0.035,
+        12
+      ],
+      "to": [
+        9,
+        0.035,
+        14
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark"
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        0.035,
+        11
+      ],
+      "to": [
+        11,
+        0.035,
+        13
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark"
+        }
+      }
+    }
+  ]
+}
