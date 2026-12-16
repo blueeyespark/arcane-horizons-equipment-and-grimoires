@@ -32,11 +32,10 @@ public final class GrimoireUpgradeMaterials {
    }
 
    private static Item optionalExtendedInk(SpellRarity rarity) {
-      if (rarity == null) return Items.AIR;
-      String name = rarity.name().toLowerCase(java.util.Locale.ROOT);
-      if (!java.util.Set.of("mythic", "ancient", "divine").contains(name)) return Items.AIR;
-      ResourceLocation id = new ResourceLocation("beyond_legendary", name + "_ink");
-      return ForgeRegistries.ITEMS.containsKey(id) ? ForgeRegistries.ITEMS.getValue(id) : Items.AIR;
+      ResourceLocation id = ArcaneHorizonsConfig.extendedInkId(rarity);
+      if (id == null || !ForgeRegistries.ITEMS.containsKey(id)) return Items.AIR;
+      Item registered = ForgeRegistries.ITEMS.getValue(id);
+      return registered == null ? Items.AIR : registered;
    }
 
    public static boolean available(SpellRarity rarity) {
