@@ -1,0 +1,155 @@
+package com.blueeyespark.schoolequipment.gateway;
+
+import com.mojang.serialization.Codec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+
+/**
+ * Discoverable, explorable chapel/library hall in fresh Forgotten Realm chunks.
+ *
+ * First building in the planned Forgotten Chapel academy settlement, not the
+ * full village or its final loot/guardian/catacomb progression. It is a bounded
+ * world-generation feature and never touches already generated player terrain.
+ */
+public final class ForgottenChapelFeature extends Feature<NoneFeatureConfiguration> {
+    private static final int RADIUS = 6;
+    private static final int WALL_TOP = 5;
+
+    public ForgottenChapelFeature(Codec<NoneFeatureConfiguration> codec) {
+        super(codec);
+    }
+
+    private static void set(WorldGenLevel level, BlockPos origin, int x, int y,
+                            int z, BlockState state) {
+        level.setBlock(origin.offset(x, y, z), state, 2);
+    }
+
+    @Override
+    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        WorldGenLevel level = context.level();
+        BlockPos origin = context.origin();
+        if (origin.getY() < level.getMinBuildHeight() + 3 ||
+                origin.getY() + 9 >= level.getMaxBuildHeight()) return false;
+
+        // A rare neutral sanctuary in the Arcane biome; do not create a large
+        // building across mountain slopes, underwater or through other features.
+        String biome = level.getBiome(origin).unwrapKey()
+                .map(key -> key.location().getPath()).orElse("");
+        if (!"arcane_plains".equals(biome)) return false;
+
+        int baselineY = origin.getY() - 1;
+        for (int x = -RADIUS; x <= RADIUS; x++) {
+            for (int z = -RADIUS; z <= RADIUS; z++) {
+                // Fully supported ground and level terrain across the footprint.
+                BlockPos groundPos = new BlockPos(origin.getX() + x, baselineY,
+                        origin.getZ() + z);
+                BlockState ground = level.getBlockState(groundPos);
+                if (ground.isAir() || !ground.getFluidState().isEmpty()) return false;
+                // Tall grass and other replaceable plants are acceptable;
+                // only solid obstructions, fluids or existing buildings fail.
+                for (int y = 1; y <= 9; y++) {
+                    BlockState occupied = level.getBlockState(groundPos.above(y));
+                    if (!occupied.canBeReplaced() || !occupied.getFluidState().isEmpty())
+                        return false;
+                }
+            }
+        }
+
+        BlockState foundation = Blocks.POLISHED_DEEPSLATE.defaultBlockState();
+        BlockState wall = Blocks.STONE_BRICKS.defaultBlockState();
+        BlockState trim = Blocks.CHISELED_DEEPSLATE.defaultBlockState();
+        BlockState column = Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
+        BlockState glass = Blocks.PURPLE_STAINED_GLASS_PANE.defaultBlockState();
+        BlockState light = Blocks.SEA_LANTERN.defaultBlockState();
+        BlockState roof = Blocks.DEEPSLATE_TILES.defaultBlockState();
+
+        // Raised, intact paved nave and carved chapel outlines.
+        for (int x = -RADIUS; x <= RADIUS; x++) {
+            for (int z = -RADIUS; z <= RADIUS; z++) {
+                set(level, origin, x, -1, z,
+                        (x == 0 || z == 0) && Math.abs(x) < 5 && Math.abs(z) < 5
+                                ? trim : foundation);
+                boolean edge = Math.abs(x) == RADIUS || Math.abs(z) == RADIUS;
+                if (!edge) continue;
+                for (int y = 0; y <= WALL_TOP; y++) {
+                    // Open front portal centered on the south side.
+                    if (z == RADIUS && Math.abs(x) <= 1 && y <= 2) continue;
+                    // Tall lancet stained-glass windows on both long walls.
+                    boolean window = Math.abs(x) == RADIUS && Math.abs(z) == 3
+                            && y >= 2 && y <= 4;
+                    // Lighting and pillars stay entirely inside our volume.
+                    set(level, origin, x, y, z, window ? glass :
+                            (Math.abs(x) == RADIUS && Math.abs(z) == RADIUS
+                                    ? column : wall));
+                }
+            }
+        }
+
+        // Raked roof with ornate central ridge and skylight.
+        for (int x = -RADIUS; x <= RADIUS; x++) {
+            for (int z = -RADIUS; z <= RADIUS; z++) {
+                int roofY = 6 + Math.max(0, 2 - Math.abs(x) / 2);
+                set(level, origin, x, roofY, z,
+                        x == 0 && Math.abs(z) < 3 ? glass : roof);
+            }
+        }
+
+        // Bookshelves flank the nave; a central altar supplies an accessible
+        // readable destination for later rune/ritual research gameplay.
+        for (int z = -4; z <= 3; z++) {
+            if (z == 0) continue;
+            for (int y = 0; y <= 2; y++) {
+                set(level, origin, -5, y, z, Blocks.BOOKSHELF.defaultBlockState());
+                set(level, origin, 5, y, z, Blocks.BOOKSHELF.defaultBlockState());
+            }
+        }
+        for (int x = -2; x <= 2; x++)
+            set(level, origin, x, 0, -4, trim);
+        set(level, origin, 0, 1, -4, Blocks.ENCHANTING_TABLE.defaultBlockState());
+        set(level, origin, -3, 0, -4, light);
+        set(level, origin, 3, 0, -4, light);
+        set(level, origin, -4, 4, 0, light);
+        set(level, origin, 4, 4, 0, light);
+
+        // An ancient, *incomplete* four-school ritual. East connection is
+        // intentionally missing; explorers must draw it with Arcane Chalk
+        // and can inspect the center for the precise repair location.
+        // Save-compatible symbols: Evocation=5, Fire=0, Ice=1,
+        // Lightning=2 and Holy=3. The pattern is a non-destructive puzzle.
+        BlockState chalkBase = GatewayRunestones.CHALK_MARK.get().defaultBlockState();
+        set(level, origin, 0, 0, 0, chalkBase
+                .setValue(ChalkMarkBlock.STROKE, ChalkStroke.GLYPH)
+                .setValue(ChalkMarkBlock.SCHOOL, 5));
+        int[][] glyphPositions = {{0, -2, 0}, {2, 0, 1}, {0, 2, 2}, {-2, 0, 3}};
+        for (int[] glyph : glyphPositions)
+            set(level, origin, glyph[0], 0, glyph[1], chalkBase
+                    .setValue(ChalkMarkBlock.STROKE, ChalkStroke.GLYPH)
+                    .setValue(ChalkMarkBlock.SCHOOL, glyph[2]));
+        set(level, origin, 0, 0, -1, chalkBase
+                .setValue(ChalkMarkBlock.STROKE, ChalkStroke.LINE)
+                .setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
+        set(level, origin, 0, 0, 1, chalkBase
+                .setValue(ChalkMarkBlock.STROKE, ChalkStroke.LINE)
+                .setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
+        set(level, origin, -1, 0, 0, chalkBase
+                .setValue(ChalkMarkBlock.STROKE, ChalkStroke.LINE)
+                .setValue(HorizontalDirectionalBlock.FACING, Direction.EAST));
+
+        // Approach stones make the entrance recognizable at ground level.
+        for (int z = RADIUS + 1; z <= RADIUS + 2; z++)
+            for (int x = -1; x <= 1; x++) {
+                BlockPos pos = origin.offset(x, -1, z);
+                BlockState base = level.getBlockState(pos);
+                if (!base.isAir() && base.getFluidState().isEmpty())
+                    level.setBlock(pos, foundation, 2);
+            }
+        return true;
+    }
+}
