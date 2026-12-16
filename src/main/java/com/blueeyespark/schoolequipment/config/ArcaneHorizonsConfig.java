@@ -31,6 +31,7 @@ public final class ArcaneHorizonsConfig {
    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> MARKET_NATIVE_ONLY;
    private static final ForgeConfigSpec.IntValue[] COST_RARITY;
    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> EXTENDED_RARITY_RULES;
+   public static final ForgeConfigSpec.ConfigValue<List<? extends String>> EXTENDED_RARITY_INKS;
    private static final ForgeConfigSpec.IntValue[] REQUIRED_MASTERY;
    private static final ForgeConfigSpec.IntValue[] UPGRADE_INK;
    private static final ForgeConfigSpec.IntValue[] CAST_STUDY_WEIGHT;
@@ -124,6 +125,15 @@ public final class ArcaneHorizonsConfig {
           .defineListAllowEmpty("extendedRarityProfiles", List.of(
               "ancient=250,4,4,7", "divine=500,5,5,9", "mythic=900,6,6,12"),
               value -> value instanceof String);
+      EXTENDED_RARITY_INKS = BUILDER.comment(
+          "Optional rarity=namespace:item_id ink mappings. The item must really exist in the runtime Forge registry.",
+          "Mappings are only used by our Master Grimoire's own upgrade transactions; no third-party recipe is changed.",
+          "Add or update rows for other installed addons; unknown items fail closed rather than charging Common Ink.")
+          .defineListAllowEmpty("extendedRarityInkItems", List.of(
+              "ancient=beyond_legendary:ancient_ink",
+              "divine=beyond_legendary:divine_ink",
+              "mythic=beyond_legendary:mythic_ink"),
+              value -> value instanceof String);
       BUILDER.pop();
       BUILDER.push("acquisitionDifficulty");
       NON_CRAFTABLE_DIFFICULTY = BUILDER.comment("Unlock-cost multiplier for spells that disallow ordinary crafting.")
@@ -199,6 +209,17 @@ public final class ArcaneHorizonsConfig {
          }
       }
       return fallback;
+   }
+
+   /** Read a configured optional addon ink item only; never fabricate registry entries. */
+   public static ResourceLocation extendedInkId(SpellRarity rarity) {
+      if (rarity == null) return null;
+      for (String row : EXTENDED_RARITY_INKS.get()) {
+         int split = row.indexOf('=');
+         if (split < 1 || !row.substring(0, split).trim().equalsIgnoreCase(rarity.name())) continue;
+         return ResourceLocation.tryParse(row.substring(split + 1).trim());
+      }
+      return null;
    }
 
    public static int insightCostMultiplier(SpellRarity rarity) {
