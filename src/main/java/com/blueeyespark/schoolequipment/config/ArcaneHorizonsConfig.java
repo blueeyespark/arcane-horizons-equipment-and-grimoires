@@ -99,9 +99,9 @@ public final class ArcaneHorizonsConfig {
       UPGRADE_INK = new ForgeConfigSpec.IntValue[5];
       CAST_STUDY_WEIGHT = new ForgeConfigSpec.IntValue[5];
       BUILDER.push("rarityMultipliers");
-      SpellRarity[] rarities = SpellRarity.values();
+      String[] nativeRarities = {"common", "uncommon", "rare", "epic", "legendary"};
       for (int i = 0; i < 5; i++) {
-         String key = rarities[i].name().toLowerCase(java.util.Locale.ROOT);
+         String key = nativeRarities[i];
          COST_RARITY[i] = BUILDER.comment("Insight upgrade-cost multiplier for target tiers of " + key + " rarity.")
             .defineInRange(key + "UnlockV2", costDefaults[i], 0, 10000);
          REQUIRED_MASTERY[i] = BUILDER.comment("School mastery rank required to purchase a " + key + " target tier.")
