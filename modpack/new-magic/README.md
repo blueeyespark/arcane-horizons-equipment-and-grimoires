@@ -9,7 +9,7 @@ starts now, while public publication and final launch scope remain future work.
 
 Working profile/title: **new magic mod pack / New Magic Mod Pack**. No final
 marketing title has been approved. Initial pack version: **0.1.0-foundation**.
-Current expansion: **0.8.0-medieval-iron-expansion**, **227 locked archives**, Forge **47.4.28**, Iron **3.16.4**, IronsLib **2.4.0**, Gateway **15**. The [medieval Iron expansion](MEDIEVAL_IRON_EXPANSION_0_8.md) adds 15 originals while preserving every archive from the repaired baseline. See current verification and installation receipts. Earlier roster counts below are historical.
+Current locked March target: **0.9.0-march-stability**, **234 exact archives**, Forge **47.4.28**, Iron **3.16.4**, IronsLib **2.4.0**, Arcane Horizons **5.1.0-gateway.16-dev** (older Grimoire build; replacement requested and NOT YET RELEASED). See [Grimoire/Gateway parity upgrade](GRIMOIRE_GATEWAY_PARITY_UPGRADE.md). Historical expansion: **0.8.0-medieval-iron-expansion**, 227 archives, Gateway 15. The [medieval Iron expansion](MEDIEVAL_IRON_EXPANSION_0_8.md) adds 15 originals while preserving every archive from the repaired baseline. See current verification and installation receipts. Earlier roster counts below are historical.
 See [the reference-pack build plan](REFERENCE_ADDON_BUILD_PLAN.md) for every collected input and outstanding gate, and [the native equipment rule](MEDIEVAL_EQUIPMENT_RULE.md) for the reversible Cataclysm weapon setting.
 See [the Iron-first roadmap](IRON_FOCUS_ROADMAP.md) and [full inventory review](ALL_IRON_ADDON_REVIEW.md).
 See [the theme selection](THEME_SELECTION_2026-12-14.md) for the preceding compatibility-list batch.
