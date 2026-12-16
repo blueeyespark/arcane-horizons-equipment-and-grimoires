@@ -13,7 +13,7 @@
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000,
       "block_search_extent": 8,
-      "offset": 2.0
+      "offset": 2
     }
   },
   "spawners": {
@@ -78,7 +78,12 @@
     [],
     [
       "minecraft:trees_windswept_hills",
-      "minecraft:patch_grass_plain"
+      "minecraft:patch_grass_plain",
+      "school_equipment_complements:storm_conductor",
+      "school_equipment_complements:stormrock_ground",
+      "school_equipment_complements:forgotten_ruin",
+      "school_equipment_complements:forgotten_crystal_cluster",
+      "school_equipment_complements:forgotten_tree"
     ],
     []
   ]
