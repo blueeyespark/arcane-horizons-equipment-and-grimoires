@@ -4,8 +4,12 @@ A Minecraft 1.20.1 Forge mod that expands Iron's Spells with the Master
 Grimoire, Arcane Horizons Index, spell research, equipment upgrades, storage,
 and optional addon integrations.
 
-Read [the current mod, upgrade and modpack handoff](CURRENT_PROGRESS.md) for the
-active branch, actual jar downloads, 227-mod inventory and remaining work.
+**Single source branch: [`main`](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/tree/main).**
+Read the [consolidation register](docs/CONSOLIDATION_STATUS.md) first for which
+branches and features have actually been integrated, which prototypes remain
+unreleased, and the remaining quality gates. The [current mod and pack handoff](CURRENT_PROGRESS.md)
+links the installed 234-JAR New Magic 0.10 roster, current Gateway 17 artifact,
+checksums and the separate game-acceptance work.
 
 This repository contains the shared Java sources and resources, both native
 Iron API source families, development tools, test fixtures, art sources, and
@@ -44,7 +48,9 @@ historical Iron 3.4 family, see [`DEVELOPMENT.md`](DEVELOPMENT.md).
 
 The **Forgotten Realm** and its nine-rune gateway are integrated development
 features **inside Equipment & Grimoires**, not a separate mod. Gateway 13
-recovers the editable source/assets and adds safe return travel. Full-pack
+recovered the editable source/assets and added safe return travel; the merged
+Gateway 17 source also restores the owner's newer physical Grimoire visuals.
+The latest unmerged Academy/Chalk experiments are isolated in draft PR #19. Full-pack
 acceptance is tracked separately from the build and headless tests.
 
 - [Conversation decisions](docs/gateway/CONVERSATION_DECISIONS_2026-12-12.md):
