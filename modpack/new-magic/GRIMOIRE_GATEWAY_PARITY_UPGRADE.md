@@ -1,0 +1,20 @@
+# New Magic Mod Pack — Grimoire/Gateway version parity release gate
+
+**Owner request (2026-12-15):** New Magic must not keep shipping the earlier Grimoire merely because it includes the latest Gateway/Forbidden Realm experiment. Bring forward the more complete Master Grimoire/Index, compatibility, school and spell tier support, while retaining working Gateway travel and every other pack archive.
+
+## Verified state (do not confuse artifact version strings with feature parity)
+- Committed 0.9.0 inventory and `INSTALLATION.json` identify **234 locked archives**, including `arcane_horizons_equipment_and_grimoires-5.1.0-gateway.16-dev.jar`. This is **currently recorded**, not the desired final build.
+- The feature branch's `gradle.properties` says `5.1.0-gateway.15-dev`, Forge 47.4.10 / Iron 3.15.6; the locked launcher pack uses Forge **47.4.28**, Iron **3.16.4**, IronsLib **2.4.0**. Do not infer the pack's exact runtime from the source build's portable defaults.
+- At the time of this request, `main` labels its source `5.1.0-march.10-dev`. Earlier 5.6.x development history and extensive book code exist, but a higher numeric label **alone** is not evidence of a newer, compatible, feature-complete artifact.
+- The gateway feature and `main` diverged; simply switching mod jars, changing version strings, or merging all files without review risks losing Gateway 16, the full book, or current compatibility transforms.
+
+## Mandatory implementation sequence
+1. **Inventory both implementations:** compare the full source of `main` and `feature/new-magic-pack-foundation`, especially `grimoire/`, `client/`, `network/`, `research/`, `compat/`, `gateway/`, `resources/` and persistence/data migrations. Produce a feature/parity table: present on both, present only on one, conflicts, tests.
+2. **Select working foundation by behavior and tests, not version number.** Retain every verified Master Grimoire page, Archive/Index, learned spells, storage/workshop, scroll absorption, research, equipment and current book art, with no regressions. Merge Gateway 16 safe travel, ritual art and Forgotten Realm registration as an integrated feature. Preserve the optional crash-repair/medieval policy needed by this pack.
+3. **Audit exact installed addons:** query loaded native Iron school/spell registries, addon inks, rarities, scrolls, book items and tier maxima on the 234-JAR 0.9 snapshot. Require data-driven school IDs, per-spell level caps, addon rarity/ink constraints, disabled spell exclusions, external Spell Codex/Restrictions gates, and stable UI pagination. Never invent new magic-school compatibility from an archive name alone.
+4. **Build one new candidate** against the exact pack runtime (Minecraft 1.20.1, Forge 47.4.28, Iron 3.16.4, IronsLib 2.4.0) and the checked dependency pins; record actual build command, source SHA, mod version, jar SHA-256, loader metadata, automated test results, and server/client smoke tests. New distinct artifact version must reflect genuine merged functionality, not just a renamed old jar.
+5. **Acceptance on a COPY of the owner's profile/world:** Grimoire visual/current pages and Index; read and retain old book NBT; known/new schools; scroll and ink research; rare/extreme spell tiers; unlocks and anti-bypass; real gateway activation/arrival/return, re-entry and saved builds; relog; JEI; prior crash repros; multiplayer server/client parity. Retain the 234 other archives, saves, keybinds and configs; do not remove original addons to force a pass.
+6. **Only after acceptance:** install with backup/rollback, update `pack.lock.json` for the new actual artifact, its hash and source provenance; regenerate `MOD_LIST.md`, `INSTALLATION.json` and verification receipts together. Verify installed JAR SHA and pack lock match. No invented hash, version, download, or installed status.
+
+## Current status
+**Requested / migration planned, NOT built or installed.** The 0.9 MOD_LIST row is still the authentic snapshot. Do not silently replace it with a target version. The future replacement must be a tested unified release.
