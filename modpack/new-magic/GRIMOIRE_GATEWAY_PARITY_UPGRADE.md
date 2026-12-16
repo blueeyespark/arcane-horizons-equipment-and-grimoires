@@ -18,3 +18,34 @@
 
 ## Current status
 **Requested / migration planned, NOT built or installed.** The 0.9 MOD_LIST row is still the authentic snapshot. Do not silently replace it with a target version. The future replacement must be a tested unified release.
+
+## Source audit: preserve owner upgrades from the older Grimoire (2026-12-15)
+
+Compared GitHub **blob IDs** on `main`, `feature/new-magic-pack-foundation`, and `chatgpt/grimoire-physical-model`. This compares committed source files, **not** the already-installed JAR bytecode.
+
+**Critical finding:** All **77 of 77** Java files under `src/main/java/com/blueeyespark/schoolequipment/grimoire/` are present on both `main` and the New Magic feature branch. **76 of 77 are byte-for-byte identical.** The only differing class is `GrimoireRelicShop.java` (must inspect and preserve any pack-specific behavior rather than overwriting it). Therefore most substantial older book upgrades **already exist in New Magic's checked-in sources**; an outdated deployed Gateway artifact can nevertheless show earlier functionality. Do **not** replace the source directory wholesale or strip its user-made changes.
+
+### Explicit carry-forward inventory
+Existing shared code that must survive the unified build:
+- Master Grimoire item, saved book data and binding/import (`MasterGrimoireItem`, `GrimoireData`, `GrimoireImportService`, `GrimoireBindingTransaction`).
+- Dynamic catalog, school attunement, mastery events, spell acquisition/provenance and spell guides (`GrimoireCatalog`, `SchoolAttunement`, `GrimoireMasteryEvents`, `SpellAcquisitionProfile`, `SpellProvenanceLedger`, `SpellPlanGuide`).
+- Insight economy, upgrade materials, upgrade goals and native orb planning (`InsightEconomy`, `GrimoireUpgradeMaterials`, `UpgradeGoalProgress`, `NativeOrbRoutePlanning`).
+- Shop, special orders, relic appraisal, repair and restoration (`GrimoireShopTransactions`, `SpecialOrders`, `GrimoireRelicShop`, `RelicAppraisal`, `GrimoireRepairService`, `ArtifactRestoration`).
+- Book planning, wishlists, loadouts, research and storage/workshop integration (`GrimoireBuildPlans`, `GrimoireWishlist`, `GrimoireLoadoutProfiles`; cross-check client/network/research classes).
+
+### Separate, easily lost user-requested physical-book prototype
+`chatgpt/grimoire-physical-model` contains **additional item rendering assets absent from both main and the New Magic branch**:
+- `src/main/resources/assets/school_equipment_complements/models/item/master_grimoire_model.json` — cuboid physical book geometry.
+- `src/main/resources/assets/school_equipment_complements/models/item/master_grimoire_gui.json` — distinct flat inventory representation.
+- `src/main/resources/assets/school_equipment_complements/textures/item/master_grimoire_physical.png` — original physical-book texture.
+- Modified `models/item/master_grimoire.json` uses `forge:separate_transforms` to combine physical world/hand model and GUI model.
+- `src/main/java/com/blueeyespark/schoolequipment/client/GrimoireCurioClientSetup.java` registers `SpellBookCurioRenderer` for the Master Grimoire when equipped.
+
+**Migration action:** review/cherry-pick this *complete asset + renderer set together*, after confirming that Forge/Curios/modern Iron runtime signatures work, preserving later 3D-book art/pose improvements and the owner's VT7 visual reference where present. Do not replace a superior later visual with an experimental prototype by default. Model, texture, renderer, inventory icon and in-game equip pose all require graphical acceptance.
+
+### Distinguish three sources of truth
+1. **Committed code:** most book logic is already shared.
+2. **Separate prototype art:** physical Grimoire rendering can be lost across branches.
+3. **Installed pack:** lockfile says `5.1.0-gateway.16-dev`; only runtime testing tells which code and assets actually shipped.
+
+Preserve the owner upgrades during reconciliation, and record exact diff/acceptance for `GrimoireRelicShop`, physical models, book menus, network packet IDs and save migrations. The actual transplant and new candidate build remain **pending**.
