@@ -9,6 +9,7 @@ materials=(p/"grimoire/GrimoireUpgradeMaterials.java").read_text(encoding="utf8"
 upgrade=(p/"network/UpgradeGrimoireSpellPacket.java").read_text(encoding="utf8")
 catalog=(p/"grimoire/GrimoireCatalog.java").read_text(encoding="utf8")
 school=(p/"school/SchoolFeatureRegistry.java").read_text(encoding="utf8")
+config=(p/"config/ArcaneHorizonsConfig.java").read_text(encoding="utf8")
 assert "value.getMaxLevel()" in upgrade, "Upgrades no longer respect provider max level"
 assert "NativeSpellLearning.requiresLearning(value)" in upgrade, "Native research precondition removed"
 assert "!value.isLearned(context.getSender())" in upgrade, "Native learning bypassed"
@@ -19,14 +20,13 @@ assert "SpellRegistry.REGISTRY.get().getValues()" in catalog, "Spell registry st
 assert "spell.isEnabled()" in catalog, "Disabled spells no longer filtered"
 assert "IronSpellBridge.INSTANCE.schools()" in school, "Addon school discovery missing"
 for ink in ("mythic", "ancient", "divine"):
-    assert ink in materials, ink
+    assert ink in config, ink
 assert 'ArcaneHorizonsConfig.extendedInkId(rarity)' in materials
 assert 'ForgeRegistries.ITEMS.containsKey(id)' in materials
 assert 'if (item == Items.AIR) return 0;' in materials
 assert 'if (!available(rarity)) return false;' in materials
 assert 'case COMMON -> ItemRegistry.INK_COMMON.get();' in materials
 assert 'default -> ItemRegistry.INK_COMMON.get();' not in materials, "Unknown rarity became Common Ink"
-config=(p/"config/ArcaneHorizonsConfig.java").read_text(encoding="utf8")
 assert "EXTENDED_RARITY_RULES" in config, "Missing optional tier tuning"
 assert "EXTENDED_RARITY_INKS" in config, "Missing safe provider ink mapping"
 assert "public static ResourceLocation extendedInkId(SpellRarity rarity)" in config
