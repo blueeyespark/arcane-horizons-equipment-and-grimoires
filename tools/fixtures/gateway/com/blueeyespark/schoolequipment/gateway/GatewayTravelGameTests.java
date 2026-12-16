@@ -472,4 +472,62 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
 
+    @GameTest(template="ritual_arena")
+    public static void soulboundBookCannotBeClaimedByThief(GameTestHelper h) {
+        var owner = player(h);
+        var thief = player(h);
+        try {
+            var original = new net.minecraft.world.item.ItemStack(
+                com.blueeyespark.schoolequipment.registry.ModItems.MASTER_GRIMOIRE.get());
+            owner.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, original);
+            h.assertTrue(com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.bind(owner),
+                "Book binding failed with book in owner's hand");
+            var security = com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.class;
+            var ownerId = com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.boundOwner(original);
+            h.assertTrue(owner.getUUID().equals(ownerId), "Book recorded wrong owner");
+            h.assertTrue(com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.isOwnersBook(owner, original),
+                "Physical book failed owner+identity validation");
+            owner.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
+                net.minecraft.world.item.ItemStack.EMPTY);
+            thief.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, original);
+            h.assertTrue(!com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.bind(thief),
+                "Thief could steal bound ownership by invoking bind");
+            h.assertTrue(owner.getUUID().equals(
+                    com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.boundOwner(original)),
+                "Failed bind changed original book owner");
+            h.assertTrue(com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.ownerBook(thief) == null,
+                "Thief obtained a recall claim without original ownership");
+            h.assertTrue(!com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.bind(owner),
+                "Owner was allowed to bind a missing book");
+        } finally {
+            owner.discard();
+            thief.discard();
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="ritual_arena", timeoutTicks=400)
+    public static void livingLibraryBooksAreDecorativeAndPersisted(GameTestHelper h) {
+        var realm = h.getLevel().getServer().getLevel(GatewayDimensionTravel.FORGOTTEN_REALM);
+        h.assertTrue(GatewayArrival.getOrCreate(realm) != null, "Academy not built");
+        BlockPos center = GatewayArrival.existingAcademyOrigin(realm);
+        h.assertTrue(center != null, "Academy anchor missing");
+        var visual = realm.getEntitiesOfClass(net.minecraft.world.entity.Display.ItemDisplay.class,
+            new net.minecraft.world.phys.AABB(center).inflate(20D, 8D, 20D),
+            d -> d.getTags().contains("arcane_horizons_living_library"));
+        h.assertTrue(visual.size() == AcademyStudyPavilions.PAVILIONS.size(),
+            "Academy did not create exactly four living-library books");
+        for (var d : visual) {
+            h.assertTrue(d.getItemStack().is(net.minecraft.world.item.Items.ENCHANTED_BOOK),
+                "Flying decorative volume is not a visible vanilla enchanted book");
+        }
+        GatewayArrival.getOrCreate(realm);
+        var again = realm.getEntitiesOfClass(net.minecraft.world.entity.Display.ItemDisplay.class,
+            new net.minecraft.world.phys.AABB(center).inflate(20D, 8D, 20D),
+            d -> d.getTags().contains("arcane_horizons_living_library"));
+        h.assertTrue(again.size() == visual.size(),
+            "Returning to the Academy duplicated flying library displays");
+        h.succeed();
+    }
+
 }
