@@ -490,6 +490,12 @@ public final class GatewayTravelGameTests {
             owner.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
                 net.minecraft.world.item.ItemStack.EMPTY);
             thief.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, original);
+            h.assertTrue(com.blueeyespark.schoolequipment.grimoire.GrimoireLocator.findMaster(thief).isEmpty(),
+                "Bound book remained addressable through stolen inventory lookup");
+            var result = ((com.blueeyespark.schoolequipment.grimoire.MasterGrimoireItem)original.getItem())
+                .use(thief.level(), thief, net.minecraft.world.InteractionHand.MAIN_HAND);
+            h.assertTrue(result.getResult() == net.minecraft.world.InteractionResult.FAIL,
+                "Thief was allowed to cast or open the soulbound Master Grimoire");
             h.assertTrue(!com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.bind(thief),
                 "Thief could steal bound ownership by invoking bind");
             h.assertTrue(owner.getUUID().equals(
