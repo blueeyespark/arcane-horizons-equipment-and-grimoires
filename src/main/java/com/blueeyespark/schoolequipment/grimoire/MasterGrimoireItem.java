@@ -60,6 +60,11 @@ public class MasterGrimoireItem extends NativeSpellBook {
     * optional and a broken item is ignored rather than breaking this book. */
    @Override
    public Multimap<Attribute, AttributeModifier> getAttributeModifiers(SlotContext context, UUID uuid, ItemStack stack) {
+      UUID soulbound = GrimoireSoulbind.boundOwner(stack);
+      // Do not provide passive Curios combat bonuses to a thief carrying
+      // another scholar's soulbound book. No external equipment is modified.
+      if (soulbound != null && (context.entity() == null || !soulbound.equals(context.entity().getUUID())))
+         return ImmutableMultimap.of();
       Multimap<Attribute, AttributeModifier> base = super.getAttributeModifiers(context, uuid, stack);
       AdaptiveBalanceProfile.MasterStats stats = AdaptiveBalanceProfile.masterStats(context, uuid, this);
       ImmutableMultimap.Builder<Attribute, AttributeModifier> result = ImmutableMultimap.builder();
