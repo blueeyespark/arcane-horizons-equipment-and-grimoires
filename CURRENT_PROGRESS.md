@@ -1,8 +1,6 @@
 # Start here — current Arcane Horizons and modpack handoff
 
-Updated December 15, 2026. Read this on **`feature/new-magic-pack-foundation`**
-([PR #9](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/9)).
-This is the current shared development handoff for Codex and ChatGPT.
+Updated December 15–16, 2026. **Read on `main`**; Gateway source, the latest GPT edit Grimoire and New Magic 0.10 were integrated through [PR #7](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/7) and [PR #9](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/9). The single source-of-truth for branch status, acceptance gates and outstanding prototypes is [the consolidation register](docs/CONSOLIDATION_STATUS.md). This is the current shared development handoff for Codex and ChatGPT.
 
 ## Latest GPT edit Grimoire restored
 
