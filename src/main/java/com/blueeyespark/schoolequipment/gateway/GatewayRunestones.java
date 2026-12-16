@@ -3,6 +3,7 @@ package com.blueeyespark.schoolequipment.gateway;
 import com.blueeyespark.schoolequipment.gateway.ArcaneGlyphBlock;
 import com.blueeyespark.schoolequipment.gateway.GatewayManaRitual;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -31,6 +32,13 @@ public final class GatewayRunestones {
     public static final IntegerProperty CHARGE = IntegerProperty.create((String)"charge", (int)0, (int)2);
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create((IForgeRegistry)ForgeRegistries.BLOCKS, (String)"school_equipment_complements");
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create((IForgeRegistry)ForgeRegistries.ITEMS, (String)"school_equipment_complements");
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MODID);
+    public static final RegistryObject<Block> CHALK_MARK = BLOCKS.register("chalk_mark", ChalkMarkBlock::new);
+    public static final RegistryObject<Block> SCHOOL_CHALK_INSCRIPTION = BLOCKS.register("school_chalk_inscription", SchoolChalkInscriptionBlock::new);
+    public static final RegistryObject<BlockEntityType<SchoolChalkInscriptionBlockEntity>> SCHOOL_CHALK_ENTITY = BLOCK_ENTITIES.register("school_chalk_inscription", () -> BlockEntityType.Builder.of(SchoolChalkInscriptionBlockEntity::new, SCHOOL_CHALK_INSCRIPTION.get()).build(null));
+    public static final RegistryObject<Item> ARCANE_CHALK = ITEMS.register("arcane_chalk", () -> new ArcaneChalkItem(0));
+    public static final RegistryObject<Item> INFUSED_CHALK = ITEMS.register("infused_chalk", () -> new ArcaneChalkItem(1));
+    public static final RegistryObject<Item> ANCIENT_CHALK = ITEMS.register("ancient_chalk", () -> new ArcaneChalkItem(2));
     public static final RegistryObject<Block> ARCANE_GLYPH = BLOCKS.register("arcane_glyph", ArcaneGlyphBlock::new);
     public static final RegistryObject<Item> ARCANE_GLYPH_ITEM = ITEMS.register("arcane_glyph", () -> new BlockItem((Block)ARCANE_GLYPH.get(), new Item.Properties()));
     public static final RegistryObject<Block> GATEWAY_VEIL = BLOCKS.register("gateway_veil", GatewayManaRitual.VeilBlock::new);
@@ -41,6 +49,7 @@ public final class GatewayRunestones {
     public static void register(IEventBus bus) {
         BLOCKS.register(bus);
         ITEMS.register(bus);
+        BLOCK_ENTITIES.register(bus);
     }
 
     private GatewayRunestones() {
