@@ -71,6 +71,7 @@ public final class ArcaneHorizons {
       MinecraftForge.EVENT_BUS.addListener(ArmorTooltipEvents::label);
       MinecraftForge.EVENT_BUS.addListener(SlotUpgradeTradeEvents::addTrades);
       MinecraftForge.EVENT_BUS.addListener(GrimoireMasteryEvents::onSpellCast);
+      MinecraftForge.EVENT_BUS.addListener(com.blueeyespark.schoolequipment.gateway.SanctuarySpellProof::onSpellCast);
       MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, GrimoireMasteryEvents::onSpellPreCast);
       MinecraftForge.EVENT_BUS.addListener(GrimoireMasteryEvents::playerLoggedOut);
       MinecraftForge.EVENT_BUS.addListener(FieldResearchEvents::playerTick);
