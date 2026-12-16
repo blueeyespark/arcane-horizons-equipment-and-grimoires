@@ -339,4 +339,27 @@ public final class GatewayTravelGameTests {
         } finally {overworld.setDefaultSpawnPos(oldSpawn,0);player.discard();}
         h.succeed();
     }
+    @GameTest(template="ritual_arena")
+    public static void sanctuarySchoolOfferingsStayDistinct(GameTestHelper h) {
+        var expected = java.util.Map.of(
+            "fire", net.minecraft.world.item.Items.BLAZE_POWDER,
+            "ice", net.minecraft.world.item.Items.PACKED_ICE,
+            "lightning", net.minecraft.world.item.Items.COPPER_INGOT,
+            "holy", net.minecraft.world.item.Items.GLOWSTONE_DUST,
+            "blood", net.minecraft.world.item.Items.REDSTONE,
+            "evocation", net.minecraft.world.item.Items.LAPIS_LAZULI,
+            "ender", net.minecraft.world.item.Items.ENDER_PEARL,
+            "nature", net.minecraft.world.item.Items.MOSS_BLOCK,
+            "eldritch", net.minecraft.world.item.Items.ECHO_SHARD
+        );
+        h.assertTrue(expected.size() == 9, "Nine-school offering catalog incomplete");
+        for (var entry : expected.entrySet()) {
+            h.assertTrue(ForgottenSanctuaryTrial.offering(entry.getKey()) == entry.getValue(),
+                "Incorrect school-specific sanctuary offering: " + entry.getKey());
+        }
+        h.assertTrue(ForgottenSanctuaryTrial.offering("unregistered_school") == net.minecraft.world.item.Items.AIR,
+                "Unknown add-on school wrongly gets a generic sanctuary reward");
+        h.succeed();
+    }
+
 }
