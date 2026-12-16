@@ -54,23 +54,25 @@ public final class ForgottenSanctuaryTrial {
         return retained.getCompound(ROOT).getBoolean(id.toString());
     }
 
-    public static boolean attempt(ServerLevel level, BlockPos pos, BlockState state,
-                                  ServerPlayer player, String schoolPath) {
+    /** Do not grant school proof for a regular Gateway or reconstructed fake altar. */
+    static boolean isChargedSanctuary(ServerLevel level, BlockPos pos, BlockState state,
+                                     ServerPlayer player) {
         if (!level.dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM)
                 || !state.hasProperty(GatewayRunestones.CHARGE)
                 || state.getValue(GatewayRunestones.CHARGE) != 2
                 || player.isSpectator()) return false;
         if (player.distanceToSqr(pos.getX()+0.5, pos.getY()+0.5, pos.getZ()+0.5) > 36) return false;
-
-        // Prevent any ordinary nine-rune Gateway altar being mistaken for a
-        // sanctuary. The actual generated courtyard has a carved pedestal and
-        // four cardinal obelisks three blocks from its center.
         if (!level.getBlockState(pos.below()).is(Blocks.CHISELED_DEEPSLATE)) return false;
         for (int[] offsets : new int[][]{{3,0},{-3,0},{0,3},{0,-3}}) {
             BlockPos obelisk = pos.offset(offsets[0],0,offsets[1]);
-            if (!level.hasChunkAt(obelisk)
-                    || level.getBlockState(obelisk).isAir()) return false;
+            if (!level.hasChunkAt(obelisk) || level.getBlockState(obelisk).isAir()) return false;
         }
+        return true;
+    }
+
+    public static boolean attempt(ServerLevel level, BlockPos pos, BlockState state,
+                                  ServerPlayer player, String schoolPath) {
+        if (!isChargedSanctuary(level, pos, state, player)) return false;
 
         ResourceLocation school = new ResourceLocation("irons_spellbooks", schoolPath);
         if (SchoolFeatureRegistry.legacyIndex(school).isEmpty()) return false;
@@ -79,6 +81,15 @@ public final class ForgottenSanctuaryTrial {
         if (trials.getBoolean(school.toString())) {
             player.displayClientMessage(Component.literal(
                 "This " + schoolPath + " sanctuary already recognizes your attunement."), true);
+            return true;
+        }
+
+        // Actual native Iron spellcasting is the school exercise; merely
+        // buying an offering can never grant a new sanctuary attunement.
+        if (!SanctuarySpellProof.recent(player, level, school, pos)) {
+            player.displayClientMessage(Component.literal(
+                "Demonstrate a real " + schoolPath
+                + " spell near this charged sanctuary, then make the offering within five minutes."), false);
             return true;
         }
 
@@ -96,6 +107,7 @@ public final class ForgottenSanctuaryTrial {
         }
 
         if (!player.getAbilities().instabuild) sacrifice.shrink(1);
+        SanctuarySpellProof.consume(player, school);
         trials.putBoolean(school.toString(), true);
         persisted.put(ROOT, trials);
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, persisted);
