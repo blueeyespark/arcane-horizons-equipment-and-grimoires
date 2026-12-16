@@ -362,4 +362,31 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
 
+    @GameTest(template="ritual_arena")
+    public static void sanctuaryProgressRemainsPrivateAndReadOnly(GameTestHelper h) {
+        ServerPlayer a = player(h), b = player(h);
+        try {
+            h.assertTrue(!ForgottenSanctuaryTrial.completed(a, "fire"),
+                    "Unattuned player incorrectly marked complete");
+            var original = a.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+            original.putString("ownerSentinel", "keep");
+            var trials = new CompoundTag();
+            trials.putBoolean("irons_spellbooks:fire", true);
+            trials.putBoolean("irons_spellbooks:eldritch", true);
+            original.put("ArcaneHorizonsSanctuaryTrials", trials);
+            a.getPersistentData().put(Player.PERSISTED_NBT_TAG, original);
+            h.assertTrue(ForgottenSanctuaryTrial.completed(a, "fire")
+                    && ForgottenSanctuaryTrial.completed(a, "eldritch"), "Own trial records lost");
+            h.assertTrue(!ForgottenSanctuaryTrial.completed(a, "ice"), "Uncompleted trial appeared");
+            h.assertTrue(!ForgottenSanctuaryTrial.completed(b, "fire"), "Trial records leaked to another player");
+            h.assertTrue(!ForgottenSanctuaryTrial.completed(a, "unknown_addon"), "Unknown addon auto-attuned");
+            h.assertTrue(a.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG)
+                    .getString("ownerSentinel").equals("keep"), "Progress read mutated unrelated save data");
+        } finally {
+            a.discard();
+            b.discard();
+        }
+        h.succeed();
+    }
+
 }
