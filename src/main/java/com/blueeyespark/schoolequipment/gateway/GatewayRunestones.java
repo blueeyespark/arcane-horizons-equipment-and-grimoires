@@ -3,6 +3,8 @@ package com.blueeyespark.schoolequipment.gateway;
 import com.blueeyespark.schoolequipment.gateway.ArcaneGlyphBlock;
 import com.blueeyespark.schoolequipment.gateway.GatewayManaRitual;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
@@ -30,6 +32,10 @@ import net.minecraftforge.registries.RegistryObject;
 public final class GatewayRunestones {
     public static final String MODID = "school_equipment_complements";
     public static final IntegerProperty CHARGE = IntegerProperty.create((String)"charge", (int)0, (int)2);
+    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES, MODID);
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_RUIN = FEATURES.register("forgotten_ruin", () -> new ForgottenRuinFeature(NoneFeatureConfiguration.CODEC));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_CRYSTAL_CLUSTER = FEATURES.register("forgotten_crystal_cluster", () -> new ForgottenCrystalClusterFeature(NoneFeatureConfiguration.CODEC));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_TREE = FEATURES.register("forgotten_tree", () -> new ForgottenTreeFeature(NoneFeatureConfiguration.CODEC));
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create((IForgeRegistry)ForgeRegistries.BLOCKS, (String)"school_equipment_complements");
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create((IForgeRegistry)ForgeRegistries.ITEMS, (String)"school_equipment_complements");
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MODID);
@@ -47,6 +53,7 @@ public final class GatewayRunestones {
     public static final RegistryObject<Item> ELDRITCH_RUNE = ITEMS.register("eldritch_rune", () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
 
     public static void register(IEventBus bus) {
+        FEATURES.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);
