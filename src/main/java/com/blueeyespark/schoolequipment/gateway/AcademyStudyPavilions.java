@@ -104,5 +104,6 @@ public final class AcademyStudyPavilions {
             chest.setItem(1, new ItemStack(net.minecraft.world.item.Items.BOOK));
             chest.setChanged();
         }
+        AcademyLivingLibrary.spawnDisplay(level, origin, p);
     }
 }
