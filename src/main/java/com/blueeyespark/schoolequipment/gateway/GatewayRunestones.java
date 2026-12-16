@@ -45,6 +45,7 @@ public final class GatewayRunestones {
     public static final RegistryObject<Block> CHALK_MARK = BLOCKS.register("chalk_mark", ChalkMarkBlock::new);
     public static final RegistryObject<Block> SCHOOL_CHALK_INSCRIPTION = BLOCKS.register("school_chalk_inscription", SchoolChalkInscriptionBlock::new);
     public static final RegistryObject<BlockEntityType<SchoolChalkInscriptionBlockEntity>> SCHOOL_CHALK_ENTITY = BLOCK_ENTITIES.register("school_chalk_inscription", () -> BlockEntityType.Builder.of(SchoolChalkInscriptionBlockEntity::new, SCHOOL_CHALK_INSCRIPTION.get()).build(null));
+    public static final RegistryObject<Item> ACADEMY_RECALL_SIGIL = ITEMS.register("academy_recall_sigil", () -> new AcademyRecallSigilItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> ARCANE_CHALK = ITEMS.register("arcane_chalk", () -> new ArcaneChalkItem(0));
     public static final RegistryObject<Item> INFUSED_CHALK = ITEMS.register("infused_chalk", () -> new ArcaneChalkItem(1));
     public static final RegistryObject<Item> ANCIENT_CHALK = ITEMS.register("ancient_chalk", () -> new ArcaneChalkItem(2));

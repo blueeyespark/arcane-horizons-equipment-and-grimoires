@@ -265,7 +265,7 @@ public final class GatewayManaRitual {
         public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
             if (!level.isClientSide && entity instanceof ServerPlayer) {
                 ServerPlayer player = (ServerPlayer)entity;
-                GatewayDimensionTravel.onPortalCollision(player);
+                GatewayDimensionTravel.onPortalCollision(player, pos);
             }
         }
     }
