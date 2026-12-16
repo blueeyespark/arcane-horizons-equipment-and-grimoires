@@ -389,4 +389,42 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
 
+    @GameTest(template="ritual_arena", timeoutTicks=400)
+    public static void fourSchoolPavilionsShareOnePersistedAcademy(GameTestHelper h) {
+        var realm = h.getLevel().getServer().getLevel(GatewayDimensionTravel.FORGOTTEN_REALM);
+        h.assertTrue(AcademyStudyPavilions.insideWard(),
+                "Academy rooms escape the proven safe Ward footprint");
+        h.assertTrue(AcademyStudyPavilions.PAVILIONS.size() == 4,
+                "Eight Foundation study quadrangle incomplete");
+        BlockPos arrival = GatewayArrival.getOrCreate(realm);
+        h.assertTrue(arrival != null, "No persistent public Academy gateway");
+        BlockPos origin = GatewayArrival.existingAcademyOrigin(realm);
+        h.assertTrue(origin != null, "No saved Academy origin");
+        var schools = new java.util.HashSet<String>();
+        for (var pavilion : AcademyStudyPavilions.PAVILIONS) {
+            schools.add(pavilion.first());
+            schools.add(pavilion.second());
+            var chest = realm.getBlockEntity(pavilion.chest(origin));
+            h.assertTrue(chest instanceof net.minecraft.world.level.block.entity.ChestBlockEntity,
+                    "Study-room library chest was not generated: " + pavilion.name());
+            var stack = ((net.minecraft.world.level.block.entity.ChestBlockEntity)chest).getItem(0);
+            h.assertTrue(stack.is(net.minecraft.world.item.Items.WRITTEN_BOOK),
+                    "Study room missing readable lesson: " + pavilion.name());
+            h.assertTrue(realm.getBlockState(pavilion.entrance(origin)).isAir(),
+                    "Public study room doorway obstructed: " + pavilion.name());
+        }
+        h.assertTrue(schools.equals(java.util.Set.of("fire", "ice", "lightning",
+                "holy", "blood", "evocation", "ender", "nature")),
+                "Missing public school from Academy quadrangle");
+        var firstChest = AcademyStudyPavilions.PAVILIONS.get(0).chest(origin);
+        var retained = realm.getBlockEntity(firstChest);
+        ((net.minecraft.world.level.block.entity.ChestBlockEntity)retained).setItem(2,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND));
+        h.assertTrue(GatewayArrival.getOrCreate(realm) != null
+                        && ((net.minecraft.world.level.block.entity.ChestBlockEntity)
+                            realm.getBlockEntity(firstChest)).getItem(2).is(net.minecraft.world.item.Items.DIAMOND),
+                "Returning to the Academy overwrote a player's stored supplies");
+        h.succeed();
+    }
+
 }
