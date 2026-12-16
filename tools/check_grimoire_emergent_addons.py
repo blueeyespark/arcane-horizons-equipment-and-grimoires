@@ -9,7 +9,7 @@ materials=(p/"grimoire/GrimoireUpgradeMaterials.java").read_text(encoding="utf8"
 upgrade=(p/"network/UpgradeGrimoireSpellPacket.java").read_text(encoding="utf8")
 catalog=(p/"grimoire/GrimoireCatalog.java").read_text(encoding="utf8")
 school=(p/"school/SchoolFeatureRegistry.java").read_text(encoding="utf8")
-assert "spell.getMaxLevel()" in upgrade, "Upgrades no longer respect provider max level"
+assert "value.getMaxLevel()" in upgrade, "Upgrades no longer respect provider max level"
 assert "NativeSpellLearning.requiresLearning(value)" in upgrade, "Native research precondition removed"
 assert "!value.isLearned(context.getSender())" in upgrade, "Native learning bypassed"
 assert "GrimoireUpgradeMaterials.has(context.getSender(), targetRarity)" in upgrade, "Tier ink gate removed"
