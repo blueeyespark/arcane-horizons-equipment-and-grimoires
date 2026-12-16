@@ -49,6 +49,26 @@ public final class AcademyCommands {
                         + " entrances and " + links.exitCount() + " known world exits."), false);
                     return 1;
                 }))
+                .then(Commands.literal("trials").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    var publicSchools = java.util.List.of("fire", "ice", "lightning", "holy",
+                            "blood", "evocation", "ender", "nature");
+                    long completed = publicSchools.stream()
+                            .filter(school -> com.blueeyespark.schoolequipment.gateway.ForgottenSanctuaryTrial.completed(player, school))
+                            .count();
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                            "Academy Foundation attunements: " + completed + " / 8"), false);
+                    for (String school : publicSchools) {
+                        boolean attained = com.blueeyespark.schoolequipment.gateway.ForgottenSanctuaryTrial.completed(player, school);
+                        ctx.getSource().sendSuccess(() -> Component.literal(
+                                "  " + Character.toUpperCase(school.charAt(0)) + school.substring(1)
+                                + ": " + (attained ? "Attuned" : "Unattuned")), false);
+                    }
+                    if (com.blueeyespark.schoolequipment.gateway.ForgottenSanctuaryTrial.completed(player, "eldritch"))
+                        ctx.getSource().sendSuccess(() -> Component.literal(
+                                "A sealed ninth inscription also recognizes you."), false);
+                    return 1;
+                }))
                 .then(Commands.literal("chamber").executes(ctx -> {
                     ctx.getSource().sendSuccess(() -> Component.literal(
                         "Available public Gateway Ward rooms: " + String.join(", ",
