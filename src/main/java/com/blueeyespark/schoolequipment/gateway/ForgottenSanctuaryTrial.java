@@ -112,6 +112,12 @@ public final class ForgottenSanctuaryTrial {
         persisted.put(ROOT, trials);
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, persisted);
         player.giveExperiencePoints(30);
+        // Store earned research evidence in our own ledger; this never unlocks
+        // foreign spells, modifies provider scrolls or grants bypassed rarity.
+        com.blueeyespark.schoolequipment.research.ResearchLedger.record(player,
+                com.blueeyespark.schoolequipment.research.ResearchLedger.Domain.EXPLORATION,
+                "forgotten_sanctuary_attunement", school, 1,
+                "Charged native runestone; demonstrated school spell; offered " + required.getDescription().getString());
         level.sendParticles(ParticleTypes.ENCHANT, pos.getX()+0.5,
                 pos.getY()+0.7, pos.getZ()+0.5, 70, 1.5, 0.5, 1.5, 0.08);
         level.playSound(null, pos, SoundEvents.BEACON_POWER_SELECT,
