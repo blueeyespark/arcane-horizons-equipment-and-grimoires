@@ -85,7 +85,10 @@
     [
       "minecraft:dark_forest_vegetation",
       "school_equipment_complements:astral_column",
-      "school_equipment_complements:astral_ground"
+      "school_equipment_complements:astral_ground",
+      "school_equipment_complements:forgotten_ruin",
+      "school_equipment_complements:forgotten_crystal_cluster",
+      "school_equipment_complements:forgotten_tree"
     ],
     []
   ]
