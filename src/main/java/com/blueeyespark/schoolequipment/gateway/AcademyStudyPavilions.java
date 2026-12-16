@@ -43,7 +43,7 @@ public final class AcademyStudyPavilions {
     public static boolean insideWard() {
         for (Pavilion p : PAVILIONS) {
             if (Math.abs(p.x()) + 2 > 11 || Math.abs(p.z()) + 2 > 11) return false;
-            if (Math.abs(p.x()) - 2 <= 6 || Math.abs(p.z()) - 2 <= 6) return false;
+            if (Math.abs(p.x()) - 2 < 6 || Math.abs(p.z()) - 2 < 6) return false;
         }
         return true;
     }
