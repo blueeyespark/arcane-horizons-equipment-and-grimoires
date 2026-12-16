@@ -427,4 +427,49 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
 
+    @GameTest(template="ritual_arena", timeoutTicks=400)
+    public static void spellProofExpiresAndCannotTransferAltars(GameTestHelper h) {
+        floor(h);
+        var p=player(h);
+        enter(p);
+        try {
+            h.assertTrue(p.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM),
+                    "Spell proof player failed to enter the Realm");
+            var realm=p.serverLevel();
+            var school=new ResourceLocation("irons_spellbooks", "fire");
+            var altar=new BlockPos(40,100,40);
+            var persisted=p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+            var proofs=new CompoundTag();
+            var proof=new CompoundTag();
+            proof.putLong("altar",altar.asLong());
+            proof.putLong("tick",realm.getGameTime());
+            proofs.put(school.toString(),proof);
+            persisted.put("ArcaneHorizonsSanctuarySpellProofsV1",proofs);
+            p.getPersistentData().put(Player.PERSISTED_NBT_TAG,persisted);
+            h.assertTrue(SanctuarySpellProof.recent(p,realm,school,altar),
+                    "Fresh genuine school cast proof was not retained");
+            h.assertTrue(!SanctuarySpellProof.recent(p,realm,school,altar.east()),
+                    "One sanctuary proof transferred to another altar");
+            h.assertTrue(!SanctuarySpellProof.recent(p,realm,
+                    new ResourceLocation("irons_spellbooks","ice"),altar),
+                    "Fire school spell proof incorrectly counted for Ice");
+            proof.putLong("tick",realm.getGameTime()-6100);
+            proofs.put(school.toString(),proof);
+            persisted.put("ArcaneHorizonsSanctuarySpellProofsV1",proofs);
+            p.getPersistentData().put(Player.PERSISTED_NBT_TAG,persisted);
+            h.assertTrue(!SanctuarySpellProof.recent(p,realm,school,altar),
+                    "Expired native magic trial proof was accepted");
+            proof.putLong("tick",realm.getGameTime());
+            proofs.put(school.toString(),proof);
+            persisted.put("ArcaneHorizonsSanctuarySpellProofsV1",proofs);
+            p.getPersistentData().put(Player.PERSISTED_NBT_TAG,persisted);
+            SanctuarySpellProof.consume(p,school);
+            h.assertTrue(!SanctuarySpellProof.recent(p,realm,school,altar),
+                    "Successful sanctuary offering failed to consume prior spell proof");
+        } finally {
+            p.discard();
+        }
+        h.succeed();
+    }
+
 }
