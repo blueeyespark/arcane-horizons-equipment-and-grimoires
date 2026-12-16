@@ -19,6 +19,17 @@
 - `main` → `release/stable` happens *after* a real tested package and a new tagged release is accepted, never from a GitHub PR that merely compiles.
 - For a pack profile: update the actual JAR, `pack.lock.json`, `MOD_LIST.md`, `INSTALLATION.json`, checksums and backups **together** only after proven install. Keep the 234 other archive hashes unchanged unless independently requested.
 
+
+## Primary compatibility target: New Magic Mod Pack
+
+**This is not a generic Forge mod release project.** Arcane Horizons: Equipment & Grimoires is being actively developed and playtested **for the owner's specific New Magic Mod Pack**, with **Iron's Spells 'n Spellbooks as the central magic system**. The pack profile and exact locked inventories live in `modpack/new-magic/`.
+
+- **Owner pack target:** Minecraft **1.20.1**, Forge **47.4.28**, Iron's Spells **3.16.4**, IronsLib **2.4.0**, profile **0.10.0-latest-gpt-book**. Its recorded installation has **234 total mod JAR archives** and Arcane Horizons **5.1.0-gateway.17-dev**. The 234 includes Arcane Horizons; **233 other JARs** must remain untouched in a one-mod upgrade. Confirm actual pins in the lock before every test.
+- **Experimental validation must be pack-aware:** preserve and inspect the full `modpack/new-magic/pack.lock.json`, `MOD_LIST.md`, `INSTALLATION.json` and `VERIFICATION.json`. Build/run the modern native pack profile in addition to the portable and historical CI lanes; portable success is not proof of 234-JAR compatibility.
+- **Treat addon providers as runtime capabilities:** identify registered spells, schools, scrolls, inks, rarities, native research gates, recipe conflicts, damage systems, and performance/worldgen hooks from the actual locked modpack. An addon being listed does not imply full Grimoire/Academy/Chalk integration. Avoid hardcoding only the nine legacy schools or only levels 1–10; preserve legitimate 15/18 tier spells and extra rarity inks.
+- **Acceptance tests:** launch the exact pack client and dedicated server; open Grimoire GUI and render physical book, learn/absorb/cast/high-level-upgrade actual addon spells, validate addon-specific research restrictions; use Gateway portals in a new and a copied existing world; two-player same-Gateway arrival and return; generate Chapel, Academy and all nine biomes; verify JEI, save/reload, startup logs and mod keybinds.
+- **Release protocol:** back up profile/world/configs; replace only the verified Arcane Horizons JAR; recalculate its exact SHA hash and update pack lock, mod list, install verification and release references together. Do **not** revise `INSTALLATION.json` or claim the new candidate is installed merely because GitHub CI succeeded. The installed 0.10 record is the last recorded baseline until a successful acceptance event.
+
 ## Expected working flow
 
 **Idea → short-lived branch or direct experimental commit → tests on experimental → acceptance/corrections → reviewed PR to main → fresh main CI → real playtest + release approval → release/stable snapshot and JAR.**
