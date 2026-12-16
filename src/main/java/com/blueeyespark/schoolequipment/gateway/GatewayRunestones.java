@@ -36,6 +36,9 @@ public final class GatewayRunestones {
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_RUIN = FEATURES.register("forgotten_ruin", () -> new ForgottenRuinFeature(NoneFeatureConfiguration.CODEC));
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_CRYSTAL_CLUSTER = FEATURES.register("forgotten_crystal_cluster", () -> new ForgottenCrystalClusterFeature(NoneFeatureConfiguration.CODEC));
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_TREE = FEATURES.register("forgotten_tree", () -> new ForgottenTreeFeature(NoneFeatureConfiguration.CODEC));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_CHAPEL = FEATURES.register("forgotten_chapel", () -> new ForgottenChapelFeature(NoneFeatureConfiguration.CODEC));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_ACADEMY_SETTLEMENT = FEATURES.register("forgotten_academy_settlement", () -> new ForgottenAcademySettlementFeature(NoneFeatureConfiguration.CODEC));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_SCHOOL_SANCTUARY = FEATURES.register("forgotten_school_sanctuary", () -> new ForgottenSchoolSanctuaryFeature(NoneFeatureConfiguration.CODEC));
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create((IForgeRegistry)ForgeRegistries.BLOCKS, (String)"school_equipment_complements");
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create((IForgeRegistry)ForgeRegistries.ITEMS, (String)"school_equipment_complements");
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MODID);
@@ -89,6 +92,11 @@ public final class GatewayRunestones {
 
         public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
             ItemStack held = player.getItemInHand(hand);
+            if (held.isEmpty() && player.isShiftKeyDown()
+                    && player instanceof net.minecraft.server.level.ServerPlayer caster
+                    && level instanceof net.minecraft.server.level.ServerLevel server
+                    && ForgottenSanctuaryTrial.attempt(server, pos, state, caster, school))
+                return InteractionResult.CONSUME;
             ResourceLocation expected = new ResourceLocation(this.school.equals("eldritch") ? GatewayRunestones.MODID : "irons_spellbooks", this.school + "_rune");
             if (!expected.equals((Object)ForgeRegistries.ITEMS.getKey(held.getItem()))) {
                 return InteractionResult.PASS;

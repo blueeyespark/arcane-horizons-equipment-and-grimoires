@@ -47,7 +47,7 @@ def main():
         updated = json.loads(actual_path.read_text("utf8"))
         if len(old["features"]) != 11 or len(updated["features"]) != 11:
             raise ValueError("Unexpected worldgen step count for " + biome)
-        additions = [PREFIX + n for n in (*BIOME_FEATURES[biome], "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree")]
+        additions = [PREFIX + n for n in (*BIOME_FEATURES[biome], "forgotten_ruin", "forgotten_crystal_cluster", "forgotten_tree", *(("forgotten_chapel", "forgotten_academy_settlement") if biome == "arcane_plains" else ()), "forgotten_school_sanctuary")]
         if updated["features"][9] != old["features"][9] + additions:
             raise ValueError("Unapproved biome feature modification: " + biome)
         updated["features"][9] = old["features"][9]
