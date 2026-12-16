@@ -1,10 +1,17 @@
-name: Nine-biome visual slice acceptance
+name: Forgotten Realm integration acceptance
 on:
   pull_request:
     branches: [main]
     paths:
       - 'src/main/resources/data/school_equipment_complements/worldgen/**'
       - 'tools/check_forgotten_surface_palette.py'
+      - 'src/main/java/com/blueeyespark/schoolequipment/gateway/**'
+      - 'src/main/java/com/blueeyespark/schoolequipment/school/**'
+      - 'tools/check_arcane_chalk.py'
+      - 'tools/check_school_feature_registry.py'
+      - 'tools/check_realm_settlement_chalk.py'
+      - 'tools/check_forgotten_chapel.py'
+      - 'tools/check_great_eight_first_expedition.py'
       - 'tools/check_forgotten_biome_landmarks.py'
       - '.github/workflows/realm-nine-biome-visual.yml'
   workflow_dispatch:
@@ -28,6 +35,11 @@ jobs:
         run: |
           python tools/check_forgotten_biome_landmarks.py
           python tools/check_forgotten_surface_palette.py
+          python tools/check_arcane_chalk.py
+          python tools/check_school_feature_registry.py
+          python tools/check_realm_settlement_chalk.py
+          python tools/check_forgotten_chapel.py
+          python tools/check_great_eight_first_expedition.py
           python tools/validate_project_inputs.py
       - name: Build and run Gateway world-generation regression
         run: |
