@@ -63,6 +63,7 @@ public final class ArcaneHorizons {
       ArcaneHorizonsNetwork.register();
       BookSchoolHints.registerDefaults();
       MinecraftForge.EVENT_BUS.addListener(this::serverStarted);
+      MinecraftForge.EVENT_BUS.addListener(com.blueeyespark.schoolequipment.gateway.AcademyLivingLibrary::levelTick);
       MinecraftForge.EVENT_BUS.addListener(this::commands);
       // Native Iron configuration must resolve addon schools before our cached census.
       MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, this::datapackSync);
