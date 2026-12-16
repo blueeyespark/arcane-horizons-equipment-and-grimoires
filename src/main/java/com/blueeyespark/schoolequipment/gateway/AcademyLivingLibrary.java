@@ -22,11 +22,21 @@ public final class AcademyLivingLibrary {
 
     private AcademyLivingLibrary() {}
 
+    /** Minecraft 1.20.1's ItemDisplay.setItemStack is package-private.
+     * Use its vanilla entity NBT load path rather than reflection, Access
+     * Transformers, a mixin or editing any foreign jar.
+     */
+    private static void setRenderedBook(Display.ItemDisplay display, ItemStack stack) {
+        net.minecraft.nbt.CompoundTag tag = display.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+        tag.put("item", stack.save(new net.minecraft.nbt.CompoundTag()));
+        display.load(tag);
+    }
+
     /** Runs once, as part of first-visit Academy construction. */
     public static void spawnDisplay(ServerLevel level, BlockPos origin, AcademyStudyPavilions.Pavilion hall) {
         Display.ItemDisplay book = EntityType.ITEM_DISPLAY.create(level);
         if (book == null) return;
-        book.setItemStack(new ItemStack(Items.ENCHANTED_BOOK));
+        setRenderedBook(book, new ItemStack(Items.ENCHANTED_BOOK));
         book.setNoGravity(true);
         book.setInvulnerable(true);
         book.addTag(TAG);
@@ -41,7 +51,7 @@ public final class AcademyLivingLibrary {
     public static void spawnLibraryGate(ServerLevel level, BlockPos origin) {
         Display.ItemDisplay book = EntityType.ITEM_DISPLAY.create(level);
         if (book == null) return;
-        book.setItemStack(new ItemStack(Items.WRITTEN_BOOK));
+        setRenderedBook(book, new ItemStack(Items.WRITTEN_BOOK));
         book.setNoGravity(true);
         book.setInvulnerable(true);
         book.addTag(TAG);
