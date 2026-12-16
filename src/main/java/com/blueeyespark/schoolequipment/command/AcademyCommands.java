@@ -16,6 +16,13 @@ public final class AcademyCommands {
 
     public static void register(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("arcane_horizons")
+            .then(Commands.literal("grimoire")
+                .then(Commands.literal("bind").executes(ctx ->
+                    com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.bind(
+                        ctx.getSource().getPlayerOrException()) ? 1 : 0))
+                .then(Commands.literal("recall").executes(ctx ->
+                    com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.recall(
+                        ctx.getSource().getPlayerOrException()) ? 1 : 0)))
             .then(Commands.literal("academy")
                 .then(Commands.literal("recall").executes(ctx -> {
                     var player = ctx.getSource().getPlayerOrException();
