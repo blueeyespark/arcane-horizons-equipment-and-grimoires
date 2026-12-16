@@ -18,6 +18,7 @@ import java.util.UUID;
 public final class GrimoireSoulbind {
     private static final String PLAYER_KEY = "ArcaneHorizonsBoundGrimoire";
     private static final String BOOK_OWNER = "SoulboundOwner";
+    private static final String PENDING = "ArcaneHorizonsPendingSoulcall";
 
     private GrimoireSoulbind() {}
 
@@ -32,6 +33,60 @@ public final class GrimoireSoulbind {
     public static UUID ownerBook(ServerPlayer player) {
         CompoundTag data = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
         return data.hasUUID(PLAYER_KEY) ? data.getUUID(PLAYER_KEY) : null;
+    }
+
+    private static boolean pending(ServerPlayer owner) {
+        return owner.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getBoolean(PENDING);
+    }
+
+    private static void setPending(ServerPlayer owner, boolean value) {
+        CompoundTag data = owner.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        data.putBoolean(PENDING, value);
+        owner.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
+    }
+
+    /** Recheck when a stolen book re-enters a loaded player inventory after login,
+     * without editing an offline player's file or making a replacement copy.
+     */
+    public static void playerTick(net.minecraftforge.event.TickEvent.PlayerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END
+                || !(event.player instanceof ServerPlayer carrier)
+                || carrier.tickCount % 40 != 0 || carrier.getServer() == null) return;
+        var inv = carrier.getInventory();
+        for (int slot = 0; slot < inv.getContainerSize(); slot++) {
+            ItemStack found = inv.getItem(slot);
+            UUID identity = boundOwner(found);
+            if (identity == null || identity.equals(carrier.getUUID())) continue;
+            ServerPlayer owner = carrier.getServer().getPlayerList().getPlayer(identity);
+            if (owner == null || !pending(owner) || !isOwnersBook(owner, found)) continue;
+            if (transfer(owner, carrier, slot, false)) return;
+        }
+    }
+
+    /** Never access an unbound book or an unverified UUID owner claim. */
+    private static boolean transfer(ServerPlayer owner, ServerPlayer carrier,
+                                    int slot, boolean announceFailures) {
+        var inv = carrier.getInventory();
+        ItemStack book = inv.getItem(slot);
+        if (!isOwnersBook(owner, book) || carrier.getUUID().equals(owner.getUUID())) return false;
+        if (owner.getInventory().getFreeSlot() < 0) {
+            if (announceFailures) say(owner, "Clear an inventory slot before recalling your book.", false);
+            return false;
+        }
+        ItemStack moved = book.copy(); // same persistent BookId and all real spells/Insight
+        if (!owner.getInventory().add(moved)) {
+            if (announceFailures) say(owner, "Soulcall could not deliver the physical book.", false);
+            return false;
+        }
+        inv.setItem(slot, ItemStack.EMPTY); // remove source only AFTER owner receives one
+        inv.setChanged();
+        owner.getInventory().setChanged();
+        carrier.containerMenu.broadcastChanges();
+        owner.containerMenu.broadcastChanges();
+        setPending(owner, false);
+        say(owner, "Your Master Grimoire returned from " + carrier.getGameProfile().getName() + ".", true);
+        say(carrier, "A soulbound Master Grimoire returned to its original owner.", false);
+        return true;
     }
 
     /** Bind on deliberate player command with the book physically in hand. */
@@ -59,6 +114,7 @@ public final class GrimoireSoulbind {
         bookData.putUUID(BOOK_OWNER, player.getUUID());
         CompoundTag retained = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
         retained.putUUID(PLAYER_KEY, bookId);
+        retained.putBoolean(PENDING, false);
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, retained);
         GrimoireData.touch(held);
         say(player, "Master Grimoire soulbound. Your book now remembers its owner.", true);
@@ -89,28 +145,12 @@ public final class GrimoireSoulbind {
                 ItemStack found = inventory.getItem(i);
                 if (!isOwnersBook(owner, found)) continue;
                 if (carrier.getUUID().equals(owner.getUUID())) {
+                    setPending(owner, false);
                     say(owner, "Your bound Master Grimoire is already with you.", true);
                     return true;
                 }
-                if (owner.getInventory().getFreeSlot() < 0) {
-                    say(owner, "Clear an inventory slot before recalling your book.", false);
-                    return false;
-                }
-                // Move the SAME stack instance. No cloning or NBT reconstruction.
-                inventory.setItem(i, ItemStack.EMPTY);
-                boolean delivered = owner.getInventory().add(found);
-                if (!delivered) {
-                    inventory.setItem(i, found);
-                    say(owner, "Transfer failed. Your Grimoire has not been destroyed.", false);
-                    return false;
-                }
-                inventory.setChanged();
-                owner.getInventory().setChanged();
-                carrier.containerMenu.broadcastChanges();
-                owner.containerMenu.broadcastChanges();
-                say(owner, "Your Master Grimoire has returned from " + carrier.getGameProfile().getName() + ".", true);
-                say(carrier, "A soulbound Master Grimoire returned to its original owner.", false);
-                return true;
+                if (transfer(owner, carrier, i, true)) return true;
+                return false;
             }
         }
         // Recover a physically loaded dropped book in any dimension. This
@@ -131,11 +171,13 @@ public final class GrimoireSoulbind {
                 }
                 drop.discard(); // Transfer succeeded; retire the original entity.
                 owner.getInventory().setChanged();
+                setPending(owner, false);
                 say(owner, "Your dropped Master Grimoire returned safely.", true);
                 return true;
             }
         }
-        say(owner, "No matching book is loaded in an online player's inventory or as a dropped item. No replacement was fabricated; recovery from offline players, Curios and containers remains unimplemented.", false);
+        setPending(owner, true);
+        say(owner, "Soulcall recorded. Your exact book will return when it enters a loaded online player's inventory while you are online. No duplicate was made; Curios, unopened containers and dropped items in unloaded chunks still need integration.", false);
         return false;
     }
 
