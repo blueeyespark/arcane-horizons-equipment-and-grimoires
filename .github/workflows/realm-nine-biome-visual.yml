@@ -1,5 +1,7 @@
 name: Forgotten Realm integration acceptance
 on:
+  push:
+    branches: [experimental]
   pull_request:
     branches: [main]
     paths:
