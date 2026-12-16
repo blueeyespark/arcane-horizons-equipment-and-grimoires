@@ -23,7 +23,7 @@ Gateway17 restores the **exact five physical-book assets from the latest install
 - [Exact versions, original URLs and hashes](modpack/new-magic/pack.lock.json).
 - [Verified results](modpack/new-magic/VERIFICATION.json) and
   [installation receipt](modpack/new-magic/INSTALLATION.json).
-- [Actual jar bundle and individual mod artifact](handoff/2026-12-15-gateway16/README.md).
+- [Actual jar bundle and individual mod artifact](handoff/2026-12-15-gateway17/README.md).
 
 The jar contains the shared native policy engine. The pack export also carries
 our authored configuration enabling the medieval rule and excluding five item
