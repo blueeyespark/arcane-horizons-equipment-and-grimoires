@@ -41,7 +41,6 @@ public final class GrimoireUpgradeMaterials {
 
    public static boolean available(SpellRarity rarity) {
       return rarity != null && ink(rarity) != Items.AIR;
-      };
    }
 
    public static int count(Player player, SpellRarity rarity) {
