@@ -119,6 +119,13 @@ public class MasterGrimoireItem extends NativeSpellBook {
    @Override
    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
       ItemStack stack = player.getItemInHand(hand);
+      UUID soulbound = GrimoireSoulbind.boundOwner(stack);
+      if (soulbound != null && !soulbound.equals(player.getUUID())) {
+         if (!level.isClientSide) player.displayClientMessage(Component.literal(
+             "This Master Grimoire is soulbound to another scholar. You cannot open or cast through it.")
+             .withStyle(ChatFormatting.RED), true);
+         return InteractionResultHolder.fail(stack);
+      }
       if (!level.isClientSide && !GrimoireData.hasPersistentBookId(stack)) {
          GrimoireData.persistBookId(stack, java.util.UUID.randomUUID());
       }
