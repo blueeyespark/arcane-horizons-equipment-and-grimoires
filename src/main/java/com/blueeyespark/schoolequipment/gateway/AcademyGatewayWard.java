@@ -131,6 +131,14 @@ public final class AcademyGatewayWard {
                             Blocks.LECTERN.defaultBlockState(), 3);
                     level.setBlock(room.offset(-2, 1, -1),
                             Blocks.BOOKSHELF.defaultBlockState(), 3);
+                    level.setBlock(room.offset(-2, 2, -1),
+                            Blocks.BOOKSHELF.defaultBlockState(), 3);
+                    level.setBlock(room.offset(1, 1, -2),
+                            Blocks.BOOKSHELF.defaultBlockState(), 3);
+                    level.setBlock(room.offset(1, 2, -2),
+                            Blocks.BOOKSHELF.defaultBlockState(), 3);
+                    // Cosmetic flying books only: actual player books are never moved.
+                    AcademyLivingLibrary.spawnLibraryGate(level, origin);
                 }
                 case "observatory_gate" -> {
                     level.setBlock(room.offset(-2, 1, 0),
