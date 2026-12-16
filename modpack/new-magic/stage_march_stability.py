@@ -13,6 +13,14 @@ if not (root/'pack.lock.json').exists():
   f=profile/'mods'/record['filename'];assert hashlib.sha512(f.read_bytes()).hexdigest()==record['sha512'],f.name
   (root/'mods').mkdir(exist_ok=True);shutil.copy2(f,root/'mods'/f.name);kept.append(record)
  initial=dict(base,mods=kept);(root/'pack.lock.json').write_text(json.dumps(initial,indent=2))
+# Rehydrate evicted workspace cache only from checksum-matching installed bytes.
+checkpoint=root/'pack.lock.json'
+if checkpoint.exists():
+ for record in json.loads(checkpoint.read_text())['mods']:
+  destination=root/'mods'/record['filename']
+  if not destination.exists():
+   source=profile/'mods'/record['filename'];assert hashlib.sha512(source.read_bytes()).hexdigest()==record['sha512']
+   destination.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,destination)
 b=Builder([profile],root)
 known={r['filename'] for r in b.records}
 for f in sorted((profile/'mods').glob('*.jar')):
@@ -23,4 +31,4 @@ for f in sorted((profile/'mods').glob('*.jar')):
  else:b.local(f.name,'owner-added')
 b.remote('babel-core','library',version_id='ViFuKzgF')
 lock=json.loads((root/'pack.lock.json').read_text());lock.update({k:v for k,v in base.items() if k!='mods'});lock['version']='0.9.0-march-stability';(root/'pack.lock.json').write_text(json.dumps(lock,indent=2)+'\n')
-print('STAGED',len(lock['mods']),'plus owner jar pending')
+print('STAGED',len(lock['mods']),'archives; owner jar must match the current verified build')

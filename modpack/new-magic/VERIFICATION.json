@@ -60,5 +60,8 @@
     "spell_namespaces": 62,
     "candidate_books": 501,
     "orb_types": 64
-  }
+  },
+  "current_optional_recipe_diagnostics": 55,
+  "recipe_diagnostic_count_unchanged_from_0_8": true,
+  "babel_linkage_review": "Babel Core 2.0.0 provides the exact getRootOwner(Entity)Entity and areAllies(Entity,Entity)boolean methods used by Magic Team 2.3.1"
 }

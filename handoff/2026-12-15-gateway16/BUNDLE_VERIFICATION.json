@@ -1,0 +1,32 @@
+{
+  "jars": 234,
+  "jar_bytes": 1204414194,
+  "all_archived_jar_hashes_match_installed_lock": true,
+  "files": [
+    {
+      "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.16-dev.jar",
+      "bytes": 5637907,
+      "sha256": "4c95a33235a20f55247ffad09447acdae167d2fa6481b063907765a885eaee4a"
+    },
+    {
+      "filename": "New-Magic-Mod-Pack-0.9.0-march-stability.mrpack",
+      "bytes": 5173492,
+      "sha256": "1f2837d46d828be35b811eb3628e189131dda227bf5a1549e8846800fd593275"
+    },
+    {
+      "filename": "New-Magic-0.9.0-march-stability-ALL-234-ACTUAL-JARS.zip",
+      "bytes": 1205065229,
+      "sha256": "b731f3e1471c8f0280f2052129e1e0ac55b5d99778e157b047c6e60a88dbef63"
+    },
+    {
+      "filename": "ACTUAL_JARS.json",
+      "bytes": 230576,
+      "sha256": "2fae4d945fc8bfd619cde451bdbba81dabf6f950e5a2434629614b5204864484"
+    },
+    {
+      "filename": "MOD_JARS.tsv",
+      "bytes": 79376,
+      "sha256": "404d4c79533fcc982327e1b7b63e7d34ec9b3b9173b9fccd4a147ffb9b554325"
+    }
+  ]
+}

@@ -19,3 +19,9 @@ Keep original addon jars. Native compatibility belongs inside Arcane Horizons. P
 Native colour and policy regression, native 127-test suite, full-pack client results, exact hashes and installation state are recorded in `VERIFICATION.json`. A metadata scan alone cannot establish runtime compatibility. Multiplayer, long-session performance, addon spell/AI combinations, structures and saved-world migration still require gameplay acceptance. Prior 0.8 had 55 optional recipe parse failures and slow JEI setup; retain those as follow-up until measured again.
 
 Wind attunement during creation and afterward remains issue #5. Gateway safe return, shared grimoire/storage/orb progression, Forgotten Realm terrain, academy/sanctuary trials and future world content remain in CURRENT_PROGRESS.md; this crash repair does not mark those pending gameplay checks complete.
+
+## Full-pack follow-up measured on this snapshot
+
+The current client reports the same 55 optional recipe diagnostics as 0.8. Somake 1.1.0 cannot reflect the production `attributeModifiers` field for several optional Born in Chaos effect adjustments; the errors are caught, but those adjustments are not verified. Thaumic Strike 2.0.3 retains its nonfatal ResourcePackInfo warning. Keep both addons installed and track repairs separately. JEI indexing remains expensive; a live thread sample shows active recipe collection rather than establishing a deadlock. Final timings and screen checks belong in VERIFICATION.json.
+
+A full disk blocked handoff packaging. Evicted only 673 redundant workspace staging copies (3,443,738,143 bytes), after proving each hash is retained in the installed roster or previous full handoff archive. No player files, installed mods, backups or prior handoff archives were removed.

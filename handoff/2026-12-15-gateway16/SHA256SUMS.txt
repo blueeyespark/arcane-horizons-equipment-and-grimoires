@@ -1,0 +1,5 @@
+4c95a33235a20f55247ffad09447acdae167d2fa6481b063907765a885eaee4a  arcane_horizons_equipment_and_grimoires-5.1.0-gateway.16-dev.jar
+1f2837d46d828be35b811eb3628e189131dda227bf5a1549e8846800fd593275  New-Magic-Mod-Pack-0.9.0-march-stability.mrpack
+b731f3e1471c8f0280f2052129e1e0ac55b5d99778e157b047c6e60a88dbef63  New-Magic-0.9.0-march-stability-ALL-234-ACTUAL-JARS.zip
+2fae4d945fc8bfd619cde451bdbba81dabf6f950e5a2434629614b5204864484  ACTUAL_JARS.json
+404d4c79533fcc982327e1b7b63e7d34ec9b3b9173b9fccd4a147ffb9b554325  MOD_JARS.tsv
