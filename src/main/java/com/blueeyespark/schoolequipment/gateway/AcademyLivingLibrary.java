@@ -37,6 +37,20 @@ public final class AcademyLivingLibrary {
         level.addFreshEntity(book);
     }
 
+    /** The original library Gateway wing has its own wandering codex. */
+    public static void spawnLibraryGate(ServerLevel level, BlockPos origin) {
+        Display.ItemDisplay book = EntityType.ITEM_DISPLAY.create(level);
+        if (book == null) return;
+        book.setItemStack(new ItemStack(Items.WRITTEN_BOOK));
+        book.setNoGravity(true);
+        book.setInvulnerable(true);
+        book.addTag(TAG);
+        book.getPersistentData().putString(HALL, "library_gate");
+        book.setPos(origin.getX() - 15D + 0.5D - 1.15D,
+                    origin.getY() + 2.1D, origin.getZ() - 15D + 0.5D - 0.5D);
+        level.addFreshEntity(book);
+    }
+
     /**
      * Every three ticks, only when a player is near the saved Academy. Static
      * book displays use the normal world entity save format and survive reload.
@@ -57,8 +71,10 @@ public final class AcademyLivingLibrary {
                 new AABB(origin).inflate(20D, 8D, 20D), book -> book.getTags().contains(TAG));
         for (Display.ItemDisplay book : displays) {
             String name = book.getPersistentData().getString(HALL);
-            AcademyStudyPavilions.Pavilion room = AcademyStudyPavilions.PAVILIONS.stream()
-                .filter(h -> h.name().equals(name)).findFirst().orElse(null);
+            AcademyStudyPavilions.Pavilion room = "library_gate".equals(name)
+                ? new AcademyStudyPavilions.Pavilion(-15, -15, "", "", "library_gate")
+                : AcademyStudyPavilions.PAVILIONS.stream()
+                    .filter(h -> h.name().equals(name)).findFirst().orElse(null);
             if (room == null) continue;
             double phase = ((level.getGameTime() + room.x() * 17L + room.z() * 11L) % PERIOD + PERIOD) % PERIOD;
             double horizontal;
@@ -69,7 +85,8 @@ public final class AcademyLivingLibrary {
             double eased = horizontal * horizontal * (3D - 2D * horizontal);
             double x = origin.getX() + room.x() + 0.5D - 1.15D + eased * 2.3D;
             double y = origin.getY() + 2.15D + Math.sin(Math.PI * horizontal) * 0.75D;
-            double z = origin.getZ() + room.z() + 0.5D + 0.25D;
+            double z = origin.getZ() + room.z() + 0.5D
+                + ("library_gate".equals(name) ? -0.5D : 0.25D);
             book.setPos(x, y, z);
             book.setYRot((float)(horizontal * 160D - 75D));
         }
