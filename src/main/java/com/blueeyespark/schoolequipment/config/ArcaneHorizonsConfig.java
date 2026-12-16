@@ -30,6 +30,7 @@ public final class ArcaneHorizonsConfig {
    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> MARKET_INSIGHT_VALUES;
    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> MARKET_NATIVE_ONLY;
    private static final ForgeConfigSpec.IntValue[] COST_RARITY;
+   public static final ForgeConfigSpec.ConfigValue<List<? extends String>> EXTENDED_RARITY_RULES;
    private static final ForgeConfigSpec.IntValue[] REQUIRED_MASTERY;
    private static final ForgeConfigSpec.IntValue[] UPGRADE_INK;
    private static final ForgeConfigSpec.IntValue[] CAST_STUDY_WEIGHT;
@@ -112,6 +113,17 @@ public final class ArcaneHorizonsConfig {
          CAST_STUDY_WEIGHT[i] = BUILDER.comment("Study points gained from a qualifying cast of a " + key + " spell.")
             .defineInRange(key + "CastStudy", studyDefaults[i], 0, 1000);
       }
+      // Existing native five rarity config keys are retained for existing worlds.
+      // Addon levels and extended rarity names are resolved by identity, not
+      // clamped to Legendary or tied to a fragile numeric enum ordinal.
+      EXTENDED_RARITY_RULES = BUILDER.comment(
+          "Optional extended Iron rarity balancing as rarity=insightMultiplier,schoolMastery,matchingInkCount,castStudy.",
+          "Defaults for Beyond Legendary-style Ancient, Divine and Mythic; no addon is required.",
+          "Unknown rarities fail closed for upgrades until explicitly configured and an actual ink exists.",
+          "This only changes Arcane Horizons and never edits other mods' loot or advancement rules.")
+          .defineListAllowEmpty("extendedRarityProfiles", List.of(
+              "ancient=250,4,4,7", "divine=500,5,5,9", "mythic=900,6,6,12"),
+              value -> value instanceof String);
       BUILDER.pop();
       BUILDER.push("acquisitionDifficulty");
       NON_CRAFTABLE_DIFFICULTY = BUILDER.comment("Unlock-cost multiplier for spells that disallow ordinary crafting.")
@@ -158,20 +170,59 @@ public final class ArcaneHorizonsConfig {
       return Arrays.stream(MASTERY).mapToInt(ForgeConfigSpec.IntValue::get).sorted().distinct().toArray();
    }
 
+   /** The native five keys keep their original saved configuration semantics. */
+   private static int nativeRarityIndex(SpellRarity rarity) {
+      if (rarity == null) return -1;
+      return switch (rarity.name()) {
+         case "COMMON" -> 0;
+         case "UNCOMMON" -> 1;
+         case "RARE" -> 2;
+         case "EPIC" -> 3;
+         case "LEGENDARY" -> 4;
+         default -> -1;
+      };
+   }
+
+   /** A mod may inject new rarity names without requiring a hard dependency. */
+   private static int extendedRarity(SpellRarity rarity, int field, int fallback, int cap) {
+      if (rarity == null) return fallback;
+      for (String row : EXTENDED_RARITY_RULES.get()) {
+         int index = row.indexOf('=');
+         if (index <= 0 || !row.substring(0, index).trim().equalsIgnoreCase(rarity.name())) continue;
+         String[] values = row.substring(index + 1).split(",", -1);
+         if (values.length != 4) return fallback;
+         try {
+            int parsed = Integer.parseInt(values[field].trim());
+            return parsed < 0 || parsed > cap ? fallback : parsed;
+         } catch (NumberFormatException invalid) {
+            return fallback;
+         }
+      }
+      return fallback;
+   }
+
    public static int insightCostMultiplier(SpellRarity rarity) {
-      return COST_RARITY[Math.max(0, Math.min(4, rarity.getValue()))].get();
+      int nativeIndex = nativeRarityIndex(rarity);
+      return nativeIndex >= 0 ? COST_RARITY[nativeIndex].get()
+          : extendedRarity(rarity, 0, 1000, 10000);
    }
 
    public static int requiredMastery(SpellRarity rarity) {
-      return REQUIRED_MASTERY[Math.max(0, Math.min(4, rarity.getValue()))].get();
+      int nativeIndex = nativeRarityIndex(rarity);
+      return nativeIndex >= 0 ? REQUIRED_MASTERY[nativeIndex].get()
+          : extendedRarity(rarity, 1, 100, 100);
    }
 
    public static int upgradeInkRequired(SpellRarity rarity) {
-      return UPGRADE_INK[Math.max(0, Math.min(4, rarity.getValue()))].get();
+      int nativeIndex = nativeRarityIndex(rarity);
+      return nativeIndex >= 0 ? UPGRADE_INK[nativeIndex].get()
+          : extendedRarity(rarity, 2, 64, 64);
    }
 
    public static int castStudyWeight(SpellRarity rarity) {
-      return CAST_STUDY_WEIGHT[Math.max(0, Math.min(4, rarity.getValue()))].get();
+      int nativeIndex = nativeRarityIndex(rarity);
+      return nativeIndex >= 0 ? CAST_STUDY_WEIGHT[nativeIndex].get()
+          : extendedRarity(rarity, 3, 0, 1000);
    }
 
    public static boolean catalogAllows(ResourceLocation spell, ResourceLocation school) {
