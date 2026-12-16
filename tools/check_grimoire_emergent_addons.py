@@ -26,5 +26,12 @@ assert 'if (item == Items.AIR) return 0;' in materials
 assert 'if (!available(rarity)) return false;' in materials
 assert 'case COMMON -> ItemRegistry.INK_COMMON.get();' in materials
 assert 'default -> ItemRegistry.INK_COMMON.get();' not in materials, "Unknown rarity became Common Ink"
+config=(p/"config/ArcaneHorizonsConfig.java").read_text(encoding="utf8")
+assert "EXTENDED_RARITY_RULES" in config, "Missing namespaced optional tier tuning"
+assert '"ancient=250,4,4,7"' in config
+assert '"divine=500,5,5,9"' in config
+assert '"mythic=900,6,6,12"' in config
+assert "private static int nativeRarityIndex(SpellRarity rarity)" in config
+assert 'Math.min(4, rarity.getValue())' not in config, "Extended rarities were clamped to Legendary"
 assert "GrimoireData" in screen, "Current Grimoire screen contract lost"
 print("Addon school/level/research/rarity/ink source guards passed; exact client provider tests still needed.")
