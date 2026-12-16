@@ -8,7 +8,8 @@
 2. Discover/obtain the matching original Iron rune and charge the shrine's actual Arcane Horizons runestone through the existing charging mechanism. No other mod's rune item, registry, recipe, or binary is edited.
 3. At the charged sanctuary, **sneak and interact with an empty main hand**, holding one school-specific **vanilla** offering in the offhand. The server checks the school, genuine structure, proper charge, player range and previous attunement.
 4. Only on successful validation, consume one offering (unless creative), award 30 XP, play school-agnostic ambient effects and save an attunement flag for that individual player's specific school. Once earned, repeating the trial does not award XP or consume another item.
-5. Missing required offering tells the player which material to bring; no automatic reward or bypass. New-world terrain, existing saves and other mods are not rewritten.
+5. Missing required offering tells the player which material to bring; no automatic reward or bypass.
+6. Players can check their eight public school records using `/arcane_horizons academy trials`. The sealed ninth is not revealed there until attuned. This command only reads saved progress; it never grants rewards. New-world terrain, existing saves and other mods are not rewritten.
 
 | School | Vanilla offering | Rationale |
 |---|---|---|
