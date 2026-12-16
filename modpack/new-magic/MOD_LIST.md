@@ -1,5 +1,7 @@
 # March target inventory - 0.9.0-march-stability
 
+> **Grimoire upgrade requested (2026-12-15):** The Arcane Horizons Gateway 16 JAR recorded below is the **older currently locked/installed snapshot**, NOT the desired final combined Grimoire. It must be replaced with a newly built and verified Grimoire + Gateway release without losing the other 233 archives. See [Grimoire/Gateway parity upgrade](GRIMOIRE_GATEWAY_PARITY_UPGRADE.md). The row, installed version and lock hash must not be changed until a tested replacement exists.
+
 234 exact archives. New Magic Mod Pack is the March end-goal profile. See MARCH_STABILITY_0_9.md for crash repairs and preservation details.
 
 | Mod / archive | Version | Role | Source |
