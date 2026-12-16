@@ -30,6 +30,17 @@
 - **Acceptance tests:** launch the exact pack client and dedicated server; open Grimoire GUI and render physical book, learn/absorb/cast/high-level-upgrade actual addon spells, validate addon-specific research restrictions; use Gateway portals in a new and a copied existing world; two-player same-Gateway arrival and return; generate Chapel, Academy and all nine biomes; verify JEI, save/reload, startup logs and mod keybinds.
 - **Release protocol:** back up profile/world/configs; replace only the verified Arcane Horizons JAR; recalculate its exact SHA hash and update pack lock, mod list, install verification and release references together. Do **not** revise `INSTALLATION.json` or claim the new candidate is installed merely because GitHub CI succeeded. The installed 0.10 record is the last recorded baseline until a successful acceptance event.
 
+## Non-negotiable external-mod boundary
+
+**Only Arcane Horizons is ours to change.** Treat all other 233 JARs in the recorded 234-archive New Magic Mod Pack as immutable third-party dependencies. Their internals are the compatibility target, **never the repair surface**.
+
+- Do **not** edit, repackage, decompile-and-rebuild, rename, replace, redistribute modified copies, or patch third-party JARs. Do not change third-party recipes, config files, datapacks, mixins, bytecode, or their pinned version as a workaround unless the owner separately authorizes a pack-level change. Even with permission, record it as a separate pack decision, not an Arcane Horizons fix.
+- Implement fixes **inside our own mod**: optional integrations, public/official APIs, registry inspection, safe event hooks, namespaced recipe and data additions owned by Arcane Horizons, configurable feature detection and clean fallback when an addon is absent. Do not override or silently invalidate a provider's registered content or bypass its original progression requirements.
+- If a third-party mod exposes a defect or incompatibility that our code cannot safely adapt around, report it, isolate the affected Arcane Horizons integration, and preserve the rest of the pack; do not change someone else's binary.
+- For each candidate verify the **other 233 JAR file names and cryptographic hashes** are identical to the approved lock snapshot; also verify third-party configurations and save data are not modified by the release process. Our own new candidate JAR is the only allowed binary delta for a mod-only update.
+- Separate **read-only inspection/testing** of external mods from writes: inspection of public registries, APIs, logs, metadata and copies for testing is allowed; modifying the installed third-party files is not. Preserve licenses and avoid bundling proprietary assets or code.
+- Compatibility acceptance must include the exact New Magic Mod Pack runtime, plus independent Forge/Iron lanes. A fix that works only after editing an outside mod does **not** pass.
+
 ## Expected working flow
 
 **Idea → short-lived branch or direct experimental commit → tests on experimental → acceptance/corrections → reviewed PR to main → fresh main CI → real playtest + release approval → release/stable snapshot and JAR.**
