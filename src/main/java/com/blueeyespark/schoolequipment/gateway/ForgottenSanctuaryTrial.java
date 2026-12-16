@@ -46,6 +46,14 @@ public final class ForgottenSanctuaryTrial {
         };
     }
 
+    /** Read-only saved progression. Never creates a new trial or grants a reward. */
+    public static boolean completed(ServerPlayer player, String schoolPath) {
+        ResourceLocation id = new ResourceLocation("irons_spellbooks", schoolPath);
+        if (SchoolFeatureRegistry.legacyIndex(id).isEmpty()) return false;
+        CompoundTag retained = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        return retained.getCompound(ROOT).getBoolean(id.toString());
+    }
+
     public static boolean attempt(ServerLevel level, BlockPos pos, BlockState state,
                                   ServerPlayer player, String schoolPath) {
         if (!level.dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM)
