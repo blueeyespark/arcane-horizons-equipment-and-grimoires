@@ -20,14 +20,16 @@ assert "spell.isEnabled()" in catalog, "Disabled spells no longer filtered"
 assert "IronSpellBridge.INSTANCE.schools()" in school, "Addon school discovery missing"
 for ink in ("mythic", "ancient", "divine"):
     assert ink in materials, ink
-assert 'new ResourceLocation("beyond_legendary", name + "_ink")' in materials
-assert 'return ForgeRegistries.ITEMS.containsKey(id)' in materials
+assert 'ArcaneHorizonsConfig.extendedInkId(rarity)' in materials
+assert 'ForgeRegistries.ITEMS.containsKey(id)' in materials
 assert 'if (item == Items.AIR) return 0;' in materials
 assert 'if (!available(rarity)) return false;' in materials
 assert 'case COMMON -> ItemRegistry.INK_COMMON.get();' in materials
 assert 'default -> ItemRegistry.INK_COMMON.get();' not in materials, "Unknown rarity became Common Ink"
 config=(p/"config/ArcaneHorizonsConfig.java").read_text(encoding="utf8")
-assert "EXTENDED_RARITY_RULES" in config, "Missing namespaced optional tier tuning"
+assert "EXTENDED_RARITY_RULES" in config, "Missing optional tier tuning"
+assert "EXTENDED_RARITY_INKS" in config, "Missing safe provider ink mapping"
+assert "public static ResourceLocation extendedInkId(SpellRarity rarity)" in config
 assert '"ancient=250,4,4,7"' in config
 assert '"divine=500,5,5,9"' in config
 assert '"mythic=900,6,6,12"' in config
