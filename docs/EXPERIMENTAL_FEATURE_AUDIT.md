@@ -2,6 +2,8 @@
 
 **Date:** 2026-12-15/16. Source-of-truth audit of the 13 formerly stacked experimental PRs (#2–#4, #8, #10–#12, #14–#19) against the now-integrated `main` (Gateway 17). GitHub source descriptions and changed paths were examined; this is **not** a claim that a prototype has passed all actual in-game checks**.**
 
+**Current integration (2026-12-15/16):** [draft PR #22](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/22) now contains recovered nine-biome worldgen, rare ruins/trees/crystals, Arcane Chalk, school inscriptions, chapel, bounded Academy outpost, Great Eight first expedition, sanctuary exteriors, source-portal-keyed arrival, safe recall item and travel commands. Original Gateway17 `main` remains unchanged until the combined candidate passes CI and in-game acceptance. [PR #21](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/21) was closed because its complete source was absorbed into #22; #19 remains archived historical experimentation, not a merge target. **This is not a completed Grand Academy or all nine dungeons.**
+
 **Approved product direction:** [Focused Forgotten Realm](gateway/FORGOTTEN_REALM_FOCUSED_DIRECTION_2026-12-14.md). The realm is one permanent Grand Academy/Chapel and walkable grounds in a genuinely explorable nine-biome world. The Great Eight are the public curriculum and Eldritch is the sealed ninth; optional addons are Emerging Arts. **Reject** the endless, auto-growing academy sector grid as a shipping world design.
 
 ## Inventory: what exists and what still blocks the main branch
