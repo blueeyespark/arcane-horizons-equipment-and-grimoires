@@ -1,0 +1,2105 @@
+{
+  "name": "New Magic Mod Pack",
+  "version": "0.3.0-iron-expansion",
+  "minecraft": "1.20.1",
+  "forge": "47.4.10",
+  "iron": "1.20.1-3.15.6",
+  "theme": "Medieval fantasy; Iron Spells is the primary magic system",
+  "mods": [
+    {
+      "filename": "irons_spellbooks-1.20.1-3.15.6.jar",
+      "category": "magic",
+      "mods": [
+        {
+          "modId": "irons_spellbooks",
+          "version": "1.20.1-3.15.6",
+          "displayName": "Iron's Spells 'n Spellbooks"
+        }
+      ],
+      "sha1": "07ea5760b40bdbb1854b85f144ae0d6bef915321",
+      "sha512": "899b3431f0c4ffda2658e3cac22a78078bd8bbee4112aac11d5ef43b5d663dd55615c77fc7121723c9b8d3f109a992ff771bfa97666f2c025ce071d94c060b92",
+      "sha256": "61996bb3cdb9601d83376f81295967f19a6f036563bb5a0e0f672967344a6fa7",
+      "size": 15178473,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 855414,
+      "file_id": 7907340,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7907/340/irons_spellbooks-1.20.1-3.15.6.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "irons_lib-1.20.1-1.0.2.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "irons_lib",
+          "version": "1.20.1-1.0.2",
+          "displayName": "Iron's Lib"
+        }
+      ],
+      "sha1": "5cf41e8d809f5e8b0173770cdb959dc7dca23ca0",
+      "sha512": "c3aabab6b8f674270411a286f86605bfb50f752ea22e38e25aabb1ac127c6c09a60119d4bc18282ef03280406e41d170390e9cc1d63a1b84e4f89e6396b4f3d7",
+      "sha256": "7c1afcd2772aa1ced0c30678a6bf1bf9c605a482d18e2b03d51152e05d4a2800",
+      "size": 392806,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1492763,
+      "file_id": 7907335,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/irons-lib",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7907/335/irons_lib-1.20.1-1.0.2.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "curios-forge-5.14.1+1.20.1.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "curios",
+          "version": "5.14.1+1.20.1",
+          "displayName": "Curios API"
+        }
+      ],
+      "sha1": "452175b95ad3db6ff58bb8968f6bf7a9d1e0f480",
+      "sha512": "1373f95fd111c977db2f6adcef8e4eb486a2d926a3e17374692dee4ac3d65857de6446c16922b531aa5ace2c23c666a7fcc28c720b2917c1e04808d15648ba87",
+      "sha256": "1e817919a35b37cf30524aaec73f0ca5130452f23f168f844854df282eb8e51f",
+      "size": 398066,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 309927,
+      "file_id": 6418456,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/curios",
+      "downloads": [
+        "https://edge.forgecdn.net/files/6418/456/curios-forge-5.14.1%2b1.20.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "geckolib-forge-1.20.1-4.8.4.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "geckolib",
+          "version": "4.8.4",
+          "displayName": "GeckoLib 4"
+        }
+      ],
+      "sha1": "81982cc287f80ffabb2fd36d22cc95e4255c739d",
+      "sha512": "e3ddb9b3688c5dc7e32befe5b7849447acf08e7f839c453e2e7034dd01e194118a6a496205aa89dba797709fec0c06b8ea4680536ef6b33fb0c29a976c09d576",
+      "sha256": "c04abba4fd354dd8c0e8a732f1f05f4dca893d2e1d962b2ab128bbd411478747",
+      "size": 1038209,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 388172,
+      "file_id": 8285794,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/geckolib",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8285/794/geckolib-forge-1.20.1-4.8.4.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "caelus-forge-3.2.0+1.20.1.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "caelus",
+          "version": "3.2.0+1.20.1",
+          "displayName": "Caelus API"
+        }
+      ],
+      "sha1": "fa834f140bf7dce7b67c29b46cb531f4309d3209",
+      "sha512": "c2cd101a569fc124a3c25b692cce5825ebfce908985532dba6cb694407da09404654c7c9877ac0295327eb3351fca1d3a6088ca23ef98f76d3eabf7ad4d7d5ff",
+      "sha256": "37495445e79df8b30a3a038a0051f3c8aa8447f91a9d0aa0d20baef69dda9368",
+      "size": 40125,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 308989,
+      "file_id": 5281700,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/caelus",
+      "downloads": [
+        "https://edge.forgecdn.net/files/5281/700/caelus-forge-3.2.0%2b1.20.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "playeranimator",
+          "version": "1.0.2-rc1+1.20",
+          "displayName": "Player Animator"
+        }
+      ],
+      "sha1": "16808f94a41d45d8e986b4e4ea6b02ba57fa058a",
+      "sha512": "cb9f6a3aaa943823a85fdd716ddb3c7623af2b3520926c3a98d170c52d31908894808fb61c52bea39bae622dbab59d50b4bad56f7ca0533a9c3350d412c33729",
+      "sha256": "90d9965cb9efdbda29fdc5610be3914cf7008bf5c392ff34f7ab25f96a852691",
+      "size": 181437,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 658587,
+      "file_id": 4587214,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/playeranimator",
+      "downloads": [
+        "https://edge.forgecdn.net/files/4587/214/player-animation-lib-forge-1.0.2-rc1%2b1.20.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "wind_spellbooks-1.20.1-1.0.3.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "wind_spellbooks",
+          "version": "1.0.3",
+          "displayName": "Wind's Spellbooks : Iron's Spells 'n Spellbooks Addon"
+        }
+      ],
+      "sha1": "03514598805ea8e550110d240837c0c007885a6a",
+      "sha512": "75409b9b9dc974853c0c4a36a6db6c9ddc641d165175fc3ff56571653ae5f9392f60d2fd72b53050caf4c07ffb8ecbf93314cce8af58eb800f88f3622b29cecb",
+      "sha256": "925189907f1f1a925751bf921685769e75c67d36d5ff46d12e2e774468865f61",
+      "size": 491179,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1519158,
+      "file_id": 8486282,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/winds-spellbooks-irons-spells-n-spellbooks-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8486/282/wind_spellbooks-1.20.1-1.0.3.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "sarps_spells-0.0.2-beta.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "sarps_spells",
+          "version": "0.0.2-beta",
+          "displayName": "An Assotment of Spells"
+        }
+      ],
+      "sha1": "17268e5b34c9002bbcab760c2113a2c91ee601bb",
+      "sha512": "65e4ea97c38f8a0f68be1772ae6edbe36224c5171fae28982a2d2dd1885eaaff99e91d0ce4cb696e028a38d68e007d89fe630288f9ebc4d5017ecdba5775df46",
+      "sha256": "9f4012a56df4bae63ffa7d230ee83ae9a6b290e2200b8a401ef3603e8d23498c",
+      "size": 121421,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1551713,
+      "file_id": 8352892,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/an-assortment-of-spells",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8352/892/sarps_spells-0.0.2-beta.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "spells_gone_wrong-1.20.1-2.0.2.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "spells_gone_wrong",
+          "version": "1.20.1-2.0.2",
+          "displayName": "Spells Gone Wrong"
+        }
+      ],
+      "sha1": "86a95b4afb0d8ca6d8593b37d0b1fd81532c5e29",
+      "sha512": "71b7d647cca66b0d4b00a8b218287ae930a8c0b3c5336f8263b8d9472f0aecbe36d96fccf80750f6d6f87dfffa110f50b5124f229e3a633833c84d4ed7506f18",
+      "sha256": "ac7ed641c41198254cfbc70a20fa848ff1de3f5bd98e01a0a67a401935afbae2",
+      "size": 90830,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1009162,
+      "file_id": 8371840,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/spells-gone-wrong",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8371/840/spells_gone_wrong-1.20.1-2.0.2.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "JinxedLib-forge-1.20.1-1.0.3.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "jinxedlib",
+          "version": "1.0.3",
+          "displayName": "JinxedLib"
+        }
+      ],
+      "sha1": "d2ee8b85b152a16f8d395a3860375278f5b2caf7",
+      "sha512": "8968c6bc1fd7efb617cc7f46ec86bfbd476d8f4e54a9f7d8473c7f5e1c1d6f93125a8ee693b2b736208c84b21997c8888ed042cbbea3b02421319dfaae9e19f2",
+      "sha256": "cb04464d9fafee0a4ea09fe45d78c7f3c36dca26bc0b10b670637f9a6673e576",
+      "size": 67431,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1203401,
+      "file_id": 6630668,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/jinxedlib",
+      "downloads": [
+        "https://edge.forgecdn.net/files/6630/668/JinxedLib-forge-1.20.1-1.0.3.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "Frozen_Dominion_Spells-forge-1.20.1-1.0.4.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "frozen_dominion_spells",
+          "version": "1.0.4",
+          "displayName": "Iron's Spellbooks: Frozen Dominion"
+        }
+      ],
+      "sha1": "9d09362cc673a46edd198c5b015692ade61db51e",
+      "sha512": "fd2b75ab3f8e16b91b0cf42d7b40a5a812cd973bab958a1fa277dcfa29a6e5dc0b40db9626f9d866db95ab3eb5c5570bcd8f6b02d38b8239a21bfab16eb5d42f",
+      "sha256": "43fceee91b7678be31027e1a288c815b523e38d8d05a00eb04d1cecd69c13f8f",
+      "size": 743602,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1734367,
+      "file_id": 9261305,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/frozen-dominion-spells",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9261/305/Frozen_Dominion_Spells-forge-1.20.1-1.0.4.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "FarmersDelight-1.20.1-1.3.4.jar",
+      "category": "farming",
+      "mods": [
+        {
+          "modId": "farmersdelight",
+          "version": "1.20.1-1.3.4",
+          "displayName": "Farmer's Delight"
+        }
+      ],
+      "sha1": "26f615fd35f652021f5b0f1cba68afa7d578fe15",
+      "sha512": "932ae0ab95fa0755bb5a79fbf1d1e31d0e86f3c0f5186796ed06973a3019a618ee8c66a4eae5b901909aed6232abb2bd3b1ff0e1905f74fc70644fada94a80b5",
+      "sha256": "34f03eb671ea1ca579b00c98e4541404cb96d1a292014aed9cc5eb45ad8afbce",
+      "size": 3311051,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 398521,
+      "file_id": 8765179,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/farmers-delight",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8765/179/FarmersDelight-1.20.1-1.3.4.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "TerraBlender-forge-1.20.1-3.0.1.10.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "terrablender",
+          "version": "3.0.1.10",
+          "displayName": "TerraBlender"
+        }
+      ],
+      "sha1": "3bd99fb59e8b06b04e78b5153790c1e08b2be5dc",
+      "sha512": "ef0c98e3d652f420a08a8d4205661ecb61c990ff19fabe04b9a0334b6a1bc671079dde74199a847e25df96f2a8262a35f37a0fca3c8fec95f7139074734ff8f5",
+      "sha256": "c109016f46ca9bdae69976bf080bbf2e8e5968cb66c0a78845f8ca6af5dbbeb1",
+      "size": 107532,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 563928,
+      "file_id": 6290448,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/terrablender",
+      "downloads": [
+        "https://edge.forgecdn.net/files/6290/448/TerraBlender-forge-1.20.1-3.0.1.10.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "BiomesOPlenty-forge-1.20.1-19.0.0.96.jar",
+      "category": "world",
+      "mods": [
+        {
+          "modId": "biomesoplenty",
+          "version": "19.0.0.96",
+          "displayName": "Biomes O' Plenty"
+        }
+      ],
+      "sha1": "f6ffd20b9825c4a69d93af7caed701a60bf804b5",
+      "sha512": "d23b4526f80ed88b9253b4cb28f9f2675744dcabfee9e19f3e33f5870b84b7fa1e3104ff1201d0b4408d6a8354195cbedee1ed42100c9778e1ffd32ddab5e55e",
+      "sha256": "84bbfe8fa25a453dae3a8e6c46e8e129f48f7d9df58e33bb7f3d28b90f591b3f",
+      "size": 22381010,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "HXF82T3G",
+      "version_id": "jxUqRzSD",
+      "project_url": "https://modrinth.com/mod/HXF82T3G",
+      "downloads": [
+        "https://cdn.modrinth.com/data/HXF82T3G/versions/jxUqRzSD/BiomesOPlenty-forge-1.20.1-19.0.0.96.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "GlitchCore-forge-1.20.1-0.0.1.1.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "glitchcore",
+          "version": "0.0.1.1",
+          "displayName": "GlitchCore"
+        }
+      ],
+      "sha1": "bba0b08fe76b28b35243fee53f99d54a18153b53",
+      "sha512": "f4d9ec11b9604f59552cbecf4099600e7adef993cff37af0badac29505bd47aa9615acd140ee808b51754b048c2d61e2f942f656ff391df1e080cbffdfec5112",
+      "sha256": "dedd857b1ee356f002471ec97a2174c7d193d6d1aede60782d0bbe2c241b2a7f",
+      "size": 87551,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "s3dmwKy5",
+      "version_id": "pYPZ5MNI",
+      "project_url": "https://modrinth.com/mod/s3dmwKy5",
+      "downloads": [
+        "https://cdn.modrinth.com/data/s3dmwKy5/versions/pYPZ5MNI/GlitchCore-forge-1.20.1-0.0.1.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "mowziesmobs-1.8.2.jar",
+      "category": "encounters",
+      "mods": [
+        {
+          "modId": "mowziesmobs",
+          "version": "1.8.2",
+          "displayName": "Mowzie's Mobs"
+        }
+      ],
+      "sha1": "25ffcd175cc03650e38e60d3cb7b3e038d9d3345",
+      "sha512": "c1c5f7b8cba4dbbe57f8eb7150bea94a72076ef4ae923adf7fe1147eef703e4fedc7914a12d51fb4152faccaad94c4053ce3ff21cca8905bf2da17de61db43b0",
+      "sha256": "e8ce1768cda6f1e1fadd2321c92921b473bd0cee45ba4b8387fb30f8326cb31c",
+      "size": 36033850,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 250498,
+      "file_id": 7815705,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/mowzies-mobs",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7815/705/mowziesmobs-1.8.2.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "supplementaries-1.20-3.1.43-forge.jar",
+      "category": "building",
+      "mods": [
+        {
+          "modId": "supplementaries",
+          "version": "1.20-3.1.43",
+          "displayName": "Supplementaries"
+        }
+      ],
+      "sha1": "326d65a29981de28016e3828370d68a8f63e1798",
+      "sha512": "70faa19266ffd70787f6484aa1ab5cbea69c9f39af36faebb6534eeb2123e333c5b39df06a151b52d78d701a037a36adc53eb5aa51a6710096e6ee216b45d59c",
+      "sha256": "6132fc23a2fe1da0ca57439b35526ee9a1a8d898397ff8e61b2d08fb951cdf6a",
+      "size": 13667742,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 412082,
+      "file_id": 7884611,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/supplementaries",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7884/611/supplementaries-1.20-3.1.43-forge.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "moonlight-1.20-2.16.34-forge.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "moonlight",
+          "version": "1.20-2.16.34",
+          "displayName": "Moonlight Library"
+        }
+      ],
+      "sha1": "5e20f2f0ce56a534accb32f80853d5a246599a4d",
+      "sha512": "a83c960d783314f1d423a16225f92835429e1276ae0549698cf3560afae8ba05a0c54694e048d3fc05188216414fb268838992e480648e1e568e58c29eb995da",
+      "sha256": "007c05ae799417ca7aa26669c5d97be9dface5b6fc27aca4ca8031cafe4ddd6e",
+      "size": 1419416,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 499980,
+      "file_id": 8261419,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/selene",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8261/419/moonlight-1.20-2.16.34-forge.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "smallships-forge-1.20.1-2.0.0-b1.4.jar",
+      "category": "exploration",
+      "mods": [
+        {
+          "modId": "smallships",
+          "version": "2.0.0-b1.4",
+          "displayName": "Small Ships"
+        }
+      ],
+      "sha1": "9998ddc8a278e0b87ab642d289ae2a1e3dbebef6",
+      "sha512": "96eb4b05e2ca71e6f608811da0e1687a9744421b84e7c876e9a36cd2cdc30bf3c7174525c0915f87be30bd840d39f7b7aa8e0dde19747a495ff5c1a57b701dac",
+      "sha256": "f79a4dcab3e1c8e4d14467cbfa655f4a16e0f0d0901e8f9bde9e3f5e36735eff",
+      "size": 1816687,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 450659,
+      "file_id": 5566900,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/small-ships",
+      "downloads": [
+        "https://edge.forgecdn.net/files/5566/900/smallships-forge-1.20.1-2.0.0-b1.4.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "sophisticatedbackpacks-1.20.1-3.24.27.1580.jar",
+      "category": "inventory",
+      "mods": [
+        {
+          "modId": "sophisticatedbackpacks",
+          "version": "3.24.27.1580",
+          "displayName": "Sophisticated Backpacks"
+        }
+      ],
+      "sha1": "29e0f9aee724e357bddf7f1f49156c876a0c9dc6",
+      "sha512": "8e57d5bbc7cad038e37dbc0203799674166ed9106cbcbcac247fcb9f76ca61443683a1c0c83f944d6bff9dfc0a895d46130ee497ab2ed0e4f40bbca2073607bc",
+      "sha256": "cb01ee5d5da6a3a6b5e5ae7f087e76abc76e0d6f0d51e73d6431c70626be8005",
+      "size": 1011654,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "TyCTlI4b",
+      "version_id": "hMsa9NYs",
+      "project_url": "https://modrinth.com/mod/TyCTlI4b",
+      "downloads": [
+        "https://cdn.modrinth.com/data/TyCTlI4b/versions/hMsa9NYs/sophisticatedbackpacks-1.20.1-3.24.27.1580.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "sophisticatedcore-1.20.1-1.3.8.1524.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "sophisticatedcore",
+          "version": "1.3.8.1524",
+          "displayName": "Sophisticated Core"
+        }
+      ],
+      "sha1": "9af898e91f37c94ffc1ce32e0c17ca771eb0c8eb",
+      "sha512": "5488cd06bfbbac20d0972385bd60b7ec23a63ee3729f76ecafea334d00c30e6eef633e2418251520942c5f0677b6802065027a7a3acae95af82c9b2d9bd60db7",
+      "sha256": "a53145ed45ffe8d50f8b63fc209cb6930e43487c6c67014f89f4591f7dadd5a2",
+      "size": 1419928,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "nmoqTijg",
+      "version_id": "6zLuPz4f",
+      "project_url": "https://modrinth.com/mod/nmoqTijg",
+      "downloads": [
+        "https://cdn.modrinth.com/data/nmoqTijg/versions/6zLuPz4f/sophisticatedcore-1.20.1-1.3.8.1524.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "Patchouli-1.20.1-84.1-FORGE.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "patchouli",
+          "version": "1.20.1-84.1-FORGE",
+          "displayName": "Patchouli"
+        }
+      ],
+      "sha1": "e91d2e2f251375d647d592b670ea6f310c2554eb",
+      "sha512": "d87143ae5dc979e8d65dd35ff0916077a355c503c4a906bed0d9dbe600ff0602e5296800cbdf2260d47033f664691b54e1b18a1b9835339c4e13d69fc4251f1b",
+      "sha256": "9cc38ebb5e29b350222e337b7a5a2ba238c802230a89434ce00e90ee3026d056",
+      "size": 642711,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 306770,
+      "file_id": 6164575,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/patchouli",
+      "downloads": [
+        "https://edge.forgecdn.net/files/6164/575/Patchouli-1.20.1-84.1-FORGE.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "architectury-9.2.14-forge.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "architectury",
+          "version": "9.2.14",
+          "displayName": "Architectury"
+        }
+      ],
+      "sha1": "a52918a500ff421180a1cbd1a0cabee712134ec4",
+      "sha512": "cf67f2050cafa00f0bee42e6d7bef77fdb808ac4f71742f7b4d6d5c1e6ffb49561a5a252f332d2b78a9767bdb5faa284611790dba303fbdc736ae36d794f61c7",
+      "sha256": "218b471d0b8a1f6cda14cfc1beb9eeb0df54304500acc6c5613d9b88ec65d9af",
+      "size": 580602,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 419699,
+      "file_id": 5137938,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/architectury-api",
+      "downloads": [
+        "https://edge.forgecdn.net/files/5137/938/architectury-9.2.14-forge.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "cloth-config-11.1.136-forge.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "cloth_config",
+          "version": "11.1.136",
+          "displayName": "Cloth Config v10 API"
+        }
+      ],
+      "sha1": "c65d07748acc57ceb45d53b3964368b84f34d54f",
+      "sha512": "137c4af99c53d77317cbfb1cc8c49fc2761708b49d1992f51fd846960df41dde3a83519c987e081508d4ed90c603566f3d5a6cb620ad9d85b8f4de59aa9115ef",
+      "sha256": "1e895e85cf5b1e1905ef3178ec155c8badfe22a1577b92c09143a5aa1f4ce0f2",
+      "size": 1181413,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 348521,
+      "file_id": 5729105,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/cloth-config",
+      "downloads": [
+        "https://edge.forgecdn.net/files/5729/105/cloth-config-11.1.136-forge.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "expandability-9.0.4.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "expandability",
+          "version": "9.0.4",
+          "displayName": "ExpandAbility"
+        }
+      ],
+      "sha1": "2ea3c2ec654e11a5548f33d0d733aa6ecd9a0d6d",
+      "sha512": "1894912ec74d1379cbe86e0197955daadf3998f398abe8d01d5f8636e8035db87bc0c0f786c726426cd465ec9ecdcd89f62e5b5ceb23ac4f506632e84295e2ca",
+      "sha256": "c1f7c3ba5873bb4797d2124c57bab3189acdb62d02f63217db1456d232dac20f",
+      "size": 80765,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 465066,
+      "file_id": 5301414,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/expandability",
+      "downloads": [
+        "https://edge.forgecdn.net/files/5301/414/expandability-9.0.4.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "artifacts-forge-9.5.19.jar",
+      "category": "exploration",
+      "mods": [
+        {
+          "modId": "artifacts",
+          "version": "9.5.19",
+          "displayName": "Artifacts"
+        }
+      ],
+      "sha1": "91ab6fc2cc208550f7fc37c43e42eba81eff318e",
+      "sha512": "bea709250d367fa7957d523e51771b4fe3183678625dd20824722d9702523b076b0b9787331a954f7fd4184c00e450186c8756b710686eacf5f81ed66726a6a3",
+      "sha256": "f1e4dc786866b6e4f2a48142f2acf63bb9bee54ac2f31621ad5d8f18ab54c7b0",
+      "size": 850974,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 312353,
+      "file_id": 7903806,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/artifacts",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7903/806/artifacts-forge-9.5.19.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "appleskin-forge-mc1.20.1-2.5.1.jar",
+      "category": "interface",
+      "mods": [
+        {
+          "modId": "appleskin",
+          "version": "2.5.1+mc1.20.1",
+          "displayName": "AppleSkin"
+        }
+      ],
+      "sha1": "81919356f84eab14258db98924b66c3c38e372b1",
+      "sha512": "3176f928fb6c60d27f5edb610ca4ab0236175404eebf32797a1ec6cdd794bb294a260231579578536d03571377e43c6181adc75d8dd2c0733f17fce4f7e636b9",
+      "sha256": "e12419e43e3babc810af289403c5cd96bd7f09809b389acc6bb2f122b4b2a426",
+      "size": 47428,
+      "client": "required",
+      "server": "unsupported",
+      "source": "curseforge",
+      "project_id": 248787,
+      "file_id": 4770828,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/appleskin",
+      "downloads": [
+        "https://edge.forgecdn.net/files/4770/828/appleskin-forge-mc1.20.1-2.5.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "MouseTweaks-forge-mc1.20.1-2.25.1.jar",
+      "category": "interface",
+      "mods": [
+        {
+          "modId": "mousetweaks",
+          "version": "2.25.1",
+          "displayName": "Mouse Tweaks"
+        }
+      ],
+      "sha1": "d751153e722a4e014691c83f39f5b07c6ec5333c",
+      "sha512": "a3bb0272c0a1a3be9250dfee030bb8f86217fa6a32bd534be8c940fdd8c466c800c2df85874877983ced36ecfc28c8ced6c0d42107c1ab621385b4be9a7c65eb",
+      "sha256": "6c27d16aa715ac6613a55fc463739e2c7b78279e4e4c4cede299e4a2d4a70f08",
+      "size": 76237,
+      "client": "required",
+      "server": "unsupported",
+      "source": "curseforge",
+      "project_id": 60089,
+      "file_id": 5338457,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/mouse-tweaks",
+      "downloads": [
+        "https://edge.forgecdn.net/files/5338/457/MouseTweaks-forge-mc1.20.1-2.25.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "embeddium-0.3.31+mc1.20.1.jar",
+      "category": "client-performance",
+      "mods": [
+        {
+          "modId": "embeddium",
+          "version": "0.3.31+mc1.20.1",
+          "displayName": "Embeddium"
+        },
+        {
+          "modId": "rubidium",
+          "version": "0.7.1",
+          "displayName": "Rubidium (Embeddium)"
+        }
+      ],
+      "sha1": "bb2fa8f3e493af16af9160d049f96c614a1faf2f",
+      "sha512": "ffbf2da4685260a4d5c14c621708bd20722563f084f042d3dfb0a7b87f048e39299648c854a93939129da0d23a15a91ec628560d601e76074b08e275f6e132e9",
+      "sha256": "eed3d1325f2acc2fd4e69bb495e5ccb91d962126ac5330f0582ebc2a3daf47fb",
+      "size": 1320675,
+      "client": "required",
+      "server": "unsupported",
+      "source": "curseforge",
+      "project_id": 908741,
+      "file_id": 5681725,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/embeddium",
+      "downloads": [
+        "https://edge.forgecdn.net/files/5681/725/embeddium-0.3.31%2bmc1.20.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "modernfix-forge-5.26.2+mc1.20.1.jar",
+      "category": "performance",
+      "mods": [
+        {
+          "modId": "modernfix",
+          "version": "5.26.2+mc1.20.1",
+          "displayName": "ModernFix"
+        }
+      ],
+      "sha1": "0adfc122e9f632d8847688c4c3ed20a1af182afa",
+      "sha512": "46e6fb85c3097d3dedca0409fda83d58b3724a0905a5f5417b8bfaa2cb8bce388e6d42c762ee615413a9bc2692fa4b302d7e2405fe6fd7ad82c9def6a5da9028",
+      "sha256": "e9f00f787a78a976b8493eafeee63ff08fadb31bcb0a1e938d7b940d17ac70ae",
+      "size": 826829,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 790626,
+      "file_id": 7515215,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/modernfix",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7515/215/modernfix-forge-5.26.2%2bmc1.20.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "Jade-1.20.1-Forge-11.13.3.jar",
+      "category": "interface",
+      "mods": [
+        {
+          "modId": "jade",
+          "version": "11.13.3+forge",
+          "displayName": "Jade"
+        }
+      ],
+      "sha1": "d08e64e66521d69e083c8525f1fc507f1c202384",
+      "sha512": "72025c4ad6d26522bafe3d5d6ac9d4702c006a868312cb34df8a7a2398a4618205839607b129c167fd176e58cb7655f08e3afbf1993925c80d4fcc559c45a037",
+      "sha256": "a632c77975e5aedff6322b0072f8b0db3f5d4bf914df6bdcc87d1aea4d5f55f4",
+      "size": 553487,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "nvQzSEkH",
+      "version_id": "xJQHCmWJ",
+      "project_url": "https://modrinth.com/mod/nvQzSEkH",
+      "downloads": [
+        "https://cdn.modrinth.com/data/nvQzSEkH/versions/xJQHCmWJ/Jade-1.20.1-Forge-11.13.3.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "waystones-forge-1.20.1-14.1.21.jar",
+      "category": "exploration",
+      "mods": [
+        {
+          "modId": "waystones",
+          "version": "14.1.21",
+          "displayName": "Waystones"
+        }
+      ],
+      "sha1": "61952fb248a9689fe46d5ffb223fcc41e31fef1a",
+      "sha512": "3798eef2f81c2f6066d9dc2dc22bbe9d1c4b62d5aa494c592ffe67ee7f4fb8021361505b3c0b1358d4f9af27e50b1f12d29afb3b4b0b362b5ab227e8be171047",
+      "sha256": "fd6fe3c645328ea7be5bc6723d02c881e34650e0cbd4527ba59e42fa4cbe3c80",
+      "size": 536782,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "LOpKHB2A",
+      "version_id": "Y0IgdaoP",
+      "project_url": "https://modrinth.com/mod/LOpKHB2A",
+      "downloads": [
+        "https://cdn.modrinth.com/data/LOpKHB2A/versions/Y0IgdaoP/waystones-forge-1.20.1-14.1.21.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "balm-forge-1.20.1-7.3.44.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "balm",
+          "version": "7.3.44",
+          "displayName": "Balm"
+        }
+      ],
+      "sha1": "dae7e647fc54609e66e4f910931be65776352b72",
+      "sha512": "bdabc656c7f60d6476a7d8c3d1f7a3d174854c9c4a466a9ff9b220737b717bc8069229471f7cf7eac574ba15e1263b76da8fef2ed1a5273d53e1c9cbf041ad9b",
+      "sha256": "c9dc421214fa3eccdcd5ad4d8974a422acef09396f5ee0f6250ae44cf5902810",
+      "size": 561741,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "MBAkmtvl",
+      "version_id": "dDN38ae7",
+      "project_url": "https://modrinth.com/mod/MBAkmtvl",
+      "downloads": [
+        "https://cdn.modrinth.com/data/MBAkmtvl/versions/dDN38ae7/balm-forge-1.20.1-7.3.44.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "guardvillagers-1.20.1-1.6.20.jar",
+      "category": "villages",
+      "mods": [
+        {
+          "modId": "guardvillagers",
+          "version": "1.20.1-1.6.20",
+          "displayName": "Guard Villagers"
+        }
+      ],
+      "sha1": "ffaa2106e6c85bf1d47709c8b443992305f51bfd",
+      "sha512": "3c5a61a5d12e186dbf9ee76c23ab123e425bcea0828f04c1b07cda31b153688af26b2922a8276dd0c251f3c4019eaca715d591901a80837e39c145fc5d8aa79a",
+      "sha256": "dc91cabda1c044a1479231bd181f55e00ad3eaaf9ae1e9dfdade17693792f787",
+      "size": 204837,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "H1sntfo8",
+      "version_id": "MOpy8RE8",
+      "project_url": "https://modrinth.com/mod/H1sntfo8",
+      "downloads": [
+        "https://cdn.modrinth.com/data/H1sntfo8/versions/MOpy8RE8/guardvillagers-1.20.1-1.6.20.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "lootr-forge-1.20-0.7.35.94.jar",
+      "category": "exploration",
+      "mods": [
+        {
+          "modId": "lootr",
+          "version": "0.7.35.94",
+          "displayName": "Lootr"
+        }
+      ],
+      "sha1": "1ec77a7df8adbf3290a296bf25b8f99f37a60020",
+      "sha512": "a04c6371376bfdac2b10cbb2bb9af7ded10ac26faaeb252b59aab2f02c2b2064c2c4ab665fb6ea218243e89d6f237d878c6951638bb948edead2c0a604dd023a",
+      "sha256": "01200ee5889e6bcc3c5fa8f32b7b49a4bd58e653699eeb655c6f2dd314e3ce51",
+      "size": 463485,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "EltpO5cN",
+      "version_id": "mWTXC1ZX",
+      "project_url": "https://modrinth.com/mod/EltpO5cN",
+      "downloads": [
+        "https://cdn.modrinth.com/data/EltpO5cN/versions/mWTXC1ZX/lootr-forge-1.20-0.7.35.94.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "ferritecore-6.0.1-forge.jar",
+      "category": "performance",
+      "mods": [
+        {
+          "modId": "ferritecore",
+          "version": "6.0.1",
+          "displayName": "Ferrite Core"
+        }
+      ],
+      "sha1": "417fb6ce8f52abf40bd9d0390371790f9576f8ba",
+      "sha512": "a1960a7c03dc32d4ccaccaf28afdd9b078758bbd62d15a91d4039a83fa9397a098e89b69591f6bd5190254d9ee97e502504154b9aec764adb8c65f000b75ba2c",
+      "sha256": "9c2c9396a49e796d88497758caa4637d2bcbb433c318e2dd9cebcffbaf0f6c54",
+      "size": 123034,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "uXXizFIs",
+      "version_id": "DG5Fn9Sz",
+      "project_url": "https://modrinth.com/mod/uXXizFIs",
+      "downloads": [
+        "https://cdn.modrinth.com/data/uXXizFIs/versions/DG5Fn9Sz/ferritecore-6.0.1-forge.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "entityculling-forge-1.12.3-mc1.20.1.jar",
+      "category": "client-performance",
+      "mods": [
+        {
+          "modId": "entityculling",
+          "version": "1.12.3",
+          "displayName": "EntityCulling"
+        }
+      ],
+      "sha1": "07642eb0a0ad168c1299bf33ca41a8f044d9f42e",
+      "sha512": "064a3b6f7bc625fe3dfe467eae4533cc7c53df4eacba53d81d945881900d906d1491875038cd1971806295d4150e0f44cfb70c7d982f3a86cb744771c0839ac3",
+      "sha256": "6e2e5bee12bca8295cfbe944dded983ce8f328125f28714b116c51ad309f428d",
+      "size": 1532642,
+      "client": "required",
+      "server": "unsupported",
+      "source": "modrinth",
+      "project_id": "NNAgCjsB",
+      "version_id": "cpYS7AdN",
+      "project_url": "https://modrinth.com/mod/NNAgCjsB",
+      "downloads": [
+        "https://cdn.modrinth.com/data/NNAgCjsB/versions/cpYS7AdN/entityculling-forge-1.12.3-mc1.20.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "Clumps-forge-1.20.1-12.0.0.4.jar",
+      "category": "performance",
+      "mods": [
+        {
+          "modId": "clumps",
+          "version": "12.0.0.4",
+          "displayName": "Clumps"
+        }
+      ],
+      "sha1": "8809c7aa6c71389e9c59abfe5def52c1cb8d4f1c",
+      "sha512": "ffd8ff2438e9f9d260d3926ccdd0cccc4772c6f99f29715690aed4f6e97a76035f3aeaa78168e2a458bc4cccf521e97ebdb6e0b61c819facb04af9ebb3638383",
+      "sha256": "8af01712c0dc32cebaff31795ca6d223fddff2ea9b1f5efbd9c3a586a0dacbc0",
+      "size": 20300,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "Wnxd13zP",
+      "version_id": "nAHGB5ls",
+      "project_url": "https://modrinth.com/mod/Wnxd13zP",
+      "downloads": [
+        "https://cdn.modrinth.com/data/Wnxd13zP/versions/nAHGB5ls/Clumps-forge-1.20.1-12.0.0.4.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "Controlling-forge-1.20.1-12.0.2.jar",
+      "category": "interface",
+      "mods": [
+        {
+          "modId": "controlling",
+          "version": "12.0.2",
+          "displayName": "Controlling"
+        }
+      ],
+      "sha1": "6195a3d1464f8fb641d7e165163aea1a857ce08e",
+      "sha512": "3945bf3f6d843957f13584dfc70bede253d1e48f0dcb96f647fbcc6fcd3d1748a0dd9c6ca5c882e07a41f98eb84057934f51e43ab6023ed0a19695de2e6fe9f5",
+      "sha256": "cff8c3426a77f9e7412262b6d79e423979eff3831e010b3b1ea9677e1ecd74cd",
+      "size": 115280,
+      "client": "required",
+      "server": "unsupported",
+      "source": "modrinth",
+      "project_id": "xv94TkTM",
+      "version_id": "LH6Bi6Am",
+      "project_url": "https://modrinth.com/mod/xv94TkTM",
+      "downloads": [
+        "https://cdn.modrinth.com/data/xv94TkTM/versions/LH6Bi6Am/Controlling-forge-1.20.1-12.0.2.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "Searchables-forge-1.20.1-1.0.3.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "searchables",
+          "version": "1.0.3",
+          "displayName": "Searchables"
+        }
+      ],
+      "sha1": "ed5a23ec30c90fd06b3f1d8140614028e1fafaee",
+      "sha512": "35ca37665b72dce28b76406441a2040cda96fb2945fa1473d0373806fdbaeedf877ea55957768224d23de199649f8b5ed1f66a314fdc86be462369bdeac4a267",
+      "sha256": "c1a76e93886210574d3f298c0461241fb711e52ac22c7a04d3236840f29e6576",
+      "size": 77732,
+      "client": "required",
+      "server": "unsupported",
+      "source": "curseforge",
+      "project_id": 858542,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/searchables",
+      "downloads": [
+        "https://edge.forgecdn.net/files/5284/15/Searchables-forge-1.20.1-1.0.3.jar"
+      ],
+      "official_hash_verified": true,
+      "file_id": 5284015
+    },
+    {
+      "filename": "xaerominimap-forge-1.20.1-26.6.0.jar",
+      "category": "interface",
+      "mods": [
+        {
+          "modId": "xaerominimap",
+          "version": "26.6.0",
+          "displayName": "Xaero's Minimap"
+        }
+      ],
+      "sha1": "ee73886f2f5f27bf28cffa7cc8f2b9b4540df2aa",
+      "sha512": "9c566a2b9537c37b438a38a060cc251187e6643e96522466c50c90c7fa747a4e4edc3a5fff0f31fb042e1eeefd047df2a57d1bbe6a3d741837cef8cdb6426a25",
+      "sha256": "9b39cd06094d7631c8614d172d0ba8399c71c981530af417f12a7909fcb855bd",
+      "size": 2196194,
+      "client": "required",
+      "server": "unsupported",
+      "source": "modrinth",
+      "project_id": "1bokaNcj",
+      "version_id": "dB6E0CY9",
+      "project_url": "https://modrinth.com/mod/1bokaNcj",
+      "downloads": [
+        "https://cdn.modrinth.com/data/1bokaNcj/versions/dB6E0CY9/xaerominimap-forge-1.20.1-26.6.0.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "xaeroworldmap-forge-1.20.1-1.47.0.jar",
+      "category": "interface",
+      "mods": [
+        {
+          "modId": "xaeroworldmap",
+          "version": "1.47.0",
+          "displayName": "Xaero's World Map"
+        }
+      ],
+      "sha1": "6715c1d3758a3805589d82c41dc581537fe185cd",
+      "sha512": "a8c775ad1645cd3dc922072955fff65f7874bd6a1c99e6a61d370e7a9a5880e450ba61dafa6c719ad8f719fcff3b17ec6124b7f47288009547b4b136d81e5657",
+      "sha256": "88c6d844163c95a94d92bc6d87d9011cc840bd6207c3099a81b113d4450a3f6b",
+      "size": 1429424,
+      "client": "required",
+      "server": "unsupported",
+      "source": "modrinth",
+      "project_id": "NcUtCpym",
+      "version_id": "KtEupJvB",
+      "project_url": "https://modrinth.com/mod/NcUtCpym",
+      "downloads": [
+        "https://cdn.modrinth.com/data/NcUtCpym/versions/KtEupJvB/xaeroworldmap-forge-1.20.1-1.47.0.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "YungsApi-1.20-Forge-4.0.6.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "yungsapi",
+          "version": "1.20-Forge-4.0.6",
+          "displayName": "YUNG's API"
+        }
+      ],
+      "sha1": "af584b690f5646c6032002b58abc4591beed3833",
+      "sha512": "7d83d94a90e55a712f6508485c044ff202916e9b9b9166b75177cb8f2eb919543bbbe1547d11c41cfd4763820f934235f47c0b26dd9e89bc1030954afa9fb889",
+      "sha256": "101c30d01d0cf9d86190f578eb1e43bd06b64092e95662a00ef52946f472c7b1",
+      "size": 370524,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "Ua7DFN59",
+      "version_id": "PJOYAmAs",
+      "project_url": "https://modrinth.com/mod/Ua7DFN59",
+      "downloads": [
+        "https://cdn.modrinth.com/data/Ua7DFN59/versions/PJOYAmAs/YungsApi-1.20-Forge-4.0.6.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "YungsBetterDungeons-1.20-Forge-4.0.4.jar",
+      "category": "structures",
+      "mods": [
+        {
+          "modId": "betterdungeons",
+          "version": "1.20-Forge-4.0.4",
+          "displayName": "YUNG's Better Dungeons"
+        }
+      ],
+      "sha1": "67a9e1c2ff126ab54cea8e0709d178915243039e",
+      "sha512": "56bd11a7aca3bacb908381a668af8f5b574c5557c21370ace783d637c949802187110a4f5dc26afae4d9af74cdf64cee81d59fac3513a9bec3f921193fc938b8",
+      "sha256": "93c24e4075c51da0866f3fc92322bdb60e590ac2cd78dce275460839c54c36f5",
+      "size": 792381,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "o1C1Dkj5",
+      "version_id": "kPiQ6v4q",
+      "project_url": "https://modrinth.com/mod/o1C1Dkj5",
+      "downloads": [
+        "https://cdn.modrinth.com/data/o1C1Dkj5/versions/kPiQ6v4q/YungsBetterDungeons-1.20-Forge-4.0.4.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "YungsBetterStrongholds-1.20-Forge-4.0.3.jar",
+      "category": "structures",
+      "mods": [
+        {
+          "modId": "betterstrongholds",
+          "version": "1.20-Forge-4.0.3",
+          "displayName": "YUNG's Better Strongholds"
+        }
+      ],
+      "sha1": "3730238c56edca4bb5b2238e1314aec572ced385",
+      "sha512": "7fbb51f761ca1a514ce95e9967bcc93c09766a8929f19029390d46b18d7e876c4354d11350a5f8410dc28e485680f4eaf1019e4bd074cff34e8cfc5b232480d4",
+      "sha256": "054b0a1be86510ed6bd05de66a29200f13f5603c0c9eb7e62074ddc3d19cb0e4",
+      "size": 473564,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "kidLKymU",
+      "version_id": "rwiShgsc",
+      "project_url": "https://modrinth.com/mod/kidLKymU",
+      "downloads": [
+        "https://cdn.modrinth.com/data/kidLKymU/versions/rwiShgsc/YungsBetterStrongholds-1.20-Forge-4.0.3.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "YungsBetterMineshafts-1.20-Forge-4.0.4.jar",
+      "category": "structures",
+      "mods": [
+        {
+          "modId": "bettermineshafts",
+          "version": "1.20-Forge-4.0.4",
+          "displayName": "YUNG's Better Mineshafts"
+        }
+      ],
+      "sha1": "e2cbc574807a994bb9610184eb4bbfe29a6c0774",
+      "sha512": "1e8237e0fc4dd7e00a3ad30c5c02a82eeed63aed4544310cfdee863ac95b626874773f599779b985e6e460869804c036e1336c2720fbb34a3b09445434c063c8",
+      "sha256": "6632e7bcc58325098e85bcb755483de7cb3af92a5ea548f3b5c0162cbf0dc1dc",
+      "size": 492998,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "HjmxVlSr",
+      "version_id": "kVO57zxB",
+      "project_url": "https://modrinth.com/mod/HjmxVlSr",
+      "downloads": [
+        "https://cdn.modrinth.com/data/HjmxVlSr/versions/kVO57zxB/YungsBetterMineshafts-1.20-Forge-4.0.4.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "YungsBetterDesertTemples-1.20-Forge-3.0.3.jar",
+      "category": "structures",
+      "mods": [
+        {
+          "modId": "betterdeserttemples",
+          "version": "1.20-Forge-3.0.3",
+          "displayName": "YUNG's Better Desert Temples"
+        }
+      ],
+      "sha1": "31b386b2dbaa4933e0a10ccdfb25f56da16931a6",
+      "sha512": "30ce20533c9a2cc11608120dd7d5fb0f9b48e11873eb1a653d2d88022d351f2c25b316b63df0dbc693de598e0f1c768a36865e0759dbab23e2f2e36a3918470a",
+      "sha256": "5a74294725232c665b908af6e25224d111550cf69d74613e415b9f48ff150d16",
+      "size": 918012,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "XNlO7sBv",
+      "version_id": "lRK2ZA9U",
+      "project_url": "https://modrinth.com/mod/XNlO7sBv",
+      "downloads": [
+        "https://cdn.modrinth.com/data/XNlO7sBv/versions/lRK2ZA9U/YungsBetterDesertTemples-1.20-Forge-3.0.3.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "YungsBetterWitchHuts-1.20-Forge-3.0.3.jar",
+      "category": "structures",
+      "mods": [
+        {
+          "modId": "betterwitchhuts",
+          "version": "1.20-Forge-3.0.3",
+          "displayName": "YUNG's Better Witch Huts"
+        }
+      ],
+      "sha1": "71fee574f920c6b05004f100ba07e9b8d5844169",
+      "sha512": "c17d5b07ecf44aa4539bd7af37882a63ab73ec10dd2c9675ed715e7c1f0ee73ee9d9c32bfddfb67f8f3c6f8b753cb965119e31e64926ea6d50ef33f881fc61f1",
+      "sha256": "24b3bdc844755e8a39571b5000d8dd829543f7b150d154016ccd926e47d06a71",
+      "size": 179190,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "t5FRdP87",
+      "version_id": "mwlYB7rq",
+      "project_url": "https://modrinth.com/mod/t5FRdP87",
+      "downloads": [
+        "https://cdn.modrinth.com/data/t5FRdP87/versions/mwlYB7rq/YungsBetterWitchHuts-1.20-Forge-3.0.3.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "Towns-and-Towers-1.12-Fabric+Forge.jar",
+      "category": "villages",
+      "mods": [
+        {
+          "modId": "t_and_t",
+          "version": "1.10.2",
+          "displayName": "Towns and Towers"
+        }
+      ],
+      "sha1": "5a28ec56457cf1bf154e993cf73dba0428a7921b",
+      "sha512": "ed734046c356bb996b628c2e0c47e64ba598c87016591fd77533069de68f27b8bfdcd2173d7d3db97f1981ebb806133c3d1751c330d539ade3d6c37ed2d5598f",
+      "sha256": "9c8115af7109579da990249fdd67b38323a45be70f8a3a962b61da69c7021984",
+      "size": 2864275,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "DjLobEOy",
+      "version_id": "7ZwnSrVW",
+      "project_url": "https://modrinth.com/mod/DjLobEOy",
+      "downloads": [
+        "https://cdn.modrinth.com/data/DjLobEOy/versions/7ZwnSrVW/Towns-and-Towers-1.12-Fabric%2BForge.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "cristellib-1.1.6-forge.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "cristellib",
+          "version": "1.1.6",
+          "displayName": "Cristel Lib"
+        }
+      ],
+      "sha1": "524ecf0f93f28be2f5db21d87dd81bdbc1a450e1",
+      "sha512": "8d5c8bb59be56c49ef0fcc3593862ad09862210e5099f39bf66c29c73f1b54b637ec6e6fa01b2e1409dafe4cc3e2f2e43d9c6113c78372f49d7c2ff71d056ca0",
+      "sha256": "3856ad565ea45d6189452d813e2f021b365b686d3b1adae5f747c56a1e535d9f",
+      "size": 431318,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "cl223EMc",
+      "version_id": "DOsSK4NK",
+      "project_url": "https://modrinth.com/mod/cl223EMc",
+      "downloads": [
+        "https://cdn.modrinth.com/data/cl223EMc/versions/DOsSK4NK/cristellib-1.1.6-forge.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "handcrafted-forge-1.20.1-3.0.6.jar",
+      "category": "building",
+      "mods": [
+        {
+          "modId": "handcrafted",
+          "version": "3.0.6",
+          "displayName": "Handcrafted"
+        }
+      ],
+      "sha1": "f1b9a009529134c736c59d6d192d53a4a25e5e5f",
+      "sha512": "d3c2eb6fad0c274d4ce9e121749252bcbc19a1b0ff5b619255a08f22e3aade51d3f3fd454712de5b1cb8242e78c2f320ab99d2c94f96f372b4089dbc66a8d78e",
+      "sha256": "1da3c7c524bfb656bb370757af55f08f1678e8e1cb934e1c4c04aa773ed64a79",
+      "size": 7111059,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "pJmCFF0p",
+      "version_id": "N7wZwOFy",
+      "project_url": "https://modrinth.com/mod/pJmCFF0p",
+      "downloads": [
+        "https://cdn.modrinth.com/data/pJmCFF0p/versions/N7wZwOFy/handcrafted-forge-1.20.1-3.0.6.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "resourcefullib-forge-1.20.1-2.1.29.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "resourcefullib",
+          "version": "2.1.29",
+          "displayName": "Resourceful Lib"
+        }
+      ],
+      "sha1": "6fc590a7c56a720fec57e290cbb0a106efbb3ffa",
+      "sha512": "8dbe951d431545a7d18081a8b11a52a248e6d8ff9862ae6462b0f5a6f57ff523af12704c3adb071ae99a7c5c1dd895bd7875dea59f9c4956c1597a668b6e8820",
+      "sha256": "b13afb95231d88e1caea5a045967e0fc291b29020b0d26ad39e6f9e9a551fee8",
+      "size": 432753,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "G1hIVOrD",
+      "version_id": "OhsHaCcW",
+      "project_url": "https://modrinth.com/mod/G1hIVOrD",
+      "downloads": [
+        "https://cdn.modrinth.com/data/G1hIVOrD/versions/OhsHaCcW/resourcefullib-forge-1.20.1-2.1.29.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "mcw-roofs-2.3.2-mc1.20.1forge.jar",
+      "category": "building",
+      "mods": [
+        {
+          "modId": "mcwroofs",
+          "version": "2.3.2",
+          "displayName": "Macaw's Roofs"
+        }
+      ],
+      "sha1": "2b02beb2bd177aa695dc6fc030fc3bb230ca96b1",
+      "sha512": "ff7d8be7efb2c427dba8898ed181804b93d2d7523227a190a4c100370f485e5e734c83930b6888652c9469bf01b89a3c7fd2cd00e37c5b6021ec9bd3aa6ea3e3",
+      "sha256": "3554317ad8d082a3d9fb5d8b387f5206e545323b4387ed1b93b7b3bf889def3f",
+      "size": 1864023,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "B8jaH3P1",
+      "version_id": "31e80GhE",
+      "project_url": "https://modrinth.com/mod/B8jaH3P1",
+      "downloads": [
+        "https://cdn.modrinth.com/data/B8jaH3P1/versions/31e80GhE/mcw-roofs-2.3.2-mc1.20.1forge.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "mcw-bridges-3.1.2-mc1.20.1forge.jar",
+      "category": "building",
+      "mods": [
+        {
+          "modId": "mcwbridges",
+          "version": "3.1.2",
+          "displayName": "Macaw's Bridges"
+        }
+      ],
+      "sha1": "24f30313977ec61520a2adab321188b51c208d16",
+      "sha512": "931fa9077b5a7b286de7c08bf885e393c5632ebb499b0ff5a8d0dfe8b39edd42f6705f51e5755af7dc6a74eb08023ebf2001fe87d064aa9584057d52714815ce",
+      "sha256": "95c5aae4e82758d5c0ca2ba61c4cf72e9240e53f68befe8104c68fa9f9b19eed",
+      "size": 693579,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "GURcjz8O",
+      "version_id": "KImk0Oo1",
+      "project_url": "https://modrinth.com/mod/GURcjz8O",
+      "downloads": [
+        "https://cdn.modrinth.com/data/GURcjz8O/versions/KImk0Oo1/mcw-bridges-3.1.2-mc1.20.1forge.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "corpse-forge-1.20.1-1.0.23.jar",
+      "category": "recovery",
+      "mods": [
+        {
+          "modId": "corpse",
+          "version": "1.20.1-1.0.23",
+          "displayName": "Corpse"
+        }
+      ],
+      "sha1": "78a776f057588a84a86c57dbe376b9b26f69f2c4",
+      "sha512": "c9ddf7d243aac2cbf88fc2fd7e71ce4470354765d602dadf0fa68105a0561cb14b482c60d9e04084845bcf2237442d913888dcfb45b392bc700b0f3470517c96",
+      "sha256": "9f639204588512abe767bb5c2ff97d41f50352af916de939ac8029c95d57ae7b",
+      "size": 245643,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "WrpuIfhw",
+      "version_id": "7fc0hJN6",
+      "project_url": "https://modrinth.com/mod/WrpuIfhw",
+      "downloads": [
+        "https://cdn.modrinth.com/data/WrpuIfhw/versions/7fc0hJN6/corpse-forge-1.20.1-1.0.23.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.13-dev.jar",
+      "category": "arcane-horizons",
+      "mods": [
+        {
+          "modId": "school_equipment_complements",
+          "version": "5.1.0-gateway.13-dev",
+          "displayName": "Arcane Horizons: Equipment & Grimoires"
+        }
+      ],
+      "sha1": "bdc41aff367b99fd50dc96fbeeabd5e94e4340e0",
+      "sha512": "edc6ff7722b0c4f8a1da0d07cf0ec53bc74b42916ef4aa8e991e3c5bea4bc2d6d4e8de8a974958d56b71ccb9223e049ecd5932a8be9fa6a7c01117f5fd8f1775",
+      "sha256": "1e58c6a60fdd9e95320d777697901d66cbde1ae57850c554f37c113638560595",
+      "size": 5603066,
+      "client": "required",
+      "server": "required",
+      "source": "owner-development",
+      "project_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/7",
+      "downloads": [],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "jei-1.20.1-forge-15.20.0.129.jar",
+      "category": "interface",
+      "mods": [
+        {
+          "modId": "jei",
+          "version": "15.20.0.129",
+          "displayName": "Just Enough Items"
+        }
+      ],
+      "sha1": "eba88424bd28c8bce0e49da13ada71cd47148b47",
+      "sha512": "280dff664abf3c04ecdf9e13a49619a25b7ba1c1f9d0f5c47394a4f9f71dc96628cf2e73de2143b75a16955e820de11dd87e06a6902088f2fbc4a48da92555a4",
+      "sha256": "5e5af05aa082f5844c7b3ed0b3bd9374e160ae1914906f71d90c5656e4e80039",
+      "size": 1409642,
+      "client": "required",
+      "server": "unsupported",
+      "source": "modrinth",
+      "project_id": "u6dRKJwZ",
+      "version_id": "p7yZWpEg",
+      "project_url": "https://modrinth.com/mod/u6dRKJwZ",
+      "downloads": [
+        "https://cdn.modrinth.com/data/u6dRKJwZ/versions/p7yZWpEg/jei-1.20.1-forge-15.20.0.129.jar"
+      ],
+      "version_type": "beta",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "irons_spells_enchantments-1.0.6.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "irons_spells_enchantments",
+          "version": "1.0.6",
+          "displayName": "Iron's Spell's Enchantments"
+        }
+      ],
+      "sha1": "e271bcb5e98148a69b2b0a286916555800b96c26",
+      "sha512": "b6c5b9a349942acc2813a41457ac64388345d39637be7fd8a2fc7cac0b6bba883aa43637197d2b335d3ab1dba205ae39e99aeb444360959882dc4bb984fe9366",
+      "sha256": "fac52abadddb0b5165c06aa057e46b917b9acd3b6f610ce29875e0a20c0db022",
+      "size": 43418,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1612146,
+      "file_id": 8946778,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/irons-spells-enchantments-irons-spells-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8946/778/irons_spells_enchantments-1.0.6.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "spell_actionbar-1.1.7-forge-1.20.1.jar",
+      "category": "interface",
+      "mods": [
+        {
+          "modId": "spell_actionbar",
+          "version": "1.1.7",
+          "displayName": "Spell Actionbar"
+        }
+      ],
+      "sha1": "176ca2afb2fef2a57f9da7b85f88ad0dbc6e42df",
+      "sha512": "9971e6f80cb0dd8216c94e2c19371787d51a3da02ba7d7dae5139ac0cc874631b6768139f21057f3a774f95768481042613e91e8090d51e91c8395923b9f9b1a",
+      "sha256": "7bb8146bb3339bebd02e35d292ae9729f43625ffbf9f986d454e44be1bb002c5",
+      "size": 141825,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1582046,
+      "file_id": 8976527,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/spellactionbar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8976/527/spell_actionbar-1.1.7-forge-1.20.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+      "category": "equipment",
+      "mods": [
+        {
+          "modId": "simplyswords",
+          "version": "1.70.2-1.20.1",
+          "displayName": "Simply Swords"
+        }
+      ],
+      "sha1": "7e8b9cc255f57df9ed00b507435308d600aebc24",
+      "sha512": "f4ba377dc5a3cfa99859933c45746f2c730e5fa2b7a0af40fc3b93a396fa3f671799231af0286e9766e5629a334105f1ede63668a3aa9fff72fbf5f97a76ac61",
+      "sha256": "642e385ffda914f1b9411f0a457fe5fb5e05aa160dc44392dec9a549c2bcec21",
+      "size": 15765792,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "bK3Ubu9p",
+      "version_id": "Na6e94J1",
+      "project_url": "https://modrinth.com/mod/bK3Ubu9p",
+      "downloads": [
+        "https://cdn.modrinth.com/data/bK3Ubu9p/versions/Na6e94J1/simplyswords-forge-neoforge-1.70.2-1.20.1.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "fzzy_config-0.7.7+1.20.1+forge.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "fzzy_config",
+          "version": "0.7.7+1.20.1+forge",
+          "displayName": "Fzzy Config"
+        }
+      ],
+      "sha1": "1a4f550dea4fb6316a96591dc46a463ee1f6602b",
+      "sha512": "d082b2fcdd2411312f0ce096c35e6167c453f85c979c4273cc92cf246cd0855d825865d79d47933a1bf3f1caaaf17b5a9415d4cb58ace26582434843380e3c1d",
+      "sha256": "c4acf6fd3ce66ff28050dd9fdbff25c407f98a4911311ff3f59d651acccc9575",
+      "size": 2397175,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "hYykXjDp",
+      "version_id": "53kg5uoF",
+      "project_url": "https://modrinth.com/mod/hYykXjDp",
+      "downloads": [
+        "https://cdn.modrinth.com/data/hYykXjDp/versions/53kg5uoF/fzzy_config-0.7.7%2B1.20.1%2Bforge.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "kotlinforforge-4.13.0-all.jar",
+      "category": "library",
+      "mods": [],
+      "sha1": "f751c96d858698ddf944cdf45badd0065ddf7e8d",
+      "sha512": "1a49bac34deb37bb21f8238deb121ab0bcd3dd03c4232da7fb49d7f9e14823c622f70c782d32069b85528371c534ae81dbdc17be5a578a8fcc635709e1792f90",
+      "sha256": "519df112f1341b6d715c53a86700ce9ae448b6ce48ca9f5b67c470344d9d3e5e",
+      "size": 8131545,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "ordsPcFz",
+      "version_id": "mgARHmaN",
+      "project_url": "https://modrinth.com/mod/ordsPcFz",
+      "downloads": [
+        "https://cdn.modrinth.com/data/ordsPcFz/versions/mgARHmaN/kotlinforforge-4.13.0-all.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "SimplyTooltips-forge-0.1.5-1.20.1.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "simplytooltips",
+          "version": "0.1.5-1.20.1",
+          "displayName": "Simply Tooltips"
+        }
+      ],
+      "sha1": "6f437b9269a171bf88eb6215f0dfab6e614f9f00",
+      "sha512": "802790a630344de51c74f30e02ac1a2454b6dbc8450e7ea0101495a9196a7d320ad746b4a4628fa43f6e615b6bf15acd9574791c69c4ce5caea756e71dfc5895",
+      "sha256": "a50357b4982132522f48afc6fa625c453359390f8180e4c72f6288ecd46dee3c",
+      "size": 5418741,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "6avVoBVB",
+      "version_id": "s87jNabF",
+      "project_url": "https://modrinth.com/mod/6avVoBVB",
+      "downloads": [
+        "https://cdn.modrinth.com/data/6avVoBVB/versions/s87jNabF/SimplyTooltips-forge-0.1.5-1.20.1.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "YungsBetterNetherFortresses-1.20-Forge-2.0.6.jar",
+      "category": "structures",
+      "mods": [
+        {
+          "modId": "betterfortresses",
+          "version": "1.20-Forge-2.0.6",
+          "displayName": "YUNG's Better Nether Fortresses"
+        }
+      ],
+      "sha1": "889cd16a93764d1d6af2e2dda5bbc286a2683e7a",
+      "sha512": "bceefeaf84dffd7386a61118d6b1c6c2107e17e7a8f4340eff2c1f0234dba0e6d8f43903521d5a70334362ab6e4069788e5b29cf42d8ee9cd4f2a98feb64112b",
+      "sha256": "12cffc99dccca69d294ba5bc39c331367794b339061572a6f3773620303a2f51",
+      "size": 619255,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "Z2mXHnxP",
+      "version_id": "2nUEz0zq",
+      "project_url": "https://modrinth.com/mod/Z2mXHnxP",
+      "downloads": [
+        "https://cdn.modrinth.com/data/Z2mXHnxP/versions/2nUEz0zq/YungsBetterNetherFortresses-1.20-Forge-2.0.6.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "YungsBetterOceanMonuments-1.20-Forge-3.0.4.jar",
+      "category": "structures",
+      "mods": [
+        {
+          "modId": "betteroceanmonuments",
+          "version": "1.20-Forge-3.0.4",
+          "displayName": "YUNG's Better Ocean Monuments"
+        }
+      ],
+      "sha1": "d8e74ed19903752a97ed0e1d2b1a8bf378bc252f",
+      "sha512": "2c67db8caf355f2e3b4a6f2b99c64abfa3b084163b38e18aba7f8ad0fb297fab3bfa7a61cd6bff5391fdaad185ed8233f22080a2cd35f1428d2d04dbfdf10a1d",
+      "sha256": "bea2640c4afeb5231362a756d886ca4f246c7951175c91348272b3ce5d483bae",
+      "size": 1033262,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "3dT9sgt4",
+      "version_id": "SN4iZ7wf",
+      "project_url": "https://modrinth.com/mod/3dT9sgt4",
+      "downloads": [
+        "https://cdn.modrinth.com/data/3dT9sgt4/versions/SN4iZ7wf/YungsBetterOceanMonuments-1.20-Forge-3.0.4.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "YungsBetterJungleTemples-1.20-Forge-2.0.5.jar",
+      "category": "structures",
+      "mods": [
+        {
+          "modId": "betterjungletemples",
+          "version": "1.20-Forge-2.0.5",
+          "displayName": "YUNG's Better Jungle Temples"
+        }
+      ],
+      "sha1": "0b3c8556983895fea980247bb4d437ca535e7259",
+      "sha512": "433d84ca6a8f223376bc8e30c7ca2407294876c2fe8ef51fec9f12358b5b4f84c76031abba74a256eec12146817690224b141668890ebba99decd411d6b37b9c",
+      "sha256": "728c0a807742356887edf7d4f736b3870b7c84007ec9c495c27da1dc0b61078d",
+      "size": 806652,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "z9Ve58Ih",
+      "version_id": "CXQc6EnZ",
+      "project_url": "https://modrinth.com/mod/z9Ve58Ih",
+      "downloads": [
+        "https://cdn.modrinth.com/data/z9Ve58Ih/versions/CXQc6EnZ/YungsBetterJungleTemples-1.20-Forge-2.0.5.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "YungsBridges-1.20-Forge-4.0.3.jar",
+      "category": "structures",
+      "mods": [
+        {
+          "modId": "yungsbridges",
+          "version": "1.20-Forge-4.0.3",
+          "displayName": "YUNG's Bridges"
+        }
+      ],
+      "sha1": "88467fe87b95e6cf7a432822033cf74dd8586254",
+      "sha512": "2705fbaeb62115c5604719d68756f723a974ea9a62a4194771ebbea877ee715de72cefe3b01ec0d318d4d6fe2e9de87e6a7122ef21ee54d48153e84cb7bae0c6",
+      "sha256": "728e49e81a088291c75835130f59357fe772d77c1f2de91c63872579d5485f6c",
+      "size": 136236,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "Ht4BfYp6",
+      "version_id": "KgO1gfM2",
+      "project_url": "https://modrinth.com/mod/Ht4BfYp6",
+      "downloads": [
+        "https://cdn.modrinth.com/data/Ht4BfYp6/versions/KgO1gfM2/YungsBridges-1.20-Forge-4.0.3.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "NaturesCompass-1.20.1-1.12.0-forge.jar",
+      "category": "exploration",
+      "mods": [
+        {
+          "modId": "naturescompass",
+          "version": "1.20.1-1.12.0-forge",
+          "displayName": "Nature's Compass"
+        }
+      ],
+      "sha1": "a8589de59cdd8fed9c29610e624063a2990e422b",
+      "sha512": "885671553f322c3125557343a66260b0723e6ad474d6786b1f252712162fee6175666f6ec640969dd9e0e09a26e95a69c3ab3626d78341644d3c0c86a244939c",
+      "sha256": "bc3601e9e050802569647de843fe9d3160934c5f31412cba62ca2ea8c1485197",
+      "size": 227495,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "fPetb5Kh",
+      "version_id": "eRSDvCjN",
+      "project_url": "https://modrinth.com/mod/fPetb5Kh",
+      "downloads": [
+        "https://cdn.modrinth.com/data/fPetb5Kh/versions/eRSDvCjN/NaturesCompass-1.20.1-1.12.0-forge.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "ExplorersCompass-1.20.1-1.4.0-forge.jar",
+      "category": "exploration",
+      "mods": [
+        {
+          "modId": "explorerscompass",
+          "version": "1.20.1-1.4.0-forge",
+          "displayName": "Explorer's Compass"
+        }
+      ],
+      "sha1": "23b7544ab3ebd1ab9c88255434ff9dc7f217766b",
+      "sha512": "cc95056c371c4588d7e5f26509f58118f2335faa6985832cb9df0814877ac8b0aee7910dc5d30953b8b3571d7b6a99d76871a22f55f8f415266185ce6ec2285e",
+      "sha256": "0d9a7705f39a9eac19c33e0fbe5422280048991a341dc0d9471bff32111c502c",
+      "size": 174387,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "RV1qfVQ8",
+      "version_id": "7ZdJbCOx",
+      "project_url": "https://modrinth.com/mod/RV1qfVQ8",
+      "downloads": [
+        "https://cdn.modrinth.com/data/RV1qfVQ8/versions/7ZdJbCOx/ExplorersCompass-1.20.1-1.4.0-forge.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "BrewinAndChewin-1.20.1-3.2.1.jar",
+      "category": "farming",
+      "mods": [
+        {
+          "modId": "brewinandchewin",
+          "version": "1.20.1-3.2.1",
+          "displayName": "Brewin' And Chewin'"
+        }
+      ],
+      "sha1": "b11a91386ef9da2569b69fd4c229b1c31dcc2eb9",
+      "sha512": "f784c2530f34e56e70a58ee7345e95abc79b312c39fbbef6339ab19dfd20e2842cd7414c5ef2395db2bfa0a9bb1036affc6a3be685b2b731ee3195b2d0d4eb5d",
+      "sha256": "d06edc7a145e8808903b7bd06e0639458a817fbc4ee589be239c0af77a6367db",
+      "size": 1206255,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "hIu9KJTT",
+      "version_id": "9myDFPCD",
+      "project_url": "https://modrinth.com/mod/hIu9KJTT",
+      "downloads": [
+        "https://cdn.modrinth.com/data/hIu9KJTT/versions/9myDFPCD/BrewinAndChewin-1.20.1-3.2.1.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "decorative_blocks-forge-1.20.1-4.1.3.jar",
+      "category": "building",
+      "mods": [
+        {
+          "modId": "decorative_blocks",
+          "version": "4.1.3",
+          "displayName": "Decorative Blocks"
+        }
+      ],
+      "sha1": "10263d3e99807662ff065edce0e470fe62e84b30",
+      "sha512": "e48dae175eb053ce0f7035e634264f8e84e60560609a5e0391bff01c3e584e6c0fa28fd88fde852b674876b8e21f923444c9ad2726326e337da2d69af0261a70",
+      "sha256": "19bc47b32258dd703b808f76e7b89da1746ecddaec4ad2bd5eaa356c0d2b3d87",
+      "size": 573928,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "t6BIRVZn",
+      "version_id": "nGmyeiug",
+      "project_url": "https://modrinth.com/mod/t6BIRVZn",
+      "downloads": [
+        "https://cdn.modrinth.com/data/t6BIRVZn/versions/nGmyeiug/decorative_blocks-forge-1.20.1-4.1.3.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "mcw-doors-1.1.5-mc1.20.1forge.jar",
+      "category": "building",
+      "mods": [
+        {
+          "modId": "mcwdoors",
+          "version": "1.1.5",
+          "displayName": "Macaw's Doors"
+        }
+      ],
+      "sha1": "fe6a9eb2fbc78300a6286fd25854c9f087e689a6",
+      "sha512": "dc9180f0cfb049907be62a3d6429b7c469b4d7a44c1c5a8b9617aa673843f880c354febf22a22d4a995ea2ec9e5a75bb4628dc499bfb4a199b2b9e6a9ba39e26",
+      "sha256": "e975bdd5ed1d680e37fb2a6cda4f4eb5c42a837fa24b0cddabe7688df42c10af",
+      "size": 1246753,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "kNxa8z3e",
+      "version_id": "n8BlIUm3",
+      "project_url": "https://modrinth.com/mod/kNxa8z3e",
+      "downloads": [
+        "https://cdn.modrinth.com/data/kNxa8z3e/versions/n8BlIUm3/mcw-doors-1.1.5-mc1.20.1forge.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "mcw-mcwwindows-2.4.2-mc1.20.1forge.jar",
+      "category": "building",
+      "mods": [
+        {
+          "modId": "mcwwindows",
+          "version": "2.4.2",
+          "displayName": "Macaw's Windows"
+        }
+      ],
+      "sha1": "214da89b2153d496343bde8626283975e358edbd",
+      "sha512": "904a1aba082944f14dd012704b5867e1da2ba51e0139c209c7dcd0303bb170f05d78626027dceec2a2d6cf607f6f1324646637d32d12bc085617d9e60fd9072c",
+      "sha256": "7674d829d5a38d91ca68061e087fded92e976e3e461edcf75117e37a257e8f10",
+      "size": 1320692,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "C7I0BCni",
+      "version_id": "SSIlzrPf",
+      "project_url": "https://modrinth.com/mod/C7I0BCni",
+      "downloads": [
+        "https://cdn.modrinth.com/data/C7I0BCni/versions/SSIlzrPf/mcw-mcwwindows-2.4.2-mc1.20.1forge.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "mcw-mcwfences-1.2.1-mc1.20.1forge.jar",
+      "category": "building",
+      "mods": [
+        {
+          "modId": "mcwfences",
+          "version": "1.2.1",
+          "displayName": "Macaw's Fences and Walls"
+        }
+      ],
+      "sha1": "d24bc6e1ba7f04e058db019ae5ca3d10edd9510a",
+      "sha512": "092afb73ed251fb4261c537bebe1a01bb3e6a96775f4a2244ec21927486955fe240e053ec23b6b575a994ef80e70a27130beb92f3de6ddf71b1d06ddeeba53ef",
+      "sha256": "10deb617769e9674a767a3991af4c46afd081b5de42cee326f71ef2700a14313",
+      "size": 708634,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "GmwLse2I",
+      "version_id": "HnyfcyJ9",
+      "project_url": "https://modrinth.com/mod/GmwLse2I",
+      "downloads": [
+        "https://cdn.modrinth.com/data/GmwLse2I/versions/HnyfcyJ9/mcw-mcwfences-1.2.1-mc1.20.1forge.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "amendments-1.20-2.2.6.jar",
+      "category": "building",
+      "mods": [
+        {
+          "modId": "amendments",
+          "version": "1.20-2.2.6",
+          "displayName": "Amendments"
+        }
+      ],
+      "sha1": "dc79f8c5326b059c8f136765b4bca826147cf2d7",
+      "sha512": "7d35e27c65d721011cf9d1b42e37630e4bb8eddf87da4d4344ecb1cc86596ae8f7fb8c942a327c7af0f2c4d1d8a6f77ea55a93d8731295cef837e55a8bdb8503",
+      "sha256": "46c7e1276bc77a0843267a6aeee381af61f16bedc7949447fff49eeb7aeb7917",
+      "size": 1315525,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "6iTJugQR",
+      "version_id": "nJORWvdh",
+      "project_url": "https://modrinth.com/mod/6iTJugQR",
+      "downloads": [
+        "https://cdn.modrinth.com/data/6iTJugQR/versions/nJORWvdh/amendments-1.20-2.2.6.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "EnchantmentDescriptions-Forge-1.20.1-17.1.21.jar",
+      "category": "interface",
+      "mods": [
+        {
+          "modId": "enchdesc",
+          "version": "17.1.21",
+          "displayName": "EnchantmentDescriptions"
+        }
+      ],
+      "sha1": "0328a8350cf0a6d1c44265367a077649088b354b",
+      "sha512": "5581f7d706809f079bb1847637c8ce8f9abbf0102c647960b54908e0080387702fdaedb31c87ec1e30f729051e3f7194d6ca33e3016a033bc794981b492def5e",
+      "sha256": "909d1941d4ef6e4b7336738ee31380d6e1117c3c22feb70b64fed47f1cba2b07",
+      "size": 66883,
+      "client": "required",
+      "server": "unsupported",
+      "source": "modrinth",
+      "project_id": "UVtY3ZAC",
+      "version_id": "OPgBRfTQ",
+      "project_url": "https://modrinth.com/mod/UVtY3ZAC",
+      "downloads": [
+        "https://cdn.modrinth.com/data/UVtY3ZAC/versions/OPgBRfTQ/EnchantmentDescriptions-Forge-1.20.1-17.1.21.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "Bookshelf-Forge-1.20.1-20.2.15.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "bookshelf",
+          "version": "20.2.15",
+          "displayName": "Bookshelf"
+        }
+      ],
+      "sha1": "9df4908f606c6dc62a358b3e04e3fdedba59a12c",
+      "sha512": "b5e3d6031ea91aca65b059c84d813d248347a870fac4811cd1e9d649f2a37c857bbd32f2f071b69589c7b3940bf5bb4bdc0b82f62818bb03255be14d23cef170",
+      "sha256": "7980d4a0beed1dcd2c283cf65f3c93f6b0085833f3ac490014979c95f1dfaf67",
+      "size": 343925,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "uy4Cnpcm",
+      "version_id": "7eS5OIHj",
+      "project_url": "https://modrinth.com/mod/uy4Cnpcm",
+      "downloads": [
+        "https://cdn.modrinth.com/data/uy4Cnpcm/versions/7eS5OIHj/Bookshelf-Forge-1.20.1-20.2.15.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "TravelersTitles-1.20-Forge-4.0.2.jar",
+      "category": "interface",
+      "mods": [
+        {
+          "modId": "travelerstitles",
+          "version": "1.20-Forge-4.0.2",
+          "displayName": "Traveler's Titles"
+        }
+      ],
+      "sha1": "64a435eaa6e08fff5af2c720c3b6a40fe292f2f7",
+      "sha512": "7cafbfc39305f3e384468db674e350118950201ba4d22b66ed95516a335aaad04765ae1e693b223c6c5beba404fc7411e9f78b4f962d7d9e51407b55233375a4",
+      "sha256": "e72bcce5e31ab2d5f09eff53697969b32e56c35801b3014e03d558b442b9d38b",
+      "size": 228191,
+      "client": "required",
+      "server": "unsupported",
+      "source": "modrinth",
+      "project_id": "JtifUr64",
+      "version_id": "oUSK4sOQ",
+      "project_url": "https://modrinth.com/mod/JtifUr64",
+      "downloads": [
+        "https://cdn.modrinth.com/data/JtifUr64/versions/oUSK4sOQ/TravelersTitles-1.20-Forge-4.0.2.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "paladin_spells-1.20.1-1.1.1.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "paladin_spells",
+          "version": "1.20.1-1.1.1",
+          "displayName": "Paladin Spells - Iron's Spells 'n Spellbooks Addon"
+        }
+      ],
+      "sha1": "8b3f6b4af29b7fe5fa3aea8c26a99d45f44c19ce",
+      "sha512": "184c0b1478735fcd476d8c85ce06130214367eb9af85bc1b436341bf4fcd0b45296e844ef70cc3d6e1c55a93916671a173bf08c41d395ed699788231e98f58cc",
+      "sha256": "cf66371f9544037183fc9be011330a02cc939256e40e43bc49e5fdcc9a1518dc",
+      "size": 1876504,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1593269,
+      "file_id": 8661547,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/paladin-spells-irons-spells-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8661/547/paladin_spells-1.20.1-1.1.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "elegant_spells-1.0.0-forge-1.20.1.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "elegant_spells",
+          "version": "1.0.0",
+          "displayName": "Elegant spells"
+        }
+      ],
+      "sha1": "f971634889996e3fa6e019f09b2719b899fe2c32",
+      "sha512": "9b3ba5e9c24f0d76b79f773982c1866e38ec452235e80dedeffb1c8b8b96a43ba7cfdcce8da7264ef7b3fcd2d0a44ecfa1dfaaead9a6daab14989ecd48c302a3",
+      "sha256": "0f0e514ebd112c168e523500a8ad45ce55e0803ec5dabb872206910c8a75ee1d",
+      "size": 4480041,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1315285,
+      "file_id": 6926668,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/elegant-spells",
+      "downloads": [
+        "https://edge.forgecdn.net/files/6926/668/elegant_spells-1.0.0-forge-1.20.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "acolyte-1.20.1-1.0.0.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "acolyte",
+          "version": "1.0.3",
+          "displayName": "Acolyte"
+        }
+      ],
+      "sha1": "deda177f250d933c2688d4bcda6699410b5f109a",
+      "sha512": "7951c9dadd0d0c813cab35c790b15b83cce6ac1d76a7269ce377614ad3a8ea34afc4beb810751083e768182d95e7b5bbbe7f504cc825a260018579595e470b0d",
+      "sha256": "6fcfd8a47c5b00546821784b4ccc79281aac76cdccb95001e36f681ab3e5f1bf",
+      "size": 626816,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1534642,
+      "file_id": 8485710,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/acolyte",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8485/710/acolyte-1.20.1-1.0.0.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "eldritch_arcana-1.0.0.jar",
+      "category": "iron-addon",
+      "mods": [
+        {
+          "modId": "eldritch_arcana",
+          "version": "1.0.0",
+          "displayName": "Eldritch Arcana"
+        }
+      ],
+      "sha1": "21902f6e7784e2dd74f8b29f5da773cf881c193b",
+      "sha512": "37e19e8566573a47477ef3f60c16161cb2f59d89c6eb2f6d9b5ce7024d96bfb0a61a013250908ce2a53c2445e8fdc5d762dd4664d03916d5a662c73f24d4d09a",
+      "sha256": "29b3fc5cb2cfc8b7c02e30b5d312bafa097108077978f11207e77e393ed5128b",
+      "size": 334908,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1773123,
+      "file_id": 9366319,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/eldritch-arcana-irons-spells-n-spellbooks-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9366/319/eldritch_arcana-1.0.0.jar"
+      ],
+      "official_hash_verified": true
+    }
+  ],
+  "deferred": [
+    {
+      "project": "Magic from the East 1.1.3 / Tempest Almanac 0.21.5",
+      "reason": "Declared Iron dependency requires 3.16; preserve initial tested 3.15.6 target"
+    },
+    {
+      "project": "Large competing magic/industrial systems and broad addon sweep",
+      "reason": "Future curation; Iron remains the central progression system"
+    },
+    {
+      "project": "Farmer's Spell 1.0.7",
+      "reason": "Original archive recipe farmers_spell:lava_chicken refers to absent own item; excluded from foundation after real startup test, source jar preserved unchanged."
+    },
+    {
+      "project": "dungeon-crawl",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "project": "Legendary Spellbooks 0.4.1",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/legendary-spellbooks",
+      "sha512": "df88a74f2016717644cba3b98e7ca43139c489dc9e9109287bec39a7c1031506f71a8f2a785a2a719304ba39ada4d5e4be45bf3b974930eaef0f9169747b7caf",
+      "reason": "Production startup fails with missing Legendary Monsters ModSounds class, plus an Ice Spike mixin hierarchy error in the selected combination. Hold for dependency/API review; original jar unchanged."
+    },
+    {
+      "project": "Farmer's Respite 1.20.1-2.1.2",
+      "source": "https://modrinth.com/mod/fasdaXH5",
+      "sha512": "a6969c20c04fcbe378b5088b8f00f02e70d27747bcb2814f642d3f94af67526fbec52db7ebedba524067e63ab5f63a91427f5dfd3cee66dcade1d4c3f40f9fda",
+      "reason": "Selected original release loads 63 unguarded Create filling/emptying recipes without Create, plus an unregistered stunt_tea_bush advancement trigger. Hold for source/version review; do not add industrial Create merely to hide these errors."
+    }
+  ]
+}

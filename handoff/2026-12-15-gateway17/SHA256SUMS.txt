@@ -1,0 +1,5 @@
+c2ebcddb8cd4df380fb784f39e7a69d4dd51e8e2e784432fb80ada91d75ced58  arcane_horizons_equipment_and_grimoires-5.1.0-gateway.17-dev.jar
+c9d4fc04abc93cea1bbb15a1818fe65ad1e12d93257fe3965afa862cc5ca1950  New-Magic-Mod-Pack-0.10.0-latest-gpt-book.mrpack
+a757ef00face26bb89507b0a54439bffcbaab9dfce9a1a6bcee384bee2611045  New-Magic-0.10.0-latest-gpt-book-ALL-234-ACTUAL-JARS.zip
+1e0e951f1a0d251cf23014d168999c02e8df74290fd1ae7992df96182f46b49c  ACTUAL_JARS.json
+7e9d50a24467179966a7628cc376d288597184707f601ffb390d37f21ebf7e7b  MOD_JARS.tsv

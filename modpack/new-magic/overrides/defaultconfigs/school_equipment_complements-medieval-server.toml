@@ -1,0 +1,4 @@
+# This profile enables the optional Arcane Horizons rule; the standalone mod defaults to false.
+[medievalEquipment]
+enabled = true
+blockedItems = ["cataclysm:laser_gatling", "cataclysm:wither_assault_shoulder_weapon", "cataclysm:void_assault_shoulder_weapon", "cataclysm:meat_shredder", "born_in_chaos_v1:pumpkinhandgun"]

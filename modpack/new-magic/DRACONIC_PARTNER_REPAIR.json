@@ -1,0 +1,14 @@
+{
+  "earlier_missing_partner_tag_errors": [
+    "[12:46:41] [Worker-Main-14/ERROR] [minecraft/TagLoader]: Couldn't load tag draconic_spells:icedragon_focus as it is missing following references: iceandfire:ice_dragon_heart (from draconic_spells-1.6.jar)",
+    "[12:46:41] [Worker-Main-14/ERROR] [minecraft/TagLoader]: Couldn't load tag draconic_spells:firedragon_focus as it is missing following references: iceandfire:fire_dragon_heart (from draconic_spells-1.6.jar)",
+    "[12:46:41] [Worker-Main-14/ERROR] [minecraft/TagLoader]: Couldn't load tag irons_spellbooks:school_focus as it is missing following references: #draconic_spells:firedragon_focus (from draconic_spells-1.6.jar),",
+    "[12:46:41] [Worker-Main-14/ERROR] [minecraft/TagLoader]: Couldn't load tag irons_spellbooks:lootable_focus as it is missing following references: #irons_spellbooks:school_focus (from irons_spellbooks-1.20.1-3.15.6.jar)"
+  ],
+  "final_registry_data_errors": [],
+  "final_log_sha256": "bf0ba62dac81014a52b0ace55332dd6eefb22fe220946f80a10291b950695b72",
+  "unknown_entity_attribute_control_rejected": true,
+  "changed_provider_hash_control_rejected": true,
+  "repair": "Added original Ice and Fire 2.1.13 beta 5 and Citadel 2.6.3; no foreign tag/jar patch. Iron school_focus/lootable_focus tag failures no longer appear.",
+  "first_complete_provider_log_sha256": "5ea646f0e97ff1a7f9cff61658f9628818e4e44265f177e5f0cacfee0396bbb9"
+}

@@ -21,9 +21,25 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 @JeiPlugin
 public final class ArcaneStorageJeiPlugin implements IModPlugin {
  private IIngredientManager ingredients;
+ private final Map<ResourceLocation,ItemStack> medievalHidden=new LinkedHashMap<>();
  @Override public ResourceLocation getPluginUid(){return new ResourceLocation("school_equipment_complements","arcane_storage");}
- @Override public void onRuntimeAvailable(IJeiRuntime runtime){ingredients=runtime.getIngredientManager();}
- @Override public void onRuntimeUnavailable(){ingredients=null;}
+ @Override public void onRuntimeAvailable(IJeiRuntime runtime){ingredients=runtime.getIngredientManager();com.blueeyespark.schoolequipment.client.ClientMedievalEquipmentPolicy.ingredientRefresh=this::refreshMedievalVisibility;refreshMedievalVisibility();}
+ @Override public void onRuntimeUnavailable(){ingredients=null;medievalHidden.clear();com.blueeyespark.schoolequipment.client.ClientMedievalEquipmentPolicy.ingredientRefresh=null;}
+ private void refreshMedievalVisibility(){
+  if(ingredients==null)return;
+  var rule=com.blueeyespark.schoolequipment.policy.MedievalEquipmentPolicy.effectiveSnapshot();
+  Set<ResourceLocation> wanted=rule.enabled()?rule.items():Set.of();
+  var restore=new ArrayList<ItemStack>();
+  var iterator=medievalHidden.entrySet().iterator();
+  while(iterator.hasNext()){var entry=iterator.next();if(!wanted.contains(entry.getKey())){restore.add(entry.getValue());iterator.remove();}}
+  if(!restore.isEmpty())ingredients.addIngredientsAtRuntime(VanillaTypes.ITEM_STACK,restore);
+  var hide=new ArrayList<ItemStack>();
+  for(var id:wanted)if(!medievalHidden.containsKey(id)&&net.minecraftforge.registries.ForgeRegistries.ITEMS.containsKey(id)){
+   var stack=new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(id));
+   if(!stack.isEmpty()){hide.add(stack);medievalHidden.put(id,stack);}
+  }
+  if(!hide.isEmpty())ingredients.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK,hide);
+ }
  @Override public void registerGuiHandlers(IGuiHandlerRegistration registration){
   registration.addGuiContainerHandler(BookArchiveScreen.class,new IGuiContainerHandler<BookArchiveScreen>(){
    @Override public List<Rect2i> getGuiExtraAreas(BookArchiveScreen screen){return screen.recipeBrowserAreas().stream().map(b->new Rect2i(Math.max(0,b.x()),Math.max(0,b.y()),b.width(),b.height())).toList();}

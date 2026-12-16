@@ -1,0 +1,11 @@
+{
+  "filename": "Searchables-forge-1.20.1-1.0.3.jar",
+  "date": "2026-12-14",
+  "official_curseforge_file_id": 5284015,
+  "download_verified_byte_equal": true,
+  "sha1": "ed5a23ec30c90fd06b3f1d8140614028e1fafaee",
+  "changed_zip_entries": [
+    "META-INF/MANIFEST.MF"
+  ],
+  "difference": "Only build timestamps in manifest differ from initial Modrinth archive; all code and resources identical. Preserve installed official CurseForge variant. Original foundation receipt remains historical."
+}

@@ -34,3 +34,5 @@ See `docs/testing/PRIMARY_BUILD_AND_DISTRIBUTION.md` for commands and current re
 - CI artifacts are development outputs only. Never publish or install a CurseForge release without explicit owner approval.
 - Do not select or change a software license without owner approval.
 - See `DEVELOPMENT.md`, `DEPENDENCIES.md`, `ARCHITECTURE.md`, `ROADMAP.md`, and `SECURITY.md` for the current contributor workflow. Keep historic instructions and evidence in `docs/` intact.
+
+- December 15 owner direction: always locate the latest owner-approved working Arcane Horizons jar/source before rebuilding. The GPT edit workspace pack supplies the current physical Grimoire reference. Compare its geometry, poses, textures, GUI icon and equipped renderer against the candidate; preserve the full set together while retaining newer shared compatibility/Gateway fixes. Version numbers or branch names alone do not establish feature/visual parity. Record the exact reference and candidate hashes and never substitute an older flat model silently.

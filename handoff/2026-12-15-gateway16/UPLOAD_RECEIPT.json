@@ -1,0 +1,74 @@
+{
+  "repository": "blueeyespark/arcane-horizons-equipment-and-grimoires",
+  "tag": "dev-handoff-2026-12-15-gateway16-pack09",
+  "release_id": 484142236,
+  "release_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/tag/untagged-dd3c76ab285a771941d4",
+  "api_url": "https://api.github.com/repos/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/484142236",
+  "draft": true,
+  "prerelease": true,
+  "source_commit": "33be280d924ffc7cd4e21751a214ac8f0e6bf4b0",
+  "jar_count": 234,
+  "assets": [
+    {
+      "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.16-dev.jar",
+      "id": 888130599,
+      "bytes": 5637907,
+      "sha256": "4c95a33235a20f55247ffad09447acdae167d2fa6481b063907765a885eaee4a",
+      "github_digest": "sha256:4c95a33235a20f55247ffad09447acdae167d2fa6481b063907765a885eaee4a",
+      "download_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/download/untagged-dd3c76ab285a771941d4/arcane_horizons_equipment_and_grimoires-5.1.0-gateway.16-dev.jar",
+      "api_url": "https://api.github.com/repos/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/assets/888130599",
+      "state": "uploaded"
+    },
+    {
+      "filename": "New-Magic-Mod-Pack-0.9.0-march-stability.mrpack",
+      "id": 888130708,
+      "bytes": 5173492,
+      "sha256": "1f2837d46d828be35b811eb3628e189131dda227bf5a1549e8846800fd593275",
+      "github_digest": "sha256:1f2837d46d828be35b811eb3628e189131dda227bf5a1549e8846800fd593275",
+      "download_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/download/untagged-dd3c76ab285a771941d4/New-Magic-Mod-Pack-0.9.0-march-stability.mrpack",
+      "api_url": "https://api.github.com/repos/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/assets/888130708",
+      "state": "uploaded"
+    },
+    {
+      "filename": "New-Magic-0.9.0-march-stability-ALL-234-ACTUAL-JARS.zip",
+      "id": 888130816,
+      "bytes": 1205065229,
+      "sha256": "b731f3e1471c8f0280f2052129e1e0ac55b5d99778e157b047c6e60a88dbef63",
+      "github_digest": "sha256:b731f3e1471c8f0280f2052129e1e0ac55b5d99778e157b047c6e60a88dbef63",
+      "download_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/download/untagged-dd3c76ab285a771941d4/New-Magic-0.9.0-march-stability-ALL-234-ACTUAL-JARS.zip",
+      "api_url": "https://api.github.com/repos/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/assets/888130816",
+      "state": "uploaded"
+    },
+    {
+      "filename": "ACTUAL_JARS.json",
+      "id": 888135659,
+      "bytes": 230576,
+      "sha256": "2fae4d945fc8bfd619cde451bdbba81dabf6f950e5a2434629614b5204864484",
+      "github_digest": "sha256:2fae4d945fc8bfd619cde451bdbba81dabf6f950e5a2434629614b5204864484",
+      "download_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/download/untagged-dd3c76ab285a771941d4/ACTUAL_JARS.json",
+      "api_url": "https://api.github.com/repos/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/assets/888135659",
+      "state": "uploaded"
+    },
+    {
+      "filename": "MOD_JARS.tsv",
+      "id": 888135698,
+      "bytes": 79376,
+      "sha256": "404d4c79533fcc982327e1b7b63e7d34ec9b3b9173b9fccd4a147ffb9b554325",
+      "github_digest": "sha256:404d4c79533fcc982327e1b7b63e7d34ec9b3b9173b9fccd4a147ffb9b554325",
+      "download_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/download/untagged-dd3c76ab285a771941d4/MOD_JARS.tsv",
+      "api_url": "https://api.github.com/repos/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/assets/888135698",
+      "state": "uploaded"
+    },
+    {
+      "filename": "SHA256SUMS.txt",
+      "id": 888135750,
+      "bytes": 534,
+      "sha256": "5249ef136c403659109568ffefb66fcb8f06675dd4aed5187eec9a9000a3edcc",
+      "github_digest": "sha256:5249ef136c403659109568ffefb66fcb8f06675dd4aed5187eec9a9000a3edcc",
+      "download_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/download/untagged-dd3c76ab285a771941d4/SHA256SUMS.txt",
+      "api_url": "https://api.github.com/repos/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/assets/888135750",
+      "state": "uploaded"
+    }
+  ],
+  "all_assets_uploaded_and_server_digests_verified": true
+}

@@ -13,3 +13,7 @@ src/main/resources/data/school_equipment_complements/dimension/** -text
 src/main/resources/data/school_equipment_complements/loot_tables/blocks/** -text
 src/main/resources/data/school_equipment_complements/recipes/eldritch_rune.json -text
 src/main/resources/data/school_equipment_complements/structures/** -text
+
+# Preserve the owner-approved physical Grimoire assets for exact reference parity.
+src/main/resources/assets/school_equipment_complements/models/item/master_grimoire*.json -text
+src/main/resources/assets/school_equipment_complements/textures/item/master_grimoire*.png -text

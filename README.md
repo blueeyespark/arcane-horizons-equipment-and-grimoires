@@ -4,6 +4,9 @@ A Minecraft 1.20.1 Forge mod that expands Iron's Spells with the Master
 Grimoire, Arcane Horizons Index, spell research, equipment upgrades, storage,
 and optional addon integrations.
 
+Read [the current mod, upgrade and modpack handoff](CURRENT_PROGRESS.md) for the
+active branch, actual jar downloads, 227-mod inventory and remaining work.
+
 This repository contains the shared Java sources and resources, both native
 Iron API source families, development tools, test fixtures, art sources, and
 preserved historical evidence. Build caches, generated files, worlds, and
@@ -63,3 +66,12 @@ Read the root [AGENTS.md](AGENTS.md) and [ROADMAP.md](ROADMAP.md) before edits.
 
 No software license is selected in this repository. Do not add one without the
 owner's approval.
+
+## New Magic Mod Pack foundation
+
+The owner has started a Minecraft **1.20.1** medieval fantasy pack with
+**Iron's Spells as the primary magic system** and compatible addons allowed.
+The [pack plan and reproducible lock](modpack/new-magic/README.md) record the
+first 57-mod foundation installed into `new magic mod pack`, test scope,
+player guide and Done/Started/New queue. This is active pack development,
+not an automatically published finished modpack.
