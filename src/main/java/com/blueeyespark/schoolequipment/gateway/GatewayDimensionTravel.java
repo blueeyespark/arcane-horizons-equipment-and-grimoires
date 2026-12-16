@@ -42,6 +42,16 @@ public final class GatewayDimensionTravel {
         return data;
     }
 
+    /** Read-only diagnostics for a player's persistent academy chamber. */
+    public static String assignedChamber(ServerPlayer player) {
+        return travelData(player).getString("AssignedGatewayChamberId");
+    }
+
+    /** The last room actually visited, used by diagnostics only. */
+    public static String lastChamber(ServerPlayer player) {
+        return travelData(player).getString("LastGatewayChamberId");
+    }
+
     @SubscribeEvent
     public static void clonePlayer(PlayerEvent.Clone event) {
         if (!(event.getOriginal() instanceof ServerPlayer original)
@@ -53,14 +63,22 @@ public final class GatewayDimensionTravel {
         replacement.getPersistentData().put(Player.PERSISTED_NBT_TAG, retained);
     }
 
-    public static void onPortalCollision(ServerPlayer player) {
+    public static void onPortalCollision(ServerPlayer player, BlockPos touchedVeil) {
         if (!player.isAlive() || player.isPassenger() || player.isVehicle()) return;
         long now = player.server.overworld().getGameTime();
         CompoundTag data = travelData(player);
         long cooldown = data.getLong("cooldown");
         if (cooldown > now && cooldown <= now + COOLDOWN_TICKS) return;
+        AcademyPortalLinks.GateId gate = AcademyPortalLinks.identify(player.serverLevel(), touchedVeil);
+        if (gate == null) return;
         if (player.serverLevel().dimension().equals(FORGOTTEN_REALM)) {
-            returnHome(player, data, now);
+            BlockPos origin = GatewayArrival.existingAcademyOrigin(player.serverLevel());
+            if (origin != null && (Math.abs(touchedVeil.getX()-origin.getX()) > 22
+                    || Math.abs(touchedVeil.getZ()-origin.getZ()) > 22)) {
+                leaveViaDiscoveredPortal(player, data, gate, now);
+            } else {
+                returnHome(player, data, now);
+            }
             return;
         }
         ServerLevel realm = player.server.getLevel(FORGOTTEN_REALM);
@@ -68,7 +86,17 @@ public final class GatewayDimensionTravel {
             player.displayClientMessage(Component.literal("The Forgotten Realm is unavailable. Your gateway is preserved."), true);
             return;
         }
-        BlockPos arrival = GatewayArrival.getOrCreate(realm);
+        // The *physical source Gateway* owns the destination. Two different
+        // players entering the same gate must arrive at the SAME place.
+        AcademyPortalLinks links = AcademyPortalLinks.get(realm);
+        String assignedChamber = links.assigned(gate.source());
+        // At a full registry, use the shared public court rather than
+        // assigning different unsaved random destinations to the same gate.
+        GatewayArrival.Arrival resolved = GatewayArrival.resolveForPlayer(
+                realm, assignedChamber != null ? assignedChamber
+                        : links.canAddEntrance() ? "" : "unmapped_gateway",
+                player.getRandom());
+        BlockPos arrival = resolved == null ? null : resolved.feet();
         if (arrival == null) {
             data.putLong("cooldown", now + COOLDOWN_TICKS);
             player.displayClientMessage(Component.literal("No safe realm arrival site is available. Please try again later."), true);
@@ -76,14 +104,99 @@ public final class GatewayDimensionTravel {
         }
         CompoundTag ticket = new CompoundTag();
         ticket.putString("dimension", player.serverLevel().dimension().location().toString());
+        // Preserve both the exact departure coordinates AND the physical
+        // source doorway. Shared source portals should lead the party back to
+        // one stable landing, not to each person's pixel-level entry offset.
+        ticket.putLong("sourcePortalRoot",gate.root().asLong());
         ticket.putDouble("x", player.getX()); ticket.putDouble("y", player.getY()); ticket.putDouble("z", player.getZ());
         ticket.putFloat("yaw", player.getYRot()); ticket.putFloat("pitch", player.getXRot());
         player.teleportTo(realm, arrival.getX() + .5, arrival.getY(), arrival.getZ() + .5, player.getYRot(), player.getXRot());
         if (player.serverLevel() != realm) return;
+        // Persist the shared gate destination only AFTER a successful transfer.
+        // Legacy player assignments remain saved but no longer determine travel.
+        if (assignedChamber == null && resolved != null
+                && resolved.proposedChamberId() != null && !resolved.fallback())
+            links.assignIfAbsent(gate.source(), resolved.proposedChamberId());
+        if (resolved != null && resolved.proposedChamberId() != null)
+            data.putString("LastGatewayChamberId", resolved.proposedChamberId());
         data.put("return", ticket);
         data.putLong("cooldown", now + COOLDOWN_TICKS);
         player.fallDistance = 0;
-        player.displayClientMessage(Component.literal("You enter the Forgotten Realm. The nearby gateway leads home."), false);
+        player.displayClientMessage(Component.literal(resolved != null && !resolved.fallback()
+                ? "Welcome to the Academy of Convergence — linked Gateway Chamber: " + resolved.proposedChamberId()
+                : "Welcome to the Academy public Gateway Hall. Your saved room assignment is unchanged."), false);
+    }
+
+    /**
+     * Emergency school-navigation feature, with no new blocks, items, or
+     * dangerous last-second world generation. Useful when exploration leads
+     * a player very far from the central portal.
+     */
+    public static boolean recallToAcademy(ServerPlayer player) {
+        if (!player.serverLevel().dimension().equals(FORGOTTEN_REALM)) return false;
+        BlockPos origin = GatewayArrival.existingAcademyOrigin(player.serverLevel());
+        if (origin == null) return false;
+        BlockPos safe = findSafe(player.serverLevel(),origin.offset(0,1,2));
+        if (safe == null) return false;
+        player.teleportTo(player.serverLevel(),safe.getX()+.5,safe.getY(),safe.getZ()+.5,
+                player.getYRot(),player.getXRot());
+        return true;
+    }
+
+    /** Operator-independent fallback to the player's own valid departure ticket. */
+    public static void requestReturnHome(ServerPlayer player) {
+        if (!player.serverLevel().dimension().equals(FORGOTTEN_REALM)) return;
+        CompoundTag data = travelData(player);
+        returnHome(player,data,player.server.overworld().getGameTime());
+    }
+
+    /**
+     * Newly discovered academy portals lead to a stable overworld landing.
+     * First use resolves a safe destination; subsequent users share it.
+     * Never builds or replaces Overworld terrain to force an arrival.
+     */
+    private static void leaveViaDiscoveredPortal(ServerPlayer player, CompoundTag data,
+                                                  AcademyPortalLinks.GateId gate, long now) {
+        ServerLevel world=player.server.overworld();
+        AcademyPortalLinks links=AcademyPortalLinks.get(player.serverLevel());
+        BlockPos target=links.exit(gate.source());
+        boolean newLink=target==null;
+        if(newLink && !links.canAddExit()) {
+            player.displayClientMessage(Component.literal(
+                "This gateway network has reached its safe link limit. Use /arcane_horizons academy leave."),false);
+            data.putLong("cooldown",now+COOLDOWN_TICKS);
+            return;
+        }
+        BlockPos landing=null;
+        if(target!=null) landing=findSafe(world,target);
+        if(newLink) {
+            int hash=gate.source().hashCode() & 0x7fffffff;
+            int ox=384+(hash%9)*128;
+            int oz=384+((hash/9)%9)*128;
+            int[][] candidates={{ox,oz},{-ox,oz},{ox,-oz},{-ox,-oz}};
+            for(int[] pair:candidates) {
+                int surface=world.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                        pair[0],pair[1]);
+                if(surface<=world.getMinBuildHeight()+1 || surface>=world.getMaxBuildHeight()-3) continue;
+                landing=findSafe(world,new BlockPos(pair[0],surface,pair[1]));
+                if(landing!=null) break;
+            }
+        }
+        if(landing==null) {
+            player.displayClientMessage(Component.literal(
+                "This forgotten exit has no safe Overworld landing. Use /arcane_horizons academy leave or recall."),false);
+            data.putLong("cooldown",now+COOLDOWN_TICKS);
+            return;
+        }
+        player.teleportTo(world,landing.getX()+.5,landing.getY(),landing.getZ()+.5,
+                player.getYRot(),player.getXRot());
+        if(player.serverLevel()!=world) return;
+        if(newLink) links.rememberExit(gate.source(),landing);
+        data.remove("return");
+        data.putLong("cooldown",now+COOLDOWN_TICKS);
+        player.fallDistance=0;
+        player.displayClientMessage(Component.literal(
+            "A forgotten academy passage brought you to the Overworld. This exit is linked to a stable location."),false);
     }
 
     private static void returnHome(ServerPlayer player, CompoundTag data, long now) {
@@ -94,7 +207,24 @@ public final class GatewayDimensionTravel {
         // Old prototypes only recorded Overworld coordinates.
         if (target == null && !ticket.contains("dimension") && !ticket.isEmpty()) target = player.server.overworld();
         BlockPos landing = null;
-        if (target != null && target != player.serverLevel() && finiteCoordinates(ticket))
+        // Prefer the actual source gate (same landing for an entire party).
+        // Fallback to the original personal ticket for legacy journeys and
+        // broken/removed source gateways without changing anyone's data.
+        if(target != null && target != player.serverLevel()
+                && ticket.contains("sourcePortalRoot",4)) {
+            BlockPos sourceGate=BlockPos.of(ticket.getLong("sourcePortalRoot"));
+            // Broken gates must not route a traveler to an unrelated ledge
+            // just because a nearby solid block happens to exist.
+            // Source chunk may unload while the party explores for hours;
+            // request the recorded chunk instead of incorrectly discarding
+            // its stable physical portal location on return.
+            if(target.getWorldBorder().isWithinBounds(sourceGate)
+                    && sourceGate.getY()>=target.getMinBuildHeight()
+                    && sourceGate.getY()<target.getMaxBuildHeight()
+                    && target.getBlockState(sourceGate).is(GatewayRunestones.GATEWAY_VEIL.get()))
+                landing = findSafe(target,sourceGate);
+        }
+        if (landing == null && target != null && target != player.serverLevel() && finiteCoordinates(ticket))
             landing = findSafe(target, BlockPos.containing(ticket.getDouble("x"), ticket.getDouble("y"), ticket.getDouble("z")));
         boolean fallback = landing == null;
         if (fallback) {

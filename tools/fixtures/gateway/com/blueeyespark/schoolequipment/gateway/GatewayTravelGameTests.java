@@ -29,6 +29,22 @@ public final class GatewayTravelGameTests {
         player.setPos(feet.getX() + .5, feet.getY(), feet.getZ() + .5);
         return player;
     }
+    private static void enter(ServerPlayer player) {
+        // Simulate touching an actual source veil with a persistent physical ID.
+        // The block is above the landing's collision clearance, ensuring an
+        // eventual return to the original safe feet location remains possible.
+        BlockPos source = player.blockPosition().above(2);
+        player.serverLevel().setBlock(source,
+                GatewayRunestones.GATEWAY_VEIL.get().defaultBlockState(),3);
+        GatewayDimensionTravel.onPortalCollision(player, source);
+    }
+    private static void returnViaCourt(ServerPlayer player) {
+        var level=player.serverLevel();
+        var data=level.getDataStorage().computeIfAbsent(GatewayArrival::load,
+                GatewayArrival::new,"arcane_horizons_gateway_arrival");
+        BlockPos center=BlockPos.of(data.save(new CompoundTag()).getLong("center"));
+        GatewayDimensionTravel.onPortalCollision(player,center.above());
+    }
     private static BlockPos floor(GameTestHelper h) {
         BlockPos feet = h.absolutePos(new BlockPos(3, 2, 3));
         for(int x=-3;x<=3;x++) for(int z=-3;z<=3;z++) {
@@ -49,6 +65,54 @@ public final class GatewayTravelGameTests {
         }
         h.succeed();
     }
+    @GameTest(template="ritual_arena")
+    public static void greatEightLoreBooksCarryReadableClues(GameTestHelper h) {
+        var library=ForgottenAcademyJournals.libraryNotice();
+        var buried=ForgottenAcademyJournals.buriedJournal();
+        h.assertTrue(library.is(net.minecraft.world.item.Items.WRITTEN_BOOK)
+                && buried.is(net.minecraft.world.item.Items.WRITTEN_BOOK),
+                "The expedition clues are not readable written books");
+        h.assertTrue(library.getTag()!=null &&
+                library.getTag().getList("pages",8).size()==4,
+                "Library expedition clue missing pages");
+        h.assertTrue(buried.getTag()!=null &&
+                buried.getTag().getList("pages",8).size()==3,
+                "Ninth School manuscript missing pages");
+        h.assertTrue("Eight Foundations".equals(library.getTag().getString("title"))
+                && "Scholar's Fragments".equals(buried.getTag().getString("title")),
+                "Archive book titles changed unexpectedly");
+        h.succeed();
+    }
+    @GameTest(template="ritual_arena")
+    public static void academyArchiveEncounterUsesExistingSpawnerWithoutWorldgenMobSpawn(GameTestHelper h) {
+        var level=h.getLevel();
+        BlockPos pos=h.absolutePos(new BlockPos(7,2,7));
+        var before=level.getBlockState(pos);
+        try {
+            level.setBlock(pos,Blocks.AIR.defaultBlockState(),3);
+            ForgottenAcademyEncounter.placeArchiveGuardian(level,pos);
+            h.assertTrue(level.getBlockState(pos).is(Blocks.SPAWNER),
+                    "The archive did not place its guarded encounter spawner");
+            h.assertTrue(level.getBlockEntity(pos) instanceof
+                    net.minecraft.world.level.block.entity.SpawnerBlockEntity,
+                    "Archive spawner block entity missing");
+            CompoundTag saved=level.getBlockEntity(pos).saveWithFullMetadata();
+            CompoundTag spawnData=saved.getCompound("SpawnData");
+            var id=spawnData.getCompound("entity").getString("id");
+            var expected=net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.containsKey(
+                    ForgottenAcademyEncounter.NECROMANCER)
+                    ? ForgottenAcademyEncounter.NECROMANCER.toString() : "minecraft:skeleton";
+            h.assertTrue(expected.equals(id),"Archive encounter registered incorrect guardian: "+id);
+            h.assertTrue(saved.getShort("SpawnCount")==1
+                    && saved.getShort("MaxNearbyEntities")<=2
+                    && saved.getShort("RequiredPlayerRange")<=10,
+                    "Archive combat encounter ignored its spawn limits");
+        } finally {
+            level.setBlock(pos,before,3);
+        }
+        h.succeed();
+    }
+
     @GameTest(template="ritual_arena")
     public static void solidDryLandingOnly(GameTestHelper h) {
         BlockPos p=floor(h);var l=h.getLevel();
@@ -94,12 +158,12 @@ public final class GatewayTravelGameTests {
     @GameTest(template="ritual_arena", timeoutTicks=400)
     public static void actualTravelRoundTripAndCooldown(GameTestHelper h) {
         BlockPos original=floor(h);ServerPlayer p=player(h);
-        GatewayDimensionTravel.onPortalCollision(p);
+        enter(p);
         h.assertTrue(p.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM),"Entry did not change dimension");
-        GatewayDimensionTravel.onPortalCollision(p);
+        returnViaCourt(p);
         h.assertTrue(p.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM),"Immediate portal bounce");
         GatewayDimensionTravel.travelData(p).remove("cooldown");
-        GatewayDimensionTravel.onPortalCollision(p);
+        returnViaCourt(p);
         h.assertTrue(p.serverLevel()==h.getLevel()&&p.blockPosition().equals(original),"Return did not reach original dimension/site");
         h.assertTrue(!GatewayDimensionTravel.travelData(p).contains("return"),"Successful return left stale ticket");p.discard();h.succeed();
     }
@@ -109,46 +173,167 @@ public final class GatewayTravelGameTests {
         BlockPos feet=new BlockPos(160,110,160);end.setBlock(feet.below(),Blocks.STONE.defaultBlockState(),3);
         end.setBlock(feet,Blocks.AIR.defaultBlockState(),3);end.setBlock(feet.above(),Blocks.AIR.defaultBlockState(),3);
         p.teleportTo(end,160.5,110,160.5,45,10);
-        GatewayDimensionTravel.onPortalCollision(p);GatewayDimensionTravel.travelData(p).remove("cooldown");
-        GatewayDimensionTravel.onPortalCollision(p);
+        enter(p);GatewayDimensionTravel.travelData(p).remove("cooldown");
+        returnViaCourt(p);
         h.assertTrue(p.serverLevel()==end&&p.blockPosition().equals(feet),"Return forced player into Overworld");p.discard();h.succeed();
     }
     @GameTest(template="ritual_arena", timeoutTicks=400)
     public static void missingDimensionFallsBackAndPlayersKeepOwnTickets(GameTestHelper h) {
         var a=player(h);var b=player(h);BlockPos spawn=floor(h);var overworld=a.server.overworld();
         var oldSpawn=overworld.getSharedSpawnPos();overworld.setDefaultSpawnPos(spawn,0);
-        GatewayDimensionTravel.onPortalCollision(a);
+        enter(a);
         h.assertTrue(!GatewayDimensionTravel.travelData(b).contains("return"),"Return ticket leaked to second player");
         GatewayDimensionTravel.travelData(a).getCompound("return").putString("dimension","missing:removed_dimension");
-        GatewayDimensionTravel.travelData(a).remove("cooldown");GatewayDimensionTravel.onPortalCollision(a);
+        GatewayDimensionTravel.travelData(a).remove("cooldown");returnViaCourt(a);
         h.assertTrue(a.serverLevel()==overworld&&GatewayDimensionTravel.safeFeet(overworld,a.blockPosition()),"Missing dimension fallback unsafe");
         overworld.setDefaultSpawnPos(oldSpawn,0);a.discard();h.succeed();
     }
 
     @GameTest(template="ritual_arena",timeoutTicks=400)
-    public static void brokenArrivalRelocatesWithoutOverwriting(GameTestHelper h) {
+    public static void samePhysicalPortalLinksPartyToOneRoom(GameTestHelper h) {
+        floor(h);
+        var a=player(h);
+        var b=player(h);
+        BlockPos sharedSource=a.blockPosition().above(2);
+        h.getLevel().setBlock(sharedSource,
+                GatewayRunestones.GATEWAY_VEIL.get().defaultBlockState(),3);
+        GatewayDimensionTravel.onPortalCollision(a,sharedSource);
+        GatewayDimensionTravel.onPortalCollision(b,sharedSource);
+        h.assertTrue(a.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM)
+                && b.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM),
+                "Shared physical source failed to admit party");
+        String ar=GatewayDimensionTravel.lastChamber(a);
+        String br=GatewayDimensionTravel.lastChamber(b);
+        h.assertTrue(!ar.isBlank() && ar.equals(br),
+                "One physical portal sent party members to different academy rooms");
+        var links=AcademyPortalLinks.get(a.serverLevel());
+        var gate=AcademyPortalLinks.identify(h.getLevel(),sharedSource);
+        h.assertTrue(gate!=null && ar.equals(links.assigned(gate.source())),
+                "Source Gateway-to-room relation was not saved");
+        GatewayDimensionTravel.travelData(a).remove("cooldown");
+        GatewayDimensionTravel.travelData(b).remove("cooldown");
+        returnViaCourt(a);
+        returnViaCourt(b);
+        h.assertTrue(a.serverLevel()==h.getLevel() && b.serverLevel()==h.getLevel()
+                && a.blockPosition().equals(b.blockPosition()),
+                "Same-source party did not return to one shared Overworld landing");
+        a.discard();b.discard();h.succeed();
+    }
+    @GameTest(template="ritual_arena",timeoutTicks=400)
+    public static void lostExplorerCanRecallAndKeepReturnTicket(GameTestHelper h) {
+        floor(h);
+        var a=player(h);
+        enter(a);
+        h.assertTrue(a.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM),
+                "Portal entry failed");
+        CompoundTag ticket=GatewayDimensionTravel.travelData(a).getCompound("return").copy();
+        var realm=a.serverLevel();
+        var anchor=GatewayArrival.existingAcademyOrigin(realm);
+        h.assertTrue(anchor!=null,"No version-1 Academy recall anchor");
+        a.setPos(anchor.getX()+180.5,anchor.getY()+1,anchor.getZ()+180.5);
+        h.assertTrue(GatewayDimensionTravel.recallToAcademy(a),
+                "Lost explorer could not recall to academy");
+        h.assertTrue(a.serverLevel()==realm && a.blockPosition().distSqr(anchor)<128,
+                "Recall missed central school or left realm");
+        h.assertTrue(ticket.equals(GatewayDimensionTravel.travelData(a).getCompound("return")),
+                "Recall changed departure world ticket");
+        a.discard();h.succeed();
+    }
+
+    @GameTest(template="ritual_arena")
+    public static void sourceGatewayFocusSurvivesVeilReactivation(GameTestHelper h) {
+        BlockPos focus=h.absolutePos(new BlockPos(10,2,10));
+        BlockPos first=focus.above();
+        var level=h.getLevel();
+        var originalFocus=level.getBlockState(focus);
+        var originalVeil=level.getBlockState(first);
+        var originalExtra=level.getBlockState(first.east());
+        try {
+            level.setBlock(focus,GatewayRunestones.MANA_FOCUS.get().defaultBlockState(),3);
+            level.setBlock(first,GatewayRunestones.GATEWAY_VEIL.get().defaultBlockState(),3);
+            var a=AcademyPortalLinks.identify(level,first);
+            h.assertTrue(a!=null,"Missing source portal key");
+            level.setBlock(first.east(),GatewayRunestones.GATEWAY_VEIL.get().defaultBlockState(),3);
+            var b=AcademyPortalLinks.identify(level,first.east());
+            h.assertTrue(b!=null && b.source().equals(a.source()),
+                    "Reshaping a veil at the same Mana Focus rerolled portal identity");
+        } finally {
+            level.setBlock(first.east(),originalExtra,3);
+            level.setBlock(first,originalVeil,3);
+            level.setBlock(focus,originalFocus,3);
+        }
+        h.succeed();
+    }
+    @GameTest(template="ritual_arena",timeoutTicks=400)
+    public static void discoveredCryptPortalRemembersOverworldExit(GameTestHelper h) {
+        BlockPos original=floor(h);
+        var traveler=player(h);
+        enter(traveler);
+        var realm=traveler.serverLevel();
+        h.assertTrue(realm.dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM),
+                "Could not enter Forgotten Realm");
+        BlockPos anchor=GatewayArrival.existingAcademyOrigin(realm);
+        h.assertTrue(anchor!=null,"New academy anchor missing");
+        BlockPos distantPortal=anchor.offset(100,1,0);
+        var former=realm.getBlockState(distantPortal);
+        realm.setBlock(distantPortal,
+                GatewayRunestones.GATEWAY_VEIL.get().defaultBlockState(),3);
+        try {
+            var link=AcademyPortalLinks.identify(realm,distantPortal);
+            h.assertTrue(link!=null,"Could not identify distant source portal");
+            var network=AcademyPortalLinks.get(realm);
+            h.assertTrue(network.rememberExit(link.source(),original),
+                    "Could not save fixed discovered Overworld landing");
+            GatewayDimensionTravel.travelData(traveler).remove("cooldown");
+            GatewayDimensionTravel.onPortalCollision(traveler,distantPortal);
+            h.assertTrue(traveler.serverLevel()==h.getLevel()
+                    && traveler.blockPosition().equals(original),
+                    "Discovered portal failed to use saved Overworld endpoint");
+            CompoundTag persisted=network.save(new CompoundTag());
+            h.assertTrue(original.equals(AcademyPortalLinks.load(persisted).exit(link.source())),
+                    "Exit coordinate was lost during SaveData serialization");
+        } finally {
+            realm.setBlock(distantPortal,former,3);
+            traveler.discard();
+        }
+        h.succeed();
+    }
+    @GameTest(template="ritual_arena",timeoutTicks=400)
+    public static void brokenArrivalFailsClosedWithoutOverwriting(GameTestHelper h) {
         var realm=h.getLevel().getServer().getLevel(GatewayDimensionTravel.FORGOTTEN_REALM);
         BlockPos first=GatewayArrival.getOrCreate(realm);
-        var data=realm.getDataStorage().computeIfAbsent(GatewayArrival::load,GatewayArrival::new,"arcane_horizons_gateway_arrival");
+        h.assertTrue(first!=null,"No initial academy anchor");
+        var data=realm.getDataStorage().computeIfAbsent(GatewayArrival::load,
+                GatewayArrival::new,"arcane_horizons_gateway_arrival");
         BlockPos center=BlockPos.of(data.save(new CompoundTag()).getLong("center"));
-        BlockPos marker=center.offset(3,1,0);realm.setBlock(marker,Blocks.DIAMOND_BLOCK.defaultBlockState(),3);
+        BlockPos marker=center.offset(3,1,0);
+        var oldMarker=realm.getBlockState(marker);
+        realm.setBlock(marker,Blocks.DIAMOND_BLOCK.defaultBlockState(),3);
+        var originalVeil=realm.getBlockState(center.above());
         realm.setBlock(center.above(),Blocks.AIR.defaultBlockState(),3);
-        BlockPos relocated=GatewayArrival.getOrCreate(realm);
-        h.assertTrue(relocated!=null&&!relocated.equals(first)&&GatewayDimensionTravel.safeFeet(realm,relocated),"Broken arrival did not relocate safely");
-        h.assertTrue(realm.getBlockState(marker).is(Blocks.DIAMOND_BLOCK),"Relocation destroyed old build");h.succeed();
+        try {
+            BlockPos blocked=GatewayArrival.getOrCreate(realm);
+            h.assertTrue(blocked==null,"Damaged arrival silently generated a second academy");
+            h.assertTrue(realm.getBlockState(marker).is(Blocks.DIAMOND_BLOCK),
+                    "Arrival repair overwrote player-built content");
+        } finally {
+            realm.setBlock(center.above(),originalVeil,3);
+            realm.setBlock(marker,oldMarker,3);
+        }
+        h.succeed();
     }
     @GameTest(template="ritual_arena",timeoutTicks=400)
     public static void fullyBlockedReturnRetainsTicket(GameTestHelper h) {
         var player=player(h);var home=h.getLevel();var overworld=player.server.overworld();var oldSpawn=overworld.getSharedSpawnPos();
         BlockPos blocked=h.absolutePos(new BlockPos(12,2,12));player.setPos(blocked.getX()+.5,blocked.getY(),blocked.getZ()+.5);
-        GatewayDimensionTravel.onPortalCollision(player);
+        enter(player);
         h.assertTrue(player.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM),"Entry failed");
         CompoundTag ticket=GatewayDimensionTravel.travelData(player).getCompound("return").copy();
         try {
             for(int x=-8;x<=8;x++)for(int z=-8;z<=8;z++)for(int y=-8;y<=9;y++)
                 home.setBlock(blocked.offset(x,y,z),Blocks.BEDROCK.defaultBlockState(),3);
             overworld.setDefaultSpawnPos(blocked,0);GatewayDimensionTravel.travelData(player).remove("cooldown");
-            GatewayDimensionTravel.onPortalCollision(player);
+            returnViaCourt(player);
             h.assertTrue(player.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM),"Teleported into completely blocked return area");
             h.assertTrue(GatewayDimensionTravel.travelData(player).getCompound("return").equals(ticket),"Failed return lost ticket");
         } finally {overworld.setDefaultSpawnPos(oldSpawn,0);player.discard();}
