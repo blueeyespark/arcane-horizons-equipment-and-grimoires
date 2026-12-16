@@ -100,6 +100,10 @@ public final class ArcaneHorizons {
       CastingCompatibility.configureOptionalAddons();
       IronSpellBridge.INSTANCE.refresh(event.getServer().registryAccess());
       logCompatibilityCensus();
+      var schoolCoverage = com.blueeyespark.schoolequipment.school.SchoolFeatureRegistry.discovered();
+      long pendingGlyphs = schoolCoverage.stream().filter(school -> !school.hasChalkGlyph()).count();
+      LOGGER.info("Arcane Horizons magic school features: {} registered identities, {} implemented legacy glyphs, {} addon schools discovered but still awaiting unique artwork and rituals.",
+         schoolCoverage.size(), schoolCoverage.size() - pendingGlyphs, pendingGlyphs);
       for (String problem : GrimoireValidation.check()) LOGGER.warn("Master Grimoire validation: {}", problem);
    }
 
