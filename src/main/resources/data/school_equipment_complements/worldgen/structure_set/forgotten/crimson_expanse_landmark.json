@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "school_equipment_complements:forgotten/crimson_expanse_landmark",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 72,
+    "separation": 24,
+    "salt": 90265094
+  }
+}

@@ -1,0 +1,15 @@
+# Recovered resources retain their exact artifact bytes on Windows and Linux.
+src/main/resources/assets/school_equipment_complements/blockstates/** -text
+src/main/resources/assets/school_equipment_complements/models/block/** -text
+src/main/resources/assets/school_equipment_complements/models/item/*_runestone.json -text
+src/main/resources/assets/school_equipment_complements/models/item/eldritch_rune.json -text
+src/main/resources/assets/school_equipment_complements/models/item/gateway_mana_focus.json -text
+src/main/resources/assets/school_equipment_complements/models/item/arcane_glyph.json -text
+src/main/resources/assets/school_equipment_complements/textures/block/** -text
+src/main/resources/assets/school_equipment_complements/textures/item/eldritch_rune*.png -text
+src/main/resources/assets/school_equipment_complements/gateway_test_*.txt -text
+src/main/resources/data/school_equipment_complements/worldgen/** -text
+src/main/resources/data/school_equipment_complements/dimension/** -text
+src/main/resources/data/school_equipment_complements/loot_tables/blocks/** -text
+src/main/resources/data/school_equipment_complements/recipes/eldritch_rune.json -text
+src/main/resources/data/school_equipment_complements/structures/** -text

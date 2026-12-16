@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-12",
+  "branch": "feature/gateway-safe-travel",
+  "baseline_commit": "6903b21d6dbc2abd4b6bf2bdd28c733249cbb82a",
+  "tested_implementation_commit": "eec547854885b982300e7890697c7c42d095c78f",
+  "version": "5.1.0-gateway.13-dev",
+  "minecraft": "1.20.1",
+  "forge": "47.4.10",
+  "java": "17",
+  "gradle": "8.8",
+  "modern_iron": "1.20.1-3.15.6",
+  "historical_iron": "1.20.1-3.4.0",
+  "tests": {
+    "modern": {
+      "required_tests_passed": 138,
+      "log_sha256": "7960b1845abae0ccad302f3d9fa450b9b72d0f5951478c8957721d8b342809d8",
+      "build_successful": true
+    },
+    "historical": {
+      "required_tests_passed": 46,
+      "log_sha256": "9df399c4d983131f828a6496131dc8da873a4ffd9737f3b400a2c26d41aebf1d",
+      "build_successful": true
+    }
+  },
+  "modern_native_tests": 127,
+  "modern_gateway_tests": 11,
+  "modern_jar_sha256": "1e58c6a60fdd9e95320d777697901d66cbde1ae57850c554f37c113638560595",
+  "historical_jar_sha256": "a70529f438e36e62eec826da63ed3f06831ecab94d23b721d3e0e3bb2a1e8108",
+  "artifact_parity": {
+    "version": "5.1.0-gateway.13-dev",
+    "identical_non_test_files": 2088,
+    "identical_resource_files": 1011,
+    "native_family_differences": [
+      "META-INF/mods.toml",
+      "com/blueeyespark/schoolequipment/bridge/iron/NativeImbuableArmorItem.class",
+      "com/blueeyespark/schoolequipment/bridge/iron/NativeSpellBook.class",
+      "com/blueeyespark/schoolequipment/bridge/iron/NativeUpgradeFactory.class",
+      "com/blueeyespark/schoolequipment/mixin/OakskinLessonReductionMixin.class",
+      "com/blueeyespark/schoolequipment/mixin/OrbAnvilMixin.class",
+      "com/blueeyespark/schoolequipment/mixin/OrbAttributesMixin.class"
+    ],
+    "unexpected_differences": [],
+    "scope": "Packaged-file parity; not live gameplay, client, or multiplayer acceptance."
+  },
+  "recovered_resources_verified_in_jar": 853,
+  "test_classes_excluded_from_jar": true,
+  "full_pack_client_visual_multiplayer_acceptance": "pending",
+  "historical_limitations": [
+    "Two optional native landmarks omitted when native pools are absent",
+    "Existing historical missing speed_boots tag reference and concentration_amulet recipe parse warning remain outside this Gateway repair; 46 required native checks completed"
+  ],
+  "public_release": "not published"
+}

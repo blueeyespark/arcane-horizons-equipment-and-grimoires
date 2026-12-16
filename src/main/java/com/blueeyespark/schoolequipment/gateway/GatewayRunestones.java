@@ -1,0 +1,102 @@
+package com.blueeyespark.schoolequipment.gateway;
+
+import com.blueeyespark.schoolequipment.gateway.ArcaneGlyphBlock;
+import com.blueeyespark.schoolequipment.gateway.GatewayManaRitual;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.IForgeRegistry;
+import net.minecraftforge.registries.RegistryObject;
+
+public final class GatewayRunestones {
+    public static final String MODID = "school_equipment_complements";
+    public static final IntegerProperty CHARGE = IntegerProperty.create((String)"charge", (int)0, (int)2);
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create((IForgeRegistry)ForgeRegistries.BLOCKS, (String)"school_equipment_complements");
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create((IForgeRegistry)ForgeRegistries.ITEMS, (String)"school_equipment_complements");
+    public static final RegistryObject<Block> ARCANE_GLYPH = BLOCKS.register("arcane_glyph", ArcaneGlyphBlock::new);
+    public static final RegistryObject<Item> ARCANE_GLYPH_ITEM = ITEMS.register("arcane_glyph", () -> new BlockItem((Block)ARCANE_GLYPH.get(), new Item.Properties()));
+    public static final RegistryObject<Block> GATEWAY_VEIL = BLOCKS.register("gateway_veil", GatewayManaRitual.VeilBlock::new);
+    public static final RegistryObject<Block> MANA_FOCUS = BLOCKS.register("gateway_mana_focus", GatewayManaRitual.FocusBlock::new);
+    public static final RegistryObject<Item> MANA_FOCUS_ITEM = ITEMS.register("gateway_mana_focus", () -> new BlockItem((Block)MANA_FOCUS.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ELDRITCH_RUNE = ITEMS.register("eldritch_rune", () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
+
+    public static void register(IEventBus bus) {
+        BLOCKS.register(bus);
+        ITEMS.register(bus);
+    }
+
+    private GatewayRunestones() {
+    }
+
+    static {
+        for (String school : new String[]{"fire", "ice", "lightning", "holy", "evocation", "ender", "blood", "nature", "eldritch"}) {
+            RegistryObject block = BLOCKS.register(school + "_runestone", () -> new Stone(school));
+            ITEMS.register(school + "_runestone", () -> new BlockItem((Block)block.get(), new Item.Properties()));
+        }
+    }
+
+    public static final class Stone
+    extends Block {
+        private final String school;
+
+        public Stone(String school) {
+            super(BlockBehaviour.Properties.copy((BlockBehaviour)Blocks.POLISHED_DEEPSLATE).lightLevel(state -> switch ((Integer)state.getValue((Property)CHARGE)) {
+                case 1 -> 7;
+                case 2 -> 15;
+                default -> 0;
+            }));
+            this.school = school;
+            this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue((Property)CHARGE, (Comparable)Integer.valueOf(0)));
+        }
+
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            b.add(new Property[]{CHARGE});
+        }
+
+        public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+            ItemStack held = player.getItemInHand(hand);
+            ResourceLocation expected = new ResourceLocation(this.school.equals("eldritch") ? GatewayRunestones.MODID : "irons_spellbooks", this.school + "_rune");
+            if (!expected.equals((Object)ForgeRegistries.ITEMS.getKey(held.getItem()))) {
+                return InteractionResult.PASS;
+            }
+            if ((Integer)state.getValue((Property)CHARGE) >= 2) {
+                return InteractionResult.sidedSuccess((boolean)level.isClientSide);
+            }
+            if (!level.isClientSide) {
+                level.setBlock(pos, (BlockState)state.setValue((Property)CHARGE, (Comparable)Integer.valueOf(2)), 3);
+                for (int dx = -24; dx <= 24; ++dx) {
+                    for (int dz = -24; dz <= 24; ++dz) {
+                        for (int dy = -12; dy <= 12; ++dy) {
+                            BlockState existing;
+                            BlockPos other = pos.offset(dx, dy, dz);
+                            if (!level.hasChunkAt(other) || (existing = level.getBlockState(other)).getBlock() != this || !existing.hasProperty((Property)CHARGE) || (Integer)existing.getValue((Property)CHARGE) == 2) continue;
+                            level.setBlock(other, (BlockState)existing.setValue((Property)CHARGE, (Comparable)Integer.valueOf(2)), 3);
+                        }
+                    }
+                }
+                if (!player.getAbilities().instabuild) {
+                    held.shrink(1);
+                }
+            }
+            return InteractionResult.sidedSuccess((boolean)level.isClientSide);
+        }
+    }
+}

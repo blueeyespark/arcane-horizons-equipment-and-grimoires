@@ -1,0 +1,11 @@
+Gateway Test 12.5 — Stage portal-opening ritual: 9 school runes, center spell cast, 300 mana, 6-second animation, 5x6 visual veil, safe reset. Non-teleporting until Forgotten Realm exists. In-game unverified.
+
+How to test:
+1. Spawn a fresh /place template school_equipment_complements:ancient_gateway
+2. Right-click the center mana focus with empty hand to check which schools are still missing.
+3. Right-click each correct runestone with its corresponding rune; one rune fully activates it.
+4. Stand on the central focus and cast a valid Iron's Spells spell.
+5. Creative players skip the additional 300-mana charge; survival players need 300 mana after spell costs.
+6. Observe the six-second convergence and the 5x6 vertical veil above the focus.
+7. Sneak + right-click the focus to reset the portal for repeated tests.
+No teleportation yet.

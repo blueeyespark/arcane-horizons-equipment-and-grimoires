@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "school_equipment_complements:forgotten/forbidden_wastes_landmark",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 72,
+    "separation": 24,
+    "salt": 90357538
+  }
+}

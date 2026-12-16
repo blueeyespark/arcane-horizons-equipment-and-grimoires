@@ -1,0 +1,13 @@
+{
+  "profile": "1.20.1 Clockwork Server SMP  edit",
+  "version": "5.1.0-gateway.13-dev",
+  "installed_jar": "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.13-dev.jar",
+  "installed_sha256": "1e58c6a60fdd9e95320d777697901d66cbde1ae57850c554f37c113638560595",
+  "previous_jar": "arcane_horizons_equipment_and_grimoires-5.1.0-march.9-dev.jar",
+  "previous_sha256": "51f0c047d4f130c88df4c3b2104e673c20cc978c1224593d03eeb33ce09b7104",
+  "backup_directory": "arcane-horizons-backups/gateway-13-20261212-210942",
+  "other_mod_archives_unchanged": true,
+  "other_mod_archives_count": 149,
+  "saves_and_configuration_modified": false,
+  "live_gameplay": "pending"
+}

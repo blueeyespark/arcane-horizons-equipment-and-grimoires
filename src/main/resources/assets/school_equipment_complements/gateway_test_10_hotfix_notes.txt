@@ -1,0 +1,8 @@
+Gateway Test 10 hotfix build.
+Nine custom runestones are registered and already present in gateway NBT (nine floor and nine tower).
+This update places 3x3 polished-deepslate insets around floor stones and improves 27 black stone textures.
+Registered Eldritch Rune is now visible in the mod creative inventory in the GitHub compiled base.
+Source compile remains from GitHub Actions, this JAR modifies only resources and NBT.
+Original Test 9 and Test 10 remain untouched.
+No automatic complete gateway teleportation implemented.
+Modified 3x3 surrounding block count: 34.

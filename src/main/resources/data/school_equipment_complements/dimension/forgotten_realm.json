@@ -1,0 +1,120 @@
+{
+  "type": "minecraft:overworld",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "minecraft:overworld",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "school_equipment_complements:pyromancer_highlands",
+          "parameters": {
+            "temperature": 0.85,
+            "humidity": -0.75,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "school_equipment_complements:frozen_dominion",
+          "parameters": {
+            "temperature": -0.85,
+            "humidity": -0.8,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "school_equipment_complements:storm_peaks",
+          "parameters": {
+            "temperature": -0.1,
+            "humidity": -0.82,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "school_equipment_complements:radiant_lands",
+          "parameters": {
+            "temperature": 0.1,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "school_equipment_complements:crimson_expanse",
+          "parameters": {
+            "temperature": 0.8,
+            "humidity": 0.1,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "school_equipment_complements:arcane_plains",
+          "parameters": {
+            "temperature": -0.1,
+            "humidity": 0.1,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "school_equipment_complements:astral_frontier",
+          "parameters": {
+            "temperature": -0.75,
+            "humidity": 0.8,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "school_equipment_complements:verdant_wilds",
+          "parameters": {
+            "temperature": -0.1,
+            "humidity": 0.85,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "school_equipment_complements:forbidden_wastes",
+          "parameters": {
+            "temperature": 0.85,
+            "humidity": 0.8,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        }
+      ]
+    }
+  }
+}

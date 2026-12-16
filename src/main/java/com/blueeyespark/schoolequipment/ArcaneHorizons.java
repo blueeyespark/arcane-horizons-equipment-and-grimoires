@@ -51,6 +51,7 @@ public final class ArcaneHorizons {
       IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
       ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ArcaneHorizonsConfig.SPEC);
       ModItems.ITEMS.register(bus);
+      com.blueeyespark.schoolequipment.gateway.GatewayRunestones.register(bus);
       com.blueeyespark.schoolequipment.registry.ArchiveMenus.TYPES.register(bus);
       com.blueeyespark.schoolequipment.research.training.TrainingEntities.TYPES.register(bus);
       ModRecipes.SERIALIZERS.register(bus);
