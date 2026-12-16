@@ -18,6 +18,8 @@
 
 ## One surviving development PR
 
+**Detailed experimental feature-by-feature audit:** [EXPERIMENTAL_FEATURE_AUDIT.md](EXPERIMENTAL_FEATURE_AUDIT.md). **First isolated nine-biome visual worldgen slice:** [draft PR #21](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/21). **Approved focused world design:** [Forgotten Realm direction](gateway/FORGOTTEN_REALM_FOCUSED_DIRECTION_2026-12-14.md).
+
 **Draft PR #19: `feature/forgotten-realm-great-eight-first-expedition` → `main`.** Contains all cumulative ancestor commits from former stacked draft PRs #8, #10–#12 and #14–#18. It stages magical biomes, ruins, Arcane Chalk rituals, school registry, Chapel/Academy structures, experimentation and Great Eight gameplay. All nine intermediate PRs were **closed as superseded**, not merged. Their branches and history are preserved. **PR #19 currently has merge conflicts against the integrated main and is NOT ready to merge.** Its older Gateway base must not overwrite Gateway 17, book models, lockfile, install data, owner-config preservation or new school policy.
 
 ### Historical one-off prototypes (closed but preserved)
