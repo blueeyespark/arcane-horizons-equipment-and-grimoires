@@ -515,12 +515,14 @@ public final class GatewayTravelGameTests {
         var visual = realm.getEntitiesOfClass(net.minecraft.world.entity.Display.ItemDisplay.class,
             new net.minecraft.world.phys.AABB(center).inflate(20D, 8D, 20D),
             d -> d.getTags().contains("arcane_horizons_living_library"));
-        h.assertTrue(visual.size() == AcademyStudyPavilions.PAVILIONS.size(),
-            "Academy did not create exactly four living-library books");
-        for (var d : visual) {
-            h.assertTrue(d.getItemStack().is(net.minecraft.world.item.Items.ENCHANTED_BOOK),
-                "Flying decorative volume is not a visible vanilla enchanted book");
-        }
+        h.assertTrue(visual.size() == AcademyStudyPavilions.PAVILIONS.size() + 1,
+            "Academy did not create its four study-room books and one library wing book");
+        long written = visual.stream().filter(d ->
+                d.getItemStack().is(net.minecraft.world.item.Items.WRITTEN_BOOK)).count();
+        long enchanted = visual.stream().filter(d ->
+                d.getItemStack().is(net.minecraft.world.item.Items.ENCHANTED_BOOK)).count();
+        h.assertTrue(written == 1 && enchanted == 4,
+            "Flying library books have wrong visual stacks; no real Master books belong here");
         GatewayArrival.getOrCreate(realm);
         var again = realm.getEntitiesOfClass(net.minecraft.world.entity.Display.ItemDisplay.class,
             new net.minecraft.world.phys.AABB(center).inflate(20D, 8D, 20D),
