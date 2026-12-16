@@ -113,7 +113,29 @@ public final class GrimoireSoulbind {
                 return true;
             }
         }
-        say(owner, "Your Grimoire is not in a loaded player's main inventory. No duplicate was created; recovery from offline inventories, Curios, chests or dropped items is still being developed.", false);
+        // Recover a physically loaded dropped book in any dimension. This
+        // deliberately never loads chunks or scans unknown container storage.
+        // Only after inventory capacity is confirmed do we relocate its exact stack.
+        for (net.minecraft.server.level.ServerLevel level : server.getAllLevels()) {
+            for (net.minecraft.world.entity.Entity entity : level.getAllEntities()) {
+                if (!(entity instanceof net.minecraft.world.entity.item.ItemEntity drop)
+                        || !drop.isAlive() || !isOwnersBook(owner, drop.getItem())) continue;
+                if (owner.getInventory().getFreeSlot() < 0) {
+                    say(owner, "Clear an inventory slot before recalling your book.", false);
+                    return false;
+                }
+                ItemStack actual = drop.getItem();
+                if (!owner.getInventory().add(actual.copy())) {
+                    say(owner, "No room for your dropped Grimoire; the original remains where it was.", false);
+                    return false;
+                }
+                drop.discard(); // Transfer succeeded; retire the original entity.
+                owner.getInventory().setChanged();
+                say(owner, "Your dropped Master Grimoire returned safely.", true);
+                return true;
+            }
+        }
+        say(owner, "No matching book is loaded in an online player's inventory or as a dropped item. No replacement was fabricated; recovery from offline players, Curios and containers remains unimplemented.", false);
         return false;
     }
 
