@@ -1,0 +1,60 @@
+package com.blueeyespark.schoolequipment.command;
+
+import com.blueeyespark.schoolequipment.gateway.AcademyGatewayWard;
+import com.blueeyespark.schoolequipment.gateway.AcademyPortalLinks;
+import com.blueeyespark.schoolequipment.gateway.GatewayDimensionTravel;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.minecraftforge.event.RegisterCommandsEvent;
+
+/**
+ * Player-accessible emergency travel and observability.
+ * This deliberately excludes the rejected infinite Living Academy sector grid.
+ */
+public final class AcademyCommands {
+    private AcademyCommands() {}
+
+    public static void register(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("arcane_horizons")
+            .then(Commands.literal("academy")
+                .then(Commands.literal("recall").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    if (!GatewayDimensionTravel.recallToAcademy(player)) {
+                        ctx.getSource().sendFailure(Component.literal(
+                            "The Academy recall court is unavailable here. Your saved return ticket is preserved."));
+                        return 0;
+                    }
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Returned safely to the public Academy Gateway court."), false);
+                    return 1;
+                }))
+                .then(Commands.literal("leave").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    if (!player.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM)) {
+                        ctx.getSource().sendFailure(Component.literal("You are not inside the Forgotten Realm."));
+                        return 0;
+                    }
+                    GatewayDimensionTravel.requestReturnHome(player);
+                    return 1;
+                }))
+                .then(Commands.literal("links").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    if (!player.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM)) {
+                        ctx.getSource().sendFailure(Component.literal("Check this inside the Forgotten Realm."));
+                        return 0;
+                    }
+                    var links = AcademyPortalLinks.get(player.serverLevel());
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Shared physical-Gateway links: " + links.entranceCount()
+                        + " entrances and " + links.exitCount() + " known world exits."), false);
+                    return 1;
+                }))
+                .then(Commands.literal("chamber").executes(ctx -> {
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Available public Gateway Ward rooms: " + String.join(", ",
+                            AcademyGatewayWard.CHAMBERS.stream().map(AcademyGatewayWard.Chamber::id).toList())
+                        + ". Your arrival is determined by the physical source Gateway."), false);
+                    return 1;
+                }))));
+    }
+}
