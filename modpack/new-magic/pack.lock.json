@@ -1,6 +1,6 @@
 {
   "name": "New Magic Mod Pack",
-  "version": "0.9.0-march-stability",
+  "version": "0.10.0-latest-gpt-book",
   "minecraft": "1.20.1",
   "forge": "47.4.28",
   "iron": "1.20.1-3.16.4",
@@ -5878,19 +5878,19 @@
       "official_hash_verified": true
     },
     {
-      "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.16-dev.jar",
+      "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.17-dev.jar",
       "category": "arcane-horizons",
       "mods": [
         {
           "modId": "school_equipment_complements",
-          "version": "5.1.0-gateway.16-dev",
+          "version": "5.1.0-gateway.17-dev",
           "displayName": "Arcane Horizons: Equipment & Grimoires"
         }
       ],
-      "sha1": "43d16a2312d83cdfe9743cb89138997e789bddfa",
-      "sha512": "5e3d354e1439fa7cde301ec6e2f0c2c67983d7941bcf4876ae4f648ce0b7e916dc60d9b3df987abab5e57f9d04f9b1ea8088ee98ad1cfa18c261bdc70e34fb51",
-      "sha256": "4c95a33235a20f55247ffad09447acdae167d2fa6481b063907765a885eaee4a",
-      "size": 5637907,
+      "sha1": "73a210230680c064dca80f672037637dcbdd802e",
+      "sha512": "b88913a8a453e5e9ee4b3d90c6210453e1e93d0e786b64a5dd9fba678638cb0ac343dd6300e5a7cdf404af0275c8dc9eed72571afc50dd870a94ef66021c00ed",
+      "sha256": "c2ebcddb8cd4df380fb784f39e7a69d4dd51e8e2e784432fb80ada91d75ced58",
+      "size": 5645612,
       "client": "required",
       "server": "required",
       "source": "owner-development",

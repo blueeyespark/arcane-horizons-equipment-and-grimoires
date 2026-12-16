@@ -17,7 +17,7 @@
 6. **Only after acceptance:** install with backup/rollback, update `pack.lock.json` for the new actual artifact, its hash and source provenance; regenerate `MOD_LIST.md`, `INSTALLATION.json` and verification receipts together. Verify installed JAR SHA and pack lock match. No invented hash, version, download, or installed status.
 
 ## Current status
-**Requested / migration planned, NOT built or installed.** The 0.9 MOD_LIST row is still the authentic snapshot. Do not silently replace it with a target version. The future replacement must be a tested unified release.
+**Gateway17 latest-reference reconciliation built and installed in New Magic.** Exact five asset hashes match the installed GPT edit reference, and the equipped renderer is restored. Both native runtimes passed 127 checks plus one compatibility test. All other 233 archive hashes are retained. Read LATEST_GPT_BOOK_RECONCILIATION.md and the current verification receipt; full graphical/world/multiplayer acceptance is still separate. The 0.9 inventory described earlier is preserved under history/0.9.0-march-stability.
 
 ## Source audit: preserve owner upgrades from the older Grimoire (2026-12-15)
 
@@ -48,4 +48,4 @@ Existing shared code that must survive the unified build:
 2. **Separate prototype art:** physical Grimoire rendering can be lost across branches.
 3. **Installed pack:** lockfile says `5.1.0-gateway.16-dev`; only runtime testing tells which code and assets actually shipped.
 
-Preserve the owner upgrades during reconciliation, and record exact diff/acceptance for `GrimoireRelicShop`, physical models, book menus, network packet IDs and save migrations. The actual transplant and new candidate build remain **pending**.
+Preserve the owner upgrades during reconciliation, and record exact diff/acceptance for `GrimoireRelicShop`, physical models, book menus, network packet IDs and save migrations. The latest installed GPT reference visual set is now transplanted and packaged in Gateway17. That installed reference is newer than the distinct prototype assets listed above. See the current reconciliation and verification receipt for exact scope and remaining playtests.

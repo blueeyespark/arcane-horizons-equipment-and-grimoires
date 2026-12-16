@@ -4,15 +4,19 @@ Updated December 15, 2026. Read this on **`feature/new-magic-pack-foundation`**
 ([PR #9](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/9)).
 This is the current shared development handoff for Codex and ChatGPT.
 
+## Latest GPT edit Grimoire restored
+
+Gateway17 restores the **exact five physical-book assets from the latest installed GPT edit reference**, including its newer geometry/poses, physical texture and GUI icon, plus native equipped rendering. It preserves current crash fixes, Wind rune support, shop policy, research and Gateway travel. The owner clarified GPT edit is the reference location; only New Magic is updated. Both native runtimes passed 127 checks each, plus one targeted compatibility test (255 total). Exact packaged visual hashes match the reference. Restart Minecraft for the new model; graphical pose approval and broader gameplay acceptance remain separate. See [reconciliation](modpack/new-magic/LATEST_GPT_BOOK_RECONCILIATION.md).
+
 ## March stability update
 
 **New Magic Mod Pack is the March end-goal profile.** Owner-added content is retained. The current repair adds missing Babel Core 2.0.0, retires only superseded duplicate copies, and adds an owned safe manuscript-colour adapter for Iron Restrictions / Origin and Finality. Forge profile and agent cache agree on 47.4.28. See [crash findings and exact scope](modpack/new-magic/MARCH_STABILITY_0_9.md). Current acceptance is in VERIFICATION.json; earlier dated receipts retain their original scope.
 
 ## Current files and runtime
 
-- **Our mod:** `arcane_horizons_equipment_and_grimoires-5.1.0-gateway.16-dev.jar`.
-  SHA256: `4c95a33235a20f55247ffad09447acdae167d2fa6481b063907765a885eaee4a`.
-- **Our pack:** `0.9.0-march-stability`, **234 jars in the repaired March roster**.
+- **Our mod:** `arcane_horizons_equipment_and_grimoires-5.1.0-gateway.17-dev.jar`.
+  SHA256: `c2ebcddb8cd4df380fb784f39e7a69d4dd51e8e2e784432fb80ada91d75ced58`.
+- **Our pack:** `0.10.0-latest-gpt-book`, **234 jars in the repaired March roster**.
 - **Runtime:** Minecraft 1.20.1 / Forge 47.4.28 / Iron Spells 3.16.4 /
   IronsLib 2.4.0. Other reference profiles keep their own pins.
 - [Full installed list](modpack/new-magic/MOD_LIST.md).

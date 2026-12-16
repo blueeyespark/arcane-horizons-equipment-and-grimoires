@@ -1,8 +1,6 @@
-# March target inventory - 0.9.0-march-stability
+# March target inventory - 0.10.0-latest-gpt-book
 
-> **Grimoire upgrade requested (2026-12-15):** The Arcane Horizons Gateway 16 JAR recorded below is the **older currently locked/installed snapshot**, NOT the desired final combined Grimoire. It must be replaced with a newly built and verified Grimoire + Gateway release without losing the other 233 archives. See [Grimoire/Gateway parity upgrade](GRIMOIRE_GATEWAY_PARITY_UPGRADE.md). The row, installed version and lock hash must not be changed until a tested replacement exists.
-
-234 exact archives. New Magic Mod Pack is the March end-goal profile. See MARCH_STABILITY_0_9.md for crash repairs and preservation details.
+234 installed archives. Gateway 17 restores the exact latest GPT edit physical Grimoire visuals and equipped renderer while retaining the current native compatibility, Wind rune and Gateway repairs. All 233 other jar hashes are preserved. See LATEST_GPT_BOOK_RECONCILIATION.md and VERIFICATION.json.
 
 | Mod / archive | Version | Role | Source |
 |---|---|---|---|
@@ -239,4 +237,4 @@
 | Scrollkeeper's Satchel (`scrollkeepers_satchel-1.20.1-0.0.3.jar`) | 0.0.3 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/scrollkeepers-sachel-irons-spells-n-spellbooks) |
 | SomakeSpells (`somakespells-1.1.0-1.20.1.jar`) | 1.1.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/somake-spells-irons-spells-addon) |
 | Babel Core (`babel_core-2.0.0.jar`) | 2.0.0 | library | [Source](https://modrinth.com/mod/ew9qW5hd) |
-| Arcane Horizons: Equipment & Grimoires (`arcane_horizons_equipment_and_grimoires-5.1.0-gateway.16-dev.jar`) | 5.1.0-gateway.16-dev | arcane-horizons | [Source](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/9) |
+| Arcane Horizons: Equipment & Grimoires (`arcane_horizons_equipment_and_grimoires-5.1.0-gateway.17-dev.jar`) | 5.1.0-gateway.17-dev | arcane-horizons | [Source](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/9) |

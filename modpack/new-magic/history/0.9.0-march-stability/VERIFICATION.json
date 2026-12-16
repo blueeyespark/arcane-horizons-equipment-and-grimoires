@@ -1,0 +1,73 @@
+{
+  "pack_version": "0.9.0-march-stability",
+  "target_profile": "new magic mod pack",
+  "march_end_goal": true,
+  "minecraft": "1.20.1",
+  "forge": "47.4.28",
+  "iron": "1.20.1-3.16.4",
+  "archives": 234,
+  "owner_artifact": "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.16-dev.jar",
+  "owner_sha256": "4c95a33235a20f55247ffad09447acdae167d2fa6481b063907765a885eaee4a",
+  "native_tests": [
+    {
+      "profile": "medieval-upgraded-47.4.28",
+      "passed": true,
+      "reported_pass_counts": [
+        1
+      ],
+      "source_sha256": "981b397ebdcfd0e0551cc6a8dd7911f226eab4574e41bcf93d4683277ec7cad8",
+      "source_unchanged": true
+    },
+    {
+      "profile": "upgraded-47.4.28-iron-3.16.4",
+      "passed": true,
+      "reported_pass_counts": [
+        127
+      ],
+      "source_sha256": "981b397ebdcfd0e0551cc6a8dd7911f226eab4574e41bcf93d4683277ec7cad8",
+      "source_unchanged": true
+    }
+  ],
+  "launcher_repair_tests": 6,
+  "exact_original_transform_checks": [
+    "one scoped replacement",
+    "repeat stability",
+    "unrelated bytecode preserved",
+    "unsupported API unchanged"
+  ],
+  "metadata_preflight": {
+    "archives": 234,
+    "includes_final_owner_jar": true,
+    "version_checks": 742,
+    "declared_conflicts": 0,
+    "unresolved": 46,
+    "metadata_warnings": 1
+  },
+  "client_full_pack": "Passed isolated 234-jar startup, main menu, integrated world entry, completed JEI indexing and creative inventory rendering; active gameplay observed without a new crash report.",
+  "multiplayer": "pending",
+  "long_session_stability": "pending",
+  "production_release": false,
+  "known_warnings": [
+    "Thaumic Strike 2.0.3 ResourcePackInfo warning remains",
+    "Somake 1.1.0 logs failed optional Born in Chaos effect attribute patches; retained for upstream/API follow-up"
+  ],
+  "installed": true,
+  "installed_hashes_match_lock": true,
+  "runtime_colour_adapter_applied": true,
+  "registry_census": {
+    "schools": 66,
+    "enabled_spells": 1572,
+    "spell_namespaces": 62,
+    "candidate_books": 501,
+    "orb_types": 64
+  },
+  "current_optional_recipe_diagnostics": 55,
+  "recipe_diagnostic_count_unchanged_from_0_8": true,
+  "babel_linkage_review": "Babel Core 2.0.0 provides the exact getRootOwner(Entity)Entity and areAllies(Entity,Entity)boolean methods used by Magic Team 2.3.1",
+  "jei_startup_minutes": 7.281,
+  "client_crash_reports_after_final_artifact": 0,
+  "exact_finality_inventory_reproduction": "Manual exact-item retest pending; native null-colour regression and exact-original transform passed, and client adapter applied at runtime.",
+  "magic_team_spell_combat_acceptance": "Exact required Babel methods verified; no missing Babel class error during isolated world startup. Controlled combat and multiplayer remain pending.",
+  "test_client_disposition": "Left open for ongoing interactive gameplay; only disposable build test saves used.",
+  "final_installed_parity": true
+}

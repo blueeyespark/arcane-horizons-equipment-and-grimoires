@@ -29,7 +29,7 @@ def main():
   for name,file in sorted(actual.items()):z.write(file,'mods/'+name)
   for name in ['ACTUAL_JARS.json','MOD_JARS.tsv']:z.write(a.out/name,name)
   z.write('CURRENT_PROGRESS.md','progress/CURRENT_PROGRESS.md')
-  for name in ['MOD_LIST.md','VERIFICATION.json','INSTALLATION.json','pack.lock.json','MEDIEVAL_IRON_EXPANSION_0_8.md','MEDIEVAL_EQUIPMENT_RULE.md','RECIPE_INTEGRATION_FOLLOWUP_0_8.md','MARCH_STABILITY_0_9.md','LAUNCHER_RUNTIME_REPAIR.json']:
+  for name in ['MOD_LIST.md','VERIFICATION.json','INSTALLATION.json','pack.lock.json','MEDIEVAL_IRON_EXPANSION_0_8.md','MEDIEVAL_EQUIPMENT_RULE.md','RECIPE_INTEGRATION_FOLLOWUP_0_8.md','MARCH_STABILITY_0_9.md','LAUNCHER_RUNTIME_REPAIR.json','LATEST_GPT_BOOK_RECONCILIATION.md','GPT_LATEST_MODEL_INPUT.json']:
    z.write(Path('modpack/new-magic')/name,'progress/'+name)
   z.write('modpack/new-magic/overrides/defaultconfigs/school_equipment_complements-medieval-server.toml','defaultconfigs/school_equipment_complements-medieval-server.toml')
  with zipfile.ZipFile(archive) as z:
