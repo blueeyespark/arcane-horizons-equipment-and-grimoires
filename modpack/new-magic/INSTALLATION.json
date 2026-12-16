@@ -29,6 +29,6 @@
   },
   "existing_custom_configs_preserved": true,
   "backup_directory": "pack-backups/evening-20261215-184541",
-  "live_client_acceptance": "pending",
+  "live_client_acceptance": "Isolated same-roster client passed world entry, JEI indexing and creative inventory; actual-profile and multiplayer acceptance remain pending.",
   "pack_lock_sha256": "487b2a8cf1dc750b520cb3195af597934fe48bd0f3cd230ce35585f3e44ff7d0"
 }

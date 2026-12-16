@@ -43,7 +43,7 @@
     "unresolved": 46,
     "metadata_warnings": 1
   },
-  "client_full_pack": "Reached main menu, started isolated integrated server and registered 15,270 recipes; JEI/world acceptance ongoing",
+  "client_full_pack": "Passed isolated 234-jar startup, main menu, integrated world entry, completed JEI indexing and creative inventory rendering; active gameplay observed without a new crash report.",
   "multiplayer": "pending",
   "long_session_stability": "pending",
   "production_release": false,
@@ -63,5 +63,11 @@
   },
   "current_optional_recipe_diagnostics": 55,
   "recipe_diagnostic_count_unchanged_from_0_8": true,
-  "babel_linkage_review": "Babel Core 2.0.0 provides the exact getRootOwner(Entity)Entity and areAllies(Entity,Entity)boolean methods used by Magic Team 2.3.1"
+  "babel_linkage_review": "Babel Core 2.0.0 provides the exact getRootOwner(Entity)Entity and areAllies(Entity,Entity)boolean methods used by Magic Team 2.3.1",
+  "jei_startup_minutes": 7.281,
+  "client_crash_reports_after_final_artifact": 0,
+  "exact_finality_inventory_reproduction": "Manual exact-item retest pending; native null-colour regression and exact-original transform passed, and client adapter applied at runtime.",
+  "magic_team_spell_combat_acceptance": "Exact required Babel methods verified; no missing Babel class error during isolated world startup. Controlled combat and multiplayer remain pending.",
+  "test_client_disposition": "Left open for ongoing interactive gameplay; only disposable build test saves used.",
+  "final_installed_parity": true
 }
