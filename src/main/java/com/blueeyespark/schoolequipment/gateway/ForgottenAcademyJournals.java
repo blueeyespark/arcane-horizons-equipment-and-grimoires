@@ -30,6 +30,30 @@ public final class ForgottenAcademyJournals {
             "The great ritual recognized nine signatures even when the Council announced only eight. The records conflict. Search the other sanctuaries before deciding whom to believe.");
     }
 
+    /** Four public school-pair books. No direct attunement or native research unlock. */
+    public static ItemStack studyGuide(String first, String second) {
+        return switch (first + ":" + second) {
+            case "fire:ice" -> book("Hall of Opposites", "Academy Lecturer",
+                "Fire and Ice were taught together: discipline is knowing when to kindle and when to preserve.",
+                "Find Fire in the Pyromancer Highlands and Ice in the Frozen Dominion. Each sanctuary has four boundary stones and one ancient rune.",
+                "A charged rune begins the lesson. Return with Blaze Powder for Fire or Packed Ice for Ice.");
+            case "lightning:holy" -> book("Hall of Radiance", "Academy Lecturer",
+                "Lightning moves before a warning can be spoken. Holy magic was taught beside it as a promise to protect.",
+                "The Storm Peaks shelter Lightning's shrine; the Radiant Lands preserve the Holy sanctuary.",
+                "Bring a Copper Ingot to the Lightning rite, or Glowstone Dust to the Holy rite.");
+            case "blood:evocation" -> book("Hall of Invocation", "Academy Lecturer",
+                "Blood remembers consequence. Evocation gives shape to intention. Neither was considered a shortcut to power.",
+                "Search Crimson Expanse for Blood and Arcane Plains for Evocation.",
+                "The old rite asks for Redstone at Blood's shrine, or Lapis Lazuli at Evocation's.");
+            case "ender:nature" -> book("Hall of Paths", "Academy Lecturer",
+                "Ender teaches the distance between places. Nature teaches the path back. The academy did not see these as opposites.",
+                "The Astral Frontier preserves Ender; the Verdant Wilds remembers Nature.",
+                "An Ender Pearl is offered at Ender's shrine. A Moss Block belongs to Nature's.");
+            default -> book("Uncatalogued Lesson", "Academy Archivist",
+                "This school pairing is not listed in the surviving Eight Foundations curriculum.");
+        };
+    }
+
     private static ItemStack book(String title,String author,String... pages) {
         ItemStack stack=new ItemStack(Items.WRITTEN_BOOK);
         CompoundTag tag=stack.getOrCreateTag();
