@@ -4,11 +4,15 @@ Updated December 15, 2026. Read this on **`feature/new-magic-pack-foundation`**
 ([PR #9](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/9)).
 This is the current shared development handoff for Codex and ChatGPT.
 
+## March stability update
+
+**New Magic Mod Pack is the March end-goal profile.** Owner-added content is retained. The current repair adds missing Babel Core 2.0.0, retires only superseded duplicate copies, and adds an owned safe manuscript-colour adapter for Iron Restrictions / Origin and Finality. Forge profile and agent cache agree on 47.4.28. See [crash findings and exact scope](modpack/new-magic/MARCH_STABILITY_0_9.md). Current acceptance is in VERIFICATION.json; earlier dated receipts retain their original scope.
+
 ## Current files and runtime
 
-- **Our mod:** `arcane_horizons_equipment_and_grimoires-5.1.0-gateway.15-dev.jar`.
-  SHA256: `07824ee725fe674374ea3e370f0b6704266dd982ac11ecb97ae156b75c388fe8`.
-- **Our pack:** `0.8.0-medieval-iron-expansion`, **227 actual installed jars**.
+- **Our mod:** `arcane_horizons_equipment_and_grimoires-5.1.0-gateway.16-dev.jar`.
+  SHA256: `4c95a33235a20f55247ffad09447acdae167d2fa6481b063907765a885eaee4a`.
+- **Our pack:** `0.9.0-march-stability`, **234 jars in the repaired March roster**.
 - **Runtime:** Minecraft 1.20.1 / Forge 47.4.28 / Iron Spells 3.16.4 /
   IronsLib 2.4.0. Other reference profiles keep their own pins.
 - [Full installed list](modpack/new-magic/MOD_LIST.md).
@@ -33,7 +37,7 @@ authoritative. The operator can reverse the rule with `/arcane-medieval off`.
 | Arcane Storage and workshop | Shared [storage source](src/main/java/com/blueeyespark/schoolequipment/storage). Continue the single-main-storage design and its crafting/anvil/smithing/workshop flows. | Keep the storage polish and gameplay acceptance queue visible; preserve saved contents. |
 | Gateway travel | Shared [Gateway source](src/main/java/com/blueeyespark/schoolequipment/gateway), including safe arrival, original-dimension return and persistent links. See [Gateway 13 handoff](docs/gateway/BUILD_13_HANDOFF.md). | Continue actual travel, save/reload and multiplayer checks. |
 | Native medieval equipment rule | Shared [policy](src/main/java/com/blueeyespark/schoolequipment/policy/MedievalEquipmentPolicy.java) and [pack rule settings](modpack/new-magic/MEDIEVAL_EQUIPMENT_RULE.md). Native recipe/use/loot/shop/client filtering is configurable and reversible. | Pistol-specific live-use acceptance is still recorded separately from generic rule checks. |
-| Current addon repairs in Gateway 15 | Cooperative armor, mana and Origin/Fortune rarity hooks; Bookbinder JEI adapter; Spirit renderer fallback; Osmium attribute curios; namespace-safe manuscript recipes. See [runtime repair](modpack/new-magic/RUNTIME_REPAIR_0_7.md). | Keep exact original-archive hashes and provider-specific acceptance. No patched foreign mod copies are installed. |
+| Shared addon repairs through Gateway 16 | Cooperative armor, mana and Origin/Fortune rarity hooks; Bookbinder JEI adapter; Spirit renderer fallback; Osmium attribute curios; namespace-safe manuscript recipes. See [runtime repair](modpack/new-magic/RUNTIME_REPAIR_0_7.md). | Keep exact original-archive hashes and provider-specific acceptance. No patched foreign mod copies are installed. |
 
 The current `OrbLimits` source defines mana investment as 7 steps of +50
 (+350), school/general spell power as 20 steps of 5% (+100%), and utility as
@@ -43,21 +47,11 @@ base equipment stats, provider rules and saved investment when changing balance.
 
 ## Pack progress — done, started, held
 
-**Done:** the 40 dependency loading failures were repaired; the pack grew from
-212 to 227 verified original inputs while preserving all prior 212 jar hashes.
-The 15 additions passed direct Iron API checks with zero findings and zero new
-recipe-loading diagnostics. A full 227-jar client generated a disposable world,
-completed JEI indexing, opened inventory and merchant screens, saved and exited.
-The unchanged shared mod jar retains its source-matched 174 native checks from
-the preceding build; those were not rerun merely for a pack-only expansion.
+**Done in 0.9:** installed the repaired 234-jar March roster, preserving the newer owner additions. Added official Babel Core 2.0.0 for Magic Team and shipped the manuscript null-colour repair inside Gateway 16. Backed up superseded duplicate copies and the previous owner jar. Forge profile and agent cache retain 47.4.28 after CurseForge reopened. The exact source passed 127 native tests, one targeted native compatibility test, six launcher tests and exact-original transform checks. The final jar passed check/build and input/resource validation. An isolated 234-jar client reached main menu and started its integrated server; see VERIFICATION.json for the latest gameplay result.
 
-**Started:** actual spellcasting, familiar AI, equipment behavior, structure/loot
-balance, saved player-world migration and multiplayer. JEI took about seven
-minutes to index; Somake weapon-balance lookup participates in Almanac salvage
-refresh. Two optional Tensura charge-tooltip hooks lose precedence to Somake's
-safe tooltips. Thaumic's nonfatal resource metadata warning remains. The 55
-remaining baseline recipe diagnostics are listed in the
-[recipe follow-up](modpack/new-magic/RECIPE_INTEGRATION_FOLLOWUP_0_8.md).
+**Earlier evidence:** the 0.8 227-jar client completed JEI, inventory and merchant checks. Its 174 checks and previous source fingerprint remain historical evidence; the changed Gateway 16 source has its own new receipts.
+
+**Started:** current full-pack spellcasting, familiar AI, equipment behavior, structure/loot balance, saved player-world migration and multiplayer. Prior JEI setup took about seven minutes. Somake 1.1.0 logs failed optional Born in Chaos effect-attribute adjustments; record separately from crashes. Thaumic's nonfatal resource metadata warning remains. The prior 55 optional recipe diagnostics are tracked in [recipe follow-up](modpack/new-magic/RECIPE_INTEGRATION_FOLLOWUP_0_8.md) until remeasured.
 
 **Held:** Atlas Additions and Wizard Samurai need their own missing
 `SimpleAttributeCurio` integration. Arcanist's Equipage has four recipes referring

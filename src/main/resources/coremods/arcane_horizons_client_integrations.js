@@ -110,6 +110,17 @@ function initializeCoreMod() {
         });
         print('AH_RESTRICTIONS_RECIPE_ADAPTER_APPLIED '+node.name);return node;
     }
+    function restrictionsColour(node) {
+        var calls=[];
+        for(var m=0;m<node.methods.size();m++) {
+            var method=node.methods.get(m);
+            if(String(method.name)!=='getSchoolColour'||String(method.desc)!=='()I')continue;
+            for(var i=method.instructions.getFirst();i!=null;i=i.getNext())if(i instanceof Call&&String(i.owner)==='java/util/Objects'&&String(i.name)==='requireNonNull'&&String(i.desc)==='(Ljava/lang/Object;)Ljava/lang/Object;')calls.push(i);
+        }
+        if(calls.length!==1){print('AH_RESTRICTIONS_COLOUR_UNSUPPORTED '+node.name);return node;}
+        calls[0].owner='com/blueeyespark/schoolequipment/compat/RestrictionsRecipeCompatibility';calls[0].name='displayColourOrDefault';
+        print('AH_RESTRICTIONS_COLOUR_ADAPTER_APPLIED '+node.name);return node;
+    }
     var result={};
     ['com/soljodowana/bookbinder/integration/BookbinderJei','com/soljodowana/bookbinder/integration/BookbinderJei$1','com/soljodowana/bookbinder/integration/BookbinderJei$2'].forEach(function(name){
         result[name.replace(/[\/$]/g,'_')]={target:{type:'CLASS',name:name.replace(/\//g,'.')},optional:true,transformer:bookbinder};
@@ -117,5 +128,6 @@ function initializeCoreMod() {
     result.spirit_renderer={target:{type:'CLASS',name:'com.inolia_zaicek.spirit_mediumship_spell.client.OptionalClients'},optional:true,transformer:spirit};
     result.osmium_curios={target:{type:'CLASS',name:'com.Osmium.OsmiumsMagic.regi.ModItems'},optional:true,transformer:osmium};
     result.restrictions_recipes={target:{type:'CLASS',name:'com.relimer.ironsrestrictions.setup.DynamicRecipeGenerator'},optional:true,transformer:restrictions};
+    result.restrictions_colour={target:{type:'CLASS',name:'com.relimer.ironsrestrictions.util.SchoolContainer'},optional:true,transformer:restrictionsColour};
     return result;
 }

@@ -1,6 +1,6 @@
 {
   "name": "New Magic Mod Pack",
-  "version": "0.8.0-medieval-iron-expansion",
+  "version": "0.9.0-march-stability",
   "minecraft": "1.20.1",
   "forge": "47.4.28",
   "iron": "1.20.1-3.16.4",
@@ -281,27 +281,6 @@
       "project_id": 1809936,
       "file_id": 9972374,
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/arcane-framework-library-for-the-almanac-mods"
-    },
-    {
-      "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.15-dev.jar",
-      "category": "arcane-horizons",
-      "mods": [
-        {
-          "modId": "school_equipment_complements",
-          "version": "5.1.0-gateway.15-dev",
-          "displayName": "Arcane Horizons: Equipment & Grimoires"
-        }
-      ],
-      "sha1": "a2d3bc2b0026a32ad974643d6a694aa26f261375",
-      "sha512": "88761208736d95ef0cb70d9bab7a6bef6cd5a38f88e346aa86e992aff52787b651c20d3ece540bef4d3981181c37b26c3c0153e8d311997151adafc58bfaba43",
-      "sha256": "07824ee725fe674374ea3e370f0b6704266dd982ac11ecb97ae156b75c388fe8",
-      "size": 5637400,
-      "client": "required",
-      "server": "required",
-      "source": "owner-development",
-      "project_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/9",
-      "downloads": [],
-      "official_hash_verified": true
     },
     {
       "filename": "arcane_spell_sword-1.0.6.jar",
@@ -2113,31 +2092,6 @@
       "project_id": 1814366,
       "file_id": 9756086,
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/hydromancy-water-school-for-irons-spells-n"
-    },
-    {
-      "filename": "hyper_n_hieis_shenanigans-forge-1.20.1-1.0.1.jar",
-      "category": "iron-addon",
-      "mods": [
-        {
-          "modId": "hyper_n_hieis_shenanigans",
-          "version": "1.0.1",
-          "displayName": "Hyper 'N Hiei's Shenanigans"
-        }
-      ],
-      "sha1": "bdf33ad12679ff18a2bfebed8a1bda2cc00943cd",
-      "sha512": "6bb9162561d3ddb73ffe91cfcbdea60223014d4c9a2659119040936f8246b013ac9d23e40a85aa4ac4f0ee598d05ce08c7a6ab9e4bfa076325825e9612f5fdff",
-      "sha256": "34e51f2a23e7cf51036e52d9602b4ac547b1c92a8fff7ac88d44f2168a863a4e",
-      "size": 20150880,
-      "client": "required",
-      "server": "required",
-      "source": "curseforge",
-      "project_id": 1743803,
-      "file_id": 9201851,
-      "project_url": "https://www.curseforge.com/minecraft/mc-mods/hyper-n-hieis-shenanigans",
-      "downloads": [
-        "https://edge.forgecdn.net/files/9201/851/hyper_n_hieis_shenanigans-forge-1.20.1-1.0.1.jar"
-      ],
-      "official_hash_verified": true
     },
     {
       "filename": "ias_spellbooks-1.5.0-1.20.1.jar",
@@ -5597,81 +5551,6 @@
       "official_hash_verified": true
     },
     {
-      "filename": "alshanex_familiars-1.20.1_v4.1.0.jar",
-      "category": "iron-addon",
-      "mods": [
-        {
-          "modId": "alshanex_familiars",
-          "version": "1.20.1_v4.1.0",
-          "displayName": "Alshanex Familiars Mod"
-        }
-      ],
-      "sha1": "05a382db554e70911a63733760240643aca4f18a",
-      "sha512": "28997211475ebefd8c34d83f91c2ba13f6af050aeefff67bdf7e0805e908d5cd060f35137f85ee1833747e54cf6d7c0efdb9f06f616e22cfd8db71a705377bf4",
-      "sha256": "3393bf9d90e7a4368e078afd72660d3e19209375f18584a9a60b841aaa4475ae",
-      "size": 23147233,
-      "client": "required",
-      "server": "required",
-      "source": "curseforge",
-      "project_id": 1171602,
-      "file_id": 9052384,
-      "project_url": "https://www.curseforge.com/minecraft/mc-mods/alshanexs-familiars",
-      "downloads": [
-        "https://edge.forgecdn.net/files/9052/384/alshanex_familiars-1.20.1_v4.1.0.jar"
-      ],
-      "official_hash_verified": true
-    },
-    {
-      "filename": "familiarslib-1.20.1-1.9.jar",
-      "category": "library",
-      "mods": [
-        {
-          "modId": "familiarslib",
-          "version": "1.20.1-1.9",
-          "displayName": "FamiliarsLib"
-        }
-      ],
-      "sha1": "5c31870aed9bdaecafd332c66883fd17342d81c0",
-      "sha512": "603b62ef44b491412975f310823983348ce21e13aea663a39d7016a93665031631130c36fa5c1da0fdac515d33d953d79c56ffe2cfd6c36e943f623eebaa4fca",
-      "sha256": "a9fab7cff07ff2300e3f20a7a07f5941ce61a1e28e63ebf400d51851ff2cea4f",
-      "size": 338429,
-      "client": "required",
-      "server": "required",
-      "source": "curseforge",
-      "project_id": 1316458,
-      "file_id": 9052376,
-      "project_url": "https://www.curseforge.com/minecraft/mc-mods/familiarslib",
-      "downloads": [
-        "https://edge.forgecdn.net/files/9052/376/familiarslib-1.20.1-1.9.jar"
-      ],
-      "official_hash_verified": true
-    },
-    {
-      "filename": "somakespells-1.0.9-1.20.1.jar",
-      "category": "iron-addon",
-      "mods": [
-        {
-          "modId": "somakespells",
-          "version": "1.0.9",
-          "displayName": "SomakeSpells"
-        }
-      ],
-      "sha1": "6aee05681c7db5acfaf5da40da4dcb79fb92bb8a",
-      "sha512": "b7deb0ce3cc06f3a2a118c8c5b7cbff7b9fd6b2ea0639675037560b9724848b1dd065d00c38bad3fb94c2541fc8f14eb7b5c5a58b2cafb14cf0b9de047c49b28",
-      "sha256": "21a614217b40413c95098e85a5f6dd0568d39318e045659c8c60ccb90a21ea0f",
-      "size": 2592225,
-      "client": "required",
-      "server": "required",
-      "source": "curseforge",
-      "project_id": 1461634,
-      "file_id": 8867158,
-      "project_url": "https://www.curseforge.com/minecraft/mc-mods/somake-spells-irons-spells-addon",
-      "downloads": [
-        "https://edge.forgecdn.net/files/8867/158/somakespells-1.0.9-1.20.1.jar"
-      ],
-      "official_hash_verified": true
-    },
-    {
       "filename": "born_in_chaos_[Forge]1.20.1_1.7.5.jar",
       "category": "encounters",
       "mods": [
@@ -5720,6 +5599,303 @@
         "https://cdn.modrinth.com/data/Kn7xyQ1v/versions/9uwzhJXB/Galosphere-1.20.1-1.5.1-Forge.jar"
       ],
       "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "advs_spells_arts-1.0.0.a-forge-1.20.1.jar",
+      "category": "owner-added",
+      "mods": [
+        {
+          "modId": "advs_spells_arts",
+          "version": "1.0.0",
+          "displayName": "ADV's Spell Arts"
+        }
+      ],
+      "sha1": "d6fa4afae13ba42a283f14c56dba9a58c5b90530",
+      "sha512": "43e5f791ca099741db1be90d0e72ce1c7255fd03a8a4542018f4737955d17537e4711341618f334f68cd063bed776712e3a84e9940d30c94ea72f6f3bbbede91",
+      "sha256": "34fb2a30fb1118977082dbc33b0d7ceaf8221627acae087c316cad1d59e5a982",
+      "size": 607985,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1323965,
+      "file_id": 6870654,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/advs-spell-arts-iss-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/6870/654/advs_spells_arts-1.0.0.a-forge-1.20.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "alshanex_familiars-1.20.1_v4.1.2.jar",
+      "category": "owner-added",
+      "mods": [
+        {
+          "modId": "alshanex_familiars",
+          "version": "1.20.1_v4.1.2",
+          "displayName": "Alshanex Familiars Mod"
+        }
+      ],
+      "sha1": "9bfab5c4c947b7cb4d0d85abb32cacf24cd98066",
+      "sha512": "f26fd61fadb75f4681ba72422fc0574ec65bf0da681fdda330b0e256088ea34a6652e8e6d16972e7ab85f0f9a45348d770bff8465d78a361e4108e84ebe44528",
+      "sha256": "f064b070934492f83896471fc51128dedf5f8e1ea2034c12b1bfff5b4a099c24",
+      "size": 23131769,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1171602,
+      "file_id": 9762602,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/alshanexs-familiars",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9762/602/alshanex_familiars-1.20.1_v4.1.2.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "familiarslib-1.20.1-1.11.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "familiarslib",
+          "version": "1.20.1-1.11",
+          "displayName": "FamiliarsLib"
+        }
+      ],
+      "sha1": "79df7c9cea9d788fcc925702cd3295b3d41146b4",
+      "sha512": "e84238c2f8de960dedf86b48a56cf534bac9f3716020e4eb8285506a9b80910b8196c2d6a461c693bde46571865e5f8fa84a556861a5da6ce5a769259b9eb731",
+      "sha256": "c49a41f9eebe6272fa630a37d8a9b294a5011371544cf68eb65bee9c879275a7",
+      "size": 341507,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1316458,
+      "file_id": 9762521,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/familiarslib/files/9762521",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9762/521/familiarslib-1.20.1-1.11.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "goety_iron_twilight-1.0.0-r69.jar",
+      "category": "owner-added",
+      "mods": [
+        {
+          "modId": "goety_iron_twilight",
+          "version": "1.0.0-r69",
+          "displayName": "\u8be1\u5384\u94c1\u6cd5\uff1a\u9ec4\u660f"
+        }
+      ],
+      "sha1": "5a2cd47a9ac60aeddb3aa97e5d8dc2af867f7a1d",
+      "sha512": "d9d1481fb6ba1365cfdaafeab196581827a17f1f12d41e367b4ff9ab5ffd43a68ab887d4ada03af3519cc4fe8bd564ecfe4c1562ae0189149c1e67cd410abab5",
+      "sha256": "7ab17b45ee31e1457a5cb488c9d85b5e6d73bc84b5a533f6e8a6ccc9869fce45",
+      "size": 725475,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1776253,
+      "file_id": 10242759,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/goety-iron-twilight",
+      "downloads": [
+        "https://edge.forgecdn.net/files/10242/759/goety_iron_twilight-1.0.0-r69.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "homosapiens-dormant-magic-1.0.13.jar",
+      "category": "owner-added",
+      "mods": [
+        {
+          "modId": "dormantmagic",
+          "version": "1.0.13",
+          "displayName": "Homosapien's Dormant Magic (Iron's Spells Addon)"
+        }
+      ],
+      "sha1": "14662a0beca63b61fd8173b6b52540520df9eeae",
+      "sha512": "e8afe7cf1ccc02e5f0eb1ed91375e0f39ddef8fe7c32932bfd9cda101ee9139d65427eecf7ee90007b823e3e1752d8f10b6136c57248c1f06ae815e73f7b2921",
+      "sha256": "9b128439ef2a075fc72dd1609c3df72509cb66648fd133a0f67ea293a7515d83",
+      "size": 236193,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1875949,
+      "file_id": 10315917,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/homosapiens-dormant-magic-irons-spells-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/10315/917/homosapiens-dormant-magic-1.0.13.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "hyper_n_hieis_shenanigans-forge-1.20.1-1.1.2.jar",
+      "category": "owner-added",
+      "mods": [
+        {
+          "modId": "hyper_n_hieis_shenanigans",
+          "version": "1.1.2",
+          "displayName": "Hyper 'N Hiei's Shenanigans"
+        }
+      ],
+      "sha1": "6d5f4e4adc93fcf86b7f137953d08c9e7a2eb4cd",
+      "sha512": "c7834206c85e996de53a49cc8dec553331e1742954af5b4d35357301f8b649b5138a3757b148152512fe3d0dab9f1f00346de6c634bc4571e197700a3af9147f",
+      "sha256": "c79f4ed2e0e7f60cc86a5fe490b9aa5a691d84d5fabf689410adf0e231fb12b6",
+      "size": 34140778,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1743803,
+      "file_id": 9654064,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/hyper-n-hieis-shenanigans",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9654/64/hyper_n_hieis_shenanigans-forge-1.20.1-1.1.2.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "ironspockets-1.20.1-0.0.3.jar",
+      "category": "owner-added",
+      "mods": [
+        {
+          "modId": "ironspockets",
+          "version": "0.0.3",
+          "displayName": "Iron's Pockets"
+        }
+      ],
+      "sha1": "19ae53a51ac71ffd56d49fda5063bbf2c0feb1ed",
+      "sha512": "8c2b08d53898b76f2252055a9aefa4667f1439c65042743a497c0882e430980a58868c349717cf3568bbc613d53a0d39219607cc3823cbd5935bedba4b98736e",
+      "sha256": "e4ae0fc82f999b0083d4c7be12b09d154dee95554105a209b425a669a0431255",
+      "size": 38122,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1813176,
+      "file_id": 9745558,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/irons-pockets-quick-scribe-loadouts-irons-spells-n",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9745/558/ironspockets-1.20.1-0.0.3.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "iss_ponder-forge1.20.1-1.0.3-all.jar",
+      "category": "owner-added",
+      "mods": [
+        {
+          "modId": "iss_ponder",
+          "version": "1.0.3",
+          "displayName": "Irons Spell Scroll Ponder"
+        }
+      ],
+      "sha1": "5bdff040b6b7a379c36f031d0c89f4bb7f727155",
+      "sha512": "69325eb36fd50c3f313d8fbfac3a98ed3a54ffa3d2ab5a2118ab82cd64adc6d8ea2af023e070ff69591accd6420186d6c0dbcbe74d42510675e30fb1748321e4",
+      "sha256": "1b931f00bba19093bc992910deda6a3f8563a221e26b98086c6f2d503b0a5e66",
+      "size": 1600220,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1630849,
+      "file_id": 8584335,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/irons-spells-3d-cast-preview",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8584/335/iss_ponder-forge1.20.1-1.0.3-all.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "scrollkeepers_satchel-1.20.1-0.0.3.jar",
+      "category": "owner-added",
+      "mods": [
+        {
+          "modId": "scrollkeepers_satchel",
+          "version": "0.0.3",
+          "displayName": "Scrollkeeper's Satchel"
+        }
+      ],
+      "sha1": "71adfe2e25f50f1af4ed33aedd1d35edb2363232",
+      "sha512": "1954cca69319b5db0a9086f427007774bec67fd737bbe7d47153bf4a72ae61af0b1ec46a52f02d1c951643005c21bc8fe148d2bd5b6a8ab78943bb02836b5324",
+      "sha256": "0a7c406cbced481b2fad632737ce4db600fe123e2325e29983befd195400aa90",
+      "size": 94133,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1814181,
+      "file_id": 9768250,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/scrollkeepers-sachel-irons-spells-n-spellbooks",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9768/250/scrollkeepers_satchel-1.20.1-0.0.3.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "somakespells-1.1.0-1.20.1.jar",
+      "category": "owner-added",
+      "mods": [
+        {
+          "modId": "somakespells",
+          "version": "1.1.0",
+          "displayName": "SomakeSpells"
+        }
+      ],
+      "sha1": "c02e178653f979fb64e45e8be4d201771f472542",
+      "sha512": "abc2ee6b74f93d491cc83b13afe11aabaeac133bbba15158006ae95a69adf6dce8a26ba927d0585f384095a3c0d2567a97779ef17c3b58155a09b288449e977f",
+      "sha256": "ab6fedcd45f56d7ebe6d78574c1d8ac6e9c1a53273ba4ee20805ab6ca67648ad",
+      "size": 3201799,
+      "client": "required",
+      "server": "required",
+      "source": "curseforge",
+      "project_id": 1461634,
+      "file_id": 9671825,
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/somake-spells-irons-spells-addon",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9671/825/somakespells-1.1.0-1.20.1.jar"
+      ],
+      "official_hash_verified": true
+    },
+    {
+      "filename": "babel_core-2.0.0.jar",
+      "category": "library",
+      "mods": [
+        {
+          "modId": "babel_core",
+          "version": "2.0.0",
+          "displayName": "Babel Core"
+        }
+      ],
+      "sha1": "6cf972da31f876a2c5ff44205cf37ed72bd5d0fa",
+      "sha512": "ba30362b8362b680a07dbee5813f5846789fbe935da679ee175d127a7455b221338600dcfd86dd4eb0d5e1b8e0e794dbb7bb1884d18c27617ba68f254a1e6486",
+      "sha256": "dce84babe354bc9364b6dee2310c1ed47efcffd169100ee5c2a86274e92981eb",
+      "size": 17402448,
+      "client": "required",
+      "server": "required",
+      "source": "modrinth",
+      "project_id": "ew9qW5hd",
+      "version_id": "ViFuKzgF",
+      "project_url": "https://modrinth.com/mod/ew9qW5hd",
+      "downloads": [
+        "https://cdn.modrinth.com/data/ew9qW5hd/versions/ViFuKzgF/babel_core-2.0.0.jar"
+      ],
+      "version_type": "release",
+      "official_hash_verified": true
+    },
+    {
+      "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.16-dev.jar",
+      "category": "arcane-horizons",
+      "mods": [
+        {
+          "modId": "school_equipment_complements",
+          "version": "5.1.0-gateway.16-dev",
+          "displayName": "Arcane Horizons: Equipment & Grimoires"
+        }
+      ],
+      "sha1": "43d16a2312d83cdfe9743cb89138997e789bddfa",
+      "sha512": "5e3d354e1439fa7cde301ec6e2f0c2c67983d7941bcf4876ae4f648ce0b7e916dc60d9b3df987abab5e57f9d04f9b1ea8088ee98ad1cfa18c261bdc70e34fb51",
+      "sha256": "4c95a33235a20f55247ffad09447acdae167d2fa6481b063907765a885eaee4a",
+      "size": 5637907,
+      "client": "required",
+      "server": "required",
+      "source": "owner-development",
+      "project_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/9",
+      "downloads": [],
       "official_hash_verified": true
     }
   ],

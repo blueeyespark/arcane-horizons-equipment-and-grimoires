@@ -1,6 +1,6 @@
-# Current mod inventory — 0.8.0-medieval-iron-expansion
+# March target inventory - 0.9.0-march-stability
 
-227 exact archives. This batch preserves the prior 212 hashes and adds 15 original jars. See `MEDIEVAL_IRON_EXPANSION_0_8.md`, `VERIFICATION.json` and the exact URLs/hashes in `pack.lock.json`.
+234 exact archives. New Magic Mod Pack is the March end-goal profile. See MARCH_STABILITY_0_9.md for crash repairs and preservation details.
 
 | Mod / archive | Version | Role | Source |
 |---|---|---|---|
@@ -15,7 +15,6 @@
 | AppleSkin (`appleskin-forge-mc1.20.1-2.5.1.jar`) | 2.5.1+mc1.20.1 | interface | [Source](https://www.curseforge.com/minecraft/mc-mods/appleskin) |
 | ArcaneEssenceBlock (`Arcane_EssencePlus.jar`) | 1.0.0 | magic-materials | [Source](https://www.curseforge.com/minecraft/mc-mods/irons-spell-books-arcane-essence-blocks) |
 | arcane_framework (`arcane_framework-1.20.1-0.0.5.jar`) | 0.0.5 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/arcane-framework-library-for-the-almanac-mods) |
-| Arcane Horizons: Equipment & Grimoires (`arcane_horizons_equipment_and_grimoires-5.1.0-gateway.15-dev.jar`) | 5.1.0-gateway.15-dev | arcane-horizons | [Source](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/9) |
 | Arcane Spell Sword (`arcane_spell_sword-1.0.6.jar`) | 1.0.6 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/ass-arcane-spell-sword) |
 | Architectury (`architectury-9.2.14-forge.jar`) | 9.2.14 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/architectury-api) |
 | Artifacts (`artifacts-forge-9.5.19.jar`) | 9.5.19 | exploration | [Source](https://www.curseforge.com/minecraft/mc-mods/artifacts) |
@@ -88,7 +87,6 @@
 | Handcrafted (`handcrafted-forge-1.20.1-3.0.6.jar`) | 3.0.6 | building | [Source](https://modrinth.com/mod/pJmCFF0p) |
 | diegesis_cauldron (`hands-on-alchemy-forge-mc1.20.1-1.1.0.jar`) | 1.1.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/hands-on-alchemy-irons-alchemist-cauldron) |
 | hydromancy (`hydromancy-forge-mc1.20.1-0.2.0.jar`) | 0.2.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/hydromancy-water-school-for-irons-spells-n) |
-| Hyper 'N Hiei's Shenanigans (`hyper_n_hieis_shenanigans-forge-1.20.1-1.0.1.jar`) | 1.0.1 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/hyper-n-hieis-shenanigans) |
 | ias_spellbooks (`ias_spellbooks-1.5.0-1.20.1.jar`) | 1.5.0-1.20.1 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/illage-and-spell-age) |
 | Ice and Fire: Spellbooks (`ice_and_fire_spellbooks-2.3.2-1.20.1.jar`) | 2.3.2-1.20.1 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/ice-and-fire-spellbooks) |
 | Ice and Fire (`iceandfire-2.1.13-1.20.1-beta-5.jar`) | 2.1.13-1.20.1 | encounters | [Source](https://www.curseforge.com/minecraft/mc-mods/ice-and-fire-dragons) |
@@ -226,8 +224,17 @@
 | Epic-Knights: Shields, Armor and Weapons (`epic-knights-1.20.1-forge-10.15.jar`) | 10.15 | equipment | [Source](https://modrinth.com/mod/L6jvzao4) |
 | Medieval Paintings (`medieval_paintings-forge-1.20-1.20.6-7.1.jar`) | 7.1 | building | [Source](https://modrinth.com/mod/mfHP09ru) |
 | The Lost Castle (`tlc_forge-1.0.3-R-1.20.X.jar`) | 1.0.2 | structures | [Source](https://modrinth.com/mod/FGlHZl7X) |
-| Alshanex Familiars Mod (`alshanex_familiars-1.20.1_v4.1.0.jar`) | 1.20.1_v4.1.0 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/alshanexs-familiars) |
-| FamiliarsLib (`familiarslib-1.20.1-1.9.jar`) | 1.20.1-1.9 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/familiarslib) |
-| SomakeSpells (`somakespells-1.0.9-1.20.1.jar`) | 1.0.9 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/somake-spells-irons-spells-addon) |
 | Born in Chaos  (`born_in_chaos_[Forge]1.20.1_1.7.5.jar`) | 1.7.5 | encounters | [Source](https://www.curseforge.com/minecraft/mc-mods/born-in-chaos) |
 | Galosphere (`Galosphere-1.20.1-1.5.1-Forge.jar`) | 1.5.0 | world | [Source](https://modrinth.com/mod/Kn7xyQ1v) |
+| ADV's Spell Arts (`advs_spells_arts-1.0.0.a-forge-1.20.1.jar`) | 1.0.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/advs-spell-arts-iss-addon) |
+| Alshanex Familiars Mod (`alshanex_familiars-1.20.1_v4.1.2.jar`) | 1.20.1_v4.1.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/alshanexs-familiars) |
+| FamiliarsLib (`familiarslib-1.20.1-1.11.jar`) | 1.20.1-1.11 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/familiarslib/files/9762521) |
+| 诡厄铁法：黄昏 (`goety_iron_twilight-1.0.0-r69.jar`) | 1.0.0-r69 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/goety-iron-twilight) |
+| Homosapien's Dormant Magic (Iron's Spells Addon) (`homosapiens-dormant-magic-1.0.13.jar`) | 1.0.13 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/homosapiens-dormant-magic-irons-spells-addon) |
+| Hyper 'N Hiei's Shenanigans (`hyper_n_hieis_shenanigans-forge-1.20.1-1.1.2.jar`) | 1.1.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/hyper-n-hieis-shenanigans) |
+| Iron's Pockets (`ironspockets-1.20.1-0.0.3.jar`) | 0.0.3 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/irons-pockets-quick-scribe-loadouts-irons-spells-n) |
+| Irons Spell Scroll Ponder (`iss_ponder-forge1.20.1-1.0.3-all.jar`) | 1.0.3 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/irons-spells-3d-cast-preview) |
+| Scrollkeeper's Satchel (`scrollkeepers_satchel-1.20.1-0.0.3.jar`) | 0.0.3 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/scrollkeepers-sachel-irons-spells-n-spellbooks) |
+| SomakeSpells (`somakespells-1.1.0-1.20.1.jar`) | 1.1.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/somake-spells-irons-spells-addon) |
+| Babel Core (`babel_core-2.0.0.jar`) | 2.0.0 | library | [Source](https://modrinth.com/mod/ew9qW5hd) |
+| Arcane Horizons: Equipment & Grimoires (`arcane_horizons_equipment_and_grimoires-5.1.0-gateway.16-dev.jar`) | 5.1.0-gateway.16-dev | arcane-horizons | [Source](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/9) |

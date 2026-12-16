@@ -10,6 +10,10 @@ import net.minecraft.world.item.crafting.RecipeManager;
 /** Scoped to Iron Restrictions' generated manuscripts, preserving every school identity. */
 public final class RestrictionsRecipeCompatibility {
     private RestrictionsRecipeCompatibility() {}
+    /** Some addon school display names deliberately omit a style colour. */
+    public static Object displayColourOrDefault(Object colour) {
+        return colour != null ? colour : net.minecraft.network.chat.TextColor.fromRgb(0xFFFFFF);
+    }
     public static String schoolRecipePath(ResourceLocation school) {
         return school.getNamespace().equals("irons_spellbooks") ? school.getPath()
             : school.getNamespace() + "/" + school.getPath();

@@ -62,6 +62,11 @@ public final class MedievalEquipmentGameTests {
             "Majo compatibility tag treats swords as an item instead of a tag");
         try {
             MedievalEquipmentConfig.ENABLED.set(false);
+            var originalColour = net.minecraft.network.chat.TextColor.fromRgb(0x123456);
+            helper.assertTrue(com.blueeyespark.schoolequipment.compat.RestrictionsRecipeCompatibility.displayColourOrDefault(originalColour) == originalColour,
+                "Restrictions colour bridge must preserve provider colours");
+            helper.assertTrue(((net.minecraft.network.chat.TextColor) com.blueeyespark.schoolequipment.compat.RestrictionsRecipeCompatibility.displayColourOrDefault(null)).getValue() == 0xFFFFFF,
+                "Unstyled addon manuscripts must render with a neutral fallback");
             helper.assertTrue(!com.blueeyespark.schoolequipment.compat.RestrictionsRecipeCompatibility.schoolRecipePath(new ResourceLocation("cursed_school", "curse"))
                 .equals(com.blueeyespark.schoolequipment.compat.RestrictionsRecipeCompatibility.schoolRecipePath(new ResourceLocation("cursespells", "curse"))),
                 "Different addon schools collided on a manuscript recipe ID");

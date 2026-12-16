@@ -1,79 +1,64 @@
 {
-  "pack_version": "0.8.0-medieval-iron-expansion",
+  "pack_version": "0.9.0-march-stability",
+  "target_profile": "new magic mod pack",
+  "march_end_goal": true,
   "minecraft": "1.20.1",
   "forge": "47.4.28",
   "iron": "1.20.1-3.16.4",
-  "irons_lib": "1.20.1-2.4.0",
-  "archives": 227,
-  "added_archives": 15,
-  "previous_212_hashes_unchanged": true,
-  "owner_artifact": "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.15-dev.jar",
-  "owner_sha256": "07824ee725fe674374ea3e370f0b6704266dd982ac11ecb97ae156b75c388fe8",
-  "shared_mod_regression": {
-    "previous_receipt": "history/0.7.0-expanded-runtime-repair/VERIFICATION.json",
-    "source_sha256": "69f477b3b862193eb11537696e6ceeccc2c0b382718052eb448ea536f6206825",
-    "passed_tests": 174,
-    "rerun": false,
-    "reason": "Same unchanged owner jar; this expansion changes only the pack roster and authored pack tooling/docs"
+  "archives": 234,
+  "owner_artifact": "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.16-dev.jar",
+  "owner_sha256": "4c95a33235a20f55247ffad09447acdae167d2fa6481b063907765a885eaee4a",
+  "native_tests": [
+    {
+      "profile": "medieval-upgraded-47.4.28",
+      "passed": true,
+      "reported_pass_counts": [
+        1
+      ],
+      "source_sha256": "981b397ebdcfd0e0551cc6a8dd7911f226eab4574e41bcf93d4683277ec7cad8",
+      "source_unchanged": true
+    },
+    {
+      "profile": "upgraded-47.4.28-iron-3.16.4",
+      "passed": true,
+      "reported_pass_counts": [
+        127
+      ],
+      "source_sha256": "981b397ebdcfd0e0551cc6a8dd7911f226eab4574e41bcf93d4683277ec7cad8",
+      "source_unchanged": true
+    }
+  ],
+  "launcher_repair_tests": 6,
+  "exact_original_transform_checks": [
+    "one scoped replacement",
+    "repeat stability",
+    "unrelated bytecode preserved",
+    "unsupported API unchanged"
+  ],
+  "metadata_preflight": {
+    "archives": 234,
+    "includes_final_owner_jar": true,
+    "version_checks": 742,
+    "declared_conflicts": 0,
+    "unresolved": 46,
+    "metadata_warnings": 1
   },
-  "static_direct_iron_review": {
-    "archives": 15,
-    "findings": 0,
-    "parse_errors": 0,
-    "receipt": "MEDIEVAL_IRON_SYMBOLS_0_8.json"
-  },
-  "recipe_diagnostics": {
-    "baseline_unique": 59,
-    "current_unique": 55,
-    "new": [],
-    "resolved": [
-      "dungeons_and_combat:dark_metal_boots: com.google.gson.JsonSyntaxException: Unknown item 'born_in_chaos_v1:dark_metal_armor_boots'",
-      "dungeons_and_combat:dark_metal_chestplate: com.google.gson.JsonSyntaxException: Unknown item 'born_in_chaos_v1:dark_metal_armor_chestplate'",
-      "dungeons_and_combat:dark_metal_helmet: com.google.gson.JsonSyntaxException: Unknown item 'born_in_chaos_v1:dark_metal_armor_helmet'",
-      "dungeons_and_combat:dark_metal_leggings: com.google.gson.JsonSyntaxException: Unknown item 'born_in_chaos_v1:dark_metal_armor_leggings'"
-    ]
-  },
-  "declared_dependency_review": {
-    "version_checks": 716,
-    "conflicts": 0,
-    "nested_selection_ambiguities": 42,
-    "metadata_warnings": 1,
-    "note": "Forge selects top-level Curios, LDLib and ExpandAbility; static embedded-version ambiguity is not a runtime load failure"
-  },
-  "client": {
-    "passed_startup": true,
-    "world_joined": true,
-    "jei_completed": true,
-    "creative_inventory_opened": true,
-    "saved_and_stopped": true,
-    "log_sha256": "da1da84fa05d1d5513481a576c5fbbe41101ef7f0d0f638188f42385afed333a",
-    "scope": "Full 227-jar disposable offline client and disposable saves. No player-profile saves opened."
-  },
-  "census": "66 schools, 1395 enabled spells from 60 namespaces, 499 candidate books/containers, 79 registered orb types, adaptive orb tier ENHANCED",
-  "no_foreign_archives_patched": true,
-  "originals_verified": true,
-  "other_profiles_unchanged": true,
-  "installer_guard_checks": {
-    "passed": true,
-    "unrecognized_default_rejected_without_mutation": true,
-    "recognized_authored_default_replaced_and_backed_up": true,
-    "player_save_and_custom_controls_unchanged": true
-  },
-  "medieval_rule": {
-    "implementation": "Existing unchanged native Arcane Horizons policy",
-    "pack_default_enabled": true,
-    "extra_blocked_id": "born_in_chaos_v1:pumpkinhandgun",
-    "configured_ids": 5,
-    "provider_configs_modified": false,
-    "world_server_configs_modified": false,
-    "per_item_live_use_check": "pending; same generic native rule covered by prior checks"
-  },
-  "known_limits": [
-    "Existing nonfatal Thaumic resource metadata warning",
-    "JEI startup took about seven minutes; Somake weapon-balance lookup participates in Almanac salvage refresh",
-    "Somake redirects take precedence over two optional Tensura charge-tooltip hooks; combined display integration pending",
-    "Per-addon casts, familiar AI, rendering, Epic Fight equipment behavior, structure density and loot balance pending",
-    "Saved player-world migration and live multiplayer pending",
-    "Wind rune and wider third-ring attunement work remains open"
-  ]
+  "client_full_pack": "Reached main menu, started isolated integrated server and registered 15,270 recipes; JEI/world acceptance ongoing",
+  "multiplayer": "pending",
+  "long_session_stability": "pending",
+  "production_release": false,
+  "known_warnings": [
+    "Thaumic Strike 2.0.3 ResourcePackInfo warning remains",
+    "Somake 1.1.0 logs failed optional Born in Chaos effect attribute patches; retained for upstream/API follow-up"
+  ],
+  "installed": true,
+  "installed_hashes_match_lock": true,
+  "runtime_colour_adapter_applied": true,
+  "registry_census": {
+    "schools": 66,
+    "enabled_spells": 1572,
+    "spell_namespaces": 62,
+    "candidate_books": 501,
+    "orb_types": 64
+  }
 }
