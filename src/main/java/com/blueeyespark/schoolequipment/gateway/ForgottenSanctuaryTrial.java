@@ -12,18 +12,39 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * First playable milestone for the nine sanctuary trials: discover a proper
  * sanctuary, charge its matching legacy runestone with a real rune, then
- * meditate to record its school's attunement once per player.
+ * make a school-appropriate offering while meditating to record its school's attunement once per player.
  *
  * This is deliberately not the final nine boss/dungeon trial system.
  */
 public final class ForgottenSanctuaryTrial {
     private static final String ROOT = "ArcaneHorizonsSanctuaryTrials";
     private ForgottenSanctuaryTrial() {}
+
+    /** Original school names are save identifiers; the offerings are vanilla items only.
+     *  No other mod's recipes, loot, registrations or jars are changed.
+     */
+    static Item offering(String schoolPath) {
+        return switch (schoolPath) {
+            case "fire" -> Items.BLAZE_POWDER;
+            case "ice" -> Items.PACKED_ICE;
+            case "lightning" -> Items.COPPER_INGOT;
+            case "holy" -> Items.GLOWSTONE_DUST;
+            case "blood" -> Items.REDSTONE;
+            case "evocation" -> Items.LAPIS_LAZULI;
+            case "ender" -> Items.ENDER_PEARL;
+            case "nature" -> Items.MOSS_BLOCK;
+            case "eldritch" -> Items.ECHO_SHARD;
+            default -> Items.AIR;
+        };
+    }
 
     public static boolean attempt(ServerLevel level, BlockPos pos, BlockState state,
                                   ServerPlayer player, String schoolPath) {
@@ -53,6 +74,20 @@ public final class ForgottenSanctuaryTrial {
             return true;
         }
 
+        // Sneak + empty main hand activates the rune. The offhand holds the
+        // school-specific offering. No free attunement from a newly found ruin,
+        // no network packet allowing the client to choose its own reward.
+        Item required = offering(schoolPath);
+        if (required == Items.AIR) return false;
+        ItemStack sacrifice = player.getOffhandItem();
+        if (!sacrifice.is(required)) {
+            player.displayClientMessage(Component.literal(
+                "To meditate at this " + schoolPath + " sanctuary, hold "
+                + required.getDescription().getString() + " in your offhand."), false);
+            return true;
+        }
+
+        if (!player.getAbilities().instabuild) sacrifice.shrink(1);
         trials.putBoolean(school.toString(), true);
         persisted.put(ROOT, trials);
         player.getPersistentData().put(Player.PERSISTED_NBT_TAG, persisted);
