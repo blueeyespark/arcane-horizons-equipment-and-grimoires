@@ -356,3 +356,41 @@ also has a matching amethyst/crying-obsidian arch and four school-floor
 inscriptions. Neither the source-mana ritual nor pre-existing saved Academy
 arrival addresses changed. The active Gateway veil now emits client-only
 subtle shimmer. Test both the normal ritual and the recall/return pathways.
+
+
+## Held-item chalk overhaul — subsequent dev candidate (pre-owner testing)
+
+The previous three chalk **item** models were not real chalk at all:
+Arcane Chalk used vanilla bone meal, Infused Chalk used the amethyst shard,
+and Ancient Chalk used the echo shard. Their ground drawing assets were
+separate. The user explicitly wants the ITEM in the player's hands improved,
+not only the floor sigils.
+
+New original held-item models:
+- Arcane Chalk: pale calcite/quartz-style chalk stick with a wrapped collar.
+- Infused Chalk: refined white magic writing stylus with amethyst band.
+- Ancient Chalk: darker blackstone/gilded stylus and rune-like nib.
+- Each is now actual small 3D item geometry, with distinct first-person,
+  third-person, inventory GUI, dropped-ground and item-frame transformations.
+- All three share the live nine-school palette: item-color tint index zero
+  tints the nib and sigil accent based on the selected chalk school in the
+  stack's existing NBT. Cycling schools changes the item accent immediately
+  without altering durability or creating new item IDs.
+- A **dev-only** command /arcane_horizons test tools grants the three real
+  chalk items plus the Ritual Brush. The existing /arcane_horizons test chalk
+  builds a 9x4 floor-glyph matrix for side-by-side evaluation.
+- The real Forgotten Chapel manuscript chest now contains genuine Arcane
+  Chalk and a Ritual Brush so a first-time explorer can actually repair
+  its missing eastern line without leaving to craft a writing tool.
+- The Gateway's optional source arch is now idempotent: reactivating a
+  reset veil reuses matching existing arch blocks; any unrelated adjacent
+  chest still prevents decorative frame changes. The actual portal and
+  return mechanics are not replaced.
+
+**Visual acceptance once exact commit passes CI:** inspect all three
+held items first-person, third-person, inventory and item frame; change the
+selected school to confirm the visible nib color responds; verify no upside
+down grip, occluded symbol, missing item model or unexpected huge model.
+Run the Chapel and actual 9-school portal acceptance steps after this.
+Do not replace the previously downloaded reference JAR with this source
+revision until successful current-head compilation and actual in-game tests.
