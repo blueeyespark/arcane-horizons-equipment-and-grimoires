@@ -427,3 +427,36 @@ test world, find a flat natural chapel plot and ensure the second basement
 room opens from the first and that its monster spawner and cache are optional.
 Inspect the real portal's six-second convergence, open veil, dimension trip,
 and personal return. NONE of those in-game steps have been signed off yet.
+
+
+## Gameplay polish & compatibility checkpoint
+
+We are also maintaining a general mod-polish track while finishing the
+Forgotten Chapel, Arcane Chalk and Forgotten Realm Gateway.
+
+- Actual survival rune offering now charges **only** the clicked altar.
+  Removed the old 49x49x25 block scan: it could mutate other players'
+  altars for free and cause unnecessary main-thread work. Each rune
+  must receive its own offering. This does not change native Iron's
+  Spells items, third-party JARs, or the approved 10.5 runestone art.
+- Charge success now gives a small school-specific particle response.
+  Gameplay cost is unchanged: one matching rune per successful
+  non-Creative attunement.
+- Chalk LINE/ARC/CIRCLE with an unimplemented addon school is explicitly
+  rejected rather than silently painting a Fire school marking. Registered
+  addon *glyph* inscriptions still keep their actual addon school IDs.
+- Right-clicking an identical existing chalk marking no longer consumes
+  chalk durability or spams redundant sound/particles.
+- The internal floor-only arcane_glyph block item remains registered for
+  save compatibility but hidden from our Creative tab. The actual three
+  held chalk tools and Ritual Brush appear together; JEI and third-party
+  item browser displays still require independent verification.
+- Added Forge regression tests for single-block attunement and unknown
+  addon geometric-ink fallback. The new fast CI source assertions check
+  those safety requirements even before the full Forge build completes.
+
+**Acceptance still required:** nine charged runes must require nine
+independent native rune items; existing portals must not be affected.
+Use the real Gateway spell-cast ritual after validating the circle, and
+inspect chalk in multiplayer and across addon presence/absence. No
+third-party mod sources or assets are edited by these changes.
