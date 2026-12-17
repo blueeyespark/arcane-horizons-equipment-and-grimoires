@@ -192,8 +192,8 @@ public final class GatewayManaRitual {
     }
 
     /** Construct only after all adjacent arch positions were validated. */
-    private static void createGatewayArch(ServerLevel level, BlockPos focus) {
-        if (!canCreateGatewayArch(level, focus)) return;
+    private static boolean createGatewayArch(ServerLevel level, BlockPos focus) {
+        if (!canCreateGatewayArch(level, focus)) return false;
         for (int y = 1; y <= 7; y++)
             for (int x = -3; x <= 3; x++) {
                 if (Math.abs(x) != 3 && y != 7) continue;
@@ -205,6 +205,7 @@ public final class GatewayManaRitual {
                 else state = Blocks.POLISHED_DEEPSLATE.defaultBlockState();
                 level.setBlock(focus.offset(x, y, 0), state, 3);
             }
+        return true;
     }
 
     /** Nine school-specific visual voices join the real Gateway ritual. */
@@ -288,7 +289,7 @@ public final class GatewayManaRitual {
                     it.remove();
                     continue;
                 }
-                createGatewayArch(level2, center);
+                boolean archBuilt = createGatewayArch(level2, center);
                 BlockState state = level2.getBlockState(center);
                 level2.setBlock(center, (BlockState)state.setValue((Property)CHARGED, (Comparable)Boolean.valueOf(true)), 3);
                 for (int dy = 1; dy <= 6; ++dy) {
@@ -302,7 +303,9 @@ public final class GatewayManaRitual {
                 level2.playSound(null, center, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 2.5f, 1.0f);
                 ServerPlayer owner = level2.getServer().getPlayerList().getPlayer(p.owner());
                 if (owner != null) {
-                    owner.displayClientMessage((Component)Component.literal((String)"The gateway opens! Step through to enter the Forgotten Realm."), true);
+                    owner.displayClientMessage(Component.literal(archBuilt
+                            ? "The Gateway opens beneath its completed magical arch! Step through."
+                            : "The Gateway opens! Adjacent blocks prevented a decorative arch; no terrain was replaced."), false);
                 }
                 it.remove();
                 continue;
