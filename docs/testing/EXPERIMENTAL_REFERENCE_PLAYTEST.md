@@ -63,3 +63,33 @@ Save/reload and repeat, verifying no duplicate Academy construction.
 Test denied commands without cheats and a second player's independent ticket.
 **Do not use raw /execute in ... tp as the Academy test:** it bypasses the
 persistent Academy creation and return-ticket flow.
+
+
+## Ritual scaffold (new experimental builds only)
+
+In a **disposable creative/cheats-enabled world**, fly to a completely empty 19×19
+area with at least seven blocks of vertical clearance. Stand/fly at the exact
+height you want the Mana Focus *beneath your feet* and enter:
+
+`/arcane_horizons test gateway`
+
+The operator-only command fails without changes if any block in the inspected
+19×19×7 volume is occupied, outside the world border, in unloaded chunks, or
+if a required Arcane Horizons runestone is missing. On success it builds a
+temporary deepslate/calcite floor, real nine-school runestones at the canonical
+ritual positions with **charge 2**, and the genuine Mana Focus. It does NOT
+create a portal veil, simulate a cast, modify other mods, or change a normal
+player's research. Cast an actual Iron's Spells spell while standing on the
+focus; the original convergence handler must then complete. Right-click the
+focus for rune/portal obstruction diagnostics. If the command refuses an
+area because of trees, ground, buildings, or unloaded chunks, **do not clear
+a valuable location**; choose an empty test area. This scaffold is not the
+owner's final approved decorative ritual-circle design and must not be
+represented as completed worldgen.
+
+Separately test `/arcane_horizons test enter` for Academy visual inspection
+without a full portal; it deliberately doesn't certify Gateway mechanics.
+
+**Do not use the original reference JAR** for these commands: they were
+added in later commits. Only a new green CI artifact containing the exact
+command commits can execute them.
