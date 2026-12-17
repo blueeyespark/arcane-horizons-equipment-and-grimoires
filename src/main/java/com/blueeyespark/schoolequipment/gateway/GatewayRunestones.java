@@ -43,6 +43,18 @@ public final class GatewayRunestones {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create((IForgeRegistry)ForgeRegistries.BLOCKS, (String)"school_equipment_complements");
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create((IForgeRegistry)ForgeRegistries.ITEMS, (String)"school_equipment_complements");
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MODID);
+    /** One stable block ID for addon schools discovered from the loaded pack.
+     * Never eagerly register N blocks for optional mods that may be absent.
+     */
+    public static final RegistryObject<Block> ADDON_RUNESTONE =
+            BLOCKS.register("addon_runestone", AddonRunestoneBlock::new);
+    public static final RegistryObject<Item> ADDON_RUNESTONE_ITEM =
+            ITEMS.register("addon_runestone", () -> new BlockItem(
+                    ADDON_RUNESTONE.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<AddonRunestoneBlockEntity>> ADDON_RUNESTONE_ENTITY =
+            BLOCK_ENTITIES.register("addon_runestone", () ->
+                    BlockEntityType.Builder.of(AddonRunestoneBlockEntity::new,
+                            ADDON_RUNESTONE.get()).build(null));
     public static final RegistryObject<Block> CHALK_MARK = BLOCKS.register("chalk_mark", ChalkMarkBlock::new);
     public static final RegistryObject<Block> SCHOOL_CHALK_INSCRIPTION = BLOCKS.register("school_chalk_inscription", SchoolChalkInscriptionBlock::new);
     public static final RegistryObject<BlockEntityType<SchoolChalkInscriptionBlockEntity>> SCHOOL_CHALK_ENTITY = BLOCK_ENTITIES.register("school_chalk_inscription", () -> BlockEntityType.Builder.of(SchoolChalkInscriptionBlockEntity::new, SCHOOL_CHALK_INSCRIPTION.get()).build(null));
