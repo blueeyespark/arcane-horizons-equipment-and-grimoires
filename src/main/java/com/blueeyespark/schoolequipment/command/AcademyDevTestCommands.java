@@ -44,8 +44,9 @@ public final class AcademyDevTestCommands {
                     int added = 0;
                     for (var stack : samples)
                         if (inventory.add(stack)) added++;
+                    final int given = added;
                     ctx.getSource().sendSuccess(() -> Component.literal(
-                        "Gave " + added + "/4 authentic chalk/brush samples. "
+                        "Gave " + given + "/4 authentic chalk/brush samples. "
                         + "Hold each in first/third person; right-click air to switch school "
                         + "and watch the colored nib update. Check inventory space if incomplete."), false);
                     return added;
