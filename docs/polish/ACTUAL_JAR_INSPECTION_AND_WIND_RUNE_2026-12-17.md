@@ -53,3 +53,44 @@ the locked target pack uses Iron 3.16.4 / Forge 47.4.28 and has 234 archives.
 The presence of 4 actual source JARs does NOT mean all 234 binaries are
 available locally. Exact-head CI plus real owner pack smoke tests remain
 mandatory. Preserve saves and the prior approved textures.
+
+
+## New Magic source-of-truth and subsequent polish
+
+The GitHub repository holds the COMPLETE **234-archive New Magic
+0.10.0 manifest**, dependency and runtime receipts, and pack assembly
+scripts under `modpack/new-magic/`. A locked archive's name/URL/hash is
+**not** the same thing as the actual JAR bytes. This session also resolved
+the original Occultism, Iron 3.16.4, Wind 1.0.3, and previously compiled
+Arcane Horizons JAR bytes from the user's ChatGPT Library.
+
+The original Wind binary's `ModSchoolRegistry` bytecode confirms the exact
+live school ID **`wind_spellbooks:wind`**. Its real
+`wind_spellbooks:wind_rune` crafting recipe is a Blank Rune surrounded
+by eight `irons_spellbooks:wind_focus` tag inputs. Our optional Wind
+Runestone uses THAT original rune as its charge offering. We do not
+redefine or duplicate Wind's own rune recipe or modify Wind itself.
+
+### Issues corrected after inspecting actual models and current pack records
+
+- Addon floor chalk had an **entire 16x16 amethyst top face**, not a
+  convincing chalk mark. It is now a thin white-outlined school-colored
+  spiral motif, with the color read from the synchronized namespaced block
+  entity. The model never renders an opaque full-floor tile.
+- An addon school chosen on a 3D held chalk item previously reused the
+  previous native-school tint; now the nib color derives from the addon
+  school ID and matches the placed marking.
+- Live school features now distinguish (a) dedicated nine original
+  runestones, (b) a verified dedicated Wind runestone, and (c) generic
+  addon chalk glyphs. Unknown addons aren't falsely counted as having
+  their own authored runestone art. Other addon names will not be turned
+  into individual school IDs without provider evidence.
+- The developer-only school audit command reports both native rune-item
+  discovery and whether a particular school has a dedicated supported
+  runestone. They are separate facts.
+
+The March target's 234 archives are **not** embedded into this repository
+as 234 original JAR binaries; never imply those all were decompiled.
+Continue prioritizing source changes inside `school_equipment_complements`
+only. Exact-head CI, dedicated-server startup, original pack runtime,
+and visual gameplay acceptance remain the nonnegotiable release gates.
