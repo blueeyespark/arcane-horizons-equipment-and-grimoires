@@ -2,6 +2,7 @@ package com.blueeyespark.schoolequipment.gateway;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.WorldGenLevel;
@@ -27,6 +28,21 @@ public final class SanctuaryTrialVault {
     /** This optional archive must never expand beyond its 9x9 outdoor shrine. */
     static int canGenerateSourceFootprint() { return R; }
 
+    /**
+     * Never excavate structures, ores or unknown addon terrain.
+     * A skipped optional vault must leave the surface sanctuary intact.
+     */
+    private static boolean safeNaturalTerrain(BlockState state) {
+        return state.isAir()
+            || state.is(BlockTags.BASE_STONE_OVERWORLD)
+            || state.is(BlockTags.DIRT)
+            || state.is(Blocks.GRAVEL)
+            || state.is(Blocks.CLAY)
+            || state.is(Blocks.TUFF)
+            || state.is(Blocks.CALCITE)
+            || state.is(Blocks.DRIPSTONE_BLOCK);
+    }
+
     public static boolean canGenerate(WorldGenLevel world, BlockPos origin) {
         if (origin.getY() - 10 < world.getMinBuildHeight()) return false;
         // A fluid reservoir, existing tile entity, or non-natural protected
@@ -36,7 +52,8 @@ public final class SanctuaryTrialVault {
                 BlockPos p=origin.offset(x,y,z);
                 BlockState state=world.getBlockState(p);
                 if (!state.getFluidState().isEmpty()
-                        || world.getBlockEntity(p) != null) return false;
+                        || world.getBlockEntity(p) != null
+                        || !safeNaturalTerrain(state)) return false;
             }
         return true;
     }
