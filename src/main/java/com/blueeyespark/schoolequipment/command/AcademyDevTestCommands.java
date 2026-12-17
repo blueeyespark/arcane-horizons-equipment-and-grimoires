@@ -45,6 +45,7 @@ public final class AcademyDevTestCommands {
                             .containsKey(runeId);
                         ctx.getSource().sendSuccess(() -> Component.literal(
                             school.id() + " | native rune item=" + hasNativeRune
+                            + " | dedicated rune block=" + school.hasRunestone()
                             + " | generic Addon Runestone=available"), false);
                     }
                     return (int) addons;
