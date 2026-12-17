@@ -90,6 +90,21 @@ public final class SanctuaryTrialVault {
         };
     }
 
+    /** Small, vanilla-only supplies so the focus mechanic can actually be
+     * attempted inside a remote Realm even when Overworld materials are rare.
+     * Native Iron spell study and actual casting remain mandatory.
+     */
+    private static ItemStack practiceTools(String school) {
+        return switch (school) {
+            case "fire", "holy" -> new ItemStack(Items.FLINT_AND_STEEL);
+            case "ice" -> new ItemStack(Items.POWDER_SNOW_BUCKET);
+            case "blood" -> new ItemStack(Items.REDSTONE_TORCH, 2);
+            case "ender" -> new ItemStack(Items.SNOWBALL, 12);
+            case "nature" -> new ItemStack(Items.WHEAT_SEEDS, 32);
+            default -> ItemStack.EMPTY;
+        };
+    }
+
     public static boolean generate(WorldGenLevel world, BlockPos origin, String school) {
         if (!canGenerate(world, origin)
             || !java.util.Set.of("fire","ice","lightning","holy","blood",
@@ -156,6 +171,8 @@ public final class SanctuaryTrialVault {
             chest.setItem(0,clue(school));
             chest.setItem(1,smallReward(school));
             chest.setItem(2,new ItemStack(Items.BOOK));
+            ItemStack tools=practiceTools(school);
+            if(!tools.isEmpty()) chest.setItem(3,tools);
             chest.setChanged();
         }
         return true;
