@@ -59,6 +59,38 @@ public final class AcademyCommands {
                         + " entrances and " + links.exitCount() + " known world exits."), false);
                     return 1;
                 }))
+                .then(Commands.literal("syllabus")
+                    .then(Commands.argument("school",
+                            com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .suggests((ctx, builder) ->
+                            net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                java.util.List.of("fire", "ice", "lightning", "holy",
+                                    "blood", "evocation", "ender", "nature"), builder))
+                        .executes(ctx -> {
+                            var scholar = ctx.getSource().getPlayerOrException();
+                            String name = com.mojang.brigadier.arguments.StringArgumentType
+                                .getString(ctx, "school").toLowerCase(java.util.Locale.ROOT);
+                            var legacy = java.util.Set.of("fire", "ice", "lightning", "holy",
+                                "blood", "evocation", "ender", "nature");
+                            // Do not expose an incomplete addon sanctuary or
+                            // the secret forbidden ninth in public suggestions.
+                            if (!legacy.contains(name)) {
+                                ctx.getSource().sendFailure(Component.literal(
+                                    "Only the eight public Foundations are listed here. The ninth curriculum is sealed."));
+                                return 0;
+                            }
+                            boolean completed = com.blueeyespark.schoolequipment.gateway
+                                .ForgottenSanctuaryTrial.completed(scholar, name);
+                            String instruction = com.blueeyespark.schoolequipment.gateway
+                                .SanctuarySchoolFocus.instruction(name);
+                            ctx.getSource().sendSuccess(() -> Component.literal(
+                                "Academy " + name.toUpperCase(java.util.Locale.ROOT)
+                                + " — " + (completed ? "Attuned" : "Unattuned")
+                                + ". " + instruction
+                                + " Charge the authentic rune, cast a matching native spell while the focus is active, "
+                                + "then complete the offhand offering within five minutes."), false);
+                            return 1;
+                        })))
                 .then(Commands.literal("library")
                     .then(Commands.argument("school",
                             com.mojang.brigadier.arguments.StringArgumentType.word())
