@@ -93,3 +93,33 @@ without a full portal; it deliberately doesn't certify Gateway mechanics.
 **Do not use the original reference JAR** for these commands: they were
 added in later commits. Only a new green CI artifact containing the exact
 command commits can execute them.
+
+
+## Temporary testing commands — MUST be disabled for publication
+
+Development artifacts built on `experimental` include a removable resource marker,
+`arcane_horizons_test_commands.enabled`, which allows operator-only
+`/arcane_horizons test` commands to register. These are **not** gameplay content,
+and remain absent from the normal non-operator command tree.
+
+New: `/arcane_horizons test ritual` checks the genuine Mana Focus beneath the
+player's feet and reports missing charged runestones and blocked portal space
+without altering a single block, spending mana, casting, or spawning a veil.
+Use `/arcane_horizons test gateway` on a fully empty disposable testing area to
+construct the genuine nine-rune activation scaffold. Both require cheats/OP.
+
+**Before publishing:** build from an approved source revision with
+`./gradlew clean build -PproductionRelease=true`. This strips the development
+marker and disposable `GatewayTestArena.class` from both the thin and shaded
+products. On the exact candidate JAR run
+`python tools/check_testing_command_packaging.py --mode release --jar path/to/candidate.jar`.
+A dev JAR can be audited with `--mode dev`. The release check **must pass**
+before anyone uploads to CurseForge or updates `main`/`release/stable`.
+The standard release acceptance gates (modpack startup, worlds, graphics,
+multiplayer, hashes) remain mandatory; passing this check alone does not
+certify gameplay or full pack compatibility.
+
+Never delete test-related **source files** while debugging an experimental build;
+the packaging switch is deliberately reversible. Before an actual release,
+remove the debug command sources only if desired after a full code review.
+Never ship a development artifact to ordinary players as a release build.
