@@ -138,9 +138,11 @@ public final class AcademySpecialistWings {
     }
 
     private static void herbarium(ServerLevel level, BlockPos center) {
-        for (int x : new int[]{-3, 0}) for (int z : new int[]{-2, 0}) {
-            put(level, center, x, 1, z, Blocks.MOSS_BLOCK.defaultBlockState());
-            put(level, center, x, 2, z, Blocks.FLOWERING_AZALEA.defaultBlockState());
+        // Never obstruct the original public arrival feet at (0,1,0):
+        // group planting beds against the walls, away from the Gateway veil.
+        for (int[] bed : new int[][]{{-3,-2}, {-3,0}, {0,-3}, {3,2}}) {
+            put(level, center, bed[0], 1, bed[1], Blocks.MOSS_BLOCK.defaultBlockState());
+            put(level, center, bed[0], 2, bed[1], Blocks.FLOWERING_AZALEA.defaultBlockState());
         }
         put(level, center, -3, 1, 2, Blocks.COMPOSTER.defaultBlockState());
         put(level, center, 0, 1, -3, Blocks.CAULDRON.defaultBlockState());
