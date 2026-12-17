@@ -48,6 +48,14 @@ def check():
     for model in ("chalk_arc", "chalk_circle"):
         assert len(read(ASSETS / "models/block" / f"{model}.json")["elements"]) >= 5
     assert read(ASSETS / "models/block/chalk_connection.json")["elements"]
+    addon = read(ASSETS / "models/block/school_chalk_inscription.json")
+    assert addon["textures"]["ink"] == "minecraft:block/white_concrete"
+    assert len(addon["elements"]) >= 12, "Addon chalk must no longer render a full-tile rectangle"
+    assert any(e["faces"]["up"].get("tintindex") == 0 for e in addon["elements"])
+    assert any("tintindex" not in e["faces"]["up"] for e in addon["elements"])
+    assert not any(e["from"][0] == 0 and e["to"][0] == 16
+                   and e["from"][2] == 0 and e["to"][2] == 16
+                   for e in addon["elements"]), "No opaque full-floor addon mark"
     for item in ("arcane_chalk", "infused_chalk", "ancient_chalk"):
         held = read(ASSETS / "models/item" / f"{item}.json")
         assert held["parent"] == "minecraft:block/block", item
@@ -77,6 +85,8 @@ def check():
     assert "GatewayRunestones.INFUSED_CHALK.get()" in visual
     assert "GatewayRunestones.ANCIENT_CHALK.get()" in visual
     assert "chalkSchoolColor" in visual
+    assert "registerAddonChalkColors" in visual
+    assert "SchoolChalkInscriptionBlockEntity mark" in visual
 
     registry = (ROOT / "src/main/java/com/blueeyespark/schoolequipment/gateway/GatewayRunestones.java").read_text()
     assert 'ITEMS.register("arcane_brush", ArcaneBrushItem::new)' in registry
