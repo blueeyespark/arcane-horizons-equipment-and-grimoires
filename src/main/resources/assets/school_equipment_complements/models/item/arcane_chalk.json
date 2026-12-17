@@ -5,7 +5,7 @@
     "particle": "minecraft:block/calcite",
     "body": "minecraft:block/calcite",
     "edge": "minecraft:block/white_concrete",
-    "ink": "minecraft:block/light_blue_concrete",
+    "ink": "minecraft:block/white_concrete",
     "metal": "minecraft:block/polished_deepslate",
     "highlight": "minecraft:block/quartz_block"
   },
@@ -123,22 +123,28 @@
       "shade": true,
       "faces": {
         "north": {
-          "texture": "#ink"
+          "texture": "#ink",
+          "tintindex": 0
         },
         "south": {
-          "texture": "#ink"
+          "texture": "#ink",
+          "tintindex": 0
         },
         "east": {
-          "texture": "#ink"
+          "texture": "#ink",
+          "tintindex": 0
         },
         "west": {
-          "texture": "#ink"
+          "texture": "#ink",
+          "tintindex": 0
         },
         "up": {
-          "texture": "#ink"
+          "texture": "#ink",
+          "tintindex": 0
         },
         "down": {
-          "texture": "#ink"
+          "texture": "#ink",
+          "tintindex": 0
         }
       }
     },
@@ -222,22 +228,28 @@
       "shade": true,
       "faces": {
         "north": {
-          "texture": "#ink"
+          "texture": "#ink",
+          "tintindex": 0
         },
         "south": {
-          "texture": "#ink"
+          "texture": "#ink",
+          "tintindex": 0
         },
         "east": {
-          "texture": "#ink"
+          "texture": "#ink",
+          "tintindex": 0
         },
         "west": {
-          "texture": "#ink"
+          "texture": "#ink",
+          "tintindex": 0
         },
         "up": {
-          "texture": "#ink"
+          "texture": "#ink",
+          "tintindex": 0
         },
         "down": {
-          "texture": "#ink"
+          "texture": "#ink",
+          "tintindex": 0
         }
       }
     },
