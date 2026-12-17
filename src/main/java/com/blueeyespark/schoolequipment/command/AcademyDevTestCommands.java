@@ -40,8 +40,17 @@ public final class AcademyDevTestCommands {
                             "No flat, clear 13x13 chapel plot here. Find solid, dry ground with ten clear blocks above."));
                         return 0;
                     }
+                    // Report which optional pieces actually passed terrain safety.
+                    boolean crypt = player.serverLevel().getBlockState(origin.offset(4, 0, -2))
+                        .is(net.minecraft.world.level.block.Blocks.SPRUCE_TRAPDOOR);
+                    boolean galleries = player.serverLevel().getBlockState(origin.offset(12, 0, 0))
+                        .is(net.minecraft.world.level.block.Blocks.STONE_BRICKS)
+                        || player.serverLevel().getBlockState(origin.offset(12, 0, 0))
+                        .is(net.minecraft.world.level.block.Blocks.CHISELED_DEEPSLATE);
                     ctx.getSource().sendSuccess(() -> Component.literal(
-                        "Chapel preview placed: examine the manuscript cache and repair the east chalk line."), false);
+                        "Chapel preview placed. Library galleries=" + galleries
+                        + ", underground scriptorium=" + crypt
+                        + ". Read the cache manuscript and repair the eastern chalk line."), false);
                     return 1;
                 }))
                 .then(Commands.literal("gateway").executes(ctx -> {
