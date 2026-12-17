@@ -616,13 +616,14 @@ public final class GatewayTravelGameTests {
         var visual = realm.getEntitiesOfClass(net.minecraft.world.entity.Display.ItemDisplay.class,
             new net.minecraft.world.phys.AABB(center).inflate(20D, 8D, 20D),
             d -> d.getTags().contains("arcane_horizons_living_library"));
-        h.assertTrue(visual.size() == AcademyStudyPavilions.PAVILIONS.size() + 1,
-            "Academy did not create its four study-room books and one library wing book");
+        h.assertTrue(visual.size() == AcademyStudyPavilions.PAVILIONS.size()
+                + AcademySpecialistWings.WINGS.size() + 1,
+            "Academy did not create four study books, three specialist books and one library book");
         long written = visual.stream().filter(d ->
                 net.minecraft.world.item.ItemStack.of(d.saveWithoutId(new CompoundTag()).getCompound("item")).is(net.minecraft.world.item.Items.WRITTEN_BOOK)).count();
         long enchanted = visual.stream().filter(d ->
                 net.minecraft.world.item.ItemStack.of(d.saveWithoutId(new CompoundTag()).getCompound("item")).is(net.minecraft.world.item.Items.ENCHANTED_BOOK)).count();
-        h.assertTrue(written == 1 && enchanted == 4,
+        h.assertTrue(written == 1 && enchanted == 7,
             "Flying library books have wrong visual stacks; no real Master books belong here");
         GatewayArrival.getOrCreate(realm);
         var again = realm.getEntitiesOfClass(net.minecraft.world.entity.Display.ItemDisplay.class,
@@ -668,8 +669,8 @@ public final class GatewayTravelGameTests {
             h.assertTrue(scholar.getInventory().countItem(
                 com.blueeyespark.schoolequipment.registry.ModItems.MASTER_GRIMOIRE.get()) == 0,
                 "Decorative books materialized an actual Master Grimoire");
-            h.assertTrue(displays.size() == 5,
-                "Request created new flying-book entities instead of using the original five");
+            h.assertTrue(displays.size() == 8,
+                "Request created new flying-book entities instead of using the original eight");
             var first = AcademyLivingLibrary.nextStudyPage(scholar, "Hall of Opposites");
             var second = AcademyLivingLibrary.nextStudyPage(scholar, "Hall of Opposites");
             var other = AcademyLivingLibrary.nextStudyPage(stranger, "Hall of Opposites");
@@ -699,6 +700,11 @@ public final class GatewayTravelGameTests {
                 "Secret ninth research leaked to an unqualified player");
             h.assertTrue(!ForgottenSanctuaryTrial.completed(stranger, "eldritch"),
                 "Simply reading the public archive unlocked a forbidden school");
+            for (String wing : java.util.List.of("observatory_gate", "garden_gate", "workshop_gate")) {
+                var manual = AcademyLivingLibrary.nextStudyPage(stranger, wing);
+                h.assertTrue(manual != null && manual.getString().length() > 35,
+                    "Specialist wing manuscript has no readable real lore: " + wing);
+            }
             h.assertTrue(scholar.getInventory().countItem(
                 com.blueeyespark.schoolequipment.registry.ModItems.MASTER_GRIMOIRE.get()) == 0,
                 "Reading floating books granted a player a real Master Grimoire");
