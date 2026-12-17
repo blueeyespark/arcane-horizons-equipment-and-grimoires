@@ -359,6 +359,21 @@ public final class GatewayTravelGameTests {
         }
         h.assertTrue(ForgottenSanctuaryTrial.offering("unregistered_school") == net.minecraft.world.item.Items.AIR,
                 "Unknown add-on school wrongly gets a generic sanctuary reward");
+        var accents = java.util.Map.of(
+            "fire", Blocks.MAGMA_BLOCK,
+            "ice", Blocks.SEA_LANTERN,
+            "lightning", Blocks.OXIDIZED_COPPER,
+            "holy", Blocks.SEA_LANTERN,
+            "blood", Blocks.REDSTONE_BLOCK,
+            "evocation", Blocks.AMETHYST_BLOCK,
+            "ender", Blocks.AMETHYST_BLOCK,
+            "nature", Blocks.GLOWSTONE,
+            "eldritch", Blocks.CRYING_OBSIDIAN);
+        for (var entry : accents.entrySet())
+            h.assertTrue(ForgottenSanctuaryTrial.expectedSanctuaryAccent(entry.getKey()) == entry.getValue(),
+                "Sanctuary accent is inconsistent with its generated biome: " + entry.getKey());
+        h.assertTrue(ForgottenSanctuaryTrial.expectedSanctuaryAccent("finality") == Blocks.AIR,
+                "Unimplemented addon school was given a fake authentic sanctuary");
         h.succeed();
     }
 
