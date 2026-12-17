@@ -51,6 +51,7 @@ jobs:
         run: |
           python tools/validate_project_inputs.py
           python tools/verify_chalk_models.py
+          python tools/check_creative_registry_items.py
           ./gradlew --no-daemon verifyDependencyManifest
       - name: Compile and package
         run: >-
