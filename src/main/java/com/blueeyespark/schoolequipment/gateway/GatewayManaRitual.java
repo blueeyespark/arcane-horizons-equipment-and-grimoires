@@ -229,6 +229,7 @@ public final class GatewayManaRitual {
             case 6 -> ParticleTypes.CRIMSON_SPORE;
             case 7 -> ParticleTypes.HAPPY_VILLAGER;
             case 8 -> ParticleTypes.SOUL_FIRE_FLAME;
+            case 9 -> ParticleTypes.CLOUD; // Verified optional Wind school
             default -> ParticleTypes.ENCHANT;
         };
     }
