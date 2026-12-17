@@ -275,3 +275,56 @@ feature can be labeled finished.
 (4) `test gateway` plus real spell-cast convergence and return.
 Only then can owner screenshots and feedback settle the final visuals.
 Never move to main or publish because of a static pass alone.
+
+
+## Chalk / Chapel / Gateway — visual improvement checkpoint
+
+### Why Occultism was a useful reference
+
+Published ritual scenes show large high-contrast WHITE marks, individually
+recognizable curved symbols, negative space around the altar, and readable
+peripheral candles and pedestals. Earlier Arcane Horizons chalk was too
+blocky and small, even after removing the full runestone-face placeholders.
+
+This revision gives nine original school glyphs and all three geometric stroke
+families connected line geometry with a crisp untinted white outer outline
+and a softer school-color inner stroke. The layers render close to the floor
+using native Forge block tinting. We do not port any Occultism code, assets,
+textures, ritual recipes or progression. Approved 10.5 runestone art remains
+untouched.
+
+In-game acceptance after CI: run /arcane_horizons test chalk on grass,
+deepslate, oak planks and white quartz. View all nine glyphs at 3 blocks
+and 15+ blocks. Inspect symbol distinction, rotated arcs, z-fighting,
+overlapping layers and shader/resource-pack compatibility. JSON verification
+does not establish visual quality. Owner sign-off is required.
+
+### Chapel architectural progress
+
+The nave has matching rooftop bell turrets and a luminous crown. The optional
+underground scriptorium contains one bounded guardian from Iron's Spells,
+falling back to vanilla skeleton if unavailable; the ceiling placement
+keeps the ladder and manuscript chest accessible. The Chapel's broken east
+chalk line and readable instructions remain in place. Library galleries
+and crypt are still optional: terrain-safety checks can skip them. The
+approach path will not pave valuable player-built storage or foreign blocks.
+
+### Real portal — two-sided identity
+
+The source Gateway still requires all nine actually charged runestones,
+300 additional mana in Survival and an authentic Iron's Spells spell.
+The real six-second convergence opens a five-wide six-high veil; when space
+permits a seven-wide arch forms around it. While open, visible portal blocks
+produce low-density native client enchant/end-rod shimmer without server
+network churn or external shader hooks.
+
+Newly created return courts in the Forgotten Realm also gain a luminous
+matching arch and four school floor glyphs; the existing 3x3 return veil,
+saved origin, safe landing and player return tickets remain unchanged.
+Previously generated courts are NOT rebuilt over player edits. Verify
+outbound travel, recall, normal return, persistence after restart, and
+shared destination with two players using the same source gate.
+
+Temporary developer commands remain separate and omitted from production
+JARs by -PproductionRelease=true. The owner has not yet in-game approved
+these three components.
