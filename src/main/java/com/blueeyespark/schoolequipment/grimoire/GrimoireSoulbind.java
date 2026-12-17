@@ -149,6 +149,12 @@ public final class GrimoireSoulbind {
                 // Clear first, and restore on unsuccessful delivery. Do not
                 // copy the book into a second persistent location.
                 stacks.setStackInSlot(slot, ItemStack.EMPTY);
+                // A third-party Curios handler may refuse replacement. Do not
+                // deliver a duplicate unless the source slot really emptied.
+                if (!stacks.getStackInSlot(slot).isEmpty()) {
+                    if (reportFailure) say(owner, "This Curios slot did not release the book; no copy was created.", false);
+                    return false;
+                }
                 if (!owner.getInventory().add(physicalBook)) {
                     stacks.setStackInSlot(slot, candidate);
                     if (reportFailure) say(owner, "Soulcall transfer failed; equipped book was restored.", false);
