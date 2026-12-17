@@ -174,6 +174,39 @@ public final class GatewayManaRitual {
         level.playSound(null, center, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 2.0f, 0.8f);
     }
 
+    /**
+     * A seven-wide arch frames the *existing* five-wide six-high veil.
+     * Decorative frame generation is optional and never overwrites a world
+     * block, other mod content, or an established player structure.
+     */
+    static boolean canCreateGatewayArch(ServerLevel level, BlockPos focus) {
+        for (int y = 1; y <= 7; y++)
+            for (int x = -3; x <= 3; x++) {
+                if (Math.abs(x) != 3 && y != 7) continue;
+                BlockPos pos = focus.offset(x, y, 0);
+                if (!level.hasChunkAt(pos) || !level.getWorldBorder().isWithinBounds(pos)
+                        || !level.getBlockState(pos).isAir()
+                        || level.getBlockEntity(pos) != null) return false;
+            }
+        return true;
+    }
+
+    /** Construct only after all adjacent arch positions were validated. */
+    private static void createGatewayArch(ServerLevel level, BlockPos focus) {
+        if (!canCreateGatewayArch(level, focus)) return;
+        for (int y = 1; y <= 7; y++)
+            for (int x = -3; x <= 3; x++) {
+                if (Math.abs(x) != 3 && y != 7) continue;
+                BlockState state;
+                if (Math.abs(x) == 3 && (y == 2 || y == 5))
+                    state = Blocks.AMETHYST_BLOCK.defaultBlockState();
+                else if (y == 7 && x == 0)
+                    state = Blocks.CRYING_OBSIDIAN.defaultBlockState();
+                else state = Blocks.POLISHED_DEEPSLATE.defaultBlockState();
+                level.setBlock(focus.offset(x, y, 0), state, 3);
+            }
+    }
+
     /** Nine school-specific visual voices join the real Gateway ritual. */
     static ParticleOptions schoolParticle(int school) {
         return switch (school) {
@@ -255,6 +288,7 @@ public final class GatewayManaRitual {
                     it.remove();
                     continue;
                 }
+                createGatewayArch(level2, center);
                 BlockState state = level2.getBlockState(center);
                 level2.setBlock(center, (BlockState)state.setValue((Property)CHARGED, (Comparable)Boolean.valueOf(true)), 3);
                 for (int dy = 1; dy <= 6; ++dy) {
