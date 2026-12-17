@@ -23,12 +23,12 @@ import net.minecraft.resources.ResourceLocation;
  */
 public final class SchoolFeatureRegistry {
     public enum Coverage {
-        LEGACY_IMPLEMENTED, VERIFIED_ADDON_IMPLEMENTED, DISCOVERED_NOT_IMPLEMENTED
+        LEGACY_IMPLEMENTED, GENERIC_ADDON_IMPLEMENTED, VERIFIED_ADDON_IMPLEMENTED, DISCOVERED_NOT_IMPLEMENTED
     }
     public record SchoolFeature(ResourceLocation id, String displayName,
                                 Optional<Integer> legacyChalkIndex,
                                 Coverage chalk, Coverage runestone) {
-        public boolean hasChalkGlyph() { return chalk == Coverage.LEGACY_IMPLEMENTED; }
+        public boolean hasChalkGlyph() { return chalk != Coverage.DISCOVERED_NOT_IMPLEMENTED; }
         public boolean hasRunestone() { return runestone != Coverage.DISCOVERED_NOT_IMPLEMENTED; }
     }
 
@@ -91,8 +91,10 @@ public final class SchoolFeatureRegistry {
 
     private static SchoolFeature describe(ResourceLocation id) {
         Integer index = LEGACY_INDEX.get(id);
+        // A loaded addon can draw our save-stable generic thin rune glyph,
+        // but doesn't yet have a hand-authored, school-specific glyph texture.
         Coverage chalk = index == null
-            ? Coverage.DISCOVERED_NOT_IMPLEMENTED : Coverage.LEGACY_IMPLEMENTED;
+            ? Coverage.GENERIC_ADDON_IMPLEMENTED : Coverage.LEGACY_IMPLEMENTED;
         // The Wind provider's exact 1.0.3 JAR registers wind_spellbooks:wind,
         // and we now ship a dedicated rune block for it. Other addon schools
         // must not be falsely reported supported just because they're present.
