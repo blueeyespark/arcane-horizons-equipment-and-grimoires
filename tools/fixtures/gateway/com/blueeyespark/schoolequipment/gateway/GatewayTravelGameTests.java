@@ -623,6 +623,23 @@ public final class GatewayTravelGameTests {
             var notice = AcademyLivingLibrary.nextStudyPage(scholar, "library_gate");
             h.assertTrue(notice != null && notice.getString().contains("Great Eight"),
                 "Original public library manuscript cannot be read");
+            var archived = scholar.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+            var nine = archived.getCompound("ArcaneHorizonsSanctuaryTrials");
+            for (String foundation : java.util.List.of("fire", "ice", "lightning", "holy",
+                    "blood", "evocation", "ender", "nature"))
+                nine.putBoolean("irons_spellbooks:" + foundation, true);
+            archived.put("ArcaneHorizonsSanctuaryTrials", nine);
+            scholar.getPersistentData().put(Player.PERSISTED_NBT_TAG, archived);
+            var privateChapter = AcademyLivingLibrary.nextStudyPage(scholar, "library_gate");
+            h.assertTrue(privateChapter != null
+                    && privateChapter.getString().contains("eight foundation signatures"),
+                "The qualified scholar did not receive the Ninth Seat manuscript");
+            var strangerChapter = AcademyLivingLibrary.nextStudyPage(stranger, "library_gate");
+            h.assertTrue(strangerChapter != null
+                    && strangerChapter.getString().contains("Great Eight"),
+                "Secret ninth research leaked to an unqualified player");
+            h.assertTrue(!ForgottenSanctuaryTrial.completed(stranger, "eldritch"),
+                "Simply reading the public archive unlocked a forbidden school");
             h.assertTrue(scholar.getInventory().countItem(
                 com.blueeyespark.schoolequipment.registry.ModItems.MASTER_GRIMOIRE.get()) == 0,
                 "Reading floating books granted a player a real Master Grimoire");
