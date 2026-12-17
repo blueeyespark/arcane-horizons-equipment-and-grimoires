@@ -869,4 +869,24 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
 
+
+    @GameTest(template="ritual_arena")
+    public static void gatewayRitualInspectionReportsRealRunesAndBlockingBlocks(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos focus = h.absolutePos(new BlockPos(3, 2, 3));
+        String initial = GatewayManaRitual.inspection(level, focus);
+        h.assertTrue(initial.contains("0/9") && initial.contains("fire")
+                    && initial.contains("eldritch"),
+                "Incomplete Gateway diagnosis must reveal both public and sealed missing schools");
+        BlockPos blocked = focus.offset(0, 1, 0);
+        level.setBlock(blocked, Blocks.STONE.defaultBlockState(), 3);
+        h.assertTrue(blocked.equals(GatewayManaRitual.firstPortalObstruction(level, focus)),
+                "Gateway diagnostics missed an obstructed veil opening");
+        level.setBlock(blocked, Blocks.AIR.defaultBlockState(), 3);
+        h.assertTrue(GatewayManaRitual.firstPortalObstruction(level, focus) == null,
+                "Cleared Gateway opening was still reported obstructed");
+        h.assertTrue(GatewayManaRitual.inspection(level, focus).contains("Portal opening: clear"),
+                "Gateway player feedback did not recognize cleared opening");
+        h.succeed();
+    }
 }
