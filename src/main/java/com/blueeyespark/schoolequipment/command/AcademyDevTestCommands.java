@@ -114,10 +114,14 @@ public final class AcademyDevTestCommands {
                     boolean outbuildings = player.serverLevel()
                         .getBlockState(origin.offset(8, 0, 11))
                         .is(net.minecraft.world.level.block.Blocks.SMITHING_TABLE);
+                    boolean deeperArchive = player.serverLevel()
+                        .getBlockState(origin.offset(-2, -5, -3))
+                        .is(net.minecraft.world.level.block.Blocks.CHEST);
                     ctx.getSource().sendSuccess(() -> Component.literal(
                         "Chapel preview placed. Library galleries=" + galleries
                         + ", underground scriptorium=" + crypt
                         + ", detached scholar houses=" + outbuildings
+                        + ", lower guarded archive=" + deeperArchive
                         + ". Read the cache manuscript and repair the eastern chalk line."), false);
                     return 1;
                 }))
