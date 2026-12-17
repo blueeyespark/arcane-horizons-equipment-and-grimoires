@@ -100,6 +100,14 @@ public final class GatewayTravelGameTests {
             h.assertTrue(titles.add(data.getString("title")),
                 "Different schools reused the same crypt manuscript: " + school);
         }
+        var uniqueExhibits = new java.util.HashSet<net.minecraft.world.level.block.Block>();
+        for (String school : schoolList) {
+            h.assertTrue(uniqueExhibits.add(SanctuaryTrialVault.exhibitBase(school).getBlock()),
+                "A school crypt duplicated another school's exhibit: " + school);
+        }
+        h.assertTrue(uniqueExhibits.size() == 9, "Not all ancient schools have distinct crypt exhibits");
+        h.assertTrue(SanctuaryTrialVault.exhibitBase("addon_finality").is(Blocks.AIR),
+                "Unimplemented addon school was given invented dungeon artwork");
         h.assertTrue(titles.size() == 9, "Not all schools have authored vault contents");
         h.assertTrue(SanctuaryTrialVault.practiceTools("fire").is(net.minecraft.world.item.Items.FLINT_AND_STEEL)
                 && SanctuaryTrialVault.practiceTools("holy").is(net.minecraft.world.item.Items.FLINT_AND_STEEL),
