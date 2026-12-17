@@ -72,7 +72,12 @@ public final class AcademyLivingLibrary {
             net.minecraft.server.level.ServerPlayer scholar, String hallId) {
         ItemStack guide;
         if ("library_gate".equals(hallId)) {
-            guide = ForgottenAcademyJournals.libraryNotice();
+            // The library keeps its public curriculum available to everyone.
+            // Completing all Eight unlocks the hidden companion index, not a
+            // free Eldritch spell or an addon progression bypass.
+            guide = ForgottenSanctuaryTrial.eightFoundationsComplete(scholar)
+                ? ForgottenAcademyJournals.sealedNinthClue()
+                : ForgottenAcademyJournals.libraryNotice();
         } else {
             AcademyStudyPavilions.Pavilion hall = AcademyStudyPavilions.PAVILIONS.stream()
                 .filter(p -> p.name().equals(hallId)).findFirst().orElse(null);
@@ -84,11 +89,16 @@ public final class AcademyLivingLibrary {
         var persisted = scholar.getPersistentData().getCompound(
             net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
         var reading = persisted.getCompound("ArcaneHorizonsLivingLibraryReading");
-        int index = Math.floorMod(reading.getInt(hallId), pages.size());
+        // Keep public and sealed chapter bookmarks separate: the scholar's
+        // older public reading position must survive unlocking the ninth.
+        String bookmark = "library_gate".equals(hallId)
+                && ForgottenSanctuaryTrial.eightFoundationsComplete(scholar)
+            ? "library_gate_sealed_ninth" : hallId;
+        int index = Math.floorMod(reading.getInt(bookmark), pages.size());
         net.minecraft.network.chat.Component result =
             net.minecraft.network.chat.Component.Serializer.fromJson(pages.getString(index));
         if (result == null) return null;
-        reading.putInt(hallId, (index + 1) % pages.size());
+        reading.putInt(bookmark, (index + 1) % pages.size());
         persisted.put("ArcaneHorizonsLivingLibraryReading", reading);
         scholar.getPersistentData().put(
             net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG, persisted);
