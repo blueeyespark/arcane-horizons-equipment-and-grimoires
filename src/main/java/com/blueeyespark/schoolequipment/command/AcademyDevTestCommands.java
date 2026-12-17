@@ -26,6 +26,30 @@ public final class AcademyDevTestCommands {
                             .inspection(player.serverLevel(), focus)), false);
                     return 1;
                 }))
+                .then(Commands.literal("tools").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    var inventory = player.getInventory();
+                    // No outside items, no other mods: issue one of each
+                    // genuine chalk tier and our brush for visual comparison.
+                    var samples = new net.minecraft.world.item.ItemStack[]{
+                        new net.minecraft.world.item.ItemStack(
+                            com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ARCANE_CHALK.get()),
+                        new net.minecraft.world.item.ItemStack(
+                            com.blueeyespark.schoolequipment.gateway.GatewayRunestones.INFUSED_CHALK.get()),
+                        new net.minecraft.world.item.ItemStack(
+                            com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ANCIENT_CHALK.get()),
+                        new net.minecraft.world.item.ItemStack(
+                            com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ARCANE_BRUSH.get())
+                    };
+                    int added = 0;
+                    for (var stack : samples)
+                        if (inventory.add(stack)) added++;
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Gave " + added + "/4 authentic chalk/brush samples. "
+                        + "Hold each in first/third person; right-click air to switch school "
+                        + "and watch the colored nib update. Check inventory space if incomplete."), false);
+                    return added;
+                }))
                 .then(Commands.literal("chalk").executes(ctx -> {
                     var player = ctx.getSource().getPlayerOrException();
                     var level = player.serverLevel();
@@ -150,7 +174,7 @@ public final class AcademyDevTestCommands {
                 }))
                 .then(Commands.literal("help").executes(ctx -> {
                     ctx.getSource().sendSuccess(() -> Component.literal(
-                        "Testing commands: /arcane_horizons test chalk | chapel | gateway | ritual | enter | leave | academy | status. "
+                        "Testing commands: /arcane_horizons test tools | chalk | chapel | gateway | ritual | enter | leave | academy | status. "
                         + "These are operator-only and do not simulate the nine-school ritual."), false);
                     return 1;
                 }))));
