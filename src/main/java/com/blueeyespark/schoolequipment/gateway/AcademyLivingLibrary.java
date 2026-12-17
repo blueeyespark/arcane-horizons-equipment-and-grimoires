@@ -64,6 +64,60 @@ public final class AcademyLivingLibrary {
         level.addFreshEntity(book);
     }
 
+    /** Genuine written study content, read as an animated book's whispered
+     * page without creating an inventory item or replacing a real bookshelf.
+     * Reading progress is per player and cannot grant research, spells or ink.
+     */
+    static net.minecraft.network.chat.Component nextStudyPage(
+            net.minecraft.server.level.ServerPlayer scholar, String hallId) {
+        ItemStack guide;
+        if ("library_gate".equals(hallId)) {
+            guide = ForgottenAcademyJournals.libraryNotice();
+        } else {
+            AcademyStudyPavilions.Pavilion hall = AcademyStudyPavilions.PAVILIONS.stream()
+                .filter(p -> p.name().equals(hallId)).findFirst().orElse(null);
+            if (hall == null) return null;
+            guide = ForgottenAcademyJournals.studyGuide(hall.first(), hall.second());
+        }
+        var pages = guide.getTag().getList("pages", net.minecraft.nbt.Tag.TAG_STRING);
+        if (pages.isEmpty()) return null;
+        var persisted = scholar.getPersistentData().getCompound(
+            net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
+        var reading = persisted.getCompound("ArcaneHorizonsLivingLibraryReading");
+        int index = Math.floorMod(reading.getInt(hallId), pages.size());
+        net.minecraft.network.chat.Component result =
+            net.minecraft.network.chat.Component.Serializer.fromJson(pages.getString(index));
+        if (result == null) return null;
+        reading.putInt(hallId, (index + 1) % pages.size());
+        persisted.put("ArcaneHorizonsLivingLibraryReading", reading);
+        scholar.getPersistentData().put(
+            net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG, persisted);
+        return result;
+    }
+
+    /** Right-click a floating written volume to hear its next authored page.
+     * The display is not a physical book and no native inventory can be
+     * affected; other mods' ItemDisplay entities are ignored completely.
+     */
+    public static void onInteract(net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract event) {
+        if (!(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer scholar)
+            || !(event.getTarget() instanceof Display.ItemDisplay display)
+            || !display.getTags().contains(TAG)
+            || !scholar.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM)
+            || scholar.distanceToSqr(display) > 36D) return;
+        String hall = display.getPersistentData().getString(HALL);
+        var page = nextStudyPage(scholar, hall);
+        if (page == null) return;
+        scholar.sendSystemMessage(net.minecraft.network.chat.Component.literal(
+            "The enchanted manuscript whispers:").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
+        scholar.sendSystemMessage(page.copy().withStyle(net.minecraft.ChatFormatting.AQUA));
+        scholar.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.ENCHANT,
+            display.getX(), display.getY() + 0.1D, display.getZ(),
+            8, 0.2D, 0.18D, 0.2D, 0.015D);
+        event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        event.setCanceled(true);
+    }
+
     /** Ask one existing decorative study book to visit its reading desk.
      * A school name identifies an authored hall, not a fabricated addon room.
      * The book remains a non-pickup display and is NEVER put into inventories.
