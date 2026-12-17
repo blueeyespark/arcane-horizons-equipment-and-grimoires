@@ -982,4 +982,22 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
 
+
+    @GameTest(template="ritual_arena")
+    public static void gatewayArchCanBeReusedAfterRealPortalReset(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos focus = h.absolutePos(new BlockPos(3, 2, 3));
+        BlockPos approvedPiece = focus.offset(3, 2, 0);
+        level.setBlock(approvedPiece, Blocks.AMETHYST_BLOCK.defaultBlockState(), 3);
+        h.assertTrue(GatewayManaRitual.canCreateGatewayArch(level, focus),
+                "Reactivating an intact Gateway arch should reuse existing matching blocks");
+        BlockPos obstruction = focus.offset(-3, 2, 0);
+        level.setBlock(obstruction, Blocks.CHEST.defaultBlockState(), 3);
+        h.assertTrue(!GatewayManaRitual.canCreateGatewayArch(level, focus),
+                "Portal must not overwrite adjacent third-party chests on reset");
+        h.assertTrue(level.getBlockState(approvedPiece).is(Blocks.AMETHYST_BLOCK),
+                "Gateway readiness check altered its existing magical arch");
+        h.succeed();
+    }
+
 }
