@@ -904,4 +904,50 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
 
+
+    @GameTest(template="ritual_arena")
+    public static void chalkConnectorSnapsToTheActualRitualCenter(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos center = h.absolutePos(new BlockPos(3, 2, 3));
+        level.setBlock(center, GatewayRunestones.CHALK_MARK.get().defaultBlockState()
+                .setValue(ChalkMarkBlock.SCHOOL, 5)
+                .setValue(ChalkMarkBlock.STROKE, ChalkStroke.GLYPH), 3);
+        h.assertTrue(ArcaneChalkItem.snapConnectorFacing(level,
+                    center.east(), net.minecraft.core.Direction.NORTH)
+                    == net.minecraft.core.Direction.EAST,
+                "A west/east ritual connector should automatically align east-west");
+        h.assertTrue(ArcaneChalkItem.snapConnectorFacing(level,
+                    center.north(), net.minecraft.core.Direction.EAST)
+                    == net.minecraft.core.Direction.NORTH,
+                "A north/south ritual connector should automatically align north-south");
+        h.assertTrue(ArcaneChalkItem.snapConnectorFacing(level,
+                    center.east(3), net.minecraft.core.Direction.SOUTH)
+                    == net.minecraft.core.Direction.SOUTH,
+                "Unrelated freehand chalk lines must retain the player's facing");
+        h.succeed();
+    }
+
+    @GameTest(template="ritual_arena")
+    public static void chapelHasAnActualReadableRitualRepairLesson(GameTestHelper h) {
+        var guide = ForgottenAcademyJournals.chapelRitualGuide();
+        h.assertTrue(guide.is(net.minecraft.world.item.Items.WRITTEN_BOOK)
+                && guide.getTag() != null
+                && guide.getTag().getList("pages", 8).size() >= 4,
+                "Chapel guide must be a full readable book teaching its broken ritual");
+        h.succeed();
+    }
+
+    @GameTest(template="ritual_arena")
+    public static void gatewayArchRefusesObstructionInsteadOfReplacingPlayerBlocks(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos focus = h.absolutePos(new BlockPos(3, 2, 3));
+        BlockPos frameBlock = focus.offset(3, 3, 0);
+        level.setBlock(frameBlock, Blocks.CHEST.defaultBlockState(), 3);
+        h.assertTrue(!GatewayManaRitual.canCreateGatewayArch(level, focus),
+                "Portal arch should refuse to replace an existing chest");
+        h.assertTrue(level.getBlockState(frameBlock).is(Blocks.CHEST),
+                "Checking an optional arch must leave real player storage alone");
+        h.succeed();
+    }
+
 }
