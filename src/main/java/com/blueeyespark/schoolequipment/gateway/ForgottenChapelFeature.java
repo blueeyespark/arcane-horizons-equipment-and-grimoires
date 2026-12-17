@@ -258,6 +258,7 @@ public final class ForgottenChapelFeature extends Feature<NoneFeatureConfigurati
         // modded terrain or any pre-existing tile entity. Chapel above
         // stays playable whether the buried scriptorium is safe or not.
         ForgottenChapelCrypt.generate(level, origin);
+        ForgottenChapelLowerArchive.build(level, origin);
         ForgottenChapelLibraryWings.build(level, origin);
         ForgottenChapelScholarHouses.build(level, origin);
         return true;
