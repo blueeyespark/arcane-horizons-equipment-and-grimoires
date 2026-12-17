@@ -49,15 +49,47 @@ public final class GatewayManaRitual {
     private GatewayManaRitual() {
     }
 
-    private static boolean portalSpaceFree(ServerLevel level, BlockPos focus) {
-        for (int dy = 1; dy <= 6; ++dy) {
-            for (int dx = -2; dx <= 2; ++dx) {
-                BlockState old = level.getBlockState(focus.offset(dx, dy, 0));
-                if (old.isAir() || old.is((Block)GatewayRunestones.GATEWAY_VEIL.get())) continue;
-                return false;
+    /** Read-only preview for real ritual testing; never places or charges blocks. */
+    static BlockPos firstPortalObstruction(ServerLevel level, BlockPos focus) {
+        for (int dy = 1; dy <= PORTAL_HEIGHT; dy++) {
+            for (int dx = -WIDTH_RADIUS; dx <= WIDTH_RADIUS; dx++) {
+                BlockPos pos = focus.offset(dx, dy, 0);
+                BlockState old = level.getBlockState(pos);
+                if (!old.isAir() && !old.is(GatewayRunestones.GATEWAY_VEIL.get())) return pos;
             }
         }
-        return true;
+        return null;
+    }
+
+    private static boolean portalSpaceFree(ServerLevel level, BlockPos focus) {
+        return firstPortalObstruction(level, focus) == null;
+    }
+
+    /** Report only genuine runestone states at the nine canonical positions. */
+    static String inspection(ServerLevel level, BlockPos focus) {
+        int ready = 0;
+        StringBuilder missing = new StringBuilder();
+        for (int i = 0; i < OFFSETS.length; i++) {
+            int[] d = OFFSETS[i];
+            BlockPos position = focus.offset(d[0], 2, d[1]);
+            BlockState stone = level.getBlockState(position);
+            Block required = ForgeRegistries.BLOCKS.getValue(
+                    new ResourceLocation(GatewayRunestones.MODID, SCHOOLS[i] + "_runestone"));
+            if (required != null && stone.getBlock() == required
+                    && stone.hasProperty(GatewayRunestones.CHARGE)
+                    && stone.getValue(GatewayRunestones.CHARGE) == 2) {
+                ready++;
+            } else {
+                if (missing.length() > 0) missing.append(", ");
+                missing.append(SCHOOLS[i]).append(" [")
+                        .append(d[0]).append(",+2,").append(d[1]).append("]");
+            }
+        }
+        BlockPos obstruction = firstPortalObstruction(level, focus);
+        return "Gateway attunement: " + ready + "/9. Missing: "
+                + (missing.length() == 0 ? "none" : missing)
+                + ". Portal opening: " + (obstruction == null ? "clear"
+                    : "blocked at " + obstruction.toShortString());
     }
 
     @SubscribeEvent
@@ -84,19 +116,7 @@ public final class GatewayManaRitual {
             level.setBlock(center, (BlockState)state.setValue((Property)CHARGED, (Comparable)Boolean.valueOf(false)), 3);
             player2.displayClientMessage((Component)Component.literal((String)"Gateway reset. Attuned school runes are preserved."), true);
         } else if (!((Boolean)state.getValue((Property)CHARGED)).booleanValue()) {
-            int ready = 0;
-            String missing = "";
-            for (int i = 0; i < OFFSETS.length; ++i) {
-                int[] d = OFFSETS[i];
-                BlockState stone = level.getBlockState(center.offset(d[0], 2, d[1]));
-                Block required = (Block)ForgeRegistries.BLOCKS.getValue(new ResourceLocation("school_equipment_complements", SCHOOLS[i] + "_runestone"));
-                if (stone.getBlock() == required && stone.hasProperty((Property)GatewayRunestones.CHARGE) && (Integer)stone.getValue((Property)GatewayRunestones.CHARGE) == 2) {
-                    ++ready;
-                    continue;
-                }
-                missing = missing.isEmpty() ? SCHOOLS[i] : missing + ", " + SCHOOLS[i];
-            }
-            player2.displayClientMessage((Component)Component.literal((String)("Gateway attunement: " + ready + "/9. Missing: " + (missing.isEmpty() ? "none" : missing))), false);
+            player2.displayClientMessage(Component.literal(inspection(level, center)), false);
         } else {
             player2.displayClientMessage((Component)Component.literal((String)"The gateway is open. Sneak and right-click its focus to reset."), true);
         }
