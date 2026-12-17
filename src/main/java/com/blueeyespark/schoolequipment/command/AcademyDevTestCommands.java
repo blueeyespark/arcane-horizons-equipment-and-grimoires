@@ -26,6 +26,24 @@ public final class AcademyDevTestCommands {
                             .inspection(player.serverLevel(), focus)), false);
                     return 1;
                 }))
+                .then(Commands.literal("chapel").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    if (!player.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM)) {
+                        ctx.getSource().sendFailure(Component.literal(
+                            "Chapel preview must run inside the Forgotten Realm in a disposable world."));
+                        return 0;
+                    }
+                    var origin = player.blockPosition();
+                    if (!com.blueeyespark.schoolequipment.gateway.ForgottenChapelFeature
+                            .build(player.serverLevel(), origin, false)) {
+                        ctx.getSource().sendFailure(Component.literal(
+                            "No flat, clear 13x13 chapel plot here. Find solid, dry ground with ten clear blocks above."));
+                        return 0;
+                    }
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Chapel preview placed: examine the manuscript cache and repair the east chalk line."), false);
+                    return 1;
+                }))
                 .then(Commands.literal("gateway").executes(ctx -> {
                     var player = ctx.getSource().getPlayerOrException();
                     if (!com.blueeyespark.schoolequipment.gateway.GatewayTestArena.build(player))
@@ -80,7 +98,7 @@ public final class AcademyDevTestCommands {
                 }))
                 .then(Commands.literal("help").executes(ctx -> {
                     ctx.getSource().sendSuccess(() -> Component.literal(
-                        "Testing commands: /arcane_horizons test gateway | ritual | enter | leave | academy | status. "
+                        "Testing commands: /arcane_horizons test chapel | gateway | ritual | enter | leave | academy | status. "
                         + "These are operator-only and do not simulate the nine-school ritual."), false);
                     return 1;
                 }))));
