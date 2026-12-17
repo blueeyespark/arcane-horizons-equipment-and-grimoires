@@ -32,7 +32,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class ChalkMarkBlock extends Block {
     public static final IntegerProperty SCHOOL = IntegerProperty.create("school", 0, 8);
     public static final EnumProperty<ChalkStroke> STROKE = EnumProperty.create("stroke", ChalkStroke.class);
-    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 0.125, 16);
+    // The model stays paper-thin, but the selection shape must be usable:
+    // 0.125 *pixels* was almost impossible to target with a chalk tool.
+    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 1, 16);
 
     public ChalkMarkBlock() {
         super(BlockBehaviour.Properties.copy(Blocks.WHITE_CARPET)
