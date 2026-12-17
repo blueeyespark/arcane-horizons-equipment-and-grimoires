@@ -55,6 +55,15 @@ public final class GatewayRunestones {
             BLOCK_ENTITIES.register("addon_runestone", () ->
                     BlockEntityType.Builder.of(AddonRunestoneBlockEntity::new,
                             ADDON_RUNESTONE.get()).build(null));
+    /** Wind is explicitly verified against the owner's original
+     * wind_spellbooks-1.20.1-1.0.3.jar, not inferred from a pack filename.
+     * This OPTIONAL school is never a tenth mandatory Realm Gateway altar.
+     */
+    public static final RegistryObject<Block> WIND_RUNESTONE =
+            BLOCKS.register("wind_runestone", () -> new Stone("wind"));
+    public static final RegistryObject<Item> WIND_RUNESTONE_ITEM =
+            ITEMS.register("wind_runestone", () -> new BlockItem(
+                    WIND_RUNESTONE.get(), new Item.Properties()));
     public static final RegistryObject<Block> CHALK_MARK = BLOCKS.register("chalk_mark", ChalkMarkBlock::new);
     public static final RegistryObject<Block> SCHOOL_CHALK_INSCRIPTION = BLOCKS.register("school_chalk_inscription", SchoolChalkInscriptionBlock::new);
     public static final RegistryObject<BlockEntityType<SchoolChalkInscriptionBlockEntity>> SCHOOL_CHALK_ENTITY = BLOCK_ENTITIES.register("school_chalk_inscription", () -> BlockEntityType.Builder.of(SchoolChalkInscriptionBlockEntity::new, SCHOOL_CHALK_INSCRIPTION.get()).build(null));
@@ -123,6 +132,7 @@ public final class GatewayRunestones {
                 case "ender" -> 5;
                 case "nature" -> 7;
                 case "eldritch" -> 8;
+                case "wind" -> 9;
                 default -> -1;
             };
             if (schoolId < 0) return;
@@ -150,7 +160,10 @@ public final class GatewayRunestones {
                     && level instanceof net.minecraft.server.level.ServerLevel server
                     && ForgottenSanctuaryTrial.attempt(server, pos, state, caster, school))
                 return InteractionResult.CONSUME;
-            ResourceLocation expected = new ResourceLocation(this.school.equals("eldritch") ? GatewayRunestones.MODID : "irons_spellbooks", this.school + "_rune");
+            ResourceLocation expected = new ResourceLocation(
+                    this.school.equals("eldritch") ? GatewayRunestones.MODID
+                    : this.school.equals("wind") ? "wind_spellbooks" : "irons_spellbooks",
+                    this.school + "_rune");
             if (!expected.equals((Object)ForgeRegistries.ITEMS.getKey(held.getItem()))) {
                 return InteractionResult.PASS;
             }
@@ -173,6 +186,7 @@ public final class GatewayRunestones {
                         case "ender" -> 5;
                         case "blood" -> 6;
                         case "nature" -> 7;
+                        case "wind" -> 9;
                         default -> 8;
                     }), pos.getX() + .5, pos.getY() + 1.05, pos.getZ() + .5,
                         12, .25, .12, .25, .03);
