@@ -21,7 +21,8 @@
       "shade": false,
       "faces": {
         "up": {
-          "texture": "#mark"
+          "texture": "#mark",
+          "tintindex": 0
         }
       }
     },
@@ -39,7 +40,8 @@
       "shade": false,
       "faces": {
         "up": {
-          "texture": "#mark"
+          "texture": "#mark",
+          "tintindex": 0
         }
       }
     },
@@ -57,7 +59,8 @@
       "shade": false,
       "faces": {
         "up": {
-          "texture": "#mark"
+          "texture": "#mark",
+          "tintindex": 0
         }
       }
     },
@@ -75,7 +78,8 @@
       "shade": false,
       "faces": {
         "up": {
-          "texture": "#mark"
+          "texture": "#mark",
+          "tintindex": 0
         }
       }
     },
@@ -93,7 +97,8 @@
       "shade": false,
       "faces": {
         "up": {
-          "texture": "#mark"
+          "texture": "#mark",
+          "tintindex": 0
         }
       }
     }
