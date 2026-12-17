@@ -21,6 +21,12 @@ assert wind[0]["sha256"] == "925189907f1f1a925751bf921685769e75c67d36d5ff46d12e2
 assert 'BLOCKS.register("wind_runestone", () -> new Stone("wind"))' in java
 assert 'this.school.equals("wind") ? "wind_spellbooks"' in java
 assert 'case "wind" -> 9' in java
+school_catalog = (root/"src/main/java/com/blueeyespark/schoolequipment/school/SchoolFeatureRegistry.java").read_text()
+assert "VERIFIED_ADDON_IMPLEMENTED" in school_catalog
+assert 'new ResourceLocation("wind_spellbooks", "wind")' in school_catalog
+assert 'ModList.get().isLoaded("wind_spellbooks")' in school_catalog
+assert 'hasRunestone() { return runestone != Coverage.DISCOVERED_NOT_IMPLEMENTED;' in school_catalog
+
 assert "case 9 -> ParticleTypes.CLOUD" in ritual
 assert 'ModList.get().isLoaded("wind_spellbooks")' in tab
 assert '"wind_runestone")' in tab
