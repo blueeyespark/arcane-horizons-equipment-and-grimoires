@@ -94,6 +94,7 @@ public final class GatewayArrival extends SavedData {
             if (!AcademyGatewayWard.canBuild(realm, center)) continue;
             GatewayArrivalSanctuaryBuilder.build(realm, center);
             AcademyGatewayWard.build(realm, center);
+            AcademyGrandLibraryWing.build(realm, center);
             AcademyStudyPavilions.build(realm, center);
             data.academyLayoutVersion = 1;
             data.center = center; data.setDirty();
