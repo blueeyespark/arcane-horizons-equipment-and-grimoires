@@ -432,6 +432,45 @@ public final class GatewayTravelGameTests {
         h.assertTrue(schools.equals(java.util.Set.of("fire", "ice", "lightning",
                 "holy", "blood", "evocation", "ender", "nature")),
                 "Missing public school from Academy quadrangle");
+        h.assertTrue(AcademySpecialistWings.insidePreflight(),
+                "Specialist wings overlap original ward or school study quadrangle");
+        h.assertTrue(AcademySpecialistWings.WINGS.size() == 3,
+                "Observatory, Herbarium and Workshop curriculum incomplete");
+        for (var wing : AcademySpecialistWings.WINGS) {
+            BlockPos center = wing.center(origin);
+            net.minecraft.world.level.block.Block expectedGlass = switch (wing.id()) {
+                case "observatory_gate" -> Blocks.LIGHT_BLUE_STAINED_GLASS;
+                case "garden_gate" -> Blocks.GREEN_STAINED_GLASS;
+                case "workshop_gate" -> Blocks.ORANGE_STAINED_GLASS;
+                default -> Blocks.AIR;
+            };
+            h.assertTrue(realm.getBlockState(center.above(6)).is(expectedGlass),
+                "Specialist skylight not school-colored: " + wing.id());
+            BlockPos entry = center.offset(0, 1, wing.z() < 0 ? 4 : -4);
+            h.assertTrue(realm.getBlockState(entry).isAir(),
+                "Specialist wing public front arch obstructed: " + wing.id());
+            h.assertTrue(realm.getBlockState(center.offset(2, 1, 0))
+                .is(GatewayRunestones.GATEWAY_VEIL.get()),
+                "Original return veil destroyed by specialist wing: " + wing.id());
+            BlockPos chestPos = center.offset(-1, 1, 2);
+            var archive = realm.getBlockEntity(chestPos);
+            h.assertTrue(archive instanceof
+                net.minecraft.world.level.block.entity.ChestBlockEntity,
+                "Specialist guide chest not generated: " + wing.id());
+            h.assertTrue(((net.minecraft.world.level.block.entity.ChestBlockEntity)archive)
+                    .getItem(0).is(net.minecraft.world.item.Items.WRITTEN_BOOK),
+                "Specialist wing has no authored school manuscript: " + wing.id());
+            var savedShelf = center.offset(-2, 2, 2);
+            var original = realm.getBlockState(savedShelf);
+            try {
+                realm.setBlock(savedShelf, Blocks.GOLD_BLOCK.defaultBlockState(), 3);
+                GatewayArrival.getOrCreate(realm);
+                h.assertTrue(realm.getBlockState(savedShelf).is(Blocks.GOLD_BLOCK),
+                    "Returning to the Academy rewrote a player's specialist room");
+            } finally {
+                realm.setBlock(savedShelf, original, 3);
+            }
+        }
         h.assertTrue(AcademyGrandLibraryWing.insidePreflight(),
                 "Expanded library escapes the preflighted Gateway Ward footprint");
         h.assertTrue(realm.getBlockState(origin.offset(-15, 6, -15))
