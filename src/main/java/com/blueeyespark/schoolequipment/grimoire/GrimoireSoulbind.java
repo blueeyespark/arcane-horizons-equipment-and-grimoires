@@ -98,12 +98,17 @@ public final class GrimoireSoulbind {
             if (announceFailures) say(owner, "Clear an inventory slot before recalling your book.", false);
             return false;
         }
-        ItemStack moved = book.copy(); // same persistent BookId and all real spells/Insight
-        if (!owner.getInventory().add(moved)) {
-            if (announceFailures) say(owner, "Soulcall could not deliver the physical book.", false);
+        ItemStack moved = book.copy(); // full item NBT, same BookId and spell pages
+        inv.setItem(slot, ItemStack.EMPTY);
+        if (!inv.getItem(slot).isEmpty()) {
+            if (announceFailures) say(owner, "Carrier inventory refused to release the book.", false);
             return false;
         }
-        inv.setItem(slot, ItemStack.EMPTY); // remove source only AFTER owner receives one
+        if (!owner.getInventory().add(moved)) {
+            inv.setItem(slot, book); // rollback: never destroy the original
+            if (announceFailures) say(owner, "Soulcall could not deliver the book; it remains with the carrier.", false);
+            return false;
+        }
         inv.setChanged();
         owner.getInventory().setChanged();
         carrier.containerMenu.broadcastChanges();
