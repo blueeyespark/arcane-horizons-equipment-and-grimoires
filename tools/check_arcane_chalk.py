@@ -24,7 +24,13 @@ def check():
                    and p["apply"]["model"] == model for p in parts), school
         glyph = read(ASSETS / "models/block" / f"chalk_glyph_{school}.json")
         texture = glyph["textures"]["mark"]
-        assert texture == f"{NS}:block/{school}_runestone_2", (school, texture)
+        # New original chalk-only marks intentionally no longer display an
+        # entire stone runestone face: keep approval of the *real* runestone
+        # texture independent from the floor inscription model.
+        assert texture == "minecraft:block/white_concrete", (school, texture)
+        assert len(glyph["elements"]) >= 5, school
+        assert all(element["faces"]["up"].get("tintindex") == 0
+                   for element in glyph["elements"]), school
         assert (ASSETS / "textures/block" / f"{school}_runestone_2.png").is_file(), school
     for face in ("north", "east", "south", "west"):
         assert any(p["when"] == {"stroke": "line", "facing": face}
@@ -50,7 +56,7 @@ def check():
         assert f"item.{NS}.{item}" in lang
     chalk_source = (ROOT / "src/main/java/com/blueeyespark/schoolequipment/gateway/ArcaneChalkItem.java").read_text()
     assert 'MODE_SCHEMA_KEY' in chalk_source and 'stored == 2) return 4' in chalk_source
-    print("Arcane Chalk glyph/line/arc/circle/eraser and V1 eraser migration checks passed; client tests still required.")
+    print("Arcane Chalk original thin tinted glyph/line/arc/circle and V1 eraser migration checks passed; client tests still required.")
 
 if __name__ == "__main__":
     check()
