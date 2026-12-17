@@ -26,6 +26,29 @@ public final class AcademyDevTestCommands {
                             .inspection(player.serverLevel(), focus)), false);
                     return 1;
                 }))
+                .then(Commands.literal("schools").executes(ctx -> {
+                    // Read actual loaded school IDs, not the 234-archive
+                    // manifest's display names, which aren't registry proof.
+                    var found = com.blueeyespark.schoolequipment.school.SchoolFeatureRegistry
+                            .discovered();
+                    long addons = found.stream()
+                        .filter(s -> s.legacyChalkIndex().isEmpty()).count();
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Live Iron school registry: " + found.size()
+                        + " school IDs; " + addons + " addon schools. "
+                        + "Addon runestones accept only installed IDs."), false);
+                    for (var school : found) {
+                        if (school.legacyChalkIndex().isPresent()) continue;
+                        var runeId = new net.minecraft.resources.ResourceLocation(
+                            school.id().getNamespace(), school.id().getPath() + "_rune");
+                        boolean hasNativeRune = net.minecraftforge.registries.ForgeRegistries.ITEMS
+                            .containsKey(runeId);
+                        ctx.getSource().sendSuccess(() -> Component.literal(
+                            school.id() + " | native rune item=" + hasNativeRune
+                            + " | generic Addon Runestone=available"), false);
+                    }
+                    return (int) addons;
+                }))
                 .then(Commands.literal("tools").executes(ctx -> {
                     var player = ctx.getSource().getPlayerOrException();
                     var inventory = player.getInventory();
