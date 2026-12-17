@@ -207,6 +207,13 @@ public final class ForgottenChapelFeature extends Feature<NoneFeatureConfigurati
                     net.minecraft.world.item.Items.BOOK, 3));
             chest.setItem(3, new net.minecraft.world.item.ItemStack(
                     net.minecraft.world.item.Items.LAPIS_LAZULI, 4));
+            // This is a real learning chapel: give explorers the actual
+            // writing tool so its broken eastern connection can be repaired
+            // without leaving the Realm to craft chalk first.
+            chest.setItem(4, new net.minecraft.world.item.ItemStack(
+                    GatewayRunestones.ARCANE_CHALK.get()));
+            chest.setItem(5, new net.minecraft.world.item.ItemStack(
+                    GatewayRunestones.ARCANE_BRUSH.get()));
             chest.setChanged();
         }
 
