@@ -28,13 +28,20 @@ public final class ModCreativeTabs {
             output.accept((ItemLike)ModItems.ELDRITCH_BOOTS.get());
             output.accept((ItemLike)ModItems.ACCESSORY_SLOT_UPGRADE.get());
             output.accept((ItemLike)ModItems.MASTER_GRIMOIRE.get());
-            // The large 361-state Arcane Glyph is an internal generated
-            // floor marker, not a separate chalk tool. Keep its registered
-            // BlockItem ID for existing worlds, but do not expose it as a
-            // misleading creative inventory item. Players draw with chalk.
+            // The writing toolkit belongs together in Creative, separate
+            // from the runestones and internal worldgen blocks.
+            output.accept(com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ARCANE_CHALK.get());
+            output.accept(com.blueeyespark.schoolequipment.gateway.GatewayRunestones.INFUSED_CHALK.get());
+            output.accept(com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ANCIENT_CHALK.get());
+            output.accept(com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ARCANE_BRUSH.get());
+            // The large 361-state floor glyph is internal: keep its BlockItem
+            // registry identity for old saves, not as another creative item.
+            // Skip the tools already added above so no duplicates appear.
             com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ITEMS.getEntries()
                 .stream()
-                .filter(item -> !item.getId().getPath().equals("arcane_glyph"))
+                .filter(item -> !java.util.Set.of("arcane_glyph", "arcane_chalk",
+                        "infused_chalk", "ancient_chalk", "arcane_brush")
+                        .contains(item.getId().getPath()))
                 .forEach(item -> output.accept(item.get()));
             ModItems.INSIGHT_CRYSTALS.forEach(crystal -> output.accept((ItemLike)crystal.get()));
          }).build());
