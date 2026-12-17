@@ -244,3 +244,34 @@ optional arch was safely built or intentionally skipped; the five-wide veil
 and realm travel logic remain unchanged. The Chapel's optional paired galleries
 and optional scriptorium require gameplay accessibility review before the
 feature can be labeled finished.
+
+
+## Final polish before Chapel/Chalk/Gateway owner acceptance (new experimental)
+
+- Chapel placed-feature rarity improved from **1 in 38 to 1 in 24 attempts**
+  in fresh Arcane Plains worldgen. Strict natural-ground/empty-space checks
+  still apply, so this is NOT a guarantee that one spawns in every 24 chunks.
+  The old-save terrain is not retroactively changed.
+- Chapel roofs include a luminous amethyst-and-sea-lantern crown, and the
+  interior gained stained-glass oculi, nave ribs and processional lamps.
+  Review silhouette from the outside and aisle clearance inside.
+- The Gateway **developer-only** `/arcane_horizons test gateway` arena now
+  includes nine true Arcane Horizons glyphs plus four chalk connection markers
+  in addition to the original charged rune blocks. Decorative chalk is
+  intentionally **not** a fake substitute for the nine-runestone requirement.
+- **Eyedropper usability:** hold any chalk and sneak-click an existing mark
+  that is not the center of a known ritual to copy its school and stroke
+  mode without spending durability. Sneak-clicking an Evocation/Nature
+  ritual center keeps its formation-preview function. Loaded addon-school
+  inscriptions can also be sampled, but unsupported addon providers are
+  not invented. The saved V1 eraser migration remains unchanged.
+- A dedicated Forge GameTest now covers legacy school/arc sampling and
+  durability, in addition to the existing ritual preview and Chapel lore
+  checks.
+
+**Test order after exact-head CI is green:** (1) create new disposable world,
+(2) `test chalk` palette and eyedropper/brush functionality,
+(3) `test enter` then `test chapel` and its optional annex/crypt,
+(4) `test gateway` plus real spell-cast convergence and return.
+Only then can owner screenshots and feedback settle the final visuals.
+Never move to main or publish because of a static pass alone.
