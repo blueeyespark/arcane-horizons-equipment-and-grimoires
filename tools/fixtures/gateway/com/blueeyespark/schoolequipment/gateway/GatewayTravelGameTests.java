@@ -416,6 +416,29 @@ public final class GatewayTravelGameTests {
         h.assertTrue(schools.equals(java.util.Set.of("fire", "ice", "lightning",
                 "holy", "blood", "evocation", "ender", "nature")),
                 "Missing public school from Academy quadrangle");
+        h.assertTrue(AcademyGrandLibraryWing.insidePreflight(),
+                "Expanded library escapes the preflighted Gateway Ward footprint");
+        h.assertTrue(realm.getBlockState(origin.offset(-15, 6, -15))
+                    .is(Blocks.PURPLE_STAINED_GLASS),
+                "Grand Library skylight was not constructed");
+        h.assertTrue(realm.getBlockState(origin.offset(-15, 1, -11)).isAir(),
+                "Grand Library public entrance was blocked");
+        h.assertTrue(realm.getBlockState(origin.offset(-18, 1, -15))
+                    .is(Blocks.BOOKSHELF),
+                "Expanded library has no deep shelving");
+        h.assertTrue(realm.getBlockState(origin.offset(-13, 1, -15))
+                    .is(GatewayRunestones.GATEWAY_VEIL.get()),
+                "Library expansion destroyed the original shared return veil");
+        BlockPos modifiedShelf = origin.offset(-18, 2, -15);
+        var originalShelf = realm.getBlockState(modifiedShelf);
+        try {
+            realm.setBlock(modifiedShelf, Blocks.GOLD_BLOCK.defaultBlockState(), 3);
+            GatewayArrival.getOrCreate(realm);
+            h.assertTrue(realm.getBlockState(modifiedShelf).is(Blocks.GOLD_BLOCK),
+                    "Academy reentry overwrote a player's changes to the Grand Library");
+        } finally {
+            realm.setBlock(modifiedShelf, originalShelf, 3);
+        }
         var firstChest = AcademyStudyPavilions.PAVILIONS.get(0).chest(origin);
         var retained = realm.getBlockEntity(firstChest);
         ((net.minecraft.world.level.block.entity.ChestBlockEntity)retained).setItem(2,
