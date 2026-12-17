@@ -141,7 +141,12 @@ modern build and headless tests pass.** Use a disposable 1.20.1 Forge world.
    the native Arcane Plains biome gate **only in the operator command**;
    normal worldgen keeps its original biome constraints.
 3. Inspect the chapel roof and stained glass, seats, altar, bookshelves,
-   manuscript chest, and center Evocation chalk circle. Verify the manuscript
+   manuscript chest, and center Evocation chalk circle. If the two side plots
+   were safe, the Chapel also contains paired book galleries with open nave
+   passages. If the lower terrain was safe, a trapdoor at x+4,z-2 leads down
+   the ladder to an optional underground scriptorium. The dev command reports
+   whether both optional sections were generated. A skipped annex must NOT
+   overwrite terrain or be incorrectly reported as built. Verify the manuscript
    `The Broken Convergence` explains why the east connector is missing.
 4. Repair the east line using Arcane Chalk in LINE mode. The writing tool
    now automatically snaps the connection to the horizontal axis when it
