@@ -30,6 +30,53 @@ public final class ForgottenAcademyJournals {
             "The great ritual recognized nine signatures even when the Council announced only eight. The records conflict. Search the other sanctuaries before deciding whom to believe.");
     }
 
+    /** Biome-specific crypt journal beneath each real sanctuary. Discovering
+     * these pages does not award, upgrade or bypass a native Iron spell.
+     */
+    public static ItemStack sanctuaryVaultGuide(String school) {
+        return switch (school) {
+            case "fire" -> book("Embers Below", "Fire Prefect",
+                "This archive was carved beneath the pyromancers' court. Kindling is easier than restraint.",
+                "The ancient Fire focus asks you to light its campfire before casting a genuine Fire spell. Let the flame burn before your offering.",
+                "The school sealed one blaze reagent here for those who remembered the lesson.");
+            case "ice" -> book("Still Waters", "Ice Prefect",
+                "The Frozen Dominion preserved manuscripts in the frost below the shrine.",
+                "Fill the ancient focus cauldron with powder snow. Demonstrate the actual Ice school while the memory of winter holds.",
+                "The public Eight taught preservation without cruelty.");
+            case "lightning" -> book("Copper Conductors", "Storm Prefect",
+                "The electrical court marked its lessons in green copper and dark stone.",
+                "Activate the Lightning focus conductor, then cast a registered Lightning spell before offering the copper reagent.",
+                "The old Observatory charted each storm before the Severance.");
+            case "holy" -> book("A Candle's Vigil", "Holy Prefect",
+                "This vault was kept bright even when the Academy fell silent.",
+                "Light the ceremonial Holy candle and demonstrate a real Holy spell. The glowstone offering completes the rite.",
+                "The vanished ninth seat was debated here, never named.");
+            case "blood" -> book("Crimson Circuit", "Blood Prefect",
+                "Power flowed through the old crimson conduits, but the lecturers forbade careless sacrifice.",
+                "Supply redstone power to the Blood focus wire, then cast a legitimate Blood spell with the rite active.",
+                "The small redstone cache is a tool, not a shortcut to mastery.");
+            case "evocation" -> book("A Scholar's Shelf", "Evocation Prefect",
+                "Not every book should fly. Some belong in the shelf beneath the old evoker's court.",
+                "Insert a book into the ancient chiseled bookshelf; the shelf recognizes an authentic Evocation spell.",
+                "The permanent Master Grimoire remembers its owner, but this is only a public study archive.");
+            case "ender" -> book("Between Distances", "Ender Prefect",
+                "The Astral Frontier moves distances without changing their destinations.",
+                "Strike the Ender focus target with a projectile, then cast an actual Ender spell during the brief powered interval.",
+                "One Ender Pearl remains to assist the next expedition home.");
+            case "nature" -> book("A Living Compost", "Nature Prefect",
+                "The Verdant Wilds are not a garden under glass. They reclaim every ruin.",
+                "Fill the Nature focus composter fully, then demonstrate a living Nature spell. Present moss to complete your record.",
+                "The laboratory kept natural materials for students, not fabricated spell scrolls.");
+            case "eldritch" -> book("The Sealed Vault", "Veiled Archivist",
+                "This archive was hidden beneath the ninth sanctuary for those who had earned the Eight Foundations.",
+                "Awaken the sculk sensor through a vibration and cast a genuine Eldritch spell while the sensor listens.",
+                "The Echo Shard is an offering after the Eight are proven, never proof of a free forbidden spell.",
+                "The Ninth Seat did not vanish. Its history was covered with silence.");
+            default -> book("Uncatalogued Ruin", "Forgotten Archivist",
+                "No authorized school record survives for this archive.");
+        };
+    }
+
     /** The forbidden ninth is disclosed only to a scholar already attuned
      * to all eight public schools. The text is discovery lore, NEVER a
      * shortcut past Iron's native spell research or mastery requirements.
