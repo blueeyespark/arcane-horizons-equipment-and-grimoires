@@ -27,9 +27,17 @@
 
 Each focus is created **only in new sanctuary worldgen**; no retroactive replacement of existing player buildings or storage. The distinctive obelisk accent is checked server-side; the focus's real vanilla block state is checked at the same moment as a genuine native spell cast. Academy Hall lore books describe both of their associated focus puzzles; the sealed book teaches the ninth without offering shortcuts.
 
+## New optional underground school archives
+
+The nine sanctuaries now have a **first authored subterranean exploration annex**, not merely an outdoor 9×9 altar. In newly generated world terrain where the same **9×9 footprint** has sufficient depth and no groundwater, lava or existing block entities, the sanctuary adds a **9×9 enclosed, school-coloured crypt** beneath the forecourt, with an eight-step navigable descent, two decorated reading niches, subtle lighting and an accessible study chest. The original outdoor runestone, focus, four obelisks and surface ritual remain unchanged.
+
+Every archive has its own **written in-world lore manuscript** and a very small school-appropriate vanilla resource cache. Fire contains *Embers Below*, Ice *Still Waters*, Lightning *Copper Conductors*, Holy *A Candle's Vigil*, Blood *Crimson Circuit*, Evocation *A Scholar's Shelf*, Ender *Between Distances*, Nature *A Living Compost*, and the Eldritch vault *The Sealed Vault*. There are three distinct internal furniture/column arrangements and nine corresponding palette/loot/manuscript variants; these are a first exploratory foundation **not yet nine complete combat or boss dungeons**.
+
+The hidden Eldritch archive's lore may be found by an explorer but does not unlock any third-party spell or bypass the Eight Foundations. If excavation is unsafe because of fluids or an existing tile entity, the vault is **skipped cleanly** and the authentic surface sanctuary still spawns. No retroactive excavation occurs on previously saved worlds; no adjacent chunks or other mod items/recipes/configs are edited.
+
 ## Known scope limits and verification
 
-- The authentic nine focuses are much more varied than the original single item-offering loop; **full authored school-specific dungeon layouts, bosses, puzzles and larger story rewards are still not finished.**
+- The authentic nine focuses are much more varied than the original single item-offering loop; **full authored school-specific boss fights, larger multi-room dungeons, advanced school puzzles, and story rewards are still not finished.**
 - Exact head Forge CI, headless Gateway GameTests, New Magic's 234-JAR runtime, single-player client, dedicated server, graphics, and saved-world validation are separate acceptance gates. Portable build success is not proof of installed-pack compatibility.
 - Run through all nine physical interactions in Survival: verify inactive/active transitions, correct school cast, uncharged or swapped rune rejection, authentic four-tipped sanctuary checks, time-limited proof, correct offering debit, no repeat XP, player-isolated records, respawn, portal return, and Eight Foundations requirement for Eldritch.
 - Do not modify any of the **233 other mod JARs**, external configurations, or their research/crafting systems. Dynamic Grimoire addon discovery remains separate from manually authored sanctuaries.
