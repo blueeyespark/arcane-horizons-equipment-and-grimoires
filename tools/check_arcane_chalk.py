@@ -52,6 +52,11 @@ def check():
         held = read(ASSETS / "models/item" / f"{item}.json")
         assert held["parent"] == "minecraft:block/block", item
         assert len(held["elements"]) >= 8, item
+        assert any(any(face.get("tintindex") == 0
+                           for face in element["faces"].values())
+                       for element in held["elements"]), item
+        assert held["textures"]["ink"] == "minecraft:block/white_concrete", item
+
         assert "firstperson_righthand" in held["display"], item
         assert "thirdperson_righthand" in held["display"], item
         assert "gui" in held["display"] and "ground" in held["display"], item
@@ -64,6 +69,12 @@ def check():
     recipe = read(DATA / "recipes/arcane_brush.json")
     assert recipe["result"]["item"] == f"{NS}:arcane_brush"
     assert "item." + NS + ".arcane_brush" in read(ASSETS / "lang/en_us.json")
+    visual = (ROOT / "src/main/java/com/blueeyespark/schoolequipment/gateway/GatewayVisualClient.java").read_text()
+    assert "RegisterColorHandlersEvent.Item" in visual
+    assert "GatewayRunestones.INFUSED_CHALK.get()" in visual
+    assert "GatewayRunestones.ANCIENT_CHALK.get()" in visual
+    assert "chalkSchoolColor" in visual
+
     registry = (ROOT / "src/main/java/com/blueeyespark/schoolequipment/gateway/GatewayRunestones.java").read_text()
     assert 'ITEMS.register("arcane_brush", ArcaneBrushItem::new)' in registry
     brush_source = (ROOT / "src/main/java/com/blueeyespark/schoolequipment/gateway/ArcaneBrushItem.java").read_text()
