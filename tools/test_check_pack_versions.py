@@ -8,6 +8,14 @@ def dep(id,range="[0,)",mandatory=True,side="BOTH"):
  return dict(modId=id,versionRange=range,mandatory=mandatory,side=side)
 def accepting(pairs):return ["true"]*len(pairs)
 class PreflightTests(unittest.TestCase):
+ def test_omitted_range_rejects_present_optional_dependency_like_forge(self):
+  requirement=dict(modId="jei",mandatory=False,side="CLIENT")
+  rows=[record(dependencies=[requirement]),record("jei","15.75.0.244")]
+  result=evaluate(rows,"47.4.28","1.20.1","client")
+  self.assertEqual(len(result["declared_conflicts"]),1)
+  self.assertEqual(result["declared_conflicts"][0]["range"],"")
+  absent=evaluate(rows[:1],"47.4.28","1.20.1","client")
+  self.assertTrue(absent["declared_constraints_satisfied"])
  def test_native_maven_boundaries_qualifiers_and_unions(self):
   pairs=[("[47.4.10,48)","47.4.10"),("[47.4.10,48)","47.4.0"),("[47.4.10,48)","48"),("[1.0,2)","1.10"),("[1.0,2)","1.0-beta"),("(,1.0],[1.2,)","1.1"),("[1.0]","1.0")]
   self.assertEqual(maven_probe(pairs),["true","false","false","true","false","false","true"])

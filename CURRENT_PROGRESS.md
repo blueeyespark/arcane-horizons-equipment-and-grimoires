@@ -1,3 +1,7 @@
+# December 17: current pack startup repair
+
+The actual New Magic Mod Pack now contains 365 jars and the unchanged Realm 18 owner jar. Startup remains blocked by Runic Skills / Unholyhexcraft stack-limit injections. See [current roster, owner decisions, fixes and remaining work](modpack/new-magic/snapshots/2026-12-17-startup-repair/README.md). Older Gateway 17 / 234-jar receipts below are historical.
+
 # Start here — current Arcane Horizons and modpack handoff
 
 Updated December 15–16, 2026. **Read on `main`**; Gateway source, the latest GPT edit Grimoire and New Magic 0.10 were integrated through [PR #7](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/7) and [PR #9](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/9). The single source-of-truth for branch status, acceptance gates and outstanding prototypes is [the consolidation register](docs/CONSOLIDATION_STATUS.md). This is the current shared development handoff for Codex and ChatGPT.
@@ -18,6 +22,7 @@ Gateway17 restores the **exact five physical-book assets from the latest install
 - **Runtime:** Minecraft 1.20.1 / Forge 47.4.28 / Iron Spells 3.16.4 /
   IronsLib 2.4.0. Other reference profiles keep their own pins.
 - [Full installed list](modpack/new-magic/MOD_LIST.md).
+- [December17 expanded spelling and dependency search](modpack/new-magic/IRON_SEARCH_VARIANTS_2026_12_17.md): new candidates, known aliases, newer-version leads and host/version checks; research only.
 - [Exact versions, original URLs and hashes](modpack/new-magic/pack.lock.json).
 - [Verified results](modpack/new-magic/VERIFICATION.json) and
   [installation receipt](modpack/new-magic/INSTALLATION.json).
