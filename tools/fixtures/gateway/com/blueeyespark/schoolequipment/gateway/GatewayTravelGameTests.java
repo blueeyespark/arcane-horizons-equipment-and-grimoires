@@ -849,4 +849,24 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
 
+
+    @GameTest(template="ritual_arena")
+    public static void sanctuaryVaultRefusesPlayerBlocksOresAndUnknownTerrain(GameTestHelper h) {
+        h.assertTrue(SanctuaryTrialVault.safeNaturalTerrain(Blocks.STONE.defaultBlockState()),
+            "Ordinary untouched stone should permit an optional archive");
+        h.assertTrue(SanctuaryTrialVault.safeNaturalTerrain(Blocks.DEEPSLATE.defaultBlockState()),
+            "Ordinary deepslate should permit an optional archive");
+        h.assertTrue(!SanctuaryTrialVault.safeNaturalTerrain(Blocks.CHEST.defaultBlockState()),
+            "Player storage must not be carved by sanctuary worldgen");
+        h.assertTrue(!SanctuaryTrialVault.safeNaturalTerrain(Blocks.STONE_BRICKS.defaultBlockState()),
+            "Existing stone-brick buildings must not be carved");
+        h.assertTrue(!SanctuaryTrialVault.safeNaturalTerrain(Blocks.DIAMOND_ORE.defaultBlockState()),
+            "Valuable ores must not be overwritten as generic stone");
+        h.assertTrue(!SanctuaryTrialVault.safeNaturalTerrain(Blocks.DIAMOND_BLOCK.defaultBlockState()),
+            "Player-placed materials must not be replaced");
+        h.assertTrue(!SanctuaryTrialVault.safeNaturalTerrain(Blocks.OBSIDIAN.defaultBlockState()),
+            "Unrecognized terrain must fail closed");
+        h.succeed();
+    }
+
 }
