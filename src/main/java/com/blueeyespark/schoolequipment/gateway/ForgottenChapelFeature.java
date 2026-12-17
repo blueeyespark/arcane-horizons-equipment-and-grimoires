@@ -107,6 +107,14 @@ public final class ForgottenChapelFeature extends Feature<NoneFeatureConfigurati
             }
         }
 
+        // A luminous crown on the roof makes this rare study chapel
+        // recognizable above the Arcane Plains canopy without requiring a
+        // beacon block or new rendering dependency. All pieces fit the
+        // main building's inspected height limit (+9).
+        set(level, origin, 0, 9, 0, Blocks.SEA_LANTERN.defaultBlockState());
+        for (int z : new int[]{-2, 2}) {
+            set(level, origin, 0, 9, z, Blocks.AMETHYST_BLOCK.defaultBlockState());
+        }
         // The Founders' lanterns form a visible processional cross.
         // The high arches and narrow stained-glass details read as a
         // magical chapel rather than a square bookshelf warehouse. These
