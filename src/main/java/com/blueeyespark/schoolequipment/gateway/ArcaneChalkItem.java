@@ -144,11 +144,9 @@ public final class ArcaneChalkItem extends Item {
                         pattern.displayName() + " integrity " + inspection.correct() + "/"
                             + inspection.required() + (inspection.complete() ? " — complete"
                             : ". Missing: " + String.join("; ", inspection.missing()))), false);
-                    for (BlockPos p : inspection.missingPositions()) {
-                        server.sendParticles(ParticleTypes.END_ROD,
-                            p.getX() + 0.5, p.getY() + 0.16, p.getZ() + 0.5,
-                            6, 0.14, 0.05, 0.14, 0.012);
-                    }
+                    player.displayClientMessage(Component.literal(
+                        ChalkRitualPattern.guide(pattern)), false);
+                    ChalkRitualPattern.showPreview(server, clicked, pattern);
                 }
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
