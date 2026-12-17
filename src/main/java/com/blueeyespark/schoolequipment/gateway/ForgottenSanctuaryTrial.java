@@ -130,7 +130,8 @@ public final class ForgottenSanctuaryTrial {
         if (!SanctuarySpellProof.recent(player, level, school, pos)) {
             player.displayClientMessage(Component.literal(
                 "Demonstrate a real " + schoolPath
-                + " spell near this charged sanctuary, then make the offering within five minutes."), false);
+                + " spell near this charged sanctuary, then make the offering within five minutes. "
+                + SanctuarySchoolFocus.instruction(schoolPath)), false);
             return true;
         }
 
