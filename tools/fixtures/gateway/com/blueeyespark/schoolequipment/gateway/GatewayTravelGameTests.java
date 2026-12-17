@@ -524,9 +524,9 @@ public final class GatewayTravelGameTests {
         h.assertTrue(visual.size() == AcademyStudyPavilions.PAVILIONS.size() + 1,
             "Academy did not create its four study-room books and one library wing book");
         long written = visual.stream().filter(d ->
-                d.getItemStack().is(net.minecraft.world.item.Items.WRITTEN_BOOK)).count();
+                net.minecraft.world.item.ItemStack.of(d.saveWithoutId(new CompoundTag()).getCompound("item")).is(net.minecraft.world.item.Items.WRITTEN_BOOK)).count();
         long enchanted = visual.stream().filter(d ->
-                d.getItemStack().is(net.minecraft.world.item.Items.ENCHANTED_BOOK)).count();
+                net.minecraft.world.item.ItemStack.of(d.saveWithoutId(new CompoundTag()).getCompound("item")).is(net.minecraft.world.item.Items.ENCHANTED_BOOK)).count();
         h.assertTrue(written == 1 && enchanted == 4,
             "Flying library books have wrong visual stacks; no real Master books belong here");
         GatewayArrival.getOrCreate(realm);
