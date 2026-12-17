@@ -115,6 +115,17 @@ public final class ForgottenChapelFeature extends Feature<NoneFeatureConfigurati
         for (int z : new int[]{-2, 2}) {
             set(level, origin, 0, 9, z, Blocks.AMETHYST_BLOCK.defaultBlockState());
         }
+        // Two compact bell turrets silhouette the archive's northern roof.
+        // Height <= +9, inside the already verified main-structure volume.
+        // No new entities, tile entities, custom geometry or mod dependencies.
+        for (int x : new int[]{-5, 5}) {
+            for (int y = 7; y <= 8; y++)
+                set(level, origin, x, y, -5,
+                        Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+            set(level, origin, x, 9, -5,
+                    Blocks.AMETHYST_BLOCK.defaultBlockState());
+        }
+
         // The Founders' lanterns form a visible processional cross.
         // The high arches and narrow stained-glass details read as a
         // magical chapel rather than a square bookshelf warehouse. These
@@ -228,7 +239,12 @@ public final class ForgottenChapelFeature extends Feature<NoneFeatureConfigurati
             for (int x = -1; x <= 1; x++) {
                 BlockPos pos = origin.offset(x, -1, z);
                 BlockState base = level.getBlockState(pos);
-                if (!base.isAir() && base.getFluidState().isEmpty())
+                // Do not pave over another mod's building, ore or inventory,
+                // even on a generated approach outside the main footprint.
+                if (!base.isAir() && base.getFluidState().isEmpty()
+                        && SanctuaryTrialVault.safeNaturalTerrain(base)
+                        && level.getBlockEntity(pos) == null
+                        && level.hasChunkAt(pos))
                     level.setBlock(pos, foundation, 2);
             }
         // Optional accessible study vault: fails closed on ores, water,
