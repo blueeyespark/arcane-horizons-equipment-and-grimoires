@@ -146,7 +146,8 @@ public final class ArcaneChalkItem extends Item {
                             : ". Missing: " + String.join("; ", inspection.missing()))), false);
                     player.displayClientMessage(Component.literal(
                         ChalkRitualPattern.guide(pattern)), false);
-                    ChalkRitualPattern.showPreview(server, clicked, pattern);
+                    if (player instanceof net.minecraft.server.level.ServerPlayer caster)
+                        ChalkRitualProjection.toggle(caster, clicked, pattern);
                 }
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
