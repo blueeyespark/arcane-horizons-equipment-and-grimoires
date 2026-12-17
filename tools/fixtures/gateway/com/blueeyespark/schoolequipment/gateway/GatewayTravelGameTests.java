@@ -965,4 +965,21 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
 
+
+    @GameTest(template="ritual_arena")
+    public static void chalkEyedropperCopiesSchoolAndStrokeWithoutBreakingOldTools(GameTestHelper h) {
+        var chalk = new net.minecraft.world.item.ItemStack(GatewayRunestones.ARCANE_CHALK.get());
+        var source = GatewayRunestones.CHALK_MARK.get().defaultBlockState()
+                .setValue(ChalkMarkBlock.SCHOOL, 2)
+                .setValue(ChalkMarkBlock.STROKE, ChalkStroke.ARC);
+        h.assertTrue(ArcaneChalkItem.copyExistingStyle(chalk, source, null),
+                "Chalk sampling rejected our own valid school mark");
+        h.assertTrue(ArcaneChalkItem.selectedSchool(chalk) == 2
+                && ArcaneChalkItem.selectedMode(chalk) == 2,
+                "Chalk sampling did not retain the correct school or arc mode");
+        h.assertTrue(chalk.getDamageValue() == 0,
+                "Sampling an existing chalk stroke must be free");
+        h.succeed();
+    }
+
 }
