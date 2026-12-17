@@ -9,14 +9,14 @@
   "elements": [
     {
       "from": [
-        3,
-        0.037,
-        4
+        5.961,
+        0.041,
+        10.828
       ],
       "to": [
-        5,
-        0.057,
-        12
+        7.211,
+        0.069,
+        15.071
       ],
       "shade": false,
       "faces": {
@@ -24,37 +24,28 @@
           "texture": "#mark",
           "tintindex": 0
         }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
       }
     },
     {
       "from": [
-        5,
-        0.037,
-        3
-      ],
-      "to": [
-        7,
-        0.057,
-        11
-      ],
-      "shade": false,
-      "faces": {
-        "up": {
-          "texture": "#mark",
-          "tintindex": 0
-        }
-      }
-    },
-    {
-      "from": [
-        7,
-        0.037,
+        4.375,
+        0.041,
         5
       ],
       "to": [
-        9,
-        0.057,
-        13
+        5.625,
+        0.069,
+        9
       ],
       "shade": false,
       "faces": {
@@ -66,14 +57,72 @@
     },
     {
       "from": [
-        9,
-        0.037,
-        3
+        3.132,
+        0.041,
+        3.757
       ],
       "to": [
-        11,
-        0.057,
-        11
+        4.382,
+        0.069,
+        8
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        11.618,
+        0.041,
+        3.757
+      ],
+      "to": [
+        12.868,
+        0.069,
+        8
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        10.375,
+        0.041,
+        5
+      ],
+      "to": [
+        11.625,
+        0.069,
+        9
       ],
       "shade": false,
       "faces": {
@@ -85,14 +134,14 @@
     },
     {
       "from": [
-        11,
-        0.037,
-        4
+        8.789,
+        0.041,
+        10.828
       ],
       "to": [
-        13,
-        0.057,
-        12
+        10.039,
+        0.069,
+        15.071
       ],
       "shade": false,
       "faces": {
@@ -100,18 +149,221 @@
           "texture": "#mark",
           "tintindex": 0
         }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        8.082,
+        0.041,
+        11.536
+      ],
+      "to": [
+        9.332,
+        0.069,
+        14.364
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        3.839,
+        0.041,
+        8.707
+      ],
+      "to": [
+        5.089,
+        0.069,
+        11.536
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        10.911,
+        0.041,
+        8.707
+      ],
+      "to": [
+        12.161,
+        0.069,
+        11.536
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        6.668,
+        0.041,
+        11.536
+      ],
+      "to": [
+        7.918,
+        0.069,
+        14.364
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": false
       }
     },
     {
       "from": [
         7,
-        0.037,
-        1
+        0.041,
+        5.375
       ],
       "to": [
         9,
-        0.057,
+        0.069,
+        6.625
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        5.961,
+        0.041,
+        6.586
+      ],
+      "to": [
+        7.211,
+        0.069,
+        9.414
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        8.789,
+        0.041,
+        6.586
+      ],
+      "to": [
+        10.039,
+        0.069,
+        9.414
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        7.375,
+        0.041,
         3
+      ],
+      "to": [
+        8.625,
+        0.069,
+        7
       ],
       "shade": false,
       "faces": {

@@ -3,38 +3,19 @@
   "ambientocclusion": false,
   "render_type": "cutout",
   "textures": {
-    "particle": "minecraft:block/quartz_block",
-    "mark": "minecraft:block/quartz_block"
+    "particle": "minecraft:block/white_concrete",
+    "mark": "minecraft:block/white_concrete"
   },
   "elements": [
     {
       "from": [
-        1,
-        0.035,
-        5
+        1.475,
+        0.041,
+        7
       ],
       "to": [
-        3,
-        0.035,
-        9
-      ],
-      "shade": false,
-      "faces": {
-        "up": {
-          "texture": "#mark",
-          "tintindex": 0
-        }
-      }
-    },
-    {
-      "from": [
-        2,
-        0.035,
-        9
-      ],
-      "to": [
-        4,
-        0.035,
+        2.525,
+        0.069,
         11
       ],
       "shade": false,
@@ -47,14 +28,43 @@
     },
     {
       "from": [
-        3,
-        0.035,
-        11
+        2.525,
+        0.041,
+        7.293
       ],
       "to": [
-        6,
-        0.035,
-        13
+        3.575,
+        0.069,
+        11.536
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        5,
+        0.041,
+        3.475
+      ],
+      "to": [
+        9,
+        0.069,
+        4.525
       ],
       "shade": false,
       "faces": {
@@ -66,15 +76,44 @@
     },
     {
       "from": [
-        6,
-        0.035,
+        11.011,
+        0.041,
+        5.879
+      ],
+      "to": [
+        12.061,
+        0.069,
+        10.121
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        3.475,
+        0.041,
+        8
+      ],
+      "to": [
+        4.525,
+        0.069,
         12
       ],
-      "to": [
-        9,
-        0.035,
-        14
-      ],
       "shade": false,
       "faces": {
         "up": {
@@ -85,14 +124,43 @@
     },
     {
       "from": [
-        9,
-        0.035,
-        11
+        4.647,
+        0.041,
+        6.586
       ],
       "to": [
-        11,
-        0.035,
-        13
+        5.697,
+        0.069,
+        10.828
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        7,
+        0.041,
+        4.475
+      ],
+      "to": [
+        10,
+        0.069,
+        5.525
       ],
       "shade": false,
       "faces": {

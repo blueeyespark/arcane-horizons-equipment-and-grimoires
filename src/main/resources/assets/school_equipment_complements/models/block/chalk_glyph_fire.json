@@ -9,14 +9,14 @@
   "elements": [
     {
       "from": [
-        7,
-        0.037,
-        2
+        11.618,
+        0.041,
+        3.757
       ],
       "to": [
-        9,
-        0.057,
-        6
+        12.868,
+        0.069,
+        8
       ],
       "shade": false,
       "faces": {
@@ -24,93 +24,27 @@
           "texture": "#mark",
           "tintindex": 0
         }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": false
       }
     },
     {
       "from": [
-        6,
-        0.037,
-        6
+        10.375,
+        0.041,
+        5
       ],
       "to": [
-        8,
-        0.057,
-        9
-      ],
-      "shade": false,
-      "faces": {
-        "up": {
-          "texture": "#mark",
-          "tintindex": 0
-        }
-      }
-    },
-    {
-      "from": [
-        8,
-        0.037,
-        6
-      ],
-      "to": [
-        10,
-        0.057,
-        10
-      ],
-      "shade": false,
-      "faces": {
-        "up": {
-          "texture": "#mark",
-          "tintindex": 0
-        }
-      }
-    },
-    {
-      "from": [
-        7,
-        0.037,
-        10
-      ],
-      "to": [
-        9,
-        0.057,
-        14
-      ],
-      "shade": false,
-      "faces": {
-        "up": {
-          "texture": "#mark",
-          "tintindex": 0
-        }
-      }
-    },
-    {
-      "from": [
-        5,
-        0.037,
-        3
-      ],
-      "to": [
-        6,
-        0.057,
-        6
-      ],
-      "shade": false,
-      "faces": {
-        "up": {
-          "texture": "#mark",
-          "tintindex": 0
-        }
-      }
-    },
-    {
-      "from": [
-        10,
-        0.037,
-        3
-      ],
-      "to": [
-        11,
-        0.057,
+        11.625,
+        0.069,
         7
       ],
       "shade": false,
@@ -119,6 +53,305 @@
           "texture": "#mark",
           "tintindex": 0
         }
+      }
+    },
+    {
+      "from": [
+        10.203,
+        0.041,
+        9.414
+      ],
+      "to": [
+        11.453,
+        0.069,
+        12.243
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        11.618,
+        0.041,
+        5.172
+      ],
+      "to": [
+        12.868,
+        0.069,
+        9.414
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        11.618,
+        0.041,
+        9.414
+      ],
+      "to": [
+        12.868,
+        0.069,
+        12.243
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        3.132,
+        0.041,
+        8
+      ],
+      "to": [
+        4.382,
+        0.069,
+        12.243
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        4.375,
+        0.041,
+        8
+      ],
+      "to": [
+        5.625,
+        0.069,
+        11
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        5.254,
+        0.041,
+        7.293
+      ],
+      "to": [
+        6.504,
+        0.069,
+        10.121
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        6.875,
+        0.041,
+        1.938
+      ],
+      "to": [
+        8.125,
+        0.069,
+        6.062
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        8.082,
+        0.041,
+        7.293
+      ],
+      "to": [
+        9.332,
+        0.069,
+        10.121
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        9.496,
+        0.041,
+        7.293
+      ],
+      "to": [
+        10.746,
+        0.069,
+        10.121
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        5.254,
+        0.041,
+        7.293
+      ],
+      "to": [
+        6.504,
+        0.069,
+        10.121
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        6.668,
+        0.041,
+        7.293
+      ],
+      "to": [
+        7.918,
+        0.069,
+        10.121
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0.05,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
       }
     }
   ]
