@@ -115,6 +115,34 @@ public final class ArcaneChalkItem extends Item {
         return playerFacing;
     }
 
+    /** Learn a style from existing chalk rather than cycling dozens of
+     * magic schools. No marks, materials or item durability are changed.
+     * Do not invent a provider when a modded addon glyph is unloaded.
+     */
+    static boolean copyExistingStyle(ItemStack held, BlockState existing,
+                                     ResourceLocation addonSchool) {
+        if (existing.is(GatewayRunestones.CHALK_MARK.get())) {
+            var school = SchoolFeatureRegistry.legacySchool(
+                    existing.getValue(ChalkMarkBlock.SCHOOL));
+            CompoundTag tag = held.getOrCreateTag();
+            tag.putString(SCHOOL_ID_KEY, school.toString());
+            tag.putInt(SCHOOL_KEY, existing.getValue(ChalkMarkBlock.SCHOOL));
+            tag.putInt(MODE_SCHEMA_KEY, 2);
+            tag.putInt(MODE_KEY, switch (existing.getValue(ChalkMarkBlock.STROKE)) {
+                case GLYPH -> 0; case LINE -> 1; case ARC -> 2; case CIRCLE -> 3;
+            });
+            return true;
+        }
+        if (addonSchool != null && SchoolFeatureRegistry.find(addonSchool).isPresent()) {
+            CompoundTag tag = held.getOrCreateTag();
+            tag.putString(SCHOOL_ID_KEY, addonSchool.toString());
+            tag.putInt(MODE_SCHEMA_KEY, 2);
+            tag.putInt(MODE_KEY, 0);
+            return true;
+        }
+        return false;
+    }
+
     @Override public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         Player player = context.getPlayer();
@@ -125,9 +153,13 @@ public final class ArcaneChalkItem extends Item {
         // without replacing or erasing a marking, and without consuming durability.
         if (player.isShiftKeyDown() &&
                 level.getBlockState(clicked).is(GatewayRunestones.SCHOOL_CHALK_INSCRIPTION.get())) {
-            if (!level.isClientSide && level.getBlockEntity(clicked) instanceof SchoolChalkInscriptionBlockEntity mark)
-                player.displayClientMessage(Component.literal("School glyph: " + mark.schoolId()
-                    + " (experimental addon format; ritual recipes pending)"), false);
+            if (!level.isClientSide && level.getBlockEntity(clicked) instanceof SchoolChalkInscriptionBlockEntity mark) {
+                boolean copied = copyExistingStyle(stack, level.getBlockState(clicked), mark.schoolId());
+                player.displayClientMessage(Component.literal(copied
+                    ? "Arcane Chalk sampled addon school " + mark.schoolId()
+                      + " (glyph mode; experimental addon visuals)."
+                    : "Addon school unavailable; the existing inscription is preserved."), true);
+            }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (player.isShiftKeyDown() && level.getBlockState(clicked).is(GatewayRunestones.CHALK_MARK.get())) {
@@ -135,8 +167,9 @@ public final class ArcaneChalkItem extends Item {
                 ChalkRitualPattern.Pattern pattern =
                     ChalkRitualPattern.Pattern.forCenter(level.getBlockState(clicked));
                 if (pattern == null) {
-                    player.displayClientMessage(Component.literal(
-                        "Inspect a center Evocation or Nature glyph to see ritual requirements."), true);
+                    if (copyExistingStyle(stack, level.getBlockState(clicked), null))
+                        player.displayClientMessage(Component.literal(
+                            "Arcane Chalk copied this mark's school and stroke. No durability spent."), true);
                 } else {
                     ChalkRitualPattern.Inspection inspection =
                         ChalkRitualPattern.inspect(server, clicked, pattern);
