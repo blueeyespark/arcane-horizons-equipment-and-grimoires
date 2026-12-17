@@ -110,6 +110,11 @@ public final class ForgottenSchoolSanctuaryFeature extends Feature<NoneFeatureCo
         // Central genuine rune altar on its own raised pedestal.
         level.setBlock(origin, Blocks.CHISELED_DEEPSLATE.defaultBlockState(), 2);
         level.setBlock(origin.above(), runestone.defaultBlockState(), 2);
+        // The unique hands-on challenge is exactly two blocks east, still
+        // within the nine-by-nine original preflight and feature boundaries.
+        BlockState focus = SanctuarySchoolFocus.initial(school.school());
+        if (focus.is(Blocks.AIR)) return false;
+        level.setBlock(SanctuarySchoolFocus.position(origin.above()), focus, 2);
         return true;
     }
 }
