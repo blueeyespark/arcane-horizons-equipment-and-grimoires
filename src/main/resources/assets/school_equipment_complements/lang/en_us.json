@@ -194,5 +194,7 @@
   "block.school_equipment_complements.chalk_mark": "Arcane Chalk Inscription",
   "block.school_equipment_complements.school_chalk_inscription": "School Inscription",
   "item.school_equipment_complements.academy_recall_sigil": "Academy Recall Sigil",
-  "item.school_equipment_complements.arcane_brush": "Arcane Ritual Brush"
+  "item.school_equipment_complements.arcane_brush": "Arcane Ritual Brush",
+  "block.school_equipment_complements.addon_runestone": "Addon Convergence Runestone",
+  "item.school_equipment_complements.addon_runestone": "Unbound Convergence Runestone"
 }
