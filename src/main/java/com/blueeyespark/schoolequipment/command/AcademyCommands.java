@@ -140,6 +140,14 @@ public final class AcademyCommands {
         // Gateway and Grimoire commands above keep their existing permissions.
         event.getDispatcher().register(Commands.literal("arcane_horizons")
             .then(Commands.literal("test").requires(source -> source.hasPermission(2))
+                .then(Commands.literal("gateway").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    if (!com.blueeyespark.schoolequipment.gateway.GatewayTestArena.build(player))
+                        return 0;
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Ritual test arena ready. Cast an actual Iron spell while standing on its Mana Focus."), false);
+                    return 1;
+                }))
                 .then(Commands.literal("enter").executes(ctx -> {
                     var player = ctx.getSource().getPlayerOrException();
                     if (!GatewayDimensionTravel.testingEnterAcademy(player)) {
@@ -186,7 +194,7 @@ public final class AcademyCommands {
                 }))
                 .then(Commands.literal("help").executes(ctx -> {
                     ctx.getSource().sendSuccess(() -> Component.literal(
-                        "Testing commands: /arcane_horizons test enter | leave | academy | status. "
+                        "Testing commands: /arcane_horizons test gateway | enter | leave | academy | status. "
                         + "These are operator-only and do not simulate the nine-school ritual."), false);
                     return 1;
                 }))));
