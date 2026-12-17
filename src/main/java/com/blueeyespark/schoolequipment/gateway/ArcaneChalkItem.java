@@ -251,7 +251,11 @@ public final class ArcaneChalkItem extends Item {
     }
 
     @Override public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("School: " + selectedSchoolId(stack))
+        var school = selectedSchoolId(stack);
+        String schoolLabel = school.getPath().replace('_', ' ');
+        if (!school.getNamespace().equals("irons_spellbooks"))
+            schoolLabel += " [" + school.getNamespace() + "]";
+        tooltip.add(Component.literal("Inscribed school: " + schoolLabel)
                 .withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.literal("Mode: " + switch (selectedMode(stack)) {
             case 1 -> "Connection"; case 2 -> "Arc"; case 3 -> "Circle"; case 4 -> "Eraser"; default -> "Glyph";
@@ -266,7 +270,11 @@ public final class ArcaneChalkItem extends Item {
         }
         tooltip.add(Component.literal("Addon glyphs preserve school IDs; unique art/rituals are pending")
                 .withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.literal("Sneak + click central chalk: preview missing symbols")
+        tooltip.add(Component.literal("Sneak-click ritual center: show 30s formation guide")
                 .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("Sneak-click other chalk: copy its school and stroke")
+                .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("Use the Ritual Brush to erase one mark safely")
+                .withStyle(ChatFormatting.DARK_GRAY));
     }
 }
