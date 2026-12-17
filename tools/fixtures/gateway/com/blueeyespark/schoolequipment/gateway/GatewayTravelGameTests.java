@@ -85,6 +85,28 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
     @GameTest(template="ritual_arena")
+    public static void nineSchoolVaultArchivesHaveGenuineDistinctManuscripts(GameTestHelper h) {
+        java.util.Set<String> schoolList = java.util.Set.of(
+            "fire", "ice", "lightning", "holy", "blood",
+            "evocation", "ender", "nature", "eldritch");
+        java.util.Set<String> titles = new java.util.HashSet<>();
+        for (String school : schoolList) {
+            var book = ForgottenAcademyJournals.sanctuaryVaultGuide(school);
+            h.assertTrue(book.is(net.minecraft.world.item.Items.WRITTEN_BOOK),
+                "No actual readable archive book for " + school);
+            var data = book.getTag();
+            h.assertTrue(data != null && data.getList("pages", 8).size() >= 3,
+                "School vault lacks authored puzzle and lore pages: " + school);
+            h.assertTrue(titles.add(data.getString("title")),
+                "Different schools reused the same crypt manuscript: " + school);
+        }
+        h.assertTrue(titles.size() == 9, "Not all schools have authored vault contents");
+        h.assertTrue(SanctuaryTrialVault.canGenerateSourceFootprint() == 4,
+            "Underground annex escaped its original nine-by-nine sanctuary feature footprint");
+        h.succeed();
+    }
+
+    @GameTest(template="ritual_arena")
     public static void academyArchiveEncounterUsesExistingSpawnerWithoutWorldgenMobSpawn(GameTestHelper h) {
         var level=h.getLevel();
         BlockPos pos=h.absolutePos(new BlockPos(7,2,7));
