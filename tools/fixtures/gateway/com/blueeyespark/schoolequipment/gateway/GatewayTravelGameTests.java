@@ -699,4 +699,61 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
 
+    @GameTest(template="ritual_arena")
+    public static void nineRealSchoolFocusPuzzlesRequireActualWorldActions(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos rune = h.absolutePos(new BlockPos(2, 3, 2));
+        BlockPos focus = SanctuarySchoolFocus.position(rune);
+        level.setBlock(focus.below(), Blocks.STONE_BRICKS.defaultBlockState(), 3);
+        java.util.Map<String, BlockState> activated = java.util.Map.of(
+            "fire", SanctuarySchoolFocus.initial("fire").setValue(
+                net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT, true),
+            "ice", Blocks.POWDER_SNOW_CAULDRON.defaultBlockState(),
+            "lightning", SanctuarySchoolFocus.initial("lightning").setValue(
+                net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED, true),
+            "holy", SanctuarySchoolFocus.initial("holy").setValue(
+                net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT, true),
+            "blood", SanctuarySchoolFocus.initial("blood").setValue(
+                net.minecraft.world.level.block.state.properties.BlockStateProperties.POWER, 15),
+            "evocation", SanctuarySchoolFocus.initial("evocation"),
+            "ender", SanctuarySchoolFocus.initial("ender").setValue(
+                net.minecraft.world.level.block.state.properties.BlockStateProperties.POWER, 5),
+            "nature", SanctuarySchoolFocus.initial("nature").setValue(
+                net.minecraft.world.level.block.ComposterBlock.LEVEL, 8),
+            "eldritch", SanctuarySchoolFocus.initial("eldritch").setValue(
+                net.minecraft.world.level.block.state.properties.BlockStateProperties.SCULK_SENSOR_PHASE,
+                net.minecraft.world.level.block.state.properties.SculkSensorPhase.ACTIVE)
+        );
+        java.util.Set<net.minecraft.world.level.block.Block> kinds = new java.util.HashSet<>();
+        for (var entry : activated.entrySet()) {
+            String school = entry.getKey();
+            BlockState initial = SanctuarySchoolFocus.initial(school);
+            h.assertTrue(!initial.is(Blocks.AIR) && kinds.add(initial.getBlock()),
+                "School lacks a uniquely authored focus: " + school);
+            h.assertTrue(SanctuarySchoolFocus.instruction(school).length() > 25,
+                "Student missing a proper school puzzle instruction: " + school);
+            level.setBlock(focus, initial, 2);
+            h.assertTrue(!SanctuarySchoolFocus.activated(level, rune, school),
+                "Unsolved school focus was marked active: " + school);
+            level.setBlock(focus, entry.getValue(), 2);
+            if ("evocation".equals(school)) {
+                var bookshelf = level.getBlockEntity(focus);
+                h.assertTrue(bookshelf instanceof
+                    net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity,
+                    "Evocation's real chiseled bookshelf had no inventory");
+                ((net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity)
+                    bookshelf).setItem(0, new net.minecraft.world.item.ItemStack(
+                        net.minecraft.world.item.Items.BOOK));
+            }
+            h.assertTrue(SanctuarySchoolFocus.activated(level, rune, school),
+                "Activated vanilla school puzzle not recognized: " + school);
+        }
+        h.assertTrue(kinds.size() == 9, "Not all nine schools have distinct focus mechanics");
+        h.assertTrue(SanctuarySchoolFocus.initial("addon_finality").is(Blocks.AIR),
+            "Addon school invented an unfinished vanilla focus");
+        h.assertTrue(!SanctuarySchoolFocus.activated(level, rune, "addon_finality"),
+            "Addon focus bypassed provider-specific challenge requirements");
+        h.succeed();
+    }
+
 }
