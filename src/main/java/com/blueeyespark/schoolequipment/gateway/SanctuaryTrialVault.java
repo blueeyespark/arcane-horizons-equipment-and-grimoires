@@ -94,7 +94,7 @@ public final class SanctuaryTrialVault {
      * attempted inside a remote Realm even when Overworld materials are rare.
      * Native Iron spell study and actual casting remain mandatory.
      */
-    private static ItemStack practiceTools(String school) {
+    static ItemStack practiceTools(String school) {
         return switch (school) {
             case "fire", "holy" -> new ItemStack(Items.FLINT_AND_STEEL);
             case "ice" -> new ItemStack(Items.POWDER_SNOW_BUCKET);
