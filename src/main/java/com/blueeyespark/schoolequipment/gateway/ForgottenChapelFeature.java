@@ -252,6 +252,7 @@ public final class ForgottenChapelFeature extends Feature<NoneFeatureConfigurati
         // stays playable whether the buried scriptorium is safe or not.
         ForgottenChapelCrypt.generate(level, origin);
         ForgottenChapelLibraryWings.build(level, origin);
+        ForgottenChapelScholarHouses.build(level, origin);
         return true;
     }
 }
