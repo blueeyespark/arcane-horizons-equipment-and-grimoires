@@ -56,6 +56,24 @@ public final class AcademyCommands {
                         + " entrances and " + links.exitCount() + " known world exits."), false);
                     return 1;
                 }))
+                .then(Commands.literal("library")
+                    .then(Commands.argument("school",
+                            com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .suggests((ctx, builder) ->
+                            net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                java.util.List.of("fire", "ice", "lightning", "holy",
+                                    "blood", "evocation", "ender", "nature"), builder))
+                        .executes(ctx -> {
+                            String school = com.mojang.brigadier.arguments.StringArgumentType
+                                .getString(ctx, "school").toLowerCase(java.util.Locale.ROOT);
+                            if (!com.blueeyespark.schoolequipment.gateway.AcademyLivingLibrary
+                                    .request(ctx.getSource().getPlayerOrException(), school)) {
+                                ctx.getSource().sendFailure(Component.literal(
+                                    "No available study book. Visit the Academy Ward, use one of the eight public schools, or let the current reader finish."));
+                                return 0;
+                            }
+                            return 1;
+                        })))
                 .then(Commands.literal("trials").executes(ctx -> {
                     var player = ctx.getSource().getPlayerOrException();
                     var publicSchools = java.util.List.of("fire", "ice", "lightning", "holy",
