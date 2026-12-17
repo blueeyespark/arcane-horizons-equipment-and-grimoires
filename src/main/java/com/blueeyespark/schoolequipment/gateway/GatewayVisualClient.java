@@ -49,6 +49,32 @@ public final class GatewayVisualClient {
                 GatewayRunestones.ANCIENT_CHALK.get());
     }
 
+    /** One scalable visual accent for optional schools, derived from the
+     * saved namespaced registry ID. No third-party textures or client API.
+     */
+    private static int addonRunestoneColor(net.minecraft.resources.ResourceLocation id) {
+        if (id == null) return 0xD7B9EF;
+        int hue = (id.toString().hashCode() & Integer.MAX_VALUE) % 360;
+        return net.minecraft.util.Mth.hsvToRgb(hue / 360.0F, .55F, .96F);
+    }
+
+    @SubscribeEvent
+    public static void registerAddonRunestoneColors(RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, tint) -> {
+            if (tint != 0 || level == null || pos == null) return 0xFFFFFF;
+            var be = level.getBlockEntity(pos);
+            return be instanceof AddonRunestoneBlockEntity stone
+                    ? addonRunestoneColor(stone.schoolId()) : 0xFFFFFF;
+        }, GatewayRunestones.ADDON_RUNESTONE.get());
+    }
+
+    @SubscribeEvent
+    public static void registerAddonRunestoneItemColors(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, tint) -> tint != 0 ? 0xFFFFFF
+                : addonRunestoneColor(AddonRunestoneItem.boundSchool(stack)),
+                GatewayRunestones.ADDON_RUNESTONE_ITEM.get());
+    }
+
     private static int chalkSchoolColor(int school) {
         return switch (school) {
             case 0 -> 0xEA805D;
