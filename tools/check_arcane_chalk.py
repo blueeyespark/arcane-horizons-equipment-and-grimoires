@@ -49,7 +49,14 @@ def check():
         assert len(read(ASSETS / "models/block" / f"{model}.json")["elements"]) >= 5
     assert read(ASSETS / "models/block/chalk_connection.json")["elements"]
     for item in ("arcane_chalk", "infused_chalk", "ancient_chalk"):
-        assert read(ASSETS / "models/item" / f"{item}.json")["parent"] == "minecraft:item/generated"
+        held = read(ASSETS / "models/item" / f"{item}.json")
+        assert held["parent"] == "minecraft:block/block", item
+        assert len(held["elements"]) >= 8, item
+        assert "firstperson_righthand" in held["display"], item
+        assert "thirdperson_righthand" in held["display"], item
+        assert "gui" in held["display"] and "ground" in held["display"], item
+        assert all(all(0 <= v <= 16 for v in element["from"] + element["to"])
+                   for element in held["elements"]), item
         recipe = read(DATA / "recipes" / f"{item}.json")
         assert recipe["result"]["item"] == f"{NS}:{item}"
     brush = read(ASSETS / "models/item/arcane_brush.json")
