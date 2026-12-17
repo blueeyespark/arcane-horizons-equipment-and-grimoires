@@ -950,4 +950,19 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
 
+
+    @GameTest(template="ritual_arena")
+    public static void chalkGuidesDescribeAllNinePlacementsWithoutFreeProgress(GameTestHelper h) {
+        for (ChalkRitualPattern.Pattern pattern : ChalkRitualPattern.Pattern.values()) {
+            String guide = ChalkRitualPattern.guide(pattern);
+            h.assertTrue(guide.contains("center") && guide.contains("north")
+                        && guide.contains("east") && guide.contains("south")
+                        && guide.contains("west") && guide.contains("LINE"),
+                    "Chalk pattern guide must teach the complete layout for " + pattern);
+            h.assertTrue(guide.contains("GLYPH"),
+                    "Chalk guide omitted school glyph positions: " + pattern);
+        }
+        h.succeed();
+    }
+
 }
