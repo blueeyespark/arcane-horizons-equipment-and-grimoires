@@ -26,6 +26,45 @@ public final class AcademyDevTestCommands {
                             .inspection(player.serverLevel(), focus)), false);
                     return 1;
                 }))
+                .then(Commands.literal("chalk").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    var level = player.serverLevel();
+                    var origin = player.blockPosition().south(2);
+                    // An intentionally tiny, non-invasive 9x4 ink palette.
+                    // Every mark must have a rigid floor and empty target
+                    // before any drawing happens.
+                    for (int x = 0; x < 9; x++) for (int z = 0; z < 4; z++) {
+                        var pos = origin.offset(x - 4, 0, z);
+                        if (!level.hasChunkAt(pos) || !level.getWorldBorder().isWithinBounds(pos)
+                                || !level.getBlockState(pos).isAir()
+                                || !com.blueeyespark.schoolequipment.gateway.GatewayRunestones
+                                    .CHALK_MARK.get().defaultBlockState().canSurvive(level, pos)) {
+                            ctx.getSource().sendFailure(Component.literal(
+                                "Chalk palette refused: use an open, level 9x4 plot with a solid floor."));
+                            return 0;
+                        }
+                    }
+                    for (int x = 0; x < 9; x++) for (int z = 0; z < 4; z++) {
+                        var pos = origin.offset(x - 4, 0, z);
+                        var stroke = switch (z) {
+                            case 0 -> com.blueeyespark.schoolequipment.gateway.ChalkStroke.GLYPH;
+                            case 1 -> com.blueeyespark.schoolequipment.gateway.ChalkStroke.LINE;
+                            case 2 -> com.blueeyespark.schoolequipment.gateway.ChalkStroke.ARC;
+                            default -> com.blueeyespark.schoolequipment.gateway.ChalkStroke.CIRCLE;
+                        };
+                        var mark = com.blueeyespark.schoolequipment.gateway.GatewayRunestones
+                            .CHALK_MARK.get().defaultBlockState()
+                            .setValue(com.blueeyespark.schoolequipment.gateway.ChalkMarkBlock.SCHOOL, x)
+                            .setValue(com.blueeyespark.schoolequipment.gateway.ChalkMarkBlock.STROKE, stroke)
+                            .setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING,
+                                net.minecraft.core.Direction.NORTH);
+                        level.setBlock(pos, mark, 3);
+                    }
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Chalk palette generated: nine schools across, glyph/line/arc/circle in four rows. "
+                        + "Compare rune art and school-tinted strokes; no mana or ingredients spent."), false);
+                    return 1;
+                }))
                 .then(Commands.literal("chapel").executes(ctx -> {
                     var player = ctx.getSource().getPlayerOrException();
                     if (!player.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM)) {
@@ -107,7 +146,7 @@ public final class AcademyDevTestCommands {
                 }))
                 .then(Commands.literal("help").executes(ctx -> {
                     ctx.getSource().sendSuccess(() -> Component.literal(
-                        "Testing commands: /arcane_horizons test chapel | gateway | ritual | enter | leave | academy | status. "
+                        "Testing commands: /arcane_horizons test chalk | chapel | gateway | ritual | enter | leave | academy | status. "
                         + "These are operator-only and do not simulate the nine-school ritual."), false);
                     return 1;
                 }))));
