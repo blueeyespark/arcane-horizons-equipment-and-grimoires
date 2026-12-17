@@ -4,24 +4,120 @@
   "render_type": "cutout",
   "textures": {
     "particle": "minecraft:block/white_concrete",
-    "mark": "school_equipment_complements:block/evocation_runestone_2"
+    "mark": "minecraft:block/white_concrete"
   },
   "elements": [
     {
       "from": [
-        0,
-        0.035,
-        0
+        3,
+        0.037,
+        4
       ],
       "to": [
-        16,
-        0.035,
-        16
+        5,
+        0.057,
+        12
       ],
       "shade": false,
       "faces": {
         "up": {
-          "texture": "#mark"
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        0.037,
+        3
+      ],
+      "to": [
+        7,
+        0.057,
+        11
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        0.037,
+        5
+      ],
+      "to": [
+        9,
+        0.057,
+        13
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        0.037,
+        3
+      ],
+      "to": [
+        11,
+        0.057,
+        11
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        0.037,
+        4
+      ],
+      "to": [
+        13,
+        0.057,
+        12
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        0.037,
+        1
+      ],
+      "to": [
+        9,
+        0.057,
+        3
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
         }
       }
     }
