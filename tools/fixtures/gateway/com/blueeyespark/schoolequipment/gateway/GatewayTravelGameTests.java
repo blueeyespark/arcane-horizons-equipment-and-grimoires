@@ -434,6 +434,10 @@ public final class GatewayTravelGameTests {
                 "Missing public school from Academy quadrangle");
         h.assertTrue(AcademySpecialistWings.insidePreflight(),
                 "Specialist wings overlap original ward or school study quadrangle");
+        for (var gateway : AcademyGatewayWard.CHAMBERS) {
+            h.assertTrue(GatewayDimensionTravel.safeFeet(realm, gateway.feet(origin)),
+                "Specialist expansion obstructed a public shared arrival: " + gateway.id());
+        }
         h.assertTrue(AcademySpecialistWings.WINGS.size() == 3,
                 "Observatory, Herbarium and Workshop curriculum incomplete");
         for (var wing : AcademySpecialistWings.WINGS) {
