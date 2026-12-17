@@ -65,7 +65,7 @@ public final class AcademyGrandLibraryWing {
                     : Blocks.DEEPSLATE_TILES.defaultBlockState());
             if (Math.abs(x) != R && Math.abs(z) != R) continue;
             for (int y = 1; y <= 5; y++) {
-                boolean entrance = x == 0 && z == R && y <= 3;
+                boolean entrance = Math.abs(x) <= 1 && z == R && y <= 3;
                 boolean corner = Math.abs(x) == R && Math.abs(z) == R;
                 BlockState wall = corner ? Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState()
                     : y == 3 && (x == 0 || z == 0)
