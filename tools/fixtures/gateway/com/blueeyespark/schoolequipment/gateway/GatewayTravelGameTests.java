@@ -505,6 +505,19 @@ public final class GatewayTravelGameTests {
                 "Thief obtained a recall claim without original ownership");
             h.assertTrue(!com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.bind(owner),
                 "Owner was allowed to bind a missing book");
+            owner.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, original);
+            thief.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
+                net.minecraft.world.item.ItemStack.EMPTY);
+            h.assertTrue(com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.release(owner),
+                "Real owner could not deliberately release a soulbound Grimoire");
+            h.assertTrue(com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.boundOwner(original) == null,
+                "Owner release failed to clear book's soulbind");
+            h.assertTrue(com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.ownerBook(owner) == null,
+                "Owner release left an old pending reclaim identity");
+            h.assertTrue(com.blueeyespark.schoolequipment.grimoire.GrimoireData.hasPersistentBookId(original),
+                "Releasing a Grimoire erased its distinct physical BookId");
+            h.assertTrue(!com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.release(owner),
+                "Unbound book was allowed to be released twice");
         } finally {
             owner.discard();
             thief.discard();
