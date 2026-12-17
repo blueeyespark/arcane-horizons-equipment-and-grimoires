@@ -124,3 +124,58 @@ Never delete test-related **source files** while debugging an experimental build
 the packaging switch is deliberately reversible. Before an actual release,
 remove the debug command sources only if desired after a full code review.
 Never ship a development artifact to ordinary players as a release build.
+
+
+## Chapel + chalk + real Gateway milestone — developer acceptance (not yet owner tested)
+
+**Do not install this revision into the main modpack until the exact-head
+modern build and headless tests pass.** Use a disposable 1.20.1 Forge world.
+
+### Forgotten Chapel
+
+1. `/arcane_horizons test enter` initializes the real Academy; use
+   `/arcane_horizons test status` to confirm the Forgotten Realm.
+2. Find an empty, reasonably flat 13x13 stretch with solid, dry ground and
+   ten clear blocks above. Stand at the intended chapel interior floor height;
+   run `/arcane_horizons test chapel`. The optional developer preview skips
+   the native Arcane Plains biome gate **only in the operator command**;
+   normal worldgen keeps its original biome constraints.
+3. Inspect the chapel roof and stained glass, seats, altar, bookshelves,
+   manuscript chest, and center Evocation chalk circle. Verify the manuscript
+   `The Broken Convergence` explains why the east connector is missing.
+4. Repair the east line using Arcane Chalk in LINE mode. The writing tool
+   now automatically snaps the connection to the horizontal axis when it
+   touches the ritual center; all freehand lines still follow player facing.
+5. Inspect the center with empty hands, then test the real Convergence Ward
+   with amethyst in the offhand. Verify it still consumes mana and ingredient
+   in Survival, grants only its documented nearby absorption, and never
+   opens the nine-school Gateway. Inspect missing-line guidance and restart
+   behavior. No gameplay unlocks are granted by the chapel chest.
+
+### Portal to the dimension
+
+1. On a separate empty overworld test plot, run
+   `/arcane_horizons test gateway`, then
+   `/arcane_horizons test ritual`. The authentic nine runestones must show
+   9/9 and an unobstructed portal opening.
+2. Cast a REAL, enabled Iron's Spells spell while standing on the Mana Focus.
+   Watch the nine different school particle streams converge during the
+   six-second sequence. On completion, the real 5x6 veil should open and
+   an *optional* 7-wide magical deepslate/amethyst arch should appear.
+3. Repeat on another disposable plot with an adjacent non-air frame-position
+   block: the portal must still activate normally, but **must not overwrite
+   adjacent blocks** to create the optional arch.
+4. Enter the veil: the normal Gateway must link to the Academy, not to
+   arbitrary /execute coordinates; check shared source-gate chamber identity.
+   Return using `/arcane_horizons academy leave` or the actual return portal.
+5. The `test enter` command remains an emergency world-view shortcut,
+   not evidence that the real portal ritual is correct.
+
+### Publication boundaries
+
+Development-only `/arcane_horizons test chapel`, `gateway`, `ritual`,
+`enter`, `academy`, `leave`, `status`, `help` are gated and packaged
+out by `-PproductionRelease=true`. Release JAR inspection must prove the
+development command dispatcher, scaffolding class, and marker are all gone.
+The optional portal arch and authored chapel improvements **are actual
+gameplay features**, so they remain in normal published builds.
