@@ -28,8 +28,9 @@ public final class ForgottenAcademyJournals {
         return book("The Broken Convergence", "Chapel Curator",
             "The chapel's first lesson was never combat. Every apprentice learned to repair a broken magical sentence before casting it.",
             "The Evocation glyph stands at the middle. Fire is two steps north, Ice two east, Lightning two south, and Holy two west. Each school must be joined to Evocation by one straight chalk connection.",
-            "The eastern connection was deliberately erased. Hold Arcane Chalk, select the straight LINE mode, face east or west, and draw one connection immediately east of the central Evocation glyph.",
-            "Sneak and click the center with chalk to inspect the nine required marks. To try the Convergence Ward, keep the main hand empty and put one amethyst shard in your offhand. The active Ward consumes 75 mana in Survival.",
+            "The eastern connection was deliberately erased. Take the supplied Arcane Chalk. Sneak-right-click the air to select LINE mode, then draw one line immediately east of the center. The chalk will align beside a valid center.",
+            "Sneak-click the center with chalk to project all nine required marks for 30 seconds. Sneak-click another mark to copy its style. The Arcane Ritual Brush erases mistakes without breaking the floor.",
+            "To try the Ward after repair, keep the main hand empty and put one amethyst shard in your offhand. The active Ward consumes 75 mana in Survival.",
             "The Ward grants nearby scholars Absorption for a short lesson. It is NOT the nine-school Gateway that opens the Forgotten Realm.");
     }
 
