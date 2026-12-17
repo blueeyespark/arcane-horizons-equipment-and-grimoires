@@ -24,6 +24,9 @@ public final class SanctuaryTrialVault {
     private static final int R = 4;
     private SanctuaryTrialVault() {}
 
+    /** This optional archive must never expand beyond its 9x9 outdoor shrine. */
+    static int canGenerateSourceFootprint() { return R; }
+
     public static boolean canGenerate(WorldGenLevel world, BlockPos origin) {
         if (origin.getY() - 10 < world.getMinBuildHeight()) return false;
         // A fluid reservoir, existing tile entity, or non-natural protected
