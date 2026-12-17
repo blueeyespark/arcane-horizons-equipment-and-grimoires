@@ -70,6 +70,14 @@ public final class ForgottenChapelCrypt {
                 Blocks.SEA_LANTERN.defaultBlockState(), 2);
         level.setBlock(origin.offset(2,-5,-1),
                 Blocks.ENCHANTING_TABLE.defaultBlockState(), 2);
+        // A single optional living lesson guards the lower manuscript wing:
+        // reuse the bounded Iron's Spells necromancer (or vanilla skeleton
+        // fallback) that our Academy archive already supports. A ceiling
+        // spawner keeps the ladder, floor and chest walkable. No new mobs
+        // or third-party files are modified; the cache is never quest-gated.
+        ForgottenAcademyEncounter.placeArchiveGuardian(
+                level, origin.offset(2, -2, -2));
+
         BlockPos cache = origin.offset(4,-5,-3);
         level.setBlock(cache,
                 Blocks.CHEST.defaultBlockState()
