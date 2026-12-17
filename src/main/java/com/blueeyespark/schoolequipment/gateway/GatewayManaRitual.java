@@ -356,6 +356,24 @@ public final class GatewayManaRitual {
             super(BlockBehaviour.Properties.copy((BlockBehaviour)Blocks.NETHER_PORTAL).noCollission().noOcclusion().lightLevel(s -> 11).strength(-1.0f, 3600000.0f));
         }
 
+        /** Subtle client-side dimension-gate shimmer at rest.
+         * No ticking block entities, no network packets and no shader hooks;
+         * Minecraft renders it only around nearby visible blocks.
+         */
+        @Override
+        public void animateTick(BlockState state, Level level, BlockPos pos,
+                                net.minecraft.util.RandomSource random) {
+            if (random.nextInt(12) != 0) return;
+            double x = pos.getX() + random.nextDouble();
+            double y = pos.getY() + random.nextDouble();
+            double z = pos.getZ() + .45 + random.nextDouble() * .1;
+            level.addParticle(random.nextBoolean() ? ParticleTypes.ENCHANT
+                            : ParticleTypes.END_ROD,
+                    x, y, z, (random.nextDouble() - .5) * .025,
+                    .02 + random.nextDouble() * .03,
+                    (random.nextDouble() - .5) * .018);
+        }
+
         public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
             if (!level.isClientSide && entity instanceof ServerPlayer) {
                 ServerPlayer player = (ServerPlayer)entity;
