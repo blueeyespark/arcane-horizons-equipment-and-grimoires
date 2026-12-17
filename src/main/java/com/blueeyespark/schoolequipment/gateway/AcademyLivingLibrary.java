@@ -147,9 +147,13 @@ public final class AcademyLivingLibrary {
             return false; // Other students have a short exclusive reading session.
         data.putLong(REQUEST_UNTIL, level.getGameTime() + REQUEST_TICKS);
         data.putUUID(REQUEST_READER, reader.getUUID());
-        reader.sendSystemMessage(net.minecraft.network.chat.Component.literal(
-            "The " + room.name() + " manuscript leaves its shelf for the reading desk. "
-                + "Find the authored guide in the hall's library chest."));
+        // Headless GameTest players have no network connection. The actual
+        // reservation must be authoritative and must not depend on a packet.
+        if (reader.connection != null) {
+            reader.sendSystemMessage(net.minecraft.network.chat.Component.literal(
+                "The " + room.name() + " manuscript leaves its shelf for the reading desk. "
+                    + "Find the authored guide in the hall's library chest."));
+        }
         return true;
     }
 
