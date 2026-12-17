@@ -22,6 +22,9 @@ public final class AcademyCommands {
                         ctx.getSource().getPlayerOrException()) ? 1 : 0))
                 .then(Commands.literal("recall").executes(ctx ->
                     com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.recall(
+                        ctx.getSource().getPlayerOrException()) ? 1 : 0))
+                .then(Commands.literal("release").executes(ctx ->
+                    com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind.release(
                         ctx.getSource().getPlayerOrException()) ? 1 : 0)))
             .then(Commands.literal("academy")
                 .then(Commands.literal("recall").executes(ctx -> {
