@@ -251,10 +251,10 @@ public final class ArcaneChalkItem extends Item {
     }
 
     @Override public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
-        var school = selectedSchoolId(stack);
-        String schoolLabel = school.getPath().replace('_', ' ');
-        if (!school.getNamespace().equals("irons_spellbooks"))
-            schoolLabel += " [" + school.getNamespace() + "]";
+        var equippedSchool = selectedSchoolId(stack);
+        String schoolLabel = equippedSchool.getPath().replace('_', ' ');
+        if (!equippedSchool.getNamespace().equals("irons_spellbooks"))
+            schoolLabel += " [" + equippedSchool.getNamespace() + "]";
         tooltip.add(Component.literal("Inscribed school: " + schoolLabel)
                 .withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.literal("Mode: " + switch (selectedMode(stack)) {
