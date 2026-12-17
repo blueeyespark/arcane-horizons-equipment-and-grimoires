@@ -16,5 +16,11 @@
   },
   "result": {
     "item": "school_equipment_complements:wind_runestone"
-  }
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "wind_spellbooks"
+    }
+  ]
 }
