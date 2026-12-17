@@ -68,6 +68,36 @@ public final class GatewayArrivalSanctuaryBuilder {
             if (Math.abs(x) == 2 || y == 4)
                 realm.setBlock(center.offset(x, y, 0), ring, 3);
 
+        // The return court uses the historic 3x3 veil and its original
+        // saved return ticket, but echoes the seven-schoolwide source arch.
+        // All additions lie inside GatewayArrival's existing protected
+        // 13x13x7 first-build clearance (the arrival is never rebuilt).
+        for (int x = -3; x <= 3; x++)
+            for (int y = 1; y <= 6; y++) {
+                if (Math.abs(x) != 3 && y != 6) continue;
+                BlockState arch;
+                if (Math.abs(x) == 3 && (y == 2 || y == 4))
+                    arch = Blocks.AMETHYST_BLOCK.defaultBlockState();
+                else if (y == 6 && x == 0)
+                    arch = Blocks.CRYING_OBSIDIAN.defaultBlockState();
+                else if (y == 6 && Math.abs(x) == 2)
+                    arch = Blocks.SEA_LANTERN.defaultBlockState();
+                else arch = Blocks.POLISHED_DEEPSLATE.defaultBlockState();
+                realm.setBlock(center.offset(x, y, 0), arch, 3);
+            }
+
+        // Four actual school chalk emblems surround the arrival but do not
+        // obstruct the safe (0,1,2) feet landing or source veil.
+        int[][] inscriptions = {{-4,0,0}, {4,0,1}, {0,-4,2}, {0,4,3}};
+        for (int[] mark : inscriptions) {
+            BlockPos pos = center.offset(mark[0], 1, mark[1]);
+            if (!realm.getBlockState(pos).isAir()) continue;
+            realm.setBlock(pos, GatewayRunestones.CHALK_MARK.get()
+                .defaultBlockState()
+                .setValue(ChalkMarkBlock.STROKE, ChalkStroke.GLYPH)
+                .setValue(ChalkMarkBlock.SCHOOL, mark[2]), 3);
+        }
+
         for (int[] p : new int[][]{{-5,-5},{5,-5},{-5,5},{5,5}}) {
             realm.setBlock(center.offset(p[0], 1, p[1]),
                     Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState(), 3);
