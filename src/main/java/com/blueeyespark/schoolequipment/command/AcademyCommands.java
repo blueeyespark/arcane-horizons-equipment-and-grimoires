@@ -138,6 +138,8 @@ public final class AcademyCommands {
                 }))));
         // Separate operator-only playground commands. The normal user-facing
         // Gateway and Grimoire commands above keep their existing permissions.
+        if (AcademyCommands.class.getResource("/arcane_horizons_test_commands.enabled") == null)
+            return; // Production release JARs omit this marker: no test commands registered.
         event.getDispatcher().register(Commands.literal("arcane_horizons")
             .then(Commands.literal("test").requires(source -> source.hasPermission(2))
                 .then(Commands.literal("gateway").executes(ctx -> {
