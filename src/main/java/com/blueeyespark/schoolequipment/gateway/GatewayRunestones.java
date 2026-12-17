@@ -125,6 +125,12 @@ public final class GatewayRunestones {
             b.add(new Property[]{CHARGE});
         }
 
+        /** Bounded server-owned attunement: never changes other altars. */
+        static void attuneOnlyClicked(Level level, BlockPos pos, BlockState state) {
+            if (!state.hasProperty(CHARGE) || state.getValue(CHARGE) >= 2) return;
+            level.setBlock(pos, state.setValue(CHARGE, 2), 3);
+        }
+
         public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
             ItemStack held = player.getItemInHand(hand);
             if (held.isEmpty() && player.isShiftKeyDown()
@@ -140,16 +146,24 @@ public final class GatewayRunestones {
                 return InteractionResult.sidedSuccess((boolean)level.isClientSide);
             }
             if (!level.isClientSide) {
-                level.setBlock(pos, (BlockState)state.setValue((Property)CHARGE, (Comparable)Integer.valueOf(2)), 3);
-                for (int dx = -24; dx <= 24; ++dx) {
-                    for (int dz = -24; dz <= 24; ++dz) {
-                        for (int dy = -12; dy <= 12; ++dy) {
-                            BlockState existing;
-                            BlockPos other = pos.offset(dx, dy, dz);
-                            if (!level.hasChunkAt(other) || (existing = level.getBlockState(other)).getBlock() != this || !existing.hasProperty((Property)CHARGE) || (Integer)existing.getValue((Property)CHARGE) == 2) continue;
-                            level.setBlock(other, (BlockState)existing.setValue((Property)CHARGE, (Comparable)Integer.valueOf(2)), 3);
-                        }
-                    }
+                // Each offering empowers only the stone actually clicked.
+                // The old 49x49x25 area scan could charge other players'
+                // runestones for free, mutate unrelated rituals, and stall
+                // servers with tens of thousands of block reads per click.
+                attuneOnlyClicked(level, pos, state);
+                if (level instanceof net.minecraft.server.level.ServerLevel server) {
+                    server.sendParticles(GatewayManaRitual.schoolParticle(switch (school) {
+                        case "fire" -> 0;
+                        case "ice" -> 1;
+                        case "lightning" -> 2;
+                        case "holy" -> 3;
+                        case "evocation" -> 4;
+                        case "ender" -> 5;
+                        case "blood" -> 6;
+                        case "nature" -> 7;
+                        default -> 8;
+                    }), pos.getX() + .5, pos.getY() + 1.05, pos.getZ() + .5,
+                        12, .25, .12, .25, .03);
                 }
                 if (!player.getAbilities().instabuild) {
                     held.shrink(1);
