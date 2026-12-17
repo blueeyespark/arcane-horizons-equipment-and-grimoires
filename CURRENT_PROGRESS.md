@@ -20,6 +20,7 @@ Gateway17 restores the **exact five physical-book assets from the latest install
 - **Runtime:** Minecraft 1.20.1 / Forge 47.4.28 / Iron Spells 3.16.4 /
   IronsLib 2.4.0. Other reference profiles keep their own pins.
 - [Full installed list](modpack/new-magic/MOD_LIST.md).
+- [December17 expanded spelling and dependency search](modpack/new-magic/IRON_SEARCH_VARIANTS_2026_12_17.md): new candidates, known aliases, newer-version leads and host/version checks; research only.
 - [Exact versions, original URLs and hashes](modpack/new-magic/pack.lock.json).
 - [Verified results](modpack/new-magic/VERIFICATION.json) and
   [installation receipt](modpack/new-magic/INSTALLATION.json).

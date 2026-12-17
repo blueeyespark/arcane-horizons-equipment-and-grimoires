@@ -1,6 +1,6 @@
 # Iron content — Done / Started / New
 
-Current roster: **0.8.0-medieval-iron-expansion**, **227 archives**. See [the expansion](MEDIEVAL_IRON_EXPANSION_0_8.md) for the five added Iron addons, medieval content, held candidates and remaining tests. The client, disposable world, JEI and inventory passed; individual casts and rune routes remain pending. The following research summary describes the preceding **0.6.0-reference-addons** roster of 115 archives, including 33 direct
+Current locked roster: **0.10.0-latest-gpt-book**, **234 archives**, Gateway17. [December17 spelling/dependency discovery](IRON_SEARCH_VARIANTS_2026_12_17.md) searches both owner spellings and ten other variants, deduplicates official project IDs, and records two uncatalogued Forge1.20.1 leads, update checks and cross-host/version holds. These are research candidates, not installed or compatibility-certified additions. Current installed hashes and exact acceptance remain in `pack.lock.json`, `INSTALLATION.json` and `VERIFICATION.json`. The following research summary describes the preceding **0.6.0-reference-addons** roster of 115 archives, including 33 direct
 Iron content addons. The [reference build plan](REFERENCE_ADDON_BUILD_PLAN.md)
 accounts for 196 review rows and 175 collected original archives from all 13
 reference packs; rows include support libraries, excluded content and leads.
