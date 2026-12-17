@@ -174,6 +174,39 @@ public final class GatewayManaRitual {
         level.playSound(null, center, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 2.0f, 0.8f);
     }
 
+    /** Nine school-specific visual voices join the real Gateway ritual. */
+    static ParticleOptions schoolParticle(int school) {
+        return switch (school) {
+            case 0 -> ParticleTypes.FLAME;
+            case 1 -> ParticleTypes.SNOWFLAKE;
+            case 2 -> ParticleTypes.ELECTRIC_SPARK;
+            case 3 -> ParticleTypes.END_ROD;
+            case 4 -> ParticleTypes.ENCHANT;
+            case 5 -> ParticleTypes.PORTAL;
+            case 6 -> ParticleTypes.CRIMSON_SPORE;
+            case 7 -> ParticleTypes.HAPPY_VILLAGER;
+            case 8 -> ParticleTypes.SOUL_FIRE_FLAME;
+            default -> ParticleTypes.ENCHANT;
+        };
+    }
+
+    private static void showSchoolConvergence(ServerLevel level, BlockPos focus, int ticks) {
+        // Ten-tick pacing keeps particle traffic modest in a large modpack.
+        if (ticks % 10 != 0) return;
+        int unlocked = Math.min(SCHOOLS.length, 3 + (ticks / 30) * 2);
+        for (int i = 0; i < unlocked; i++) {
+            int[] rune = OFFSETS[i];
+            double startX = focus.getX() + rune[0] + .5;
+            double startY = focus.getY() + 3.0;
+            double startZ = focus.getZ() + rune[1] + .5;
+            double fraction = Math.min(.95, ticks / (double) DURATION);
+            double x = startX + (focus.getX() + .5 - startX) * fraction;
+            double z = startZ + (focus.getZ() + .5 - startZ) * fraction;
+            double y = startY + (focus.getY() + 1.8 - startY) * fraction;
+            level.sendParticles(schoolParticle(i), x, y, z, 2, .08, .12, .08, .002);
+        }
+    }
+
     @SubscribeEvent
     public static void tick(TickEvent.LevelTickEvent e) {
         Level level;
@@ -210,9 +243,13 @@ public final class GatewayManaRitual {
                     level2.sendParticles((ParticleOptions)ParticleTypes.ENCHANT, (double)center.getX() + 0.5 + radius * Math.cos(theta), (double)center.getY() + 1.1, (double)center.getZ() + 0.5 + radius * Math.sin(theta), 3, 0.15, 0.08, 0.15, 0.025);
                 }
             }
+            showSchoolConvergence(level2, center, t);
             if (t >= 120) {
                 // Construction may change during the animation. Never open a partial or obstructed gate.
                 if (!portalSpaceFree(level2, center) || !allSchoolsReady(level2, center)) {
+                    level2.sendParticles(ParticleTypes.SMOKE, center.getX() + .5,
+                            center.getY() + 1.4, center.getZ() + .5,
+                            35, 1.1, .6, .8, .025);
                     ServerPlayer owner = level2.getServer().getPlayerList().getPlayer(p.owner());
                     if (owner != null) owner.displayClientMessage(Component.literal("The gateway changed during convergence. Restore its opening and school altars, then retry."), false);
                     it.remove();
