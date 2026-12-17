@@ -81,8 +81,10 @@ public final class GrimoireSoulbind {
         // handler and its canUnequip gate, never its private internals.
         var server = carrier.getServer();
         for (ServerPlayer owner : server.getPlayerList().getPlayers()) {
-            if (!owner.getUUID().equals(carrier.getUUID()) && pending(owner)
-                    && transferCurio(owner, carrier, false)) return;
+            if (!owner.getUUID().equals(carrier.getUUID()) && pending(owner)) {
+                if (transferCurio(owner, carrier, false)) return;
+                if (transferEnderChest(owner, carrier, false)) return;
+            }
         }
     }
 
@@ -110,6 +112,45 @@ public final class GrimoireSoulbind {
         say(owner, "Your Master Grimoire returned from " + carrier.getGameProfile().getName() + ".", true);
         say(carrier, "A soulbound Master Grimoire returned to its original owner.", false);
         return true;
+    }
+
+    /** Vanilla Ender Chest item container, when the carrier is actually
+     * online. We never edit offline saves or force-load any world storage.
+     */
+    private static boolean transferEnderChest(ServerPlayer owner, ServerPlayer carrier,
+                                              boolean reportFailure) {
+        var chest = carrier.getEnderChestInventory();
+        for (int slot = 0; slot < chest.getContainerSize(); slot++) {
+            ItemStack book = chest.getItem(slot);
+            if (!isOwnersBook(owner, book)) continue;
+            if (carrier.getUUID().equals(owner.getUUID())) {
+                setPending(owner, false);
+                if (reportFailure) say(owner, "Your Grimoire is safe in your Ender Chest.", true);
+                return true;
+            }
+            if (owner.getInventory().getFreeSlot() < 0) {
+                if (reportFailure) say(owner, "Clear a free inventory slot before using Soulcall.", false);
+                return false;
+            }
+            ItemStack moved = book.copy();
+            chest.setItem(slot, ItemStack.EMPTY);
+            if (!chest.getItem(slot).isEmpty()) {
+                if (reportFailure) say(owner, "The Ender Chest did not release the original book.", false);
+                return false;
+            }
+            if (!owner.getInventory().add(moved)) {
+                chest.setItem(slot, book);
+                if (reportFailure) say(owner, "Soulcall failed; original Ender Chest contents restored.", false);
+                return false;
+            }
+            chest.setChanged();
+            owner.getInventory().setChanged();
+            setPending(owner, false);
+            say(owner, "Your Master Grimoire returned from the carrier's Ender Chest.", true);
+            say(carrier, "A soulbound Master Grimoire returned to its original owner.", false);
+            return true;
+        }
+        return false;
     }
 
     /** Official Curios slot-handler transfer. Rejects locked slots and respects
@@ -238,6 +279,7 @@ public final class GrimoireSoulbind {
         }
         for (ServerPlayer carrier : server.getPlayerList().getPlayers()) {
             if (transferCurio(owner, carrier, true)) return true;
+            if (transferEnderChest(owner, carrier, true)) return true;
         }
         // Recover a physically loaded dropped book in any dimension. This
         // deliberately never loads chunks or scans unknown container storage.
