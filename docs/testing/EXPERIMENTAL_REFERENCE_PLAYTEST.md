@@ -157,6 +157,18 @@ modern build and headless tests pass.** Use a disposable 1.20.1 Forge world.
    opens the nine-school Gateway. Inspect missing-line guidance and restart
    behavior. No gameplay unlocks are granted by the chapel chest.
 
+### Chalk writing palette
+
+On an empty flat plot with a solid floor, run
+`/arcane_horizons test chalk`. The 9-column by 4-row sample shows every
+school's approved glyph in row 1, plus tinted straight lines, quarter arcs
+and small circles in rows 2-4. The nine palettes use Forge block color
+tinting, not copied textures or replacement rune artwork. The test command
+will reject occupied, unsupported or unloaded positions **before** drawing.
+Check the white/quartz-based chalk mark against both light and dark floors;
+check color differentiation, rotation, joining orientation and Survival
+durability. Real chalk placement remains the normal gameplay path.
+
 ### Portal to the dimension
 
 1. On a separate empty overworld test plot, run
@@ -178,7 +190,7 @@ modern build and headless tests pass.** Use a disposable 1.20.1 Forge world.
 
 ### Publication boundaries
 
-Development-only `/arcane_horizons test chapel`, `gateway`, `ritual`,
+Development-only `/arcane_horizons test chalk`, `chapel`, `gateway`, `ritual`,
 `enter`, `academy`, `leave`, `status`, `help` are gated and packaged
 out by `-PproductionRelease=true`. Release JAR inspection must prove the
 development command dispatcher, scaffolding class, and marker are all gone.
