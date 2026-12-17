@@ -34,7 +34,10 @@ public final class ForgottenChapelCrypt {
                     BlockState state = level.getBlockState(pos);
                     if (!level.getFluidState(pos).isEmpty()
                             || level.getBlockEntity(pos) != null
-                            || !SanctuaryTrialVault.safeNaturalTerrain(state))
+                            || !(y == -1
+                                ? state.is(Blocks.POLISHED_DEEPSLATE)
+                                    || state.is(Blocks.CHISELED_DEEPSLATE)
+                                : SanctuaryTrialVault.safeNaturalTerrain(state)))
                         return false;
                 }
         BlockState brick = Blocks.DEEPSLATE_BRICKS.defaultBlockState();
