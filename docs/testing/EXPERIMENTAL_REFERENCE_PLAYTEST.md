@@ -196,3 +196,51 @@ out by `-PproductionRelease=true`. Release JAR inspection must prove the
 development command dispatcher, scaffolding class, and marker are all gone.
 The optional portal arch and authored chapel improvements **are actual
 gameplay features**, so they remain in normal published builds.
+
+
+## Occultism-inspired chalk usability pass (independent Arcane Horizons implementation)
+
+Research reference: the public Occultism Dictionary of Spirits uses in-world
+pentacle formation previews, distinct chalk choices, and a brush to erase
+marks. We are adopting **the usability principle**, not its source, assets,
+pattern identities, spirits, altar progression or recipes. Arcane Horizons
+keeps its nine native schools, authored Convergence Ward/Restoration Bloom,
+and its real mana/catalyst checks.
+
+New gameplay improvements for the NEXT unverified experimental build:
+
+- Nine chalk GLYPH models are original thin mark-only procedural figures,
+  replacing the previous *entire runestone stone-face* placeholder textures.
+  The 10.5 runestone blocks themselves remain untouched.
+- Chalk glyphs, LINE, ARC and CIRCLE models now use individual school-color
+  tints; symbols retain their distinguishable shapes.
+- All floor chalk remains visually paper-thin and non-colliding, but its
+  selection surface is now 1/16 of a block high instead of 0.125/16, making
+  inspection/erasure practical.
+- **Sneak-use held chalk on an Evocation or Nature ritual center** to toggle
+  a **30-second in-world projected formation**, repeated every second. Each
+  required school glyph receives its own colored hint and each connection a
+  pale hint; missing positions are brighter. Sneak-inspect again to hide.
+  Walking away, changing dimension, logout or timeout cancels the preview.
+  It cannot create blocks, bypass research, spend mana or complete rituals.
+- Empty-handed inspection of an incomplete ritual also displays a single
+  full formation preview and an exact verbal directional instruction.
+- Connecting LINEs auto-align to the central ritual's cardinal axis when
+  placed immediately next to the actual center, but freehand paths retain
+  manual facing. Survival chalk wear and item costs still apply.
+- The removable `/arcane_horizons test chalk` palette previews the nine
+  glyphs and all three geometric stroke families on an empty 9x4 site.
+- `tools/verify_chalk_models.py` checks all glyph assets and is wired to CI.
+  A passing static test is not a verified client render.
+
+**Known unfinished work:** A dedicated library-grade UI, Occultism-style
+persistent ghost-block multiblock overlay, proper original transparent PNG
+line textures, improved tool icons and non-rectangular stroke meshes are not
+claimed complete. The first thin procedurally modeled glyphs are a genuine
+improvement over full stone-face textures, but need owner visual approval.
+
+Portal testing update: real Gateway activation now announces whether the
+optional arch was safely built or intentionally skipped; the five-wide veil
+and realm travel logic remain unchanged. The Chapel's optional paired galleries
+and optional scriptorium require gameplay accessibility review before the
+feature can be labeled finished.
