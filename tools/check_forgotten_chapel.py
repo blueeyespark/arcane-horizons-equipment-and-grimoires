@@ -24,4 +24,22 @@ assert "ChalkStroke.LINE" in feature
 assert "missing" in feature.lower()
 assert "level.getBlockState(groundPos)" in feature
 assert "level.getMaxBuildHeight()" in feature
+# The enlarged Chapel is still optional and non-destructive on tight
+# terrain. Its paired detached houses must be built together with a full
+# terrain preflight, not by bulldozing the surrounding modpack.
+scholar = (root/"src/main/java/com/blueeyespark/schoolequipment/gateway/ForgottenChapelScholarHouses.java").read_text()
+crypt = (root/"src/main/java/com/blueeyespark/schoolequipment/gateway/ForgottenChapelCrypt.java").read_text()
+wings = (root/"src/main/java/com/blueeyespark/schoolequipment/gateway/ForgottenChapelLibraryWings.java").read_text()
+assert "ForgottenChapelScholarHouses.build(level, origin)" in feature
+assert "ForgottenChapelLibraryWings.build(level, origin)" in feature
+assert "ForgottenChapelCrypt.generate(level, origin)" in feature
+assert "SanctuaryTrialVault.safeNaturalTerrain" in scholar
+assert "level.getBlockEntity(floor) != null" in scholar
+assert "if (!safe(level," in scholar
+assert '"blood", "evocation"' in scholar
+assert "Items.BLAZE_POWDER" in scholar and "Items.ENDER_PEARL" in scholar
+assert "ForgottenAcademyEncounter.placeArchiveGuardian" in crypt
+assert "SanctuaryTrialVault.safeNaturalTerrain" in crypt
+assert "getFluidState().isEmpty()" in wings
+assert "Blocks.AMETHYST_BLOCK" in feature
 print("Chapel worldgen and missing ritual source contract passed (live generation pending).")
