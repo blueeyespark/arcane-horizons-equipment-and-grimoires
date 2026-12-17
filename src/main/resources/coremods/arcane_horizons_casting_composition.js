@@ -40,13 +40,42 @@ var CAST_CONTRACTS = {
       "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;Lnet/minecraft/world/level/Level;ILnet/minecraft/server/level/ServerPlayer;Lio/redspace/ironsspellbooks/api/spells/CastSource;Z)V",
       "target": "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V",
       "fallbacks": 1
+    },
+    {
+      "name": "wrapOnServerPreCast",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;Lnet/minecraft/world/item/ItemStack;ILnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lio/redspace/ironsspellbooks/api/spells/CastSource;ZLjava/lang/String;)V",
+      "target": "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;onServerPreCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V",
+      "callName": "onServerPreCast",
+      "fallbacks": 1
     }
   ],
   "com/cappleapple/temponottime/mixin/AbstractSpellMixin": [
     {
+      "name": "temponottime$normalizeCastTime",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;ILnet/minecraft/world/entity/LivingEntity;)I",
+      "target": "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;getEffectiveCastTime(ILnet/minecraft/world/entity/LivingEntity;)I",
+      "callName": "getEffectiveCastTime",
+      "fallbacks": 1
+    },
+    {
+      "name": "temponottime$ignoreManaRequirement",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/magic/MagicData;ILio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;Lnet/minecraft/world/entity/player/Player;)F",
+      "target": "Lio/redspace/ironsspellbooks/api/magic/MagicData;getMana()F",
+      "callName": "getMana",
+      "fallbacks": 1
+    },
+    {
       "name": "temponottime$useTempoCooldownGate",
       "descriptor": "(Lio/redspace/ironsspellbooks/capabilities/magic/PlayerCooldowns;Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;ILio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;Lnet/minecraft/world/entity/player/Player;)Z",
       "target": "Lio/redspace/ironsspellbooks/capabilities/magic/PlayerCooldowns;isOnCooldown(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;)Z",
+      "callName": "isOnCooldown",
+      "fallbacks": 1
+    },
+    {
+      "name": "temponottime$skipManaSpend",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/magic/MagicData;FLnet/minecraft/world/level/Level;ILnet/minecraft/server/level/ServerPlayer;Lio/redspace/ironsspellbooks/api/spells/CastSource;Z)V",
+      "target": "Lio/redspace/ironsspellbooks/api/magic/MagicData;setMana(F)V",
+      "callName": "setMana",
       "fallbacks": 1
     }
   ],
@@ -94,6 +123,176 @@ var CAST_CONTRACTS = {
       "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V",
       "target": "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V",
       "fallbacks": 2
+    }
+  ],
+  "dev/modmind/ws_effect_lib/mixin/ManaCostCheckMixin": [
+    {
+      "name": "ws$discountedManaCost",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;I)I",
+      "target": "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;getManaCost(I)I",
+      "fallbacks": 0,
+      "isStatic": false
+    }
+  ],
+  "dev/modmind/ws_effect_lib/mixin/PlayerCritMixin": [
+    {
+      "name": "ws$disableVanillaCritical",
+      "descriptor": "(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/Entity;ZF)Lnet/minecraftforge/event/entity/player/CriticalHitEvent;",
+      "target": "Lnet/minecraftforge/common/ForgeHooks;getCriticalHit(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/Entity;ZF)Lnet/minecraftforge/event/entity/player/CriticalHitEvent;",
+      "callName": "getCriticalHit",
+      "fallbacks": 1
+    }
+  ],
+  "com/starguardian/mixin/DivineCastMixin": [
+    {
+      "name": "starguardian$maraiCheckPrice",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;IILio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;Lnet/minecraft/world/entity/player/Player;)I",
+      "target": "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;getManaCost(I)I",
+      "callName": "getManaCost",
+      "fallbacks": 1
+    },
+    {
+      "name": "starguardian$maraiReleasePrice",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;ILnet/minecraft/world/level/Level;ILnet/minecraft/server/level/ServerPlayer;Lio/redspace/ironsspellbooks/api/spells/CastSource;Z)I",
+      "target": "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;getManaCost(I)I",
+      "callName": "getManaCost",
+      "fallbacks": 1
+    }
+  ],
+  "com/starguardian/mixin/PlayerAttackMixin": [
+    {
+      "name": "stellar$critical",
+      "descriptor": "(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/Entity;ZF)Lnet/minecraftforge/event/entity/player/CriticalHitEvent;",
+      "target": "Lnet/minecraftforge/common/ForgeHooks;getCriticalHit(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/Entity;ZF)Lnet/minecraftforge/event/entity/player/CriticalHitEvent;",
+      "callName": "getCriticalHit",
+      "fallbacks": 1
+    }
+  ],
+  "com/example/chaotic_world_content/mixin/irons_spellbooks/AbstractSpellThornRingMixin": [
+    {
+      "name": "bielggSpells$configuredManaForValidation",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;IILio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;Lnet/minecraft/world/entity/player/Player;)I",
+      "target": "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;getManaCost(I)I",
+      "fallbacks": 0,
+      "isStatic": false
+    },
+    {
+      "name": "bielggSpells$honorThornRingAtPayment",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/events/SpellOnCastEvent;)I",
+      "target": "Lio/redspace/ironsspellbooks/api/events/SpellOnCastEvent;getManaCost()I",
+      "callName": "getSpellLevel",
+      "fallbacks": 2
+    }
+  ],
+  "com/example/chaotic_world_content/mixin/irons_spellbooks/TeamSpellCastMixin": [
+    {
+      "name": "bielgg$target",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)Z",
+      "target": "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;checkPreCastConditions(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)Z",
+      "fallbacks": 0,
+      "isStatic": false
+    },
+    {
+      "name": "bielgg$cast",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V",
+      "target": "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V",
+      "fallbacks": 0,
+      "isStatic": false
+    },
+    {
+      "name": "bielgg$precast",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V",
+      "target": "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;onServerPreCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V",
+      "fallbacks": 0,
+      "isStatic": false
+    },
+    {
+      "name": "bielgg$godModeCastTime",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;ILnet/minecraft/world/entity/LivingEntity;)I",
+      "target": "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;getEffectiveCastTime(ILnet/minecraft/world/entity/LivingEntity;)I",
+      "callName": "getEffectiveCastTime",
+      "fallbacks": 1
+    }
+  ],
+  "dev/stormbreaker/mixin/LightningFormHandMixin": [
+    {
+      "name": "stormbreaker$fadeVanillaHand",
+      "descriptor": "(Lnet/minecraft/client/model/geom/ModelPart;Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;II)V",
+      "target": "Lnet/minecraft/client/model/geom/ModelPart;render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;II)V",
+      "callName": "m_104301_",
+      "fallbacks": 1
+    }
+  ],
+  "com/example/chaotic_world_content/mixin/irons_spellbooks/MagicManagerThornRingMixin": [
+    {
+      "name": "bielggSpells$useThornRingManaForContinuousSpells",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;IZLnet/minecraft/world/entity/player/Player;)I",
+      "target": "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;getManaCost(I)I",
+      "fallbacks": 0,
+      "isStatic": false
+    }
+  ],
+  "com/example/chaotic_world_content/mixin/irons_spellbooks/TeamSpellTickMixin": [
+    {
+      "name": "bielgg$continuous",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V",
+      "target": "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;onServerCastTick(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V",
+      "fallbacks": 0,
+      "isStatic": false
+    }
+  ],
+  "com/rpgs/arcana/mixin/MagicManagerManaMixin": [
+    {
+      "name": "arcana$continuousReserve",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;I)I",
+      "target": "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;getManaCost(I)I",
+      "callName": "getManaCost",
+      "fallbacks": 1
+    }
+  ],
+  "jp/aquafactory/apprenticecodex/mixin/MagicManagerMixin": [
+    {
+      "name": "apprentice_codex$suppressInstantTickDuringChargecast",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V",
+      "target": "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;onServerCastTick(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V",
+      "fallbacks": 0,
+      "isStatic": false
+    }
+  ],
+  "com/rpgs/arcana/mixin/ReleaseNativeInputMixin": [
+    {
+      "name": "arcana$consume",
+      "descriptor": "(Lio/redspace/ironsspellbooks/player/ExtendedKeyMapping;)Z",
+      "target": "Lio/redspace/ironsspellbooks/player/ExtendedKeyMapping;consume()Z",
+      "callName": "consume",
+      "fallbacks": 1
+    }
+  ],
+  "dev/pathbound/codex/mixin/IronStaffCastKeyGuard": [
+    {
+      "name": "pathbound$reserveStaffWheel",
+      "descriptor": "(Lio/redspace/ironsspellbooks/player/ExtendedKeyMapping;)Z",
+      "target": "Lio/redspace/ironsspellbooks/player/ExtendedKeyMapping;consume()Z",
+      "callName": "consume",
+      "fallbacks": 1
+    }
+  ],
+  "dev/xzcnox/tensuramagic/mixin/CoreFocusRetentionMixin": [
+    {
+      "name": "tensura$keepTrueDragonCore",
+      "descriptor": "(Lnet/minecraft/world/inventory/Slot;I)Lnet/minecraft/world/item/ItemStack;",
+      "target": "Lnet/minecraft/world/inventory/Slot;m_6201_(I)Lnet/minecraft/world/item/ItemStack;",
+      "callName": "m_6201_",
+      "fallbacks": 1
+    }
+  ],
+  "com/igoa/issspellresearch/mixin/ScrollForgeResultSlotMixin": [
+    {
+      "name": "issspell_research$useReport",
+      "descriptor": "(Lnet/minecraft/world/inventory/Slot;I)Lnet/minecraft/world/item/ItemStack;",
+      "target": "Lnet/minecraft/world/inventory/Slot;remove(I)Lnet/minecraft/world/item/ItemStack;",
+      "callName": "m_6201_",
+      "fallbacks": 1
     }
   ]
 };
@@ -235,7 +434,7 @@ function initializeCoreMod() {
             if (insn instanceof MethodInsnNode && String(insn.owner) === targetOwner &&
                 (String(insn.name) === targetName || (contract.callName != null && String(insn.name) === contract.callName)) && String(insn.desc) === desc) calls.push(insn);
         if (calls.length !== contract.fallbacks) return null;
-        var inputs = [], args = Type.getArgumentTypes(desc), isStatic = calls[0].getOpcode() === O.INVOKESTATIC;
+        var inputs = [], args = Type.getArgumentTypes(desc), isStatic = calls.length === 0 ? contract.isStatic : calls[0].getOpcode() === O.INVOKESTATIC;
         if (!isStatic) inputs.push(Type.getObjectType(targetOwner));
         for (var a = 0; a < args.length; a++) inputs.push(args[a]);
         for (var c = 1; c < calls.length; c++) if ((calls[c].getOpcode() === O.INVOKESTATIC) !== isStatic) return null;

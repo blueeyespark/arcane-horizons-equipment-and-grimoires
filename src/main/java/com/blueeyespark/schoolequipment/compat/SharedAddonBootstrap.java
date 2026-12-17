@@ -45,6 +45,54 @@ public final class SharedAddonBootstrap implements IMixinConfigPlugin {
                         && !Files.exists(archive.findResource(prefix + "AbandonedCrypt/HauntedKnightEntity.class"));
             }
         }
+        boolean eclipseApoli = false, atlasLegacy = false, safeFallModern = false, gaiaCoral = false;
+        if (mods != null) {
+            var apoli = mods.getModFileById("apoli");
+            if (apoli != null) {
+                var hook = apoli.getFile().findResource("io/github/apace100/apoli/mixin/LivingEntityRendererMixin.class");
+                try {
+                    eclipseApoli = Files.isRegularFile(hook) && HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(hook)))
+                            .equals("ce8da42477df91d4f8d73c8724007684b111a76da08ee80c7d463adc6acf057a");
+                } catch (IOException | NoSuchAlgorithmException exception) {
+                    System.err.println("[Arcane Horizons] Could not inspect Apoli renderer: " + exception);
+                }
+            }
+            var iron = mods.getModFileById("irons_spellbooks");
+            atlasLegacy = iron != null && !Files.exists(iron.getFile().findResource("io/redspace/ironsspellbooks/item/curios/SimpleAttributeCurio.class"));
+            if (iron != null) {
+                var starfall = iron.getFile().findResource("io/redspace/ironsspellbooks/spells/ender/StarfallSpell.class");
+                try {
+                    safeFallModern = Files.isRegularFile(starfall) && HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(starfall)))
+                            .equals("d03967a4cc51f23ade040e63f27d746efd5bc8d3fdf4d0e8fbfca5baadf73e97");
+                } catch (IOException | NoSuchAlgorithmException exception) {
+                    System.err.println("[Arcane Horizons] Could not inspect Starfall API: " + exception);
+                }
+            }
+        }
+        if (mods != null) {
+            var travel = mods.getModFileById("traveloptics");
+            if (travel != null) {
+                var coral = travel.getFile().findResource("com/gametechbc/traveloptics/entity/projectiles/coral_bolt/CoralBoltProjectile.class");
+                try { gaiaCoral = Files.isRegularFile(coral) && HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(coral)))
+                        .equals("a6612601734be5473fdabce8649d9baacb1cd0ad2917640712d978cb84e731a4"); }
+                catch (IOException | NoSuchAlgorithmException exception) { System.err.println("[Arcane Horizons] Could not inspect Coral Bolt API: " + exception); }
+            }
+        }
+        String coralFlag = "arcanehorizons.compat.gaia.coral72";
+        System.setProperty(coralFlag, Boolean.toString(gaiaCoral));
+        System.setProperty("coremod." + coralFlag, coralFlag);
+        String esotericFlag = "arcanehorizons.compat.esoteric.restrictions";
+        System.setProperty(esotericFlag, Boolean.toString(mods != null && mods.getModFileById("irons_restrictions") != null));
+        System.setProperty("coremod." + esotericFlag, esotericFlag);
+        String eclipseFlag = "arcanehorizons.compat.eclipse.apoli";
+        String safeFallFlag = "arcanehorizons.compat.safefall.starfall3164";
+        System.setProperty(safeFallFlag, Boolean.toString(safeFallModern));
+        System.setProperty("coremod." + safeFallFlag, safeFallFlag);
+        String atlasFlag = "arcanehorizons.compat.atlas.legacycurio";
+        System.setProperty(eclipseFlag, Boolean.toString(eclipseApoli));
+        System.setProperty(atlasFlag, Boolean.toString(atlasLegacy));
+        System.setProperty("coremod." + eclipseFlag, eclipseFlag);
+        System.setProperty("coremod." + atlasFlag, atlasFlag);
         // Forge coremods 5.0.1 treats the alias VALUE as another property name.
         // 5.2.4 also accepts that indirection. Never set the global TRUE property.
         System.setProperty(CGM, Boolean.toString(guns));

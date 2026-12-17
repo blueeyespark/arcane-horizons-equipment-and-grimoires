@@ -1,0 +1,24 @@
+# Realm 19: expanded New Magic pack runtime integration
+
+Status: candidate under full-pack testing. No completed gameplay acceptance yet.
+
+Source base: latest fetched experimental `625c6e5acfdd305ca738497aae8112bda53c1fca`. Candidate `5.1.0-realm.19-dev`. Installed Realm 18 remains the rollback reference. All five physical Master Grimoire model/icon/texture assets are byte-identical; newer experimental source's documented Wind/chalk work is retained. Foreign archives are unmodified.
+
+## Shared repairs
+
+- Runic Skills 2.4.8 / Unholyhexcraft 1.2.7: compose the inspected creative-stack constant modifiers with MixinExtras. Preserve both original handler bodies and inventory/count serialization hooks. Runic's real slot-capacity check runs last so the packet limit cannot multiply an already enlarged slot limit. Exact instruction fingerprints/signatures reject changed inputs. Native inventory and creative-packet gameplay checks remain required.
+- Casting: extend our existing operation adapters for Tempo Not Time, Magic Team, WS Effect Lib, Star Guardians, Bielgg Spells, Stormbringer, Forgotten Legends and Apprentice Codex. Preserve original handler policies, including intentionally replaced/suppressed operations. Zero-fallback handlers explicitly declare invocation kind. Cross-addon precedence and spell-cost behavior require gameplay acceptance.
+- Atlas Additions 1.3: when Iron lacks SimpleAttributeCurio, adapt the inspected superclass/constructor references to our LegacyAttributeCurio on Iron's retained CurioBaseItem. Preserve the provided attribute, modifier UUID, amount, operation and Atlas tooltip. No replacement classes are placed in Iron's namespace.
+- Eclipse Arcana 1.8.0: with the checksum-reviewed Apoli renderer, shift four tint arguments to account for its explicit model receiver. Companion-absent behavior remains identical.
+- SafeFall 0.0.1: with checksum-reviewed Iron 3.16.4 Starfall, replace the obsolete four-argument overwrite with a tag-only spawn-argument adapter on the native five-argument method. Iron retains aim, trajectory, damage, radius, spawn and sound. SafeFall's protection tag is added before spawn. Older/unreviewed APIs keep the original path.
+- Candidate pack uses official Small Ships 2.0.2 instead of the old beta, removing its camera-constant collision with Modular Golems.
+
+## Evidence and boundaries
+
+`tools/check_pack_runtime_adapters.py` runs Forge's real sandbox on original addon classes and records archive hashes: thirteen casting-class checks plus stack and pack-API fixtures total fifteen runs. Checks cover preserved stack bodies/frames, unsupported inputs, idempotence, disabled-companion identity, integer RGBA indices, Atlas/SafeFall API references and cooperative operation descriptors.
+
+Gradle `check build` passed. Book layout validation and Gateway resources pass (nine reviewed biomes, 853 pinned assets). These are separate from client acceptance.
+
+The full-pack client cleared the original stack-limit failure, followed by the first Atlas/rendering/casting/camera failures. Its next attempt exposed SafeFall and continuous-casting collisions; the current candidate includes their fixes. Final client/gameplay status will be appended after testing.
+
+The older 365-jar installed snapshot and draft actual-jar release remain historical inputs. The final handoff must include source, exact candidate/installed hashes, actual jar assets and unresolved work. DragonMineZ and its two mandatory addons, Artu's Arcana and Touhou remain inactive per owner decisions. Spell Recycling is owner-rejected. Keep Epic Fight and Better Combat.
