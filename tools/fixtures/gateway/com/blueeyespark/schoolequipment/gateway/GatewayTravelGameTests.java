@@ -101,6 +101,19 @@ public final class GatewayTravelGameTests {
                 "Different schools reused the same crypt manuscript: " + school);
         }
         h.assertTrue(titles.size() == 9, "Not all schools have authored vault contents");
+        h.assertTrue(SanctuaryTrialVault.practiceTools("fire").is(net.minecraft.world.item.Items.FLINT_AND_STEEL)
+                && SanctuaryTrialVault.practiceTools("holy").is(net.minecraft.world.item.Items.FLINT_AND_STEEL),
+                "A remote Fire/Holy shrine has no means of lighting its focus");
+        h.assertTrue(SanctuaryTrialVault.practiceTools("ice").is(net.minecraft.world.item.Items.POWDER_SNOW_BUCKET),
+                "The Frozen Dominion vault lacks the powder snow needed for its actual focus");
+        h.assertTrue(SanctuaryTrialVault.practiceTools("blood").is(net.minecraft.world.item.Items.REDSTONE_TORCH),
+                "Crimson trial has no usable circuit power supply");
+        h.assertTrue(SanctuaryTrialVault.practiceTools("ender").is(net.minecraft.world.item.Items.SNOWBALL),
+                "Ender focus has no real projectile");
+        h.assertTrue(SanctuaryTrialVault.practiceTools("nature").is(net.minecraft.world.item.Items.WHEAT_SEEDS),
+                "Nature challenge has no compostable starting supply");
+        h.assertTrue(SanctuaryTrialVault.practiceTools("new_addon_school").isEmpty(),
+                "Unimplemented addon vault silently handed out free items");
         h.assertTrue(SanctuaryTrialVault.canGenerateSourceFootprint() == 4,
             "Underground annex escaped its original nine-by-nine sanctuary feature footprint");
         h.succeed();
