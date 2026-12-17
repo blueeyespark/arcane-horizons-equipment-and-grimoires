@@ -37,7 +37,7 @@ public final class ForgottenChapelCrypt {
                             || !(y == -1
                                 ? state.is(Blocks.POLISHED_DEEPSLATE)
                                     || state.is(Blocks.CHISELED_DEEPSLATE)
-                                : SanctuaryTrialVault.safeNaturalTerrain(state)))
+                                : !state.isAir() && SanctuaryTrialVault.safeNaturalTerrain(state)))
                         return false;
                 }
         BlockState brick = Blocks.DEEPSLATE_BRICKS.defaultBlockState();
