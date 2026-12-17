@@ -394,3 +394,36 @@ down grip, occluded symbol, missing item model or unexpected huge model.
 Run the Chapel and actual 9-school portal acceptance steps after this.
 Do not replace the previously downloaded reference JAR with this source
 revision until successful current-head compilation and actual in-game tests.
+
+
+## Current pretest build milestone — held brush, guarded Chapel wing, active runestones
+
+The entire testing command set remains removable. Improvements since the
+last documented candidate include:
+
+- Fixed a real Java compile failure in the chalk tooltip (shadowed variable).
+  This is a source fix, **not proof of green CI** until exact-head checks pass.
+- Replaced the Ritual Brush's default vanilla item sprite with an original
+  small 3D hand-held brush, with GUI, dropped, and first/third-person poses.
+  The resource validator now specifically asserts the real model exists.
+- Charged nine-school Runestones now emit restrained school-aware CLIENT-only
+  ambient particles, without changing their approved textures. Charge level
+  still exclusively controls real gameplay effects.
+- Optional **connected second lower Chapel archive**: its passage leads from
+  the original ladder-accessible scriptorium to a separate 5x5 manuscript
+  chamber containing a vanilla Zombie spawner with bounded rates and a
+  modest journal chest. An unsafe ore, modded block, fluid, missing floor,
+  unloaded footprint or absent scriptorium skips the entire second room.
+  No unrelated mod files change.
+- The developer Chapel preview reports the optional second guarded archive
+  separately from the scriptorium, book galleries and scholar houses.
+
+**Important manual checks after exact-head CI succeeds:** Look at the
+Arcane Chalk, Infused Chalk, Ancient Chalk and Arcane Brush while held in each
+hand and in the inventory. Check no inverted 3D poses. Verify charging a
+Fire rune shows Ember effects, Ice shows Snow, and the charged rune still
+uses correct old textures; check frame rate in the modpack. In a fresh Realm
+test world, find a flat natural chapel plot and ensure the second basement
+room opens from the first and that its monster spawner and cache are optional.
+Inspect the real portal's six-second convergence, open veil, dimension trip,
+and personal return. NONE of those in-game steps have been signed off yet.
