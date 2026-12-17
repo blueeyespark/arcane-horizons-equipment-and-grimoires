@@ -588,6 +588,21 @@ public final class GatewayTravelGameTests {
                 "Decorative books materialized an actual Master Grimoire");
             h.assertTrue(displays.size() == 5,
                 "Request created new flying-book entities instead of using the original five");
+            var first = AcademyLivingLibrary.nextStudyPage(scholar, "Hall of Opposites");
+            var second = AcademyLivingLibrary.nextStudyPage(scholar, "Hall of Opposites");
+            var other = AcademyLivingLibrary.nextStudyPage(stranger, "Hall of Opposites");
+            h.assertTrue(first != null && first.getString().contains("Fire and Ice")
+                    && second != null && second.getString().contains("Pyromancer")
+                    && other != null && other.getString().equals(first.getString()),
+                "Living Library pages do not cycle independently per scholar");
+            h.assertTrue(AcademyLivingLibrary.nextStudyPage(scholar, "unknown_school") == null,
+                "Unregistered addon school gained imaginary Academy lore");
+            var notice = AcademyLivingLibrary.nextStudyPage(scholar, "library_gate");
+            h.assertTrue(notice != null && notice.getString().contains("Great Eight"),
+                "Original public library manuscript cannot be read");
+            h.assertTrue(scholar.getInventory().countItem(
+                com.blueeyespark.schoolequipment.registry.ModItems.MASTER_GRIMOIRE.get()) == 0,
+                "Reading floating books granted a player a real Master Grimoire");
         } finally {
             scholar.discard();
             stranger.discard();
