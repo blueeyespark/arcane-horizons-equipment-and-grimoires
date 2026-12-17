@@ -91,7 +91,7 @@ jobs:
             cp "build/libs/arcane_horizons_equipment_and_grimoires-${MOD_VERSION}-iron34.jar" build/native-review/historical.jar
           fi
       - name: Assert playtest commands are present in development artifact
-        run: python tools/check_testing_command_packaging.py --mode dev --jar build/native-review/${{ matrix.classifier }}.jar
+        run: python tools/check_testing_command_packaging.py --mode dev --jar build/native-review/${{ matrix.family }}.jar
       - uses: actions/upload-artifact@v4
         with:
           name: product-${{ matrix.family }}
