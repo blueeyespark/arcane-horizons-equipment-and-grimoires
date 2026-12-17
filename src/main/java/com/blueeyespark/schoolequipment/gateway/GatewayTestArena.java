@@ -93,10 +93,46 @@ public final class GatewayTestArena {
             level.setBlock(focus.offset(offset[0], 0, offset[1]),
                     Blocks.SEA_LANTERN.defaultBlockState(), 2);
         }
+        // The ritual platform now includes nine real, school-colored chalk
+        // sigils inside the altar positions. They are an authored visual
+        // grammar and do NOT pretend to replace the nine charged runestones.
+        // Keep the genuine five-wide veil's x=-2..2, z=0 aisle completely clear.
+        for (int i = 0; i < SCHOOLS.length; i++) {
+            int[] offset = OFFSETS[i];
+            int x = Math.round(offset[0] * .72f);
+            int z = Math.round(offset[1] * .72f);
+            BlockPos ink = focus.offset(x, 1, z);
+            if (!level.getBlockState(ink).isAir()) continue;
+            level.setBlock(ink, GatewayRunestones.CHALK_MARK.get()
+                    .defaultBlockState()
+                    .setValue(ChalkMarkBlock.SCHOOL,
+                        switch (i) {
+                            case 4 -> 5; // legacy Evocation glyph index
+                            case 5 -> 6; // legacy Ender index
+                            case 6 -> 4; // legacy Blood index
+                            case 7 -> 7;
+                            case 8 -> 8;
+                            default -> i;
+                        })
+                    .setValue(ChalkMarkBlock.STROKE, ChalkStroke.GLYPH), 3);
+        }
+        // Four soft channel markers point toward the luminous central focus,
+        // but not into the actual portal veil. All are real drawn chalk marks.
+        for (int[] d : new int[][]{{0,-3},{0,3},{-4,0},{4,0}}) {
+            BlockPos line = focus.offset(d[0], 1, d[1]);
+            if (level.getBlockState(line).isAir())
+                level.setBlock(line, GatewayRunestones.CHALK_MARK.get()
+                        .defaultBlockState()
+                        .setValue(ChalkMarkBlock.STROKE, ChalkStroke.LINE)
+                        .setValue(ChalkMarkBlock.SCHOOL, 5)
+                        .setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING,
+                            d[0] == 0 ? net.minecraft.core.Direction.NORTH
+                                      : net.minecraft.core.Direction.EAST), 3);
+        }
         player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
                 "Gateway test scaffold created. Real runestones: 9/9 charged. "
                 + "Stand on the Mana Focus and cast a real Iron spell to test the six-second ritual. "
-                + "This is a disposable scaffold, NOT finalized circle artwork."));
+                + "The ring now includes real colored chalk sigils. This remains a disposable visual study, NOT the final ritual artwork."));
         return true;
     }
 }
