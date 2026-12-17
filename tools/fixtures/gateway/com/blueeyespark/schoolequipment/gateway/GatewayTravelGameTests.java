@@ -538,4 +538,48 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
 
+    @GameTest(template="ritual_arena", timeoutTicks=400)
+    public static void requestedSchoolManuscriptRemainsDecorativeAndCannotBeStolen(GameTestHelper h) {
+        var realm = h.getLevel().getServer().getLevel(GatewayDimensionTravel.FORGOTTEN_REALM);
+        h.assertTrue(GatewayArrival.getOrCreate(realm) != null, "Public Academy missing");
+        BlockPos origin = GatewayArrival.existingAcademyOrigin(realm);
+        h.assertTrue(origin != null, "Academy not saved");
+        ServerPlayer scholar = new ServerPlayer(realm.getServer(), realm,
+            new GameProfile(UUID.randomUUID(), "LibraryScholar"));
+        ServerPlayer stranger = new ServerPlayer(realm.getServer(), realm,
+            new GameProfile(UUID.randomUUID(), "OtherScholar"));
+        scholar.setPos(origin.getX() + 0.5, origin.getY() + 1.0, origin.getZ() + 1.5);
+        stranger.setPos(origin.getX() + 0.5, origin.getY() + 1.0, origin.getZ() + 1.5);
+        try {
+            h.assertTrue(!AcademyLivingLibrary.request(scholar, "unknown_addon_school"),
+                "Unfinished addon school fabricated a room or manuscript");
+            h.assertTrue(AcademyLivingLibrary.request(scholar, "fire"),
+                "Real Fire classroom book could not be requested");
+            h.assertTrue(!AcademyLivingLibrary.request(stranger, "ice"),
+                "Another player displaced an active reader's paired-school manuscript");
+            var displays = realm.getEntitiesOfClass(net.minecraft.world.entity.Display.ItemDisplay.class,
+                new net.minecraft.world.phys.AABB(origin).inflate(20D, 8D, 20D),
+                d -> d.getTags().contains("arcane_horizons_living_library"));
+            var fireHall = displays.stream().filter(d ->
+                "Hall of Opposites".equals(d.getPersistentData()
+                    .getString("ArcaneHorizonsLibraryHall"))).findFirst().orElse(null);
+            h.assertTrue(fireHall != null, "Requested bookshelf item display vanished");
+            h.assertTrue(fireHall.getPersistentData().getLong(
+                "ArcaneHorizonsLibraryRequestedUntil") > realm.getGameTime(),
+                "Timed reading session not saved on the existing display");
+            h.assertTrue(scholar.getUUID().equals(fireHall.getPersistentData()
+                .getUUID("ArcaneHorizonsLibraryRequestedBy")),
+                "Reader's temporary reservation was lost");
+            h.assertTrue(scholar.getInventory().countItem(
+                com.blueeyespark.schoolequipment.registry.ModItems.MASTER_GRIMOIRE.get()) == 0,
+                "Decorative books materialized an actual Master Grimoire");
+            h.assertTrue(displays.size() == 5,
+                "Request created new flying-book entities instead of using the original five");
+        } finally {
+            scholar.discard();
+            stranger.discard();
+        }
+        h.succeed();
+    }
+
 }
