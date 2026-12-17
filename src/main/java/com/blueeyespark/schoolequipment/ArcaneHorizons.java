@@ -76,6 +76,7 @@ public final class ArcaneHorizons {
       MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, GrimoireMasteryEvents::onSpellPreCast);
       MinecraftForge.EVENT_BUS.addListener(GrimoireMasteryEvents::playerLoggedOut);
       MinecraftForge.EVENT_BUS.addListener(com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind::playerTick);
+      MinecraftForge.EVENT_BUS.addListener(com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind::playerCloned);
       MinecraftForge.EVENT_BUS.addListener(FieldResearchEvents::playerTick);
       MinecraftForge.EVENT_BUS.addListener(FieldResearchEvents::livingDeath);
       MinecraftForge.EVENT_BUS.addListener(FieldResearchEvents::crafted);
