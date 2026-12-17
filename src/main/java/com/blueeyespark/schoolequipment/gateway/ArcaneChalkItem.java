@@ -98,6 +98,23 @@ public final class ArcaneChalkItem extends Item {
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
+    /**
+     * A line touching an authored ritual center should follow that ring's
+     * cardinal axis, even when the player is facing sideways. This reduces
+     * accidental east/west-vs-north/south mistakes without placing free marks.
+     */
+    static Direction snapConnectorFacing(Level level, BlockPos target, Direction playerFacing) {
+        for (Direction adjacent : new Direction[]{
+                Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST}) {
+            BlockPos neighbor = target.relative(adjacent);
+            if (!level.hasChunkAt(neighbor)) continue;
+            if (ChalkRitualPattern.Pattern.forCenter(level.getBlockState(neighbor)) != null)
+                return adjacent.getAxis() == Direction.Axis.X
+                        ? Direction.EAST : Direction.NORTH;
+        }
+        return playerFacing;
+    }
+
     @Override public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         Player player = context.getPlayer();
@@ -177,9 +194,21 @@ public final class ArcaneChalkItem extends Item {
                                     case 3 -> ChalkStroke.CIRCLE;
                                     default -> ChalkStroke.LINE;
                                 })
-                        .setValue(HorizontalDirectionalBlock.FACING, player.getDirection());
+                        .setValue(HorizontalDirectionalBlock.FACING,
+                                mode == 1
+                                    ? snapConnectorFacing(level, target, player.getDirection())
+                                    : player.getDirection());
                 level.setBlock(target, mark, 3);
             }
+        }
+        // Lightweight, server-synchronized writing feedback. Erasure gets a
+        // small neutral puff, while each school writes its own magical ink.
+        if (level instanceof net.minecraft.server.level.ServerLevel server) {
+            var ink = mode == 4 ? ParticleTypes.POOF
+                    : GatewayManaRitual.schoolParticle(
+                        SchoolFeatureRegistry.legacyIndex(selectedSchoolId(stack)).orElse(4));
+            server.sendParticles(ink, target.getX() + .5, target.getY() + .14,
+                target.getZ() + .5, 5, .22, .015, .22, .005);
         }
         level.playSound(null, target, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 0.45f,
                 1.0f + (float) tier * 0.12f);
