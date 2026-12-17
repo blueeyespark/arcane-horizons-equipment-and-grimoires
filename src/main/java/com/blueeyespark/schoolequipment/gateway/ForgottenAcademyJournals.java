@@ -40,7 +40,8 @@ public final class ForgottenAcademyJournals {
             "There were nine lecterns. The ninth was not destroyed in the Severance. It was hidden behind a title nobody was allowed to speak.",
             "The Forbidden Wastes retain the last sanctuary. Search for a sculk foundation with four black obelisks, then study the ancient runestone.",
             "The ninth rite is not a gift. Only after the Eight Foundations can the hidden school acknowledge your spell and its Echo Shard offering.",
-            "No manuscript may waive a spell's native studies, codex requirements, scroll rarity or actual casting cost.");
+            "No manuscript may waive a spell's native studies, codex requirements, scroll rarity or actual casting cost.",
+            "To prove the secret school, awaken the sanctuary's sculk sensor and demonstrate an Eldritch spell while its vibration is active. Only then present the Echo Shard.");
     }
 
     /** Four public school-pair books. No direct attunement or native research unlock. */
@@ -49,19 +50,23 @@ public final class ForgottenAcademyJournals {
             case "fire:ice" -> book("Hall of Opposites", "Academy Lecturer",
                 "Fire and Ice were taught together: discipline is knowing when to kindle and when to preserve.",
                 "Find Fire in the Pyromancer Highlands and Ice in the Frozen Dominion. Each sanctuary has four boundary stones and one ancient rune.",
-                "A charged rune begins the lesson. Return with Blaze Powder for Fire or Packed Ice for Ice.");
+                "A charged rune begins the lesson. Return with Blaze Powder for Fire or Packed Ice for Ice.",
+                "Before casting Fire, ignite the sanctuary's cold campfire. For Ice, fill the rune's cauldron with powdered snow. Demonstrate the matching school spell while the focus is ready.");
             case "lightning:holy" -> book("Hall of Radiance", "Academy Lecturer",
                 "Lightning moves before a warning can be spoken. Holy magic was taught beside it as a promise to protect.",
                 "The Storm Peaks shelter Lightning's shrine; the Radiant Lands preserve the Holy sanctuary.",
-                "Bring a Copper Ingot to the Lightning rite, or Glowstone Dust to the Holy rite.");
+                "Bring a Copper Ingot to the Lightning rite, or Glowstone Dust to the Holy rite.",
+                "Switch on Lightning's copper conductor lever before casting; light Holy's candle before demonstrating a Holy spell. The obelisks must match the school.");
             case "blood:evocation" -> book("Hall of Invocation", "Academy Lecturer",
                 "Blood remembers consequence. Evocation gives shape to intention. Neither was considered a shortcut to power.",
                 "Search Crimson Expanse for Blood and Arcane Plains for Evocation.",
-                "The old rite asks for Redstone at Blood's shrine, or Lapis Lazuli at Evocation's.");
+                "The old rite asks for Redstone at Blood's shrine, or Lapis Lazuli at Evocation's.",
+                "At Blood, power the unlit redstone circuit before casting. At Evocation, place a written or ordinary book into the ancient chiseled bookshelf, then demonstrate Evocation magic.");
             case "ender:nature" -> book("Hall of Paths", "Academy Lecturer",
                 "Ender teaches the distance between places. Nature teaches the path back. The academy did not see these as opposites.",
                 "The Astral Frontier preserves Ender; the Verdant Wilds remembers Nature.",
-                "An Ender Pearl is offered at Ender's shrine. A Moss Block belongs to Nature's.");
+                "An Ender Pearl is offered at Ender's shrine. A Moss Block belongs to Nature's.",
+                "Strike Ender's target with a projectile and cast while it is powered. At Nature, fill the composter to completion before demonstrating a Nature spell. Neither trial rewards a foreign spell.");
             default -> book("Uncatalogued Lesson", "Academy Archivist",
                 "This school pairing is not listed in the surviving Eight Foundations curriculum.");
         };
