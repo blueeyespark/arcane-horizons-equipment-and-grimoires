@@ -30,6 +30,19 @@ public final class ForgottenAcademyJournals {
             "The great ritual recognized nine signatures even when the Council announced only eight. The records conflict. Search the other sanctuaries before deciding whom to believe.");
     }
 
+    /** The forbidden ninth is disclosed only to a scholar already attuned
+     * to all eight public schools. The text is discovery lore, NEVER a
+     * shortcut past Iron's native spell research or mastery requirements.
+     */
+    public static ItemStack sealedNinthClue() {
+        return book("The Ninth Seat", "Veiled Archivist",
+            "All eight foundation signatures are present. The living shelves can finally read your record.",
+            "There were nine lecterns. The ninth was not destroyed in the Severance. It was hidden behind a title nobody was allowed to speak.",
+            "The Forbidden Wastes retain the last sanctuary. Search for a sculk foundation with four black obelisks, then study the ancient runestone.",
+            "The ninth rite is not a gift. Only after the Eight Foundations can the hidden school acknowledge your spell and its Echo Shard offering.",
+            "No manuscript may waive a spell's native studies, codex requirements, scroll rarity or actual casting cost.");
+    }
+
     /** Four public school-pair books. No direct attunement or native research unlock. */
     public static ItemStack studyGuide(String first, String second) {
         return switch (first + ":" + second) {
