@@ -40,13 +40,29 @@ public final class GatewayVisualClient {
         event.register((stack, tintIndex) -> {
             if (tintIndex != 0 || !(stack.getItem() instanceof ArcaneChalkItem))
                 return 0xFFFFFF;
-            int school = com.blueeyespark.schoolequipment.school.SchoolFeatureRegistry
-                    .legacyIndex(ArcaneChalkItem.selectedSchoolId(stack))
-                    .orElse(ArcaneChalkItem.selectedSchool(stack));
-            return chalkSchoolColor(school);
+            var id = ArcaneChalkItem.selectedSchoolId(stack);
+            var nativeIndex = com.blueeyespark.schoolequipment.school.SchoolFeatureRegistry
+                    .legacyIndex(id);
+            return nativeIndex.isPresent()
+                    ? chalkSchoolColor(nativeIndex.get())
+                    : addonRunestoneColor(id);
         }, GatewayRunestones.ARCANE_CHALK.get(),
                 GatewayRunestones.INFUSED_CHALK.get(),
                 GatewayRunestones.ANCIENT_CHALK.get());
+    }
+
+    /** Addon-school ground ink is read directly from the synchronized
+     * namespaced inscription block entity. Thin white outlines remain
+     * untinted, matching the actual native Chalk Mark visual language.
+     */
+    @SubscribeEvent
+    public static void registerAddonChalkColors(RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, tint) -> {
+            if (tint != 0 || level == null || pos == null) return 0xFFFFFF;
+            var be = level.getBlockEntity(pos);
+            return be instanceof SchoolChalkInscriptionBlockEntity mark
+                    ? addonRunestoneColor(mark.schoolId()) : 0xFFFFFF;
+        }, GatewayRunestones.SCHOOL_CHALK_INSCRIPTION.get());
     }
 
     /** One scalable visual accent for optional schools, derived from the
