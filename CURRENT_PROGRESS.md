@@ -1,3 +1,7 @@
+# December 17: current pack startup repair
+
+The actual New Magic Mod Pack now contains 365 jars and the unchanged Realm 18 owner jar. Startup remains blocked by Runic Skills / Unholyhexcraft stack-limit injections. See [current roster, owner decisions, fixes and remaining work](modpack/new-magic/snapshots/2026-12-17-startup-repair/README.md). Older Gateway 17 / 234-jar receipts below are historical.
+
 # Start here — current Arcane Horizons and modpack handoff
 
 Updated December 15, 2026. Read this on **`feature/new-magic-pack-foundation`**

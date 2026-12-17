@@ -1,0 +1,1500 @@
+{
+  "forge": "47.4.28",
+  "minecraft": "1.20.1",
+  "side": "both",
+  "declared_conflicts": [],
+  "unresolved": [
+    {
+      "owner": "arcaneessenceblock",
+      "jar": "Arcane_EssencePlus.jar",
+      "dependency": "geckolib",
+      "range": "[0,)",
+      "mandatory": false,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "botania",
+      "jar": "Botania-1.20.1-456-FORGE.jar",
+      "dependency": "curios",
+      "range": "[1.20.1-5.4.2,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "irons_chronomancy",
+      "jar": "Chronomancy-forge-1.20.1-1.5.jar",
+      "dependency": "geckolib",
+      "range": "[4.8.2,5)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "irons_chronomancy",
+      "jar": "Chronomancy-forge-1.20.1-1.5.jar",
+      "dependency": "curios",
+      "range": "[5.14.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "echo_spellbooks",
+      "jar": "Echo-Spellbooks-1.20.1-1.5.0.jar",
+      "dependency": "geckolib",
+      "range": "[1.20.1:4.8.2,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "enigmaticlegacy",
+      "jar": "EnigmaticLegacy-2.30.1.jar",
+      "dependency": "curios",
+      "range": "[1.19.2-5.1.1.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "efn",
+      "jar": "EpicFight Nightfall-3.4.2-all.jar",
+      "dependency": "invincible",
+      "range": "[20.14.7.3,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "20.14.7.5",
+        "20.14.8.2"
+      ]
+    },
+    {
+      "owner": "frozen_dominion_spells",
+      "jar": "Frozen_Dominion_Spells-1.0.7.jar",
+      "dependency": "geckolib",
+      "range": "[4.4,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "goetyiron",
+      "jar": "GoetyIron-1.20.1-Forge-2.2.jar",
+      "dependency": "curios",
+      "range": "[5.14.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "mythicarts_runic",
+      "jar": "MythicArts-Runic-1.0.6.jar",
+      "dependency": "geckolib",
+      "range": "[4.2,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "mythicarts_runic",
+      "jar": "MythicArts-Runic-1.0.6.jar",
+      "dependency": "curios",
+      "range": "[5.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "vira_arcana",
+      "jar": "VIRA_Arcana-1.20.1-1.0.0-forge.jar",
+      "dependency": "curios",
+      "range": "[5.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "vira_arcana",
+      "jar": "VIRA_Arcana-1.20.1-1.0.0-forge.jar",
+      "dependency": "geckolib",
+      "range": "[4.4,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "acolyte",
+      "jar": "acolyte-1.20.1-1.0.0.jar",
+      "dependency": "geckolib",
+      "range": "[4.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "acolyte",
+      "jar": "acolyte-1.20.1-1.0.0.jar",
+      "dependency": "curios",
+      "range": "[5.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "aether",
+      "jar": "aether-1.20.1-1.5.2-neoforge.jar",
+      "dependency": "curios",
+      "range": "[5.3.1+1.20.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "aether_chronicles",
+      "jar": "aether_chronicles-1.0.1.jar",
+      "dependency": "curios",
+      "range": "[5.14,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "aether_chronicles",
+      "jar": "aether_chronicles-1.0.1.jar",
+      "dependency": "geckolib",
+      "range": "[4.8,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "allthewizardgear",
+      "jar": "allthewizardgear-1.20.1-1.1.12.jar",
+      "dependency": "geckolib",
+      "range": "[4.2,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "alshanex_familiars",
+      "jar": "alshanex_familiars-1.20.1_v4.1.2.jar",
+      "dependency": "geckolib",
+      "range": "[4.8.4,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "alshanex_familiars",
+      "jar": "alshanex_familiars-1.20.1_v4.1.2.jar",
+      "dependency": "curios",
+      "range": "[5.14.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "antimagic",
+      "jar": "antimagic-1.0.0.jar",
+      "dependency": "geckolib",
+      "range": "[4.4.4,)",
+      "mandatory": false,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "apprenticecodex",
+      "jar": "apprentice_codex-1.0.1.1-mc1.20.1.jar",
+      "dependency": "geckolib",
+      "range": "[3.8.4,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "apprenticecodex",
+      "jar": "apprentice_codex-1.0.1.1-mc1.20.1.jar",
+      "dependency": "curios",
+      "range": "[5.14.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "school_equipment_complements",
+      "jar": "arcane-horizons-5.1.0-realm.18-dev-EXPERIMENTAL.jar",
+      "dependency": "curios",
+      "range": "[5.14.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "school_equipment_complements",
+      "jar": "arcane-horizons-5.1.0-realm.18-dev-EXPERIMENTAL.jar",
+      "dependency": "geckolib",
+      "range": "[4.8.3,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "arcane_regalia",
+      "jar": "arcane_regalia-1.20.1-forge-1.1.4.jar",
+      "dependency": "curios",
+      "range": "[5.14,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "artifacts",
+      "jar": "artifacts-forge-9.5.19.jar",
+      "dependency": "curios",
+      "range": "[5.8.1+1.20.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "bielgg_spells",
+      "jar": "bielgg_spells-1.7-2-Hotfix2.jar",
+      "dependency": "curios",
+      "range": "[5,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "blatium_spellbooks",
+      "jar": "blatium_spellbooks-1.20.1+0.3.jar",
+      "dependency": "geckolib",
+      "range": "[4.2,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "bookbinders_almanac",
+      "jar": "bookbinders-almanac-1.20.1-0.18.0.jar",
+      "dependency": "curios",
+      "range": "[5.14,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "born_in_chaos_v1",
+      "jar": "born_in_chaos_[Forge]1.20.1_1.7.5.jar",
+      "dependency": "geckolib",
+      "range": "[0,)",
+      "mandatory": false,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "breathtaking_magic",
+      "jar": "breathtaking_magic-4.7.3-telekinesis-particle-lock.jar",
+      "dependency": "geckolib",
+      "range": "[4.0.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "breathtaking_magic",
+      "jar": "breathtaking_magic-4.7.3-telekinesis-particle-lock.jar",
+      "dependency": "ldlib",
+      "range": "[1.0.52,1.1)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "1.0.42",
+        "1.0.52.a"
+      ]
+    },
+    {
+      "owner": "bsspellbooks",
+      "jar": "bsspellbooks-1.0.0-beta.jar",
+      "dependency": "curios",
+      "range": "[5.14,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "bsspellbooks",
+      "jar": "bsspellbooks-1.0.0-beta.jar",
+      "dependency": "geckolib",
+      "range": "[4.8,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "codinglitchs_sorcery",
+      "jar": "codinglitchs_sorcery-1.20.1-1.0.0.jar",
+      "dependency": "geckolib",
+      "range": "[4.1.3,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "codinglitchs_sorcery",
+      "jar": "codinglitchs_sorcery-1.20.1-1.0.0.jar",
+      "dependency": "curios",
+      "range": "[1.19.2-5.1.3.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "covenant_of_the_seven",
+      "jar": "covenant_of_the_seven-2.2.6-hotfix.jar",
+      "dependency": "curios",
+      "range": "[5.14.1+1.20.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "cursed_school",
+      "jar": "cursed_school-1.20.1-1.0.16.jar",
+      "dependency": "curios",
+      "range": "[5.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "cursed_school",
+      "jar": "cursed_school-1.20.1-1.0.16.jar",
+      "dependency": "geckolib",
+      "range": "[4.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "dacxirons",
+      "jar": "dacxirons-1.5.4.jar",
+      "dependency": "geckolib",
+      "range": "[1.20.1:4.4.5,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "dacxirons",
+      "jar": "dacxirons-1.5.4.jar",
+      "dependency": "curios",
+      "range": "[5.14.1+1.20.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "darkdoppelganger",
+      "jar": "darkdoppelganger-10.1.0-1.20.1.jar",
+      "dependency": "geckolib",
+      "range": "[1.20.1:4.8.2,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "darkdoppelganger",
+      "jar": "darkdoppelganger-10.1.0-1.20.1.jar",
+      "dependency": "curios",
+      "range": "[5.14.1+1.20.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "demonlordboss",
+      "jar": "demonlordboss-1.0.0.jar",
+      "dependency": "geckolib",
+      "range": "[4.4,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "dnmmod",
+      "jar": "dnmmod-1.1.2-1.20.1-hotfix.jar",
+      "dependency": "geckolib",
+      "range": "[1.20.1:4.7.1.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "dnmmod",
+      "jar": "dnmmod-1.1.2-1.20.1-hotfix.jar",
+      "dependency": "curios",
+      "range": "[5.4.7+1.20.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "dungeons_and_combat",
+      "jar": "dungeons_and_combat-1.2.4-forge-1.20.1.jar",
+      "dependency": "geckolib",
+      "range": "[0,)",
+      "mandatory": false,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "ec_isasb_plugin",
+      "jar": "ec_isasb_plugin-1.20.1-1.0.1-all.jar",
+      "dependency": "curios",
+      "range": "[5.14.1+1.20.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "elegant_spells",
+      "jar": "elegant_spells-1.0.0-forge-1.20.1.jar",
+      "dependency": "geckolib",
+      "range": "[0,)",
+      "mandatory": false,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "testmod",
+      "jar": "elemental_mask-1.5.2.jar",
+      "dependency": "curios",
+      "range": "[5.11.0+1.20.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "entomology_spell",
+      "jar": "entomology_spell-1.6.3.jar",
+      "dependency": "curios",
+      "range": "[5.14.1+1.20.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "expanded_combat",
+      "jar": "expanded_combat-1.20.1-3.2.7-all.jar",
+      "dependency": "curios",
+      "range": "[5.14.1+1.20.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "fantasy_armor",
+      "jar": "fantasy-armor-1.3.1-1.20.1-forge.jar",
+      "dependency": "geckolib",
+      "range": "[4.4.7,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "fargo_soul",
+      "jar": "fargo_soul-1.20.1.13.jar",
+      "dependency": "curios",
+      "range": "[5.14.1,6)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "farmers_spell",
+      "jar": "farmers_spell-1.0.7-1.20.1.jar",
+      "dependency": "geckolib",
+      "range": "[1.20,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "forgotten_legends",
+      "jar": "forgotten_legends-1.9.14.jar",
+      "dependency": "geckolib",
+      "range": "[4.8.4,5)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "forgotten_legends",
+      "jar": "forgotten_legends-1.9.14.jar",
+      "dependency": "curios",
+      "range": "[5.14.1,6)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "fortune_spells",
+      "jar": "fortune_spells-0.2.21-rc3.jar",
+      "dependency": "curios",
+      "range": "[5.14.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "fortune_spells",
+      "jar": "fortune_spells-0.2.21-rc3.jar",
+      "dependency": "geckolib",
+      "range": "[4.8.2,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "goety",
+      "jar": "goety-2.5.61.1.jar",
+      "dependency": "curios",
+      "range": "[1.20-5.3.4,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "goety_iron_twilight",
+      "jar": "goety_iron_twilight-1.0.0-r69.jar",
+      "dependency": "curios",
+      "range": "[5.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "dormantmagic",
+      "jar": "homosapiens-dormant-magic-1.0.13.jar",
+      "dependency": "geckolib",
+      "range": "[4.8.2,5)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "dormantmagic",
+      "jar": "homosapiens-dormant-magic-1.0.13.jar",
+      "dependency": "curios",
+      "range": "[5.14.1+1.20.1,6)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "icy_iron_spell",
+      "jar": "icy_iron_spell-1.0.1.jar",
+      "dependency": "geckolib",
+      "range": "[1.20.1-4.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "iron_rune_forging",
+      "jar": "iron_rune_forging-1.D.jar",
+      "dependency": "geckolib",
+      "range": "[4.4,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "irons_lib",
+      "jar": "irons_lib-1.20.1-2.4.0.jar",
+      "dependency": "geckolib",
+      "range": "[1.20.1:4.8.2,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "irons_spellbooks",
+      "jar": "irons_spellbooks-1.20.1-3.16.4.jar",
+      "dependency": "geckolib",
+      "range": "[1.20.1:4.8.2,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "irons_spellbooks",
+      "jar": "irons_spellbooks-1.20.1-3.16.4.jar",
+      "dependency": "curios",
+      "range": "[5.14.1+1.20.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "irons_spells_js",
+      "jar": "irons_spells_js-1.20.1-6.5-3.16-r3-release.jar",
+      "dependency": "curios",
+      "range": "[5.7.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "ironsbotany",
+      "jar": "ironsbotany-2.1.3.jar",
+      "dependency": "curios",
+      "range": "[5.14.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "ironspockets",
+      "jar": "ironspockets-1.20.1-0.0.3.jar",
+      "dependency": "curios",
+      "range": "[5.14,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "isa",
+      "jar": "isa-1.20.1-1.2.jar",
+      "dependency": "curios",
+      "range": "[1.20.1-5.0.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "l2library",
+      "jar": "l2library-2.5.8.jar",
+      "dependency": "curios",
+      "range": "[5.8.0,)",
+      "mandatory": false,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "lyra",
+      "jar": "lyra-1.20.1.43.jar",
+      "dependency": "geckolib",
+      "range": "[4.8.4,5)",
+      "mandatory": false,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "bigeater_magic",
+      "jar": "magic_food_mod-1.23.0-spicystorm.jar",
+      "dependency": "curios",
+      "range": "[5.14,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "meetyourfight",
+      "jar": "meetyourfight-1.20.1-1.6.0.jar",
+      "dependency": "curios",
+      "range": "[1.19-5.1.0.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "modulargolems",
+      "jar": "modulargolems-2.7.9.jar",
+      "dependency": "curios",
+      "range": "[5.4.5,)",
+      "mandatory": false,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "monsterspellbooks",
+      "jar": "monsterspellbooks-1.20.1-0.0.14.jar",
+      "dependency": "geckolib",
+      "range": "[4.4,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "monsterspellbooks",
+      "jar": "monsterspellbooks-1.20.1-0.0.14.jar",
+      "dependency": "curios",
+      "range": "[5.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "mowziesmobs",
+      "jar": "mowziesmobs-1.8.2.jar",
+      "dependency": "geckolib",
+      "range": "[4.4.2,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "wangs_spells",
+      "jar": "mysterious_spells-1.42.jar",
+      "dependency": "curios",
+      "range": "[5.14.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "obsidian_arsenal",
+      "jar": "obsidian_arsenal-1.0.14.jar",
+      "dependency": "geckolib",
+      "range": "[4.7,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "occultism",
+      "jar": "occultism-1.20.1-1.158.0.jar",
+      "dependency": "curios",
+      "range": "[5.2.0-beta.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "occultism",
+      "jar": "occultism-1.20.1-1.158.0.jar",
+      "dependency": "geckolib",
+      "range": "[4.4,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "order_quarter_spell",
+      "jar": "order_quarter_spell-1.1.0.jar",
+      "dependency": "curios",
+      "range": "[5,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "overlord_spells",
+      "jar": "overlord_spells-1.20.1-1.5.0.jar",
+      "dependency": "geckolib",
+      "range": "[4.4,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "pactmagic",
+      "jar": "pactmagic-1.20.1-forge-1.0.0.jar",
+      "dependency": "curios",
+      "range": "[5.14.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "paladin_spells",
+      "jar": "paladin_spells-1.20.1-1.1.4.jar",
+      "dependency": "geckolib",
+      "range": "[4.3.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "paladin_spells",
+      "jar": "paladin_spells-1.20.1-1.1.4.jar",
+      "dependency": "curios",
+      "range": "[5.4.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "pandace_ratlantean",
+      "jar": "rats_and_magic-1.0.24.jar",
+      "dependency": "geckolib",
+      "range": "*",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "pandace_ratlantean",
+      "jar": "rats_and_magic-1.0.24.jar",
+      "dependency": "curios",
+      "range": "*",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "pandace_ratarcana",
+      "jar": "rats_and_magic-1.0.24.jar",
+      "dependency": "curios",
+      "range": "*",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "runicskills",
+      "jar": "runicskills-2.4.8.jar",
+      "dependency": "curios",
+      "range": "[5.9.1,)",
+      "mandatory": false,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "scrollkeepers_satchel",
+      "jar": "scrollkeepers_satchel-1.20.1-0.0.3.jar",
+      "dependency": "curios",
+      "range": "[5.14,)",
+      "mandatory": false,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "somakespells",
+      "jar": "somakespells-1.1.0-1.20.1.jar",
+      "dependency": "geckolib",
+      "range": "[4.8.4,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "somakespells",
+      "jar": "somakespells-1.1.0-1.20.1.jar",
+      "dependency": "curios",
+      "range": "[5.14.1+1.20.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "soulmysticism",
+      "jar": "soulmysticism-1.0.0.jar",
+      "dependency": "curios",
+      "range": "[5.14.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "soulmysticism",
+      "jar": "soulmysticism-1.0.0.jar",
+      "dependency": "geckolib",
+      "range": "[4.8.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "spell_atlas",
+      "jar": "spell_atlas-1.20.1-2.1.0.jar",
+      "dependency": "geckolib",
+      "range": "[4.4,)",
+      "mandatory": false,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "spells_dwellings",
+      "jar": "spells_dwellings-forge-1.20.1-1.1.6.jar",
+      "dependency": "geckolib",
+      "range": "[4.7,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "spells_dwellings",
+      "jar": "spells_dwellings-forge-1.20.1-1.1.6.jar",
+      "dependency": "curios",
+      "range": "[5,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "spells_gone_wrong",
+      "jar": "spells_gone_wrong-1.20.1-2.0.2.jar",
+      "dependency": "geckolib",
+      "range": "[1.20.1:4.3.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "spells_gone_wrong",
+      "jar": "spells_gone_wrong-1.20.1-2.0.2.jar",
+      "dependency": "curios",
+      "range": "[5.4.7+1.20.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "stormbreaker",
+      "jar": "stormbringer-forge-1.20.1-1.10.60.jar",
+      "dependency": "geckolib",
+      "range": "[1.20.1:4.8.5,5)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "tempest_almanac",
+      "jar": "tempest_almanac-1.20.1-0.27.1.jar",
+      "dependency": "curios",
+      "range": "[5.1,)",
+      "mandatory": false,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "tinkers_spellbooks",
+      "jar": "tinkers_spellbooks-1.20.1-forge-1.0.0.jar",
+      "dependency": "curios",
+      "range": "[0.0.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "tinkers_spellbooks",
+      "jar": "tinkers_spellbooks-1.20.1-forge-1.0.0.jar",
+      "dependency": "geckolib",
+      "range": "[0.0.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "twilight_spellbooks",
+      "jar": "twilight_spellbooks-1.2.0.jar",
+      "dependency": "geckolib",
+      "range": "[4.8.3,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "twilight_spellbooks",
+      "jar": "twilight_spellbooks-1.2.0.jar",
+      "dependency": "curios",
+      "range": "[5.14.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "umbral_echoes",
+      "jar": "umbral_echoes-1.20.1-0.0.5.jar",
+      "dependency": "curios",
+      "range": "[5.14,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "unholyhexcraft",
+      "jar": "unholyhexcraft-forge-1.2.7.jar",
+      "dependency": "geckolib",
+      "range": "[4.8,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "wind_spellbooks",
+      "jar": "wind_spellbooks-1.20.1-1.0.3.jar",
+      "dependency": "geckolib",
+      "range": "[4.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "wind_spellbooks",
+      "jar": "wind_spellbooks-1.20.1-1.0.3.jar",
+      "dependency": "curios",
+      "range": "[5.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "witchbroomcompat",
+      "jar": "witchbroomcompat-1.0.1.jar",
+      "dependency": "geckolib",
+      "range": "[1.20.1:4.7.1.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "witchbroomcompat",
+      "jar": "witchbroomcompat-1.0.1.jar",
+      "dependency": "curios",
+      "range": "[5.4.7+1.20.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "wizardshelp",
+      "jar": "wizardshelp-1.2.2.jar",
+      "dependency": "geckolib",
+      "range": "[4.8.2,)",
+      "mandatory": false,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "wizardshelp",
+      "jar": "wizardshelp-1.2.2.jar",
+      "dependency": "curios",
+      "range": "[5.14.1,)",
+      "mandatory": false,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "ypfundamentals",
+      "jar": "ypfundamentals-1.20.1-1.1.7.2.jar",
+      "dependency": "geckolib",
+      "range": "[4.8.2,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "ypfundamentals",
+      "jar": "ypfundamentals-1.20.1-1.1.7.2.jar",
+      "dependency": "curios",
+      "range": "[5.14.1+1.20.1,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    },
+    {
+      "owner": "zoltraak_cinematic",
+      "jar": "zoltraak_cinematic-forge-1.20.1-2.0.1.jar",
+      "dependency": "geckolib",
+      "range": "[4.0.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "4.8.2",
+        "4.8.4"
+      ]
+    },
+    {
+      "owner": "zoltraak_cinematic",
+      "jar": "zoltraak_cinematic-forge-1.20.1-2.0.1.jar",
+      "dependency": "curios",
+      "range": "[5.0.0,)",
+      "mandatory": true,
+      "reason": "Version unresolved or nested selection ambiguous",
+      "candidates": [
+        "5.14.1+1.20.1",
+        "5.6.1+1.20.1"
+      ]
+    }
+  ],
+  "version_checks": 1193,
+  "declared_constraints_satisfied": false,
+  "runtime_compatible": "not established by metadata",
+  "pack": "C:\\Users\\adahn\\curseforge\\minecraft\\Instances\\magic test\\mods\\arcane-horizons-current\\build\\pack-playcheck-2026-12-17\\baseline-client\\mods",
+  "active_top_level_jars": 365,
+  "metadata_warnings": [
+    {
+      "jar": "entomology_spell-1.6.3.jar",
+      "reason": "Non-UTF8 metadata; inventory fallback only"
+    },
+    {
+      "jar": "possession_addon-2.0.0.jar",
+      "reason": "Non-UTF8 metadata; inventory fallback only"
+    }
+  ],
+  "scope": "Static declared metadata only. Does not solve nested selection, verify code APIs, execute foreign mods or certify gameplay."
+}

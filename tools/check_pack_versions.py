@@ -77,7 +77,8 @@ def evaluate(records,forge,minecraft,side,probe=maven_probe):
             dep_side=d.get("side","BOTH").upper()
             if side!="both" and dep_side not in {"BOTH",side.upper()}:continue
             id=d["modId"];mandatory=d.get("mandatory",False);installed=by_id.get(id,[])
-            row={"owner":owner["id"],"jar":owner["jar"],"dependency":id,"range":d.get("versionRange","[0,)"),"mandatory":mandatory}
+            # Forge leaves an omitted range empty; Maven rejects present versions.
+            row={"owner":owner["id"],"jar":owner["jar"],"dependency":id,"range":d.get("versionRange",""),"mandatory":mandatory}
             if id in {"forge","minecraft"}:versions={forge if id=="forge" else minecraft}
             elif not installed:
                 if mandatory:conflicts.append(dict(row,reason="Required dependency absent"))
