@@ -188,6 +188,10 @@ public final class ForgottenChapelFeature extends Feature<NoneFeatureConfigurati
                 if (!base.isAir() && base.getFluidState().isEmpty())
                     level.setBlock(pos, foundation, 2);
             }
+        // Optional accessible study vault: fails closed on ores, water,
+        // modded terrain or any pre-existing tile entity. Chapel above
+        // stays playable whether the buried scriptorium is safe or not.
+        ForgottenChapelCrypt.generate(level, origin);
         return true;
     }
 }
