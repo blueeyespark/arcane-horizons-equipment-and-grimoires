@@ -107,6 +107,38 @@ public final class ForgottenChapelFeature extends Feature<NoneFeatureConfigurati
             }
         }
 
+        // The Founders' lanterns form a visible processional cross.
+        // The high arches and narrow stained-glass details read as a
+        // magical chapel rather than a square bookshelf warehouse. These
+        // blocks are placed only after the whole main footprint is accepted.
+        for (int z : new int[]{-3, 3}) {
+            set(level, origin, 0, 7, z,
+                    Blocks.GLOWSTONE.defaultBlockState());
+            for (int x : new int[]{-2, 2}) {
+                set(level, origin, x, 5, z,
+                    Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+                set(level, origin, x, 4, z,
+                    Blocks.CHAIN.defaultBlockState());
+            }
+        }
+        for (int x : new int[]{-3, 3}) {
+            // Magenta side oculi echo the old nine-school grimoire palette.
+            // No change to the external approved runestone art.
+            set(level, origin, x, 3, -RADIUS,
+                    Blocks.MAGENTA_STAINED_GLASS_PANE.defaultBlockState());
+            set(level, origin, x, 4, -RADIUS,
+                    Blocks.PURPLE_STAINED_GLASS_PANE.defaultBlockState());
+        }
+        // Weathered nave ribs, symmetric and clear of the 5x5 floor ritual.
+        for (int z : new int[]{-5, 0, 5}) {
+            for (int x : new int[]{-5, 5}) {
+                set(level, origin, x, 3, z,
+                    Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
+                set(level, origin, x, 4, z,
+                    Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+            }
+        }
+
         // Bookshelves flank the nave; a central altar supplies an accessible
         // readable destination for later rune/ritual research gameplay.
         for (int z = -4; z <= 3; z++) {
