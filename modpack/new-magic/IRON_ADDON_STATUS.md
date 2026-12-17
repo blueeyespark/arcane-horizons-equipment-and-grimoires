@@ -1,5 +1,7 @@
 # Iron content — Done / Started / New
 
+December 17 current installed state: **365 archives, Realm 18 unchanged, startup blocked**. See [current repair snapshot](snapshots/2026-12-17-startup-repair/README.md) for installed hashes and the Runic Skills / Unholyhexcraft conflict. Spell Recycling is owner-rejected: do not restore or recommend it. DragonMineZ and its two required spellbook addons, Artu's Arcana and Touhou are inactive under the recorded owner decisions. The older locked roster below is historical.
+
 Current locked roster: **0.10.0-latest-gpt-book**, **234 archives**, Gateway17. [December17 spelling/dependency discovery](IRON_SEARCH_VARIANTS_2026_12_17.md) searches both owner spellings and ten other variants, deduplicates official project IDs, and records two uncatalogued Forge1.20.1 leads, update checks and cross-host/version holds. These are research candidates, not installed or compatibility-certified additions. Current installed hashes and exact acceptance remain in `pack.lock.json`, `INSTALLATION.json` and `VERIFICATION.json`. The following research summary describes the preceding **0.6.0-reference-addons** roster of 115 archives, including 33 direct
 Iron content addons. The [reference build plan](REFERENCE_ADDON_BUILD_PLAN.md)
 accounts for 196 review rows and 175 collected original archives from all 13
