@@ -42,4 +42,7 @@ assert "ForgottenAcademyEncounter.placeArchiveGuardian" in crypt
 assert "SanctuaryTrialVault.safeNaturalTerrain" in crypt
 assert "getFluidState().isEmpty()" in wings
 assert "Blocks.AMETHYST_BLOCK" in feature
+assert "GatewayRunestones.ARCANE_CHALK.get()" in feature
+assert "GatewayRunestones.ARCANE_BRUSH.get()" in feature
+assert "ForgottenAcademyJournals.chapelRitualGuide()" in feature
 print("Chapel worldgen and missing ritual source contract passed (live generation pending).")
