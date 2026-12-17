@@ -50,6 +50,7 @@ jobs:
       - name: Validate dependencies and resources
         run: |
           python tools/validate_project_inputs.py
+          python tools/verify_chalk_models.py
           ./gradlew --no-daemon verifyDependencyManifest
       - name: Compile and package
         run: >-
