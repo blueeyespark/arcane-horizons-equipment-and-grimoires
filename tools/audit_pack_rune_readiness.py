@@ -29,6 +29,15 @@ for school in native:
 assert (assets / "blockstates/addon_runestone.json").is_file()
 assert (assets / "models/block/addon_runestone.json").is_file()
 assert (assets / "models/item/addon_runestone.json").is_file()
+addon_model = json.loads((assets / "models/block/addon_runestone.json").read_text())
+assert any(face.get("tintindex") == 0
+           for element in addon_model["elements"]
+           for face in element.get("faces", {}).values()), "No school-colored stone inlay"
+item_src = (root / "src/main/java/com/blueeyespark/schoolequipment/gateway/AddonRunestoneItem.java").read_text()
+visual_src = (root / "src/main/java/com/blueeyespark/schoolequipment/gateway/GatewayVisualClient.java").read_text()
+assert "BlockEntityTag" in item_src and "boundSchool" in item_src
+assert "registerAddonRunestoneColors" in visual_src
+assert "registerAddonRunestoneItemColors" in visual_src
 src = (root / "src/main/java/com/blueeyespark/schoolequipment/gateway/AddonRunestoneBlock.java").read_text()
 entity = (root / "src/main/java/com/blueeyespark/schoolequipment/gateway/AddonRunestoneBlockEntity.java").read_text()
 assert "SchoolFeatureRegistry.find(school)" in src
