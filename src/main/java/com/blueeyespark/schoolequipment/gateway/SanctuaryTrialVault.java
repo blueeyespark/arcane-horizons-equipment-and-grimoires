@@ -51,7 +51,7 @@ public final class SanctuaryTrialVault {
             case "evocation" -> Blocks.DEEPSLATE_BRICKS.defaultBlockState();
             case "ender" -> Blocks.END_STONE_BRICKS.defaultBlockState();
             case "nature" -> Blocks.MOSSY_STONE_BRICKS.defaultBlockState();
-            case "eldritch" -> Blocks.REINFORCED_DEEPSLATE.defaultBlockState();
+            case "eldritch" -> Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
             default -> Blocks.STONE_BRICKS.defaultBlockState();
         };
     }
