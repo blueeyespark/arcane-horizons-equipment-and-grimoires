@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Verify the optional Wind school stone without editing or bundling the addon.
+
+Wind is the only dedicated NEW rune-stone school currently verified from
+an actual original provider JAR in the owner's accessible file library.
+Other addon schools remain data-driven until independently verified.
+"""
+import json
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+ns = "school_equipment_complements"
+resource = root / "src/main/resources"
+java = (root/"src/main/java/com/blueeyespark/schoolequipment/gateway/GatewayRunestones.java").read_text()
+ritual = (root/"src/main/java/com/blueeyespark/schoolequipment/gateway/GatewayManaRitual.java").read_text()
+tab = (root/"src/main/java/com/blueeyespark/schoolequipment/registry/ModCreativeTabs.java").read_text()
+manifest = json.loads((root/"modpack/new-magic/pack.lock.json").read_text())
+wind = [m for m in manifest["mods"] if any(x.get("modId") == "wind_spellbooks" for x in m.get("mods", []))]
+assert len(wind) == 1, "Expected exactly one original Wind addon in the active locked pack"
+assert wind[0]["sha256"] == "925189907f1f1a925751bf921685769e75c67d36d5ff46d12e2e774468865f61"
+assert 'BLOCKS.register("wind_runestone", () -> new Stone("wind"))' in java
+assert 'this.school.equals("wind") ? "wind_spellbooks"' in java
+assert 'case "wind" -> 9' in java
+assert "case 9 -> ParticleTypes.CLOUD" in ritual
+assert 'ModList.get().isLoaded("wind_spellbooks")' in tab
+assert '"wind_runestone")' in tab
+assert 'new String[]{"fire", "ice", "lightning", "holy", "evocation", "ender", "blood", "nature", "eldritch"}' in ritual, "Original nine-gate order changed!"
+blocks = json.loads((resource/f"assets/{ns}/blockstates/wind_runestone.json").read_text())
+assert len(blocks["variants"]) == 3
+for charge in range(3):
+    assert f"charge={charge}" in blocks["variants"]
+    model = json.loads((resource/f"assets/{ns}/models/block/wind_runestone_{charge}.json").read_text())
+    assert len(model["elements"]) >= 4
+recipe = json.loads((resource/f"data/{ns}/recipes/wind_runestone.json").read_text())
+assert recipe["conditions"] == [{"type":"forge:mod_loaded","modid":"wind_spellbooks"}]
+assert recipe["result"]["item"] == f"{ns}:wind_runestone"
+loot = json.loads((resource/f"data/{ns}/loot_tables/blocks/wind_runestone.json").read_text())
+assert f"{ns}:wind_runestone" in json.dumps(loot)
+print("PASS: Wind dedicated runestone verified against locked original provider identity.")
+print("NOTE: real casting/JEI/pack client and server tests still required.")
