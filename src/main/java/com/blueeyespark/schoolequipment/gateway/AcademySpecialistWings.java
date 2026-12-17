@@ -104,6 +104,9 @@ public final class AcademySpecialistWings {
             case "workshop_gate" -> workshop(level, center);
             default -> throw new IllegalStateException("Unknown Academy wing " + wing.id());
         }
+        // One decorative, readable flying book per new specialist wing.
+        // This runs once, never on ordinary return to an existing capital.
+        AcademyLivingLibrary.spawnSpecialist(level, origin, wing);
     }
 
     private static BlockState skylight(String name) {
