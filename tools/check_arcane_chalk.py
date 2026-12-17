@@ -65,7 +65,10 @@ def check():
         recipe = read(DATA / "recipes" / f"{item}.json")
         assert recipe["result"]["item"] == f"{NS}:{item}"
     brush = read(ASSETS / "models/item/arcane_brush.json")
-    assert brush["parent"] == "minecraft:item/generated"
+    assert brush["parent"] == "minecraft:block/block"
+    assert len(brush["elements"]) >= 8
+    assert "firstperson_righthand" in brush["display"]
+    assert "thirdperson_righthand" in brush["display"]
     recipe = read(DATA / "recipes/arcane_brush.json")
     assert recipe["result"]["item"] == f"{NS}:arcane_brush"
     assert "item." + NS + ".arcane_brush" in read(ASSETS / "lang/en_us.json")
