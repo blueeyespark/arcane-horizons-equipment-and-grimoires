@@ -54,7 +54,10 @@ public final class ForgottenChapelFeature extends Feature<NoneFeatureConfigurati
                 BlockPos groundPos = new BlockPos(origin.getX() + x, baselineY,
                         origin.getZ() + z);
                 BlockState ground = level.getBlockState(groundPos);
-                if (ground.isAir() || !ground.getFluidState().isEmpty()) return false;
+                if (ground.isAir() || !ground.getFluidState().isEmpty()
+                        || level.getBlockEntity(groundPos) != null
+                        || !SanctuaryTrialVault.safeNaturalTerrain(ground))
+                    return false;
                 // Tall grass and other replaceable plants are acceptable;
                 // only solid obstructions, fluids or existing buildings fail.
                 for (int y = 0; y <= 9; y++) {
