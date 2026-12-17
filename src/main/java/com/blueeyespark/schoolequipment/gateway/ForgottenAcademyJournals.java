@@ -44,6 +44,28 @@ public final class ForgottenAcademyJournals {
             "To prove the secret school, awaken the sanctuary's sculk sensor and demonstrate an Eldritch spell while its vibration is active. Only then present the Echo Shard.");
     }
 
+    /** Lore for the three open specialist wings. Study content grants no
+     * school mastery, scroll, addon access or crafting bypass.
+     */
+    public static ItemStack specialistGuide(String wing) {
+        return switch (wing) {
+            case "observatory_gate" -> book("Observatory Field Ledger", "Starward Keeper",
+                "The observatory charts the Astral Frontier and the Storm Peaks. Their strange distances challenge Ender and Lightning students alike.",
+                "At the Ender sanctuary, strike the target with a projectile. Cast the real Ender spell while its redstone pulse remains.",
+                "At Lightning's shrine, switch the conductor lever on before a real Lightning cast. No map can substitute for a living spell.");
+            case "garden_gate" -> book("Herbarium Ledger", "Verdant Curator",
+                "The Verdant Wilds are older than the Academy. Its caretakers once studied Nature alongside Ice and Holy as three kinds of preservation.",
+                "The Nature sanctuary's composter must be filled before a Nature spell may be demonstrated. The Ice sanctuary asks for a cauldron of powder snow.",
+                "The seal is not a shortcut. Earn your native spells and carry a Moss Block for Nature's offering.");
+            case "workshop_gate" -> book("Artificer's Ledger", "Rune Smith",
+                "The Artificers maintained the copper conductors, sacred candles and the blood-circuit test stones for the Eight Foundations.",
+                "At Fire, light the campfire. At Holy, light the candle. At Blood, power the redstone wire. Each demonstration needs the right living school magic.",
+                "Arcane Chalk is for reconstructing ritual grammar, not bypassing another mod's recipes or spell research.");
+            default -> book("Unlisted Academy Wing", "Academy Archivist",
+                "This room is absent from the original Ward blueprint.");
+        };
+    }
+
     /** Four public school-pair books. No direct attunement or native research unlock. */
     public static ItemStack studyGuide(String first, String second) {
         return switch (first + ":" + second) {
