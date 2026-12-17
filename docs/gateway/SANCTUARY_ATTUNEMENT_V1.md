@@ -1,35 +1,37 @@
-# Forgotten Realm — first nine-school sanctuary offering trial
+# Forgotten Realm — Nine Distinct Sanctuary Foundations
 
-**Source branch:** `experimental`. **Candidate:** `5.1.0-realm.18-dev`, not installed in New Magic Mod Pack. This is a first real gameplay step after charging the proper runestone, not a claim that the nine full dungeons, bosses or Academy are finished.
+**Status:** Implemented candidate source in `experimental`; native GameTests/CI in progress. Not installed in the owner's New Magic Mod Pack. These are the first nine playable *foundations* challenges, not full dungeons, bosses or a finished Grand Academy.
 
-## How the current trial works
+## Real native-magic progression loop
 
-1. Explore the nine theme biomes and find their specific sanctuary forecourts. The true sanctuary uses a carved pedestal and four matching obelisks, separate from the home Gateway.
-2. Discover/obtain the matching original Iron rune and charge the shrine's actual Arcane Horizons runestone through the existing charging mechanism. No other mod's rune item, registry, recipe, or binary is edited.
-3. **Demonstrate real magic:** Cast an enabled Iron's Spells spell of this sanctuary's school while standing near its charged altar. The server listens to the actual successful native cast event (including addon spells registered in the same Iron school), verifies the real sanctuary, and records a five-minute proof tied to this exact altar. No Master Grimoire or special cast source is required, but native unlocks and mana restrictions still apply.\n4. At that same charged sanctuary, **sneak and interact with an empty main hand**, holding one school-specific **vanilla** offering in the offhand. The server checks the school, genuine structure, proper charge, player range, valid recent real spell proof and previous attunement.
-5. Only on successful validation, consume one offering (unless creative), award 30 XP, play school-agnostic ambient effects and save an attunement flag for that individual player's specific school. Once earned, repeating the trial does not award XP or consume another item.
-6. Missing required offering tells the player which material to bring; no automatic reward or bypass.
-7. Players can check their eight public school records using `/arcane_horizons academy trials`. The sealed ninth is not revealed there until attuned. This command only reads saved progress; it never grants rewards. New-world terrain, existing saves and other mods are not rewritten.
+1. Explore each authored magical biome and locate a real nine-by-nine school sanctuary. Every genuine structure contains its matching Arcane Horizons runestone, pedestal, **four school-palette obelisks**, and a distinct interactable **focus two blocks east of the runestone**. Ordinary Gateway runes, unrelated school accents and invented addon schools do not count.
+2. Charge the genuine school runestone with its original supported rune; complete the site's distinctive environmental focus puzzle using vanilla world interactions.
+3. While that focus is active, **cast a successfully registered, enabled Iron's Spells spell of the same school** within the charged sanctuary. The server listens to the real native cast event, including compatible addon spells in existing native schools; it does not fabricate a cast or bypass the provider's study requirements. This earns a **five-minute proof for that exact altar and school**.
+4. Sneak-interact with the charged runestone using an empty main hand and the proper school offering in the offhand. Successful validation spends one offering in Survival, consumes the proof, grants 30 XP, and saves one player-specific attunement plus internal exploration evidence. No addon spell, scroll or ink is granted, and repeating a trial cannot duplicate rewards.
+5. Check all eight public school records via `/arcane_horizons academy trials`. The original Library Wing's flying manuscript normally speaks the public **Eight Foundations**; **only after completing all eight** does that same book reveal `The Ninth Seat` chapters and clues to the Forbidden Wastes.
+6. The ninth Eldritch sanctuary only permits a real spell demonstration and offering after **all eight public records** are complete. Optional addon schools do not substitute for those records. Reading secret lore does not unlock Eldritch spells or native progression.
 
-| School | Vanilla offering | Rationale |
-|---|---|---|
-| Fire | Blaze Powder | Heat and arcane combustion |
-| Ice | Packed Ice | Frigid, preserved energy |
-| Lightning | Copper Ingot | Conduction and storms |
-| Holy | Glowstone Dust | Radiant power |
-| Blood | Redstone | Vital crimson energy |
-| Evocation | Lapis Lazuli | Scholarly enchantment |
-| Ender | Ender Pearl | Teleportation and space |
-| Nature | Moss Block | Living growth |
-| Eldritch (hidden ninth) | Echo Shard | Difficult, secret knowledge |
+## Nine school-specific focus challenges
 
-**Important:** A generic Gateway rune or another sanctuary cannot satisfy the spell demonstration. Proof expires after five minutes, cannot transfer across school IDs or altar coordinates, and is consumed after success. This makes the first school trial actually use Iron's magic, not only vanilla item offerings.\n\n**Compatibility:** These **nine legacy sanctuary identities** are a specific ancient academy lore mechanic. Additional addon schools (e.g. Finality) may appear in the Grimoire dynamically but do **not** automatically receive a fake sanctuary puzzle, artwork or bonus. They need intentionally authored adventure content, while retaining a generic catalog/learning fallback.
+| Ancient school | Biome | Physical focus / real interaction | Offering after successful spell |
+|---|---|---|---|
+| Fire | Pyromancer Highlands | Kindle the **unlit campfire** using ordinary lighting mechanics. | Blaze Powder |
+| Ice | Frozen Dominion | Fill the **empty cauldron with powdered snow**. | Packed Ice |
+| Lightning | Storm Peaks | Activate the **conductor lever** and cast while it is switched on. | Copper Ingot |
+| Holy | Radiant Lands | Light the **candle** beside the rune. | Glowstone Dust |
+| Blood | Crimson Expanse | Supply actual **redstone power** to the rune's redstone wire. | Redstone |
+| Evocation | Arcane Plains | Insert a book into the **chiseled bookshelf**, then cast. | Lapis Lazuli |
+| Ender | Astral Frontier | Hit the **target block with a projectile** and cast during its brief powered state. | Ender Pearl |
+| Nature | Verdant Wilds | Fill the **composter** through its vanilla interactions. | Moss Block |
+| Eldritch — sealed ninth | Forbidden Wastes | Awaken the **sculk sensor** through a vibration and cast while it is actively listening. Requires all eight public attunements first. | Echo Shard |
 
-## Acceptance before promotion to main
+Each focus is created **only in new sanctuary worldgen**; no retroactive replacement of existing player buildings or storage. The distinctive obelisk accent is checked server-side; the focus's real vanilla block state is checked at the same moment as a genuine native spell cast. Academy Hall lore books describe both of their associated focus puzzles; the sealed book teaches the ninth without offering shortcuts.
 
-- Modern and historical Forge source build, dedicated Gateway GameTests (including all nine item mappings, recent proof expiration and altar isolation), and the 234-JAR locked New Magic startup.
-- In survival test actual successful native Iron spell casting from spellbook/Grimoire/compatible addon, declined/uncast spells, charged/uncharged altars, wrong school and five-minute timeout; real offhand debit/no debit, powered vs unpowered rune, mismatched school, non-sanctuary rune, repeated attunement, rejected spectator, invalid/new addon school, return and existing player NBT after world restart/death.
-- Worldgen in nine biomes and true visual legibility of entry, obelisks and rune. No modification of the 233 other mod JARs or their configs.
-- Later work: authored boss/puzzle trial per school, meaningful research and rewards, balanced progression; no enormous mandatory repetition of nine identical item offerings.
+## Known scope limits and verification
 
-**Status:** source implementation, first-visit academy study guides, native spell proof listener and GameTest mappings committed on experimental; gameplay/client/pack acceptance outstanding.
+- The authentic nine focuses are much more varied than the original single item-offering loop; **full authored school-specific dungeon layouts, bosses, puzzles and larger story rewards are still not finished.**
+- Exact head Forge CI, headless Gateway GameTests, New Magic's 234-JAR runtime, single-player client, dedicated server, graphics, and saved-world validation are separate acceptance gates. Portable build success is not proof of installed-pack compatibility.
+- Run through all nine physical interactions in Survival: verify inactive/active transitions, correct school cast, uncharged or swapped rune rejection, authentic four-tipped sanctuary checks, time-limited proof, correct offering debit, no repeat XP, player-isolated records, respawn, portal return, and Eight Foundations requirement for Eldritch.
+- Do not modify any of the **233 other mod JARs**, external configurations, or their research/crafting systems. Dynamic Grimoire addon discovery remains separate from manually authored sanctuaries.
+
+**Current release state:** candidate source only. The installed Gateway17 JAR and the `main`/`release/stable` branches are not replaced.
