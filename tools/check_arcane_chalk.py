@@ -50,6 +50,16 @@ def check():
         assert read(ASSETS / "models/item" / f"{item}.json")["parent"] == "minecraft:item/generated"
         recipe = read(DATA / "recipes" / f"{item}.json")
         assert recipe["result"]["item"] == f"{NS}:{item}"
+    brush = read(ASSETS / "models/item/arcane_brush.json")
+    assert brush["parent"] == "minecraft:item/generated"
+    recipe = read(DATA / "recipes/arcane_brush.json")
+    assert recipe["result"]["item"] == f"{NS}:arcane_brush"
+    assert "item." + NS + ".arcane_brush" in read(ASSETS / "lang/en_us.json")
+    registry = (ROOT / "src/main/java/com/blueeyespark/schoolequipment/gateway/GatewayRunestones.java").read_text()
+    assert 'ITEMS.register("arcane_brush", ArcaneBrushItem::new)' in registry
+    brush_source = (ROOT / "src/main/java/com/blueeyespark/schoolequipment/gateway/ArcaneBrushItem.java").read_text()
+    assert "mayInteract" in brush_source and "mayUseItemAt" in brush_source
+    assert "removeBlock(pos, false)" in brush_source
     assert read(DATA / "loot_tables/blocks/chalk_mark.json")["pools"] == []
     lang = read(ASSETS / "lang/en_us.json")
     for item in ("arcane_chalk", "infused_chalk", "ancient_chalk"):
