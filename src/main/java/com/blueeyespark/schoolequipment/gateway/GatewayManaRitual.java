@@ -174,6 +174,14 @@ public final class GatewayManaRitual {
         level.playSound(null, center, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 2.0f, 0.8f);
     }
 
+    private static BlockState expectedArchBlock(int x, int y) {
+        if (Math.abs(x) == 3 && (y == 2 || y == 5))
+            return Blocks.AMETHYST_BLOCK.defaultBlockState();
+        if (y == 7 && x == 0)
+            return Blocks.CRYING_OBSIDIAN.defaultBlockState();
+        return Blocks.POLISHED_DEEPSLATE.defaultBlockState();
+    }
+
     /**
      * A seven-wide arch frames the *existing* five-wide six-high veil.
      * Decorative frame generation is optional and never overwrites a world
@@ -185,8 +193,13 @@ public final class GatewayManaRitual {
                 if (Math.abs(x) != 3 && y != 7) continue;
                 BlockPos pos = focus.offset(x, y, 0);
                 if (!level.hasChunkAt(pos) || !level.getWorldBorder().isWithinBounds(pos)
-                        || !level.getBlockState(pos).isAir()
                         || level.getBlockEntity(pos) != null) return false;
+                BlockState state = level.getBlockState(pos);
+                // A real Gateway arch persists when its veil is reset.
+                // Existing identical frame material is safe to reuse, never
+                // destroyed or duplicated on reactivation.
+                if (!state.isAir() && !state.equals(expectedArchBlock(x, y)))
+                    return false;
             }
         return true;
     }
@@ -197,13 +210,9 @@ public final class GatewayManaRitual {
         for (int y = 1; y <= 7; y++)
             for (int x = -3; x <= 3; x++) {
                 if (Math.abs(x) != 3 && y != 7) continue;
-                BlockState state;
-                if (Math.abs(x) == 3 && (y == 2 || y == 5))
-                    state = Blocks.AMETHYST_BLOCK.defaultBlockState();
-                else if (y == 7 && x == 0)
-                    state = Blocks.CRYING_OBSIDIAN.defaultBlockState();
-                else state = Blocks.POLISHED_DEEPSLATE.defaultBlockState();
-                level.setBlock(focus.offset(x, y, 0), state, 3);
+                BlockPos piece = focus.offset(x, y, 0);
+                if (level.getBlockState(piece).isAir())
+                    level.setBlock(piece, expectedArchBlock(x, y), 3);
             }
         return true;
     }
