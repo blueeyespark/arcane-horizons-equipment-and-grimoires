@@ -4,24 +4,120 @@
   "render_type": "cutout",
   "textures": {
     "particle": "minecraft:block/white_concrete",
-    "mark": "school_equipment_complements:block/nature_runestone_2"
+    "mark": "minecraft:block/white_concrete"
   },
   "elements": [
     {
       "from": [
-        0,
-        0.035,
-        0
+        7,
+        0.037,
+        3
       ],
       "to": [
-        16,
-        0.035,
-        16
+        9,
+        0.057,
+        13
       ],
       "shade": false,
       "faces": {
         "up": {
-          "texture": "#mark"
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        0.037,
+        5
+      ],
+      "to": [
+        7,
+        0.057,
+        7
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        0.037,
+        4
+      ],
+      "to": [
+        5,
+        0.057,
+        6
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        0.037,
+        8
+      ],
+      "to": [
+        12,
+        0.057,
+        10
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        0.037,
+        6
+      ],
+      "to": [
+        13,
+        0.057,
+        8
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        0.037,
+        10
+      ],
+      "to": [
+        7,
+        0.057,
+        12
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#mark",
+          "tintindex": 0
         }
       }
     }
