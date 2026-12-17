@@ -633,4 +633,38 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
 
+    @GameTest(template="ritual_arena")
+    public static void sealedNinthRequiresEightPublicSchoolAttunements(GameTestHelper h) {
+        var student = player(h);
+        try {
+            h.assertTrue(!ForgottenSanctuaryTrial.eightFoundationsComplete(student),
+                "An untrained scholar opened the sealed ninth curriculum");
+            var data = student.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+            var trials = new CompoundTag();
+            var eight = java.util.List.of("fire", "ice", "lightning", "holy",
+                "blood", "evocation", "ender", "nature");
+            for (int i = 0; i < eight.size() - 1; i++)
+                trials.putBoolean("irons_spellbooks:" + eight.get(i), true);
+            trials.putBoolean("irons_spellbooks:eldritch", true);
+            data.put("ArcaneHorizonsSanctuaryTrials", trials);
+            student.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
+            h.assertTrue(!ForgottenSanctuaryTrial.eightFoundationsComplete(student),
+                "An Eldritch record or seven schools bypassed the missing eighth");
+            trials.putBoolean("irons_spellbooks:nature", true);
+            data.put("ArcaneHorizonsSanctuaryTrials", trials);
+            student.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
+            h.assertTrue(ForgottenSanctuaryTrial.eightFoundationsComplete(student),
+                "Eight authentic Iron school records did not open the sealed ninth");
+            trials.putBoolean("addon:finality", true);
+            trials.putBoolean("irons_spellbooks:holy", false);
+            data.put("ArcaneHorizonsSanctuaryTrials", trials);
+            student.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
+            h.assertTrue(!ForgottenSanctuaryTrial.eightFoundationsComplete(student),
+                "Addon school incorrectly replaced one of the Great Eight");
+        } finally {
+            student.discard();
+        }
+        h.succeed();
+    }
+
 }
