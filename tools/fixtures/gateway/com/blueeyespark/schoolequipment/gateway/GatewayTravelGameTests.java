@@ -1020,4 +1020,17 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
 
+
+    @GameTest(template="ritual_arena")
+    public static void unknownAddonChalkNeverFallsBackToTheFireSchool(GameTestHelper h) {
+        var fire = com.blueeyespark.schoolequipment.school.SchoolFeatureRegistry.legacySchool(0);
+        h.assertTrue(ArcaneChalkItem.supportsGeometricStroke(fire),
+                "Native Fire school should retain ordinary chalk geometry");
+        h.assertTrue(!ArcaneChalkItem.supportsGeometricStroke(
+                        new net.minecraft.resources.ResourceLocation(
+                                "uninstalled_chalk_addon", "unavailable_school")),
+                "An unknown addon school must not silently draw a Fire line");
+        h.succeed();
+    }
+
 }
