@@ -328,3 +328,31 @@ shared destination with two players using the same source gate.
 Temporary developer commands remain separate and omitted from production
 JARs by -PproductionRelease=true. The owner has not yet in-game approved
 these three components.
+
+
+## Detached Chapel estate and clarity fixes — experimental, unverified
+
+The Chapel now optionally generates **two detached study buildings** across
+a paved forecourt south of the nave when all required terrain is safe:
+a scribes' guesthouse (lectern, paired written curricula, bookcase) and a
+Foundation workshop (smithing and brewing stations plus eight common
+school-reagent samples: Fire, Ice, Lightning, Holy, Blood, Evocation,
+Ender and Nature). This is intentionally lore and modest reagent loot:
+no native spell scroll or attunement is awarded.
+
+Placement of both houses and the shared courtyard is a single all-or-nothing
+operation. The plot must be flat with naturally safe flooring and replaceable
+volume; any chest, unknown modded block, liquid, chunk boundary failure or
+out-of-bounds spot aborts the detached-building operation without affecting
+the core Chapel. The optional cellar receives one previously supported
+limited archive-guardian spawner without closing its ladder or book chest.
+Run /arcane_horizons test chapel in a fresh disposable Forgotten Realm
+development world: the response now tells you independently whether the
+paired libraries, cellar and detached scholar houses actually generated.
+Exterior silhouette and interior pathing remain owner-approval work.
+
+The **Gateway return court**, when first initialized in new test saves,
+also has a matching amethyst/crying-obsidian arch and four school-floor
+inscriptions. Neither the source-mana ritual nor pre-existing saved Academy
+arrival addresses changed. The active Gateway veil now emits client-only
+subtle shimmer. Test both the normal ritual and the recall/return pathways.
