@@ -33,8 +33,11 @@ public final class ForgottenChapelFeature extends Feature<NoneFeatureConfigurati
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
+        return build(context.level(), context.origin(), true);
+    }
+
+    /** Also used by an operator-only visual preview; no unrelated structure changes. */
+    public static boolean build(WorldGenLevel level, BlockPos origin, boolean requireBiome) {
         if (origin.getY() < level.getMinBuildHeight() + 3 ||
                 origin.getY() + 9 >= level.getMaxBuildHeight()) return false;
 
@@ -42,7 +45,7 @@ public final class ForgottenChapelFeature extends Feature<NoneFeatureConfigurati
         // building across mountain slopes, underwater or through other features.
         String biome = level.getBiome(origin).unwrapKey()
                 .map(key -> key.location().getPath()).orElse("");
-        if (!"arcane_plains".equals(biome)) return false;
+        if (requireBiome && !"arcane_plains".equals(biome)) return false;
 
         int baselineY = origin.getY() - 1;
         for (int x = -RADIUS; x <= RADIUS; x++) {
@@ -54,7 +57,7 @@ public final class ForgottenChapelFeature extends Feature<NoneFeatureConfigurati
                 if (ground.isAir() || !ground.getFluidState().isEmpty()) return false;
                 // Tall grass and other replaceable plants are acceptable;
                 // only solid obstructions, fluids or existing buildings fail.
-                for (int y = 1; y <= 9; y++) {
+                for (int y = 0; y <= 9; y++) {
                     BlockState occupied = level.getBlockState(groundPos.above(y));
                     if (!occupied.canBeReplaced() || !occupied.getFluidState().isEmpty())
                         return false;
@@ -117,6 +120,41 @@ public final class ForgottenChapelFeature extends Feature<NoneFeatureConfigurati
         set(level, origin, 3, 0, -4, light);
         set(level, origin, -4, 4, 0, light);
         set(level, origin, 4, 4, 0, light);
+
+        // Restored readable nave: symmetrical seats keep a clear central
+        // aisle and the full 5x5 chalk ritual untouched.
+        for (int z : new int[]{-3, 3}) {
+            for (int x : new int[]{-4, -3, 3, 4}) {
+                set(level, origin, x, 0, z,
+                    Blocks.DARK_OAK_STAIRS.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.StairBlock.FACING,
+                                  Direction.SOUTH));
+            }
+        }
+        // Two archivist desks on the southern flanks, with visible reading
+        // lights; never close the entrance or the ritual repair corridor.
+        for (int x : new int[]{-4, 4}) {
+            set(level, origin, x, 0, 4, Blocks.SPRUCE_SLAB.defaultBlockState());
+            set(level, origin, x, 1, 4, Blocks.CANDLE.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.CandleBlock.LIT, true));
+        }
+
+        // A chapel library cache with actual written instruction and modest
+        // restoration materials. These vanilla rewards cannot grant Iron spells.
+        BlockPos cachePos = origin.offset(-3, 0, -4);
+        set(level, origin, -3, 0, -4, Blocks.CHEST.defaultBlockState()
+            .setValue(net.minecraft.world.level.block.ChestBlock.FACING, Direction.SOUTH));
+        if (level.getBlockEntity(cachePos) instanceof
+                net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
+            chest.setItem(0, ForgottenAcademyJournals.chapelRitualGuide());
+            chest.setItem(1, new net.minecraft.world.item.ItemStack(
+                    net.minecraft.world.item.Items.AMETHYST_SHARD, 3));
+            chest.setItem(2, new net.minecraft.world.item.ItemStack(
+                    net.minecraft.world.item.Items.BOOK, 3));
+            chest.setItem(3, new net.minecraft.world.item.ItemStack(
+                    net.minecraft.world.item.Items.LAPIS_LAZULI, 4));
+            chest.setChanged();
+        }
 
         // An ancient, *incomplete* four-school ritual. East connection is
         // intentionally missing; explorers must draw it with Arcane Chalk
