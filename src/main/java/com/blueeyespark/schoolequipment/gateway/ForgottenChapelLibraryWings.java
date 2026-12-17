@@ -75,6 +75,23 @@ public final class ForgottenChapelLibraryWings {
                                     .defaultBlockState(), 2);
                 }
             }
+            // The study shelves are real interactable chiseled bookshelves,
+            // not visual-only props. Their readable pages cover the Eight
+            // Foundations while preserving Iron's real research progression.
+            for (int z : new int[]{-3, 3}) {
+                BlockPos shelfPos = origin.offset(side * 8, 1, z);
+                if (world.getBlockEntity(shelfPos) instanceof
+                        net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity shelf) {
+                    shelf.setItem(0, side < 0
+                        ? (z < 0
+                            ? ForgottenAcademyJournals.studyGuide("fire", "ice")
+                            : ForgottenAcademyJournals.studyGuide("blood", "evocation"))
+                        : (z < 0
+                            ? ForgottenAcademyJournals.studyGuide("lightning", "holy")
+                            : ForgottenAcademyJournals.studyGuide("ender", "nature")));
+                    shelf.setChanged();
+                }
+            }
             // Distinctive glowing archivist desks, visible from the nave.
             world.setBlock(origin.offset(side * 10, 0, 0),
                     Blocks.ENCHANTING_TABLE.defaultBlockState(), 2);
