@@ -54,6 +54,18 @@ public final class ForgottenSanctuaryTrial {
         return retained.getCompound(ROOT).getBoolean(id.toString());
     }
 
+    /** The sealed ninth only accepts a scholar who has completed every
+     * public school. Legacy school identifiers are stable across addon sets;
+     * Finality and other emerging arts cannot bypass the Eight Foundations.
+     */
+    public static boolean eightFoundationsComplete(ServerPlayer player) {
+        for (String school : new String[]{"fire", "ice", "lightning", "holy",
+                "blood", "evocation", "ender", "nature"}) {
+            if (!completed(player, school)) return false;
+        }
+        return true;
+    }
+
     /** Do not grant school proof for a regular Gateway or reconstructed fake altar. */
     static boolean isChargedSanctuary(ServerLevel level, BlockPos pos, BlockState state,
                                      ServerPlayer player) {
@@ -81,6 +93,12 @@ public final class ForgottenSanctuaryTrial {
         if (trials.getBoolean(school.toString())) {
             player.displayClientMessage(Component.literal(
                 "This " + schoolPath + " sanctuary already recognizes your attunement."), true);
+            return true;
+        }
+
+        if ("eldritch".equals(schoolPath) && !eightFoundationsComplete(player)) {
+            player.displayClientMessage(Component.literal(
+                "The ninth seal remains closed. The Eight Foundations must first recognize you."), false);
             return true;
         }
 
