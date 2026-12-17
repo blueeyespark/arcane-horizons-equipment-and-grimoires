@@ -252,7 +252,10 @@ tasks.named('processResources', ProcessResources).configure {
 // our mixin configuration, leaving the orb/anvil and optional-mod guards inert.
 tasks.named('jar', Jar).configure {
     exclude 'com/blueeyespark/schoolequipment/gametest/**', '**/*GameTests*.class'
-    if (productionRelease) exclude 'com/blueeyespark/schoolequipment/gateway/GatewayTestArena.class'
+    if (productionRelease) {
+        exclude 'com/blueeyespark/schoolequipment/gateway/GatewayTestArena.class'
+        exclude 'com/blueeyespark/schoolequipment/command/AcademyDevTestCommands.class'
+    }
     archiveClassifier = historicalIron ? 'iron34-thin' : 'thin'
     manifest {
         attributes(
@@ -269,7 +272,10 @@ tasks.named('jar', Jar).configure {
 
 tasks.named('jarJar', Jar).configure {
     exclude 'com/blueeyespark/schoolequipment/gametest/**', '**/*GameTests*.class'
-    if (productionRelease) exclude 'com/blueeyespark/schoolequipment/gateway/GatewayTestArena.class'
+    if (productionRelease) {
+        exclude 'com/blueeyespark/schoolequipment/gateway/GatewayTestArena.class'
+        exclude 'com/blueeyespark/schoolequipment/command/AcademyDevTestCommands.class'
+    }
     archiveClassifier = historicalIron ? 'iron34' : ''
     manifest.from(tasks.named('jar', Jar).get().manifest)
     finalizedBy 'reobfJarJar'
