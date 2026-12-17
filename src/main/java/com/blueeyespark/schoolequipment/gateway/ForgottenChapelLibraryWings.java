@@ -20,6 +20,8 @@ public final class ForgottenChapelLibraryWings {
                 BlockPos floor = origin.offset(side * distance, -1, z);
                 BlockState ground = world.getBlockState(floor);
                 if (ground.isAir() || !ground.getFluidState().isEmpty()
+                        || !world.hasChunkAt(floor)
+                        || !SanctuaryTrialVault.safeNaturalTerrain(ground)
                         || world.getBlockEntity(floor) != null
                         || !world.getWorldBorder().isWithinBounds(floor)) return false;
                 for (int y = 0; y <= 6; y++) {
