@@ -74,11 +74,9 @@ public final class ChalkMarkBlock extends Block {
                     server.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME,
                         SoundSource.BLOCKS, 1.0F, 1.1F);
                 } else {
-                    for (BlockPos missingPos : result.missingPositions()) {
-                        server.sendParticles(ParticleTypes.END_ROD,
-                            missingPos.getX() + 0.5, missingPos.getY() + 0.16,
-                            missingPos.getZ() + 0.5, 6, 0.14, 0.05, 0.14, 0.012);
-                    }
+                    ChalkRitualPattern.showPreview(server, pos, pattern);
+                    player.displayClientMessage(Component.literal(
+                        ChalkRitualPattern.guide(pattern)), false);
                     player.displayClientMessage(Component.literal(
                         pattern.displayName() + " integrity " + result.correct() + "/"
                         + result.required() + ". Missing: "
