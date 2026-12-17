@@ -889,4 +889,19 @@ public final class GatewayTravelGameTests {
                 "Gateway player feedback did not recognize cleared opening");
         h.succeed();
     }
+
+    @GameTest(template="ritual_arena")
+    public static void gatewayConvergenceKeepsNineDistinctSchoolParticleVoices(GameTestHelper h) {
+        java.util.Set<net.minecraft.core.particles.ParticleOptions> effects =
+                new java.util.HashSet<>();
+        for (int school = 0; school < 9; school++) {
+            var effect = GatewayManaRitual.schoolParticle(school);
+            h.assertTrue(effect != null && effects.add(effect),
+                    "School " + school + " lost its distinct Gateway ritual particle");
+        }
+        h.assertTrue(effects.size() == 9,
+                "The convergence must visually represent all nine authentic schools");
+        h.succeed();
+    }
+
 }
