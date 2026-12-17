@@ -1033,4 +1033,30 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
 
+
+    @GameTest(template="ritual_arena")
+    public static void addonRunestoneRejectsUnknownSchoolsAndKeepsSavedIdentity(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos at = h.absolutePos(new BlockPos(2, 2, 2));
+        level.setBlock(at, GatewayRunestones.ADDON_RUNESTONE.get().defaultBlockState(), 3);
+        h.assertTrue(level.getBlockEntity(at) instanceof AddonRunestoneBlockEntity,
+                "Runestone missing its save-stable block entity");
+        var stone = (AddonRunestoneBlockEntity) level.getBlockEntity(at);
+        var removedAddon = new net.minecraft.resources.ResourceLocation(
+                "removed_optional_addon", "past_school");
+        h.assertTrue(!AddonRunestoneBlock.mayBind(removedAddon),
+                "Absent optional school must not be newly attuned");
+        h.assertTrue(!AddonRunestoneBlock.mayBind(
+                com.blueeyespark.schoolequipment.school.SchoolFeatureRegistry.legacySchool(0)),
+                "The fixed nine schools must keep their existing dedicated rune blocks");
+        stone.bind(removedAddon);
+        var saved = stone.saveWithoutMetadata();
+        var copy = new AddonRunestoneBlockEntity(at,
+                GatewayRunestones.ADDON_RUNESTONE.get().defaultBlockState());
+        copy.load(saved);
+        h.assertTrue(removedAddon.equals(copy.schoolId()),
+                "Missing addon identity was silently replaced by Fire or deleted");
+        h.succeed();
+    }
+
 }
