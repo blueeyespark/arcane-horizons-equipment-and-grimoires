@@ -1059,4 +1059,22 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
 
+
+    @GameTest(template="ritual_arena")
+    public static void boundAddonRunestoneItemPreservesNamespacedSchool(GameTestHelper h) {
+        var stack = new net.minecraft.world.item.ItemStack(
+                GatewayRunestones.ADDON_RUNESTONE_ITEM.get());
+        h.assertTrue(AddonRunestoneItem.boundSchool(stack) == null,
+                "Newly crafted addon runestone must start unbound");
+        var root = new net.minecraft.nbt.CompoundTag();
+        var school = new net.minecraft.resources.ResourceLocation(
+                "optional_school_provider", "wind");
+        root.putString("SchoolId", school.toString());
+        root.putInt("Schema", 1);
+        stack.addTagElement("BlockEntityTag", root);
+        h.assertTrue(school.equals(AddonRunestoneItem.boundSchool(stack)),
+                "Bound runestone inventory item lost its namespaced school ID");
+        h.succeed();
+    }
+
 }
