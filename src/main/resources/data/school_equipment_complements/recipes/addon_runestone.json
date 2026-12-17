@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "PAP",
-    "ARA",
+    "APA",
     "PAP"
   ],
   "key": {
@@ -12,9 +12,6 @@
     },
     "A": {
       "item": "minecraft:amethyst_shard"
-    },
-    "R": {
-      "item": "irons_spellbooks:blank_rune"
     }
   },
   "result": {
