@@ -49,7 +49,7 @@ public final class GatewayRunestones {
     public static final RegistryObject<Block> ADDON_RUNESTONE =
             BLOCKS.register("addon_runestone", AddonRunestoneBlock::new);
     public static final RegistryObject<Item> ADDON_RUNESTONE_ITEM =
-            ITEMS.register("addon_runestone", () -> new BlockItem(
+            ITEMS.register("addon_runestone", () -> new AddonRunestoneItem(
                     ADDON_RUNESTONE.get(), new Item.Properties()));
     public static final RegistryObject<BlockEntityType<AddonRunestoneBlockEntity>> ADDON_RUNESTONE_ENTITY =
             BLOCK_ENTITIES.register("addon_runestone", () ->
