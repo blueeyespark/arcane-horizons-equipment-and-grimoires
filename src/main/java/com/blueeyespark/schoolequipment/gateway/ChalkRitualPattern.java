@@ -108,6 +108,54 @@ public final class ChalkRitualPattern {
         return new Inspection(correct, 9, List.copyOf(missing), List.copyOf(missingPositions));
     }
 
+    /** The in-world guide describes the complete 5x5 pattern, not just errors.
+     * This follows Occultism's principle of an explicit formation preview,
+     * but uses our own nine-school patterns and never places blocks for free.
+     */
+    public static String guide(Pattern pattern) {
+        StringBuilder lines = new StringBuilder(pattern.displayName())
+                .append(": center ").append(SCHOOL_NAMES[pattern.centerSchool()]);
+        for (int i = 0; i < DIRECTIONS.length; i++) {
+            lines.append(" | ").append(DIRECTIONS[i].getName())
+                .append(" 1 block: LINE, 2 blocks: ")
+                .append(SCHOOL_NAMES[pattern.cardinalSchool(i)]).append(" GLYPH");
+        }
+        return lines.toString();
+    }
+
+    /** Read-only target positions and colors for a visible preview effect. */
+    public static void showPreview(ServerLevel level, BlockPos center, Pattern pattern) {
+        if (!level.hasChunkAt(center)) return;
+        var check = inspect(level, center, pattern);
+        java.util.Set<BlockPos> missing = new java.util.HashSet<>(check.missingPositions());
+        for (int i = -1; i < DIRECTIONS.length; i++) {
+            BlockPos pos;
+            int school;
+            if (i == -1) {
+                pos = center;
+                school = pattern.centerSchool();
+            } else {
+                pos = center.relative(DIRECTIONS[i], 2);
+                school = pattern.cardinalSchool(i);
+            }
+            if (!level.hasChunkAt(pos)) continue;
+            level.sendParticles(GatewayManaRitual.schoolParticle(school),
+                pos.getX() + .5, pos.getY() + .18, pos.getZ() + .5,
+                missing.contains(pos) ? 12 : 4, .18, .05, .18, .002);
+        }
+        for (Direction direction : DIRECTIONS) {
+            BlockPos connector = center.relative(direction);
+            if (!level.hasChunkAt(connector)) continue;
+            level.sendParticles(missing.contains(connector)
+                    ? net.minecraft.core.particles.ParticleTypes.END_ROD
+                    : net.minecraft.core.particles.ParticleTypes.ENCHANT,
+                    connector.getX() + .5, connector.getY() + .17,
+                    connector.getZ() + .5,
+                    missing.contains(connector) ? 9 : 3,
+                    .15, .02, .15, .003);
+        }
+    }
+
     private static boolean glyph(BlockState state, int school) {
         return state.is(GatewayRunestones.CHALK_MARK.get())
                 && state.getValue(ChalkMarkBlock.STROKE) == ChalkStroke.GLYPH
