@@ -22,3 +22,12 @@ Gradle `check build` passed. Book layout validation and Gateway resources pass (
 The full-pack client cleared the original stack-limit failure, followed by the first Atlas/rendering/casting/camera failures. Its next attempt exposed SafeFall and continuous-casting collisions; the current candidate includes their fixes. Final client/gameplay status will be appended after testing.
 
 The older 365-jar installed snapshot and draft actual-jar release remain historical inputs. The final handoff must include source, exact candidate/installed hashes, actual jar assets and unresolved work. DragonMineZ and its two mandatory addons, Artu's Arcana and Touhou remain inactive per owner decisions. Spell Recycling is owner-rejected. Keep Epic Fight and Better Combat.
+
+
+## Further registry-stage repairs
+
+After constructor acceptance, the client exposed stale TravelOptics attributes/school packages in Elemental Synergies, Gaia Spells and an optional Bielgg integration, plus SBFC's old Iron explosion-particle packet class. The shared adapter now maps these seven exact caller classes to the installed native registry and packet classes, including nested injection annotation targets. It is conditional on the reviewed native APIs and preserves caller instructions and packet constructor arguments.
+
+The complete suite now has **21 native Forge script runs**: 17 casting/input/focus classes, one stack fixture, one five-class pack-API fixture, one four-color projectile fixture, and one seven-caller namespace fixture. Original archive SHA256 inputs and results are in `evidence/realm19-pack-runtime/ADAPTER_CHECKS.json`. The two siren adapters are also tested together in both orders, with identical output and verified frames (`CORAL_COMPOSITION.txt`).
+
+Project-input validation passes: 689 JSON resources, three dependency profiles and portable paths. The dependency-manifest check passes. Current full-pack startup has reached registry setup; the next attempt includes the repaired namespace references. Installed profile still retains Realm 18 until candidate acceptance.

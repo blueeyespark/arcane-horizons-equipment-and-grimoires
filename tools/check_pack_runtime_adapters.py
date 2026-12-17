@@ -7,13 +7,15 @@ not launch Minecraft, alter addon jars, or certify gameplay.
 import argparse,hashlib,json,os,subprocess,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+NAMESPACE_TARGETS=['com/example/chaotic_world_content/mixin/armor_of_remnants/TravelopticsAquaAttributeMixin', 'net/hazen/elemental_synergies/Entities/Mobs/Mages/Deeplings/DeeplingArchmage/DeeplingArchmageEntity', 'net/hazen/elemental_synergies/Entities/Mobs/Mages/Deeplings/DeeplingSorcerest/DeeplingSorcerestEntity', 'net/hazen/elemental_synergies/Items/Extensions/ESArmorMaterial', 'com/rinko1231/gogspells/compat/traveloptics/entity/SummonedSiren', 'com/rinko1231/gogspells/compat/traveloptics/spell/SummonSirenSpell', 'com/flarelabsmc/sbfc/mixin/MediumFireballMixin']
 CASTING_TARGETS=["com/rpgs/arcana/mixin/ReleaseNativeInputMixin","dev/pathbound/codex/mixin/IronStaffCastKeyGuard","dev/xzcnox/tensuramagic/mixin/CoreFocusRetentionMixin","com/igoa/issspellresearch/mixin/ScrollForgeResultSlotMixin","com/rpgs/arcana/mixin/MagicManagerManaMixin","com/example/chaotic_world_content/mixin/irons_spellbooks/MagicManagerThornRingMixin","com/example/chaotic_world_content/mixin/irons_spellbooks/TeamSpellTickMixin","jp/aquafactory/apprenticecodex/mixin/MagicManagerMixin","com/gabri/magicteam/mixin/AbstractSpellCallContextMixin","com/cappleapple/temponottime/mixin/AbstractSpellMixin","dev/modmind/ws_effect_lib/mixin/ManaCostCheckMixin","dev/modmind/ws_effect_lib/mixin/PlayerCritMixin","com/starguardian/mixin/DivineCastMixin","com/starguardian/mixin/PlayerAttackMixin","com/example/chaotic_world_content/mixin/irons_spellbooks/AbstractSpellThornRingMixin","com/example/chaotic_world_content/mixin/irons_spellbooks/TeamSpellCastMixin","dev/stormbreaker/mixin/LightningFormHandMixin"]
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--java-home',type=Path,required=True);p.add_argument('--classpath',type=Path,required=True);p.add_argument('--coremods',type=Path,required=True);p.add_argument('--mods',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  paths=a.classpath.read_text().splitlines();paths=[x for x in paths if '/net/minecraftforge/coremods/' not in x.replace(chr(92),'/') and Path(x).is_file()];cp=os.pathsep.join([str(a.coremods.resolve()),*paths]);java=a.java_home/'bin/java.exe';javac=a.java_home/'bin/javac.exe'
- names=['ForgeStackLimitScriptCheck','ForgePackApiScriptCheck','ForgeCastingScriptCheck','ForgeCoralScriptCheck'];sources=[str(ROOT/'tools/compatibility'/(x+'.java')) for x in names]
+ names=['ForgeStackLimitScriptCheck','ForgePackApiScriptCheck','ForgeCastingScriptCheck','ForgeCoralScriptCheck','ForgeNamespaceScriptCheck'];sources=[str(ROOT/'tools/compatibility'/(x+'.java')) for x in names]
  result=subprocess.run([str(javac),'-cp',cp,'-d',str(a.out),*sources],capture_output=True,text=True);assert result.returncode==0,result.stdout+result.stderr
  needed=set(CASTING_TARGETS)|{'com/otectus/runicskills/mixin/MixPackMulePacketListener','com/freezen/unholyhexcraft/mixin/CreativeSlotStackLimitMixin','net/foxelocklear/atlas_additions/item/curios/DescriptiveCurio','com/eclipsearcana/mixin/LivingEntityRendererMixin','com/teampotato/safefall/mixin/MixinStarfallSpell','com/inolia_zaicek/barrier_spell/mixin/compat/AbstractSpellImbuedCompatMixin','com/example/chaotic_world_content/mixin/client/DoorsGweenMixin','com/rinko1231/gogspells/compat/traveloptics/entity/SummonedSiren'}
+ needed.update(NAMESPACE_TARGETS)
  jars={};inputs={}
  for archive in a.mods.glob('*.jar'):
   with zipfile.ZipFile(archive) as z:
@@ -28,6 +30,7 @@ def main():
  run(names[1],'arcane_horizons_pack_api_composition.js',[jars['net/foxelocklear/atlas_additions/item/curios/DescriptiveCurio'],jars['com/eclipsearcana/mixin/LivingEntityRendererMixin'],jars['com/teampotato/safefall/mixin/MixinStarfallSpell'],jars['com/inolia_zaicek/barrier_spell/mixin/compat/AbstractSpellImbuedCompatMixin'],jars['com/example/chaotic_world_content/mixin/client/DoorsGweenMixin']])
  text=(ROOT/'src/main/resources/coremods/arcane_horizons_casting_composition.js').read_text();start=text.index('var CAST_CONTRACTS = ')+len('var CAST_CONTRACTS = ');contracts=json.loads(text[start:text.index('\n};',start)+2])
  for target in CASTING_TARGETS:run(names[2],'arcane_horizons_casting_composition.js',[jars[target]],['-Dah.script.target='+target.replace('/','.'),'-Dah.script.handlers='+str(len(contracts[target]))])
- run(names[3],'arcane_horizons_gaia_coral_composition.js',[jars['com/rinko1231/gogspells/compat/traveloptics/entity/SummonedSiren']])
- print('PASS: 20 native Forge script runs, original-archive hashes recorded; gameplay remains a separate check.')
+ run(names[3],'arcane_horizons_gaia_coral_composition.js',[jars['com/rinko1231/gogspells/compat/traveloptics/entity/SummonedSiren'],ROOT/'src/main/resources/coremods/arcane_horizons_pack_api_names.js'])
+ run(names[4],'arcane_horizons_pack_api_names.js',list(dict.fromkeys(jars[target] for target in NAMESPACE_TARGETS)))
+ print('PASS: 21 native Forge script runs, original-archive hashes recorded; gameplay remains a separate check.')
 if __name__=='__main__':main()

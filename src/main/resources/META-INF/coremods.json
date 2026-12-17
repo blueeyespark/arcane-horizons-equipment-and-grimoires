@@ -15,5 +15,6 @@
   "arcane_horizons_content_batch": "coremods/arcane_horizons_content_batch.js",
   "arcane_horizons_stack_limit_composition": "coremods/arcane_horizons_stack_limit_composition.js",
   "arcane_horizons_pack_api_composition": "coremods/arcane_horizons_pack_api_composition.js",
-  "arcane_horizons_gaia_coral_composition": "coremods/arcane_horizons_gaia_coral_composition.js"
+  "arcane_horizons_gaia_coral_composition": "coremods/arcane_horizons_gaia_coral_composition.js",
+  "arcane_horizons_pack_api_names": "coremods/arcane_horizons_pack_api_names.js"
 }
