@@ -66,7 +66,7 @@ public final class GatewayManaRitual {
     }
 
     /** Report only genuine runestone states at the nine canonical positions. */
-    static String inspection(ServerLevel level, BlockPos focus) {
+    public static String inspection(ServerLevel level, BlockPos focus) {
         int ready = 0;
         StringBuilder missing = new StringBuilder();
         for (int i = 0; i < OFFSETS.length; i++) {
