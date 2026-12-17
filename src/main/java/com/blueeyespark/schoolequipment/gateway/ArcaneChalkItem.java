@@ -115,6 +115,11 @@ public final class ArcaneChalkItem extends Item {
         return playerFacing;
     }
 
+    /** Only registered native glyph slots have matching line/arc/circle art. */
+    static boolean supportsGeometricStroke(ResourceLocation schoolId) {
+        return SchoolFeatureRegistry.legacyIndex(schoolId).isPresent();
+    }
+
     /** Learn a style from existing chalk rather than cycling dozens of
      * magic schools. No marks, materials or item durability are changed.
      * Do not invent a provider when a modded addon glyph is unloaded.
@@ -205,7 +210,7 @@ public final class ArcaneChalkItem extends Item {
         // Never silently paint FIRE (index zero) when an addon school is
         // selected: that looks valid while actually corrupting ritual art.
         if (mode >= 1 && mode <= 3
-                && SchoolFeatureRegistry.legacyIndex(selectedSchoolId(stack)).isEmpty()) {
+                && !supportsGeometricStroke(selectedSchoolId(stack))) {
             if (!level.isClientSide)
                 player.displayClientMessage(Component.literal(
                     "This addon school's line/arc/circle artwork is not implemented yet. "
