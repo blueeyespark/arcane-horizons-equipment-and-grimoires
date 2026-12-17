@@ -23,7 +23,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Separate from historical chalk_mark to protect serialized index 0..8. */
 public final class SchoolChalkInscriptionBlock extends BaseEntityBlock {
-    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 0.125, 16);
+    // Match standard floor chalk's one-pixel selection surface, without
+    // adding collisions or thickening its rendered magical ink.
+    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 1, 16);
 
     public SchoolChalkInscriptionBlock() {
         super(BlockBehaviour.Properties.copy(Blocks.WHITE_CARPET)
