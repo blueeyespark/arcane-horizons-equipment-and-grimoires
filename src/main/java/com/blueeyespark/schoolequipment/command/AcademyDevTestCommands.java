@@ -1,0 +1,88 @@
+package com.blueeyespark.schoolequipment.command;
+
+import com.blueeyespark.schoolequipment.gateway.GatewayDimensionTravel;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.minecraftforge.event.RegisterCommandsEvent;
+
+/** Dev-only commands. Entire class excluded from production artifacts. */
+public final class AcademyDevTestCommands {
+    private AcademyDevTestCommands() {}
+
+    public static void register(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("arcane_horizons")
+            .then(Commands.literal("test").requires(source -> source.hasPermission(2))
+                .then(Commands.literal("ritual").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    var focus = player.blockPosition().below();
+                    var state = player.serverLevel().getBlockState(focus);
+                    if (!state.is(com.blueeyespark.schoolequipment.gateway.GatewayRunestones.MANA_FOCUS.get())) {
+                        ctx.getSource().sendFailure(Component.literal(
+                            "Stand directly on your real Mana Focus; its block must be beneath your feet."));
+                        return 0;
+                    }
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        com.blueeyespark.schoolequipment.gateway.GatewayManaRitual
+                            .inspection(player.serverLevel(), focus)), false);
+                    return 1;
+                }))
+                .then(Commands.literal("gateway").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    if (!com.blueeyespark.schoolequipment.gateway.GatewayTestArena.build(player))
+                        return 0;
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Ritual test arena ready. Cast an actual Iron spell while standing on its Mana Focus."), false);
+                    return 1;
+                }))
+                .then(Commands.literal("enter").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    if (!GatewayDimensionTravel.testingEnterAcademy(player)) {
+                        ctx.getSource().sendFailure(Component.literal(
+                            "Test entry blocked: already in the Realm, missing Realm/Academy, unsafe arrival, or an existing return ticket. Use a disposable world and check the server log."));
+                        return 0;
+                    }
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Testing: arrived at the real saved Academy. Use /arcane_horizons test leave to return."), false);
+                    return 1;
+                }))
+                .then(Commands.literal("leave").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    if (!player.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM)) {
+                        ctx.getSource().sendFailure(Component.literal("Test leave only works in the Forgotten Realm."));
+                        return 0;
+                    }
+                    GatewayDimensionTravel.requestReturnHome(player);
+                    return 1;
+                }))
+                .then(Commands.literal("academy").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    if (!GatewayDimensionTravel.recallToAcademy(player)) {
+                        ctx.getSource().sendFailure(Component.literal(
+                            "The saved Academy is not available or there is no safe landing."));
+                        return 0;
+                    }
+                    ctx.getSource().sendSuccess(() -> Component.literal("Returned to the saved Academy."), false);
+                    return 1;
+                }))
+                .then(Commands.literal("status").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    boolean inRealm = player.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM);
+                    var realm = player.server.getLevel(GatewayDimensionTravel.FORGOTTEN_REALM);
+                    var origin = realm == null ? null :
+                        com.blueeyespark.schoolequipment.gateway.GatewayArrival.existingAcademyOrigin(realm);
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Arcane Horizons test: dimension=" + player.serverLevel().dimension().location()
+                        + "; biome=" + player.serverLevel().getBiome(player.blockPosition())
+                            .unwrapKey().map(key -> key.location().toString()).orElse("unknown")
+                        + "; Academy=" + (origin == null ? "not initialized" : origin.toShortString())
+                        + "; inside Realm=" + inRealm), false);
+                    return 1;
+                }))
+                .then(Commands.literal("help").executes(ctx -> {
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Testing commands: /arcane_horizons test gateway | ritual | enter | leave | academy | status. "
+                        + "These are operator-only and do not simulate the nine-school ritual."), false);
+                    return 1;
+                }))));
+    }
+}
