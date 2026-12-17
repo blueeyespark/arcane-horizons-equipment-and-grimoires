@@ -136,5 +136,59 @@ public final class AcademyCommands {
                         + ". Your arrival is determined by the physical source Gateway."), false);
                     return 1;
                 }))));
+        // Separate operator-only playground commands. The normal user-facing
+        // Gateway and Grimoire commands above keep their existing permissions.
+        event.getDispatcher().register(Commands.literal("arcane_horizons")
+            .then(Commands.literal("test").requires(source -> source.hasPermission(2))
+                .then(Commands.literal("enter").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    if (!GatewayDimensionTravel.testingEnterAcademy(player)) {
+                        ctx.getSource().sendFailure(Component.literal(
+                            "Test entry blocked: already in the Realm, missing Realm/Academy, unsafe arrival, or an existing return ticket. Use a disposable world and check the server log."));
+                        return 0;
+                    }
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Testing: arrived at the real saved Academy. Use /arcane_horizons test leave to return."), false);
+                    return 1;
+                }))
+                .then(Commands.literal("leave").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    if (!player.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM)) {
+                        ctx.getSource().sendFailure(Component.literal("Test leave only works in the Forgotten Realm."));
+                        return 0;
+                    }
+                    GatewayDimensionTravel.requestReturnHome(player);
+                    return 1;
+                }))
+                .then(Commands.literal("academy").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    if (!GatewayDimensionTravel.recallToAcademy(player)) {
+                        ctx.getSource().sendFailure(Component.literal(
+                            "The saved Academy is not available or there is no safe landing."));
+                        return 0;
+                    }
+                    ctx.getSource().sendSuccess(() -> Component.literal("Returned to the saved Academy."), false);
+                    return 1;
+                }))
+                .then(Commands.literal("status").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    boolean inRealm = player.serverLevel().dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM);
+                    var realm = player.server.getLevel(GatewayDimensionTravel.FORGOTTEN_REALM);
+                    var origin = realm == null ? null :
+                        com.blueeyespark.schoolequipment.gateway.GatewayArrival.existingAcademyOrigin(realm);
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Arcane Horizons test: dimension=" + player.serverLevel().dimension().location()
+                        + "; biome=" + player.serverLevel().getBiome(player.blockPosition())
+                            .unwrapKey().map(key -> key.location().toString()).orElse("unknown")
+                        + "; Academy=" + (origin == null ? "not initialized" : origin.toShortString())
+                        + "; inside Realm=" + inRealm), false);
+                    return 1;
+                }))
+                .then(Commands.literal("help").executes(ctx -> {
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        "Testing commands: /arcane_horizons test enter | leave | academy | status. "
+                        + "These are operator-only and do not simulate the nine-school ritual."), false);
+                    return 1;
+                }))));
     }
 }
