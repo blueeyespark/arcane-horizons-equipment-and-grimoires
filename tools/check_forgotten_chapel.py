@@ -39,6 +39,15 @@ assert "if (!safe(level," in scholar
 assert '"blood", "evocation"' in scholar
 assert "Items.BLAZE_POWDER" in scholar and "Items.ENDER_PEARL" in scholar
 assert "ForgottenAcademyEncounter.placeArchiveGuardian" in crypt
+lower=(root/"src/main/java/com/blueeyespark/schoolequipment/gateway/ForgottenChapelLowerArchive.java").read_text()
+assert "ForgottenChapelLowerArchive.build(level, origin)" in feature
+assert "SanctuaryTrialVault.safeNaturalTerrain" in lower
+assert "level.getBlockEntity(pos) != null" in lower
+assert "getWorldBorder().isWithinBounds(pos)" in lower
+assert "level.hasChunkAt(pos)" in lower
+assert "Blocks.SPRUCE_TRAPDOOR" in lower
+assert "Blocks.SPAWNER" in lower and 'minecraft:zombie' in lower
+assert "ForgottenAcademyJournals.buriedJournal()" in lower
 assert "SanctuaryTrialVault.safeNaturalTerrain" in crypt
 assert "getFluidState().isEmpty()" in wings
 assert "Blocks.AMETHYST_BLOCK" in feature
