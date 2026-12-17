@@ -29,7 +29,9 @@ def check():
         # texture independent from the floor inscription model.
         assert texture == "minecraft:block/white_concrete", (school, texture)
         assert len(glyph["elements"]) >= 5, school
-        assert all(element["faces"]["up"].get("tintindex") == 0
+        assert any(element["faces"]["up"].get("tintindex") == 0
+                   for element in glyph["elements"]), school
+        assert any("tintindex" not in element["faces"]["up"]
                    for element in glyph["elements"]), school
         assert (ASSETS / "textures/block" / f"{school}_runestone_2.png").is_file(), school
     for face in ("north", "east", "south", "west"):
