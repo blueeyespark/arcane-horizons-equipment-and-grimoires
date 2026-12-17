@@ -90,6 +90,37 @@ public final class GatewayRunestones {
             this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue((Property)CHARGE, (Comparable)Integer.valueOf(0)));
         }
 
+        /**
+         * Full-powered stones have a restrained school-specific shimmer.
+         * Client-side only: no extra entities, server ticks or network sync.
+         * The original approved nine runestone textures are not changed.
+         */
+        @Override
+        public void animateTick(BlockState state, Level level, BlockPos pos,
+                                net.minecraft.util.RandomSource random) {
+            int charge = state.getValue(CHARGE);
+            if (charge == 0 || random.nextInt(charge == 2 ? 13 : 25) != 0)
+                return;
+            int schoolId = switch (school) {
+                case "fire" -> 0;
+                case "ice" -> 1;
+                case "lightning" -> 2;
+                case "holy" -> 3;
+                case "blood" -> 6;
+                case "evocation" -> 4;
+                case "ender" -> 5;
+                case "nature" -> 7;
+                case "eldritch" -> 8;
+                default -> -1;
+            };
+            if (schoolId < 0) return;
+            level.addParticle(GatewayManaRitual.schoolParticle(schoolId),
+                    pos.getX() + .25 + random.nextDouble() * .5,
+                    pos.getY() + 1.05,
+                    pos.getZ() + .25 + random.nextDouble() * .5,
+                    0, .018, 0);
+        }
+
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
             b.add(new Property[]{CHARGE});
         }
