@@ -39,7 +39,7 @@ public final class ArcaneChalkItem extends Item {
             case 1 -> 512;
             case 2 -> 2048;
             default -> 128;
-        }).stacksTo(1));
+        }));
         this.tier = tier;
     }
 
