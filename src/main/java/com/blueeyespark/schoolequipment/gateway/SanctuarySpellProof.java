@@ -57,6 +57,16 @@ public final class SanctuarySpellProof {
             if (dist < closest) { closest = dist; found = near.immutable(); }
         }
         if (found == null) return;
+        // Every school has a different genuine physical challenge: a lit
+        // campfire, powdered-snow cauldron, conductor, target, composter, etc.
+        // The successful Iron cast counts only while that school's own focus
+        // is in its correct world state at this specific charged altar.
+        if (!SanctuarySchoolFocus.activated(level, found, school.getPath())) {
+            if (player.connection != null)
+                player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                    SanctuarySchoolFocus.instruction(school.getPath())), true);
+            return;
+        }
         // Forbidden Eldritch spells cannot establish a provisional trial
         // until the eight genuine public school records are complete.
         if ("eldritch".equals(school.getPath())
