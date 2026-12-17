@@ -248,6 +248,27 @@ public final class GrimoireSoulbind {
         return true;
     }
 
+    /** A legitimate owner can deliberately release an existing book for
+     * gifting/trading. This never edits other players or external inventory
+     * providers, and never grants any new book or bypasses its progression.
+     */
+    public static boolean release(ServerPlayer owner) {
+        ItemStack held = owner.getMainHandItem();
+        if (!isOwnersBook(owner, held)) {
+            say(owner, "Hold your own previously soulbound Master Grimoire to release it.", false);
+            return false;
+        }
+        CompoundTag root = GrimoireData.root(held);
+        root.remove(BOOK_OWNER);
+        CompoundTag retained = owner.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        retained.remove(PLAYER_KEY);
+        retained.remove(PENDING);
+        owner.getPersistentData().put(Player.PERSISTED_NBT_TAG, retained);
+        GrimoireData.touch(held);
+        say(owner, "Soulbinding released. All spells, pages and research remain in the same Grimoire.", true);
+        return true;
+    }
+
     public static boolean isOwnersBook(ServerPlayer owner, ItemStack stack) {
         UUID id = ownerBook(owner);
         return id != null && GrimoireLocator.isMaster(stack)
