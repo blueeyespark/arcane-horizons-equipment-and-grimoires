@@ -83,3 +83,47 @@ Shared casting pipeline:
 - Tests must explicitly exercise both centers, catalysts, patterns and 60/75s cooldowns; the existing Gateway GameTests alone don't demonstrate correct runtime casting.
 
 The modpack branch is maintained separately by the owner's VS Code workflow. Its pinned pack is 0.5.0-iron-schools, 97 installed archives, Minecraft 1.20.1 / Forge 47.4.10 / Iron's Spells 3.15.6, 25 observed schools and 445 enabled spells at its last dedicated server verification. These are **external pack facts**, not proof that the current chalk branch has been integrated or game-tested in that pack. The second ritual supports the nine original Gateway schools; integration with all 25 addon schools is **not implemented** yet.
+
+
+## Occultism usability study and Arcane Chalk improvements — candidate
+
+After observing that the previous chalk writing was awkward to use and looked
+like whole stone-block faces, the following changes were implemented as an
+Arcane Horizons original system, **not an Occultism source or asset port**.
+
+What we learned from published Occultism guides: the Dictionary of Spirits
+exposes a pattern preview for ritual layouts; chalk uses specific visual
+identities; a dedicated brush makes corrections simple. Our response retains
+independent nine-school magic glyphs and the existing real Iron's Spells
+casting, rather than copying its recipes, pentacle definitions or ritual bowls.
+
+- Nine original symbol-only floor models replace the oversized full runestone
+  face placeholders. The runestone blocks and original approved 10.5 textures
+  remain unchanged. All glyph/line/arc/circle pieces use nine soft school-
+  tinted palettes, rather than full slabs of stone.
+- Chalk target selection height has been raised to 1/16 block (non-colliding)
+  to make inspecting/erasing a marking easier while keeping its render thin.
+- Sneak + use chalk on a supported ritual CENTER displays the exact 5x5
+  full formation and opens a **30-second, automatically refreshed** projected
+  colored-particle blueprint. Sneak-use again toggles the guide off.
+  Displacement, logout, leaving the dimension, or timeout cancels the guide.
+  Preview places zero blocks and charges zero mana/items.
+- Empty-hand inspection now gives the full directional instructions as well
+  as the missing-slot highlights. Existing placement and cancellation remain
+  server-owned.
+- A craftable **Arcane Ritual Brush** (registered item
+  `school_equipment_complements:arcane_brush`) erases a single Arcane Horizons
+  chalk mark with right-click without affecting the underlying floor or the
+  unrelated Occultism blocks; requires player permissions and uses durability.
+  Chalk's existing eraser mode remains for old saved tools.
+- To make testing straightforward, the **dev-only** `/arcane_horizons test chalk`
+  command creates a safe 9x4 visual palette (all schools by all stroke types).
+  The dev dispatcher and preview arena are stripped from production via the
+  existing release packaging gate.
+
+**Remaining before claiming completion:** user visual approval of our new
+procedural glyphs; hand-tested correct color rendering on assorted floor
+materials; UI/tooltip polish; smooth curves and better icons; and dedicated
+client render + server multiplayer tests. The current in-world guide uses
+temporary particles rather than copying Occultism's persistent hologram.
+No unverified design is represented as fully tested.
