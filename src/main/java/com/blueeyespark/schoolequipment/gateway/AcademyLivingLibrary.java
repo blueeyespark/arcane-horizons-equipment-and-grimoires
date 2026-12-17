@@ -50,6 +50,15 @@ public final class AcademyLivingLibrary {
         level.addFreshEntity(book);
     }
 
+    /** Specialist wings also have their own non-lootable roaming manuscript.
+     * All three are part of the same first-visit shared Academy generation.
+     */
+    public static void spawnSpecialist(ServerLevel level, BlockPos origin,
+                                       AcademySpecialistWings.Wing wing) {
+        spawnDisplay(level, origin, new AcademyStudyPavilions.Pavilion(
+            wing.x(), wing.z(), "", "", wing.id()));
+    }
+
     /** The original library Gateway wing has its own wandering codex. */
     public static void spawnLibraryGate(ServerLevel level, BlockPos origin) {
         Display.ItemDisplay book = EntityType.ITEM_DISPLAY.create(level);
@@ -78,6 +87,9 @@ public final class AcademyLivingLibrary {
             guide = ForgottenSanctuaryTrial.eightFoundationsComplete(scholar)
                 ? ForgottenAcademyJournals.sealedNinthClue()
                 : ForgottenAcademyJournals.libraryNotice();
+        } else if (AcademySpecialistWings.WINGS.stream()
+                .anyMatch(wing -> wing.id().equals(hallId))) {
+            guide = ForgottenAcademyJournals.specialistGuide(hallId);
         } else {
             AcademyStudyPavilions.Pavilion hall = AcademyStudyPavilions.PAVILIONS.stream()
                 .filter(p -> p.name().equals(hallId)).findFirst().orElse(null);
@@ -191,7 +203,14 @@ public final class AcademyLivingLibrary {
                 ? new AcademyStudyPavilions.Pavilion(-15, -15, "", "", "library_gate")
                 : AcademyStudyPavilions.PAVILIONS.stream()
                     .filter(h -> h.name().equals(name)).findFirst().orElse(null);
-            if (room == null) continue;
+            if (room == null) {
+                AcademySpecialistWings.Wing specialist =
+                    AcademySpecialistWings.WINGS.stream()
+                        .filter(h -> h.id().equals(name)).findFirst().orElse(null);
+                if (specialist == null) continue;
+                room = new AcademyStudyPavilions.Pavilion(
+                    specialist.x(), specialist.z(), "", "", specialist.id());
+            }
             double phase = ((level.getGameTime() + room.x() * 17L + room.z() * 11L) % PERIOD + PERIOD) % PERIOD;
             double horizontal;
             if (phase < 25) horizontal = 0D;
@@ -215,7 +234,7 @@ public final class AcademyLivingLibrary {
             book.setPos(x, y, z);
             book.setYRot((float)(horizontal * 160D - 75D));
             // Subtle real-time enchantment dust as the codex leaves the shelf.
-            // Only five displays and one particle per moving book per 12 ticks.
+            // Only eight displays and one particle per moving book per 12 ticks.
             // No new mobs, expensive paths or foreign-mod rendering hooks.
             if (phase > 25 && phase < 80 && level.getGameTime() % 12L == 0L) {
                 level.sendParticles(net.minecraft.core.particles.ParticleTypes.ENCHANT,
