@@ -110,8 +110,9 @@ construct the genuine nine-rune activation scaffold. Both require cheats/OP.
 
 **Before publishing:** build from an approved source revision with
 `./gradlew clean build -PproductionRelease=true`. This strips the development
-marker and disposable `GatewayTestArena.class` from both the thin and shaded
-products. On the exact candidate JAR run
+marker, disposable `GatewayTestArena.class`, and complete
+`AcademyDevTestCommands.class` debug command dispatcher from both the thin
+and shaded products. On the exact candidate JAR run
 `python tools/check_testing_command_packaging.py --mode release --jar path/to/candidate.jar`.
 A dev JAR can be audited with `--mode dev`. The release check **must pass**
 before anyone uploads to CurseForge or updates `main`/`release/stable`.
