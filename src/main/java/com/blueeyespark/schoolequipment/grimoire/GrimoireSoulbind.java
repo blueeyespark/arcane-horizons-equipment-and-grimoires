@@ -61,6 +61,13 @@ public final class GrimoireSoulbind {
             if (owner == null || !pending(owner) || !isOwnersBook(owner, found)) continue;
             if (transfer(owner, carrier, slot, false)) return;
         }
+        // A thief may equip a stolen book; use Curios' public native slot
+        // handler and its canUnequip gate, never its private internals.
+        var server = carrier.getServer();
+        for (ServerPlayer owner : server.getPlayerList().getPlayers()) {
+            if (!owner.getUUID().equals(carrier.getUUID()) && pending(owner)
+                    && transferCurio(owner, carrier, false)) return;
+        }
     }
 
     /** Never access an unbound book or an unverified UUID owner claim. */
@@ -87,6 +94,60 @@ public final class GrimoireSoulbind {
         say(owner, "Your Master Grimoire returned from " + carrier.getGameProfile().getName() + ".", true);
         say(carrier, "A soulbound Master Grimoire returned to its original owner.", false);
         return true;
+    }
+
+    /** Official Curios slot-handler transfer. Rejects locked slots and respects
+     * the source Curio's canUnequip rule; never edits Curios or other mods.
+     * One already-existing stack moves, or the source is restored on failure.
+     */
+    private static boolean transferCurio(ServerPlayer owner, ServerPlayer carrier,
+                                         boolean reportFailure) {
+        var api = top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(carrier).resolve();
+        if (api.isEmpty()) return false;
+        for (var entry : api.get().getCurios().entrySet()) {
+            String slotName = entry.getKey();
+            var stacks = entry.getValue().getStacks();
+            int slots = Math.min(256, stacks.getSlots());
+            for (int slot = 0; slot < slots; slot++) {
+                ItemStack candidate = stacks.getStackInSlot(slot);
+                if (!isOwnersBook(owner, candidate)) continue;
+                if (carrier.getUUID().equals(owner.getUUID())) {
+                    setPending(owner, false);
+                    if (reportFailure) say(owner, "Your bound Grimoire is already equipped.", true);
+                    return true;
+                }
+                var slotContext = new top.theillusivec4.curios.api.SlotContext(
+                    slotName, carrier, slot, false, true);
+                boolean canUnequip = top.theillusivec4.curios.api.CuriosApi.getCurio(candidate)
+                    .resolve().map(curio -> curio.canUnequip(slotContext)).orElse(false);
+                if (!canUnequip) {
+                    if (reportFailure) say(owner,
+                        "Your book was located in an equipped slot whose native unequip rules currently block removal.", false);
+                    return false;
+                }
+                if (owner.getInventory().getFreeSlot() < 0) {
+                    if (reportFailure) say(owner, "Clear an inventory slot before recalling your book.", false);
+                    return false;
+                }
+                ItemStack physicalBook = candidate.copy();
+                // Clear first, and restore on unsuccessful delivery. Do not
+                // copy the book into a second persistent location.
+                stacks.setStackInSlot(slot, ItemStack.EMPTY);
+                if (!owner.getInventory().add(physicalBook)) {
+                    stacks.setStackInSlot(slot, candidate);
+                    if (reportFailure) say(owner, "Soulcall transfer failed; equipped book was restored.", false);
+                    return false;
+                }
+                owner.getInventory().setChanged();
+                carrier.containerMenu.broadcastChanges();
+                owner.containerMenu.broadcastChanges();
+                setPending(owner, false);
+                say(owner, "Your Master Grimoire returned from an equipped Curios slot.", true);
+                say(carrier, "A soulbound Master Grimoire returned to its original owner.", false);
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Bind on deliberate player command with the book physically in hand. */
@@ -153,6 +214,9 @@ public final class GrimoireSoulbind {
                 return false;
             }
         }
+        for (ServerPlayer carrier : server.getPlayerList().getPlayers()) {
+            if (transferCurio(owner, carrier, true)) return true;
+        }
         // Recover a physically loaded dropped book in any dimension. This
         // deliberately never loads chunks or scans unknown container storage.
         // Only after inventory capacity is confirmed do we relocate its exact stack.
@@ -177,7 +241,7 @@ public final class GrimoireSoulbind {
             }
         }
         setPending(owner, true);
-        say(owner, "Soulcall recorded. Your exact book will return when it enters a loaded online player's inventory while you are online. No duplicate was made; Curios, unopened containers and dropped items in unloaded chunks still need integration.", false);
+        say(owner, "Soulcall recorded. Your exact book will return when it enters a loaded online player's inventory while you are online. No duplicate was made; unopened containers and dropped items in unloaded chunks still need integration.", false);
         return false;
     }
 
