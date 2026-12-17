@@ -1,0 +1,36 @@
+# Experimental reference playtest — New Magic Mod Pack
+
+**Branch:** `experimental`. **Status:** candidate only, NOT an approved release. This is an early gameplay reference, not completion of the nine school dungeons or Grand Academy.
+
+## Candidate promotion gate (must use the same exact commit)
+1. Record `git rev-parse HEAD` and make sure it matches the green GitHub Actions CI and Forgotten Realm integration acceptance workflows.
+2. Download `product-modern` only from that exact **successful** CI workflow run. It contains `modern.jar`; rename only the **copy** for local identification, not the internal mod id. Do **not** use `product-historical` in New Magic.
+3. Compute SHA-256 of the JAR and record the exact commit and artifact SHA-256 in playtest notes. The portable modern CI profile uses a different Iron dependency than the recorded New Magic owner profile; portable CI by itself is NOT proof of 3.16.4 compatibility. Verify the actual mod metadata/dependency range before boot.
+4. Work only in a **new, disposable duplicate** of the New Magic installation. Back up the original save(s), mods, configs, and lock. Preserve all 233 third-party JARs **byte-for-byte**. Remove only the old Arcane Horizons JAR in the duplicated profile and replace it with the candidate once (avoid two jars with the same mod id).
+5. Compare names and SHA-256 hashes of all unchanged foreign mods against the approved `modpack/new-magic/pack.lock.json`. No edits to foreign JARs, configs, or assets. Do not rewrite the live pack lock, installation status, or main/release branches based on candidate testing.
+6. **Stop and report** on a failed CI lane, duplicate mod id, missing dependency, failed Forge client or server boot, damaged save, rollback failure, severe rendering failure, or item duplication/loss. Save `logs/latest.log` and crash reports without leaking private tokens or player details.
+
+## Minimal first playable reference — fresh world
+- Boot Minecraft **1.20.1 / Forge 47.4.28 / Iron's Spells 3.16.4** with the full recorded New Magic profile. Confirm no errors or missing mod IDs.
+- Verify the physical Master Grimoire renders correctly in world, first person, inventory and GUI. Open native spell browsing, index, learning and at least one real compatible spell cast; record any addon mismatch.
+- Create a **new throwaway world** and build/activate a real Gateway. Verify persistent source→destination, safe Academy arrival, return, and craftable recall. Close and reopen the world: the linked destination and original return point must survive.
+- Explore generated school terrain and find multiple real runestone sanctuaries. Each should retain its school focus and optional underground archive (archive may intentionally skip unsafe terrain). Check that the entrance is actually navigable, no floating stair blocks, that loot manuscripts have readable pages and no chest/save corruption.
+- Read the public Library manuscript, request a study manuscript and check that visual flying books cannot be picked up or multiplied. Confirm the secret Ninth Seat requires the eight authentic school records.
+- Bind a deliberately owned Grimoire, transfer its actual physical stack to an online tester, recall it, and verify **one** physical stack, same BookId/NBT and no research loss. Test full-inventory refusal and a normal logout/rejoin. Do not rely on recovery from offline inventories or unsupported external backpacks.
+- Confirm JEI/recipe and keybind menus load with the full pack; verify no additive or missing duplicate inventory JAR.
+
+## Multiplayer / persisted world gate (separate from first smoke)
+- On a dedicated test server use **two** players with the same exact Gateway: confirm both share the same saved destination and can independently return home.
+- Test two scholars reading the same manuscript, book reservations, genuine school-specific spell casts and one-time attunement.
+- Copy an existing non-production save, test portal travel and save/reload without silently regenerating or destroying player structures. Older worlds need not retro-generate new buildings.
+- Attempt bound Grimoire use from a nonowner in native slots and Curios. Supported recovery must remove the source stack before delivery; no invisible copy or duplication.
+
+## Evidence to capture
+- Commit SHA, workflow run URLs and results, candidate JAR SHA-256, Forge/Iron/Arcane version, list of third-party JAR checksum differences (must be empty), fresh-world seed, save backup.
+- Separate Pass/Fail/Blocked/Not-run for: boot, GUI, casting, both Gateway directions, save/reload, nine school lore, vault entrances, Library displays, Grimoire bind/recall, two-player shared portal, and addon interactions.
+- Screenshots and sanitized relevant log lines for failures; record coordinates and a reproducible input sequence.
+
+## Definition of done
+**Reference-ready** = exact-head CI + Gateway acceptance green, real candidate JAR available, no compilation/test regressions and a successful isolated local New Magic startup. **Release-ready** additionally requires owner/client visual acceptance, multiplayer/persisted world + content tests, third-party checksum parity and explicit promotion approval. Never equate a green portable workflow with full 234-JAR runtime certification.
+
+**Important worldgen caveat:** the terrain guard rejects ores, obvious structures and unknown blocks, but vanilla stone/dirt may be player-placed and cannot be distinguished from natural blocks by BlockState alone. The guard is NOT a guarantee against every player structure; test fresh untouched chunks and do not run this candidate on valuable worlds.
