@@ -261,6 +261,15 @@ public class MasterGrimoireItem extends NativeSpellBook {
       lines.add(Component.translatable("tooltip.school_equipment_complements.master_grimoire.pages", new Object[]{pages}).withStyle(ChatFormatting.AQUA));
       lines.add(Component.translatable("tooltip.school_equipment_complements.master_grimoire.spells", new Object[]{spells}).withStyle(ChatFormatting.LIGHT_PURPLE));
       lines.add(Component.literal("Arcane Insight: " + GrimoireData.insight(stack)).withStyle(ChatFormatting.LIGHT_PURPLE));
+      if (GrimoireSoulbind.boundOwner(stack) != null) {
+         lines.add(Component.literal("Soulbound Master Grimoire - protected against unauthorized use.")
+               .withStyle(ChatFormatting.GOLD));
+         lines.add(Component.literal("Its scholar may recall or release the bond.")
+               .withStyle(ChatFormatting.GRAY));
+      } else {
+         lines.add(Component.literal("Not soulbound - hold and use /arcane_horizons grimoire bind.")
+               .withStyle(ChatFormatting.DARK_GRAY));
+      }
       lines.add(Component.literal("Addon schools: attune their runes in the third ritual ring.").withStyle(ChatFormatting.GRAY));
       ResourceLocation active = GrimoireData.activeSchool(stack);
       if (active != null) {
