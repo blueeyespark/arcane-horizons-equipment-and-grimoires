@@ -34,3 +34,32 @@
 **Reference-ready** = exact-head CI + Gateway acceptance green, real candidate JAR available, no compilation/test regressions and a successful isolated local New Magic startup. **Release-ready** additionally requires owner/client visual acceptance, multiplayer/persisted world + content tests, third-party checksum parity and explicit promotion approval. Never equate a green portable workflow with full 234-JAR runtime certification.
 
 **Important worldgen caveat:** the terrain guard rejects ores, obvious structures and unknown blocks, but vanilla stone/dirt may be player-placed and cannot be distinguished from natural blocks by BlockState alone. The guard is NOT a guarantee against every player structure; test fresh untouched chunks and do not run this candidate on valuable worlds.
+
+
+## Operator-only in-mod testing commands (added after Reference 1)
+
+**Available only in a newly compiled experimental build containing the test-command commits.**
+The previous reference JAR (`ac189f71`) does **not** include them. Enable cheats in a disposable
+single-player test world or grant operator level 2 on a dedicated test server.
+
+| Command | Purpose |
+| --- | --- |
+| `/arcane_horizons test help` | In-game quick reference |
+| `/arcane_horizons test enter` | From another dimension: initialize or reuse the real saved Academy, transfer to a safe Academy floor, and save an authentic personal return ticket |
+| `/arcane_horizons test status` | Print current dimension, biome, and saved Academy origin |
+| `/arcane_horizons test academy` | Safe return to the saved Academy from elsewhere in the Forgotten Realm |
+| `/arcane_horizons test leave` | Use the personal return mechanism to exit the Realm |
+
+**What they do not do:** hand out research, unlock schools, fake a portal ritual,
+duplicate books, alter another mod, or create a Gateway source link.
+Test the real nine-runestone/mana ritual separately: operator shortcuts are for
+exploration/visual diagnostics, NOT proof that ritual activation works.
+
+**Acceptance:** on a fresh disposable world, `test status` before entering says
+Academy uninitialized; `test enter` initializes a real Academy and lands safely;
+`test status` reports the modded dimension and biome; `test academy` works
+after moving away; `test leave` returns safely to the original world.
+Save/reload and repeat, verifying no duplicate Academy construction.
+Test denied commands without cheats and a second player's independent ticket.
+**Do not use raw /execute in ... tp as the Academy test:** it bypasses the
+persistent Academy creation and return-ticket flow.
