@@ -1000,4 +1000,24 @@ public final class GatewayTravelGameTests {
         h.succeed();
     }
 
+
+    @GameTest(template="ritual_arena")
+    public static void attuningOneRunestoneNeverChargesNeighborsForFree(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos clicked = h.absolutePos(new BlockPos(2, 2, 2));
+        BlockPos neighboring = h.absolutePos(new BlockPos(4, 2, 2));
+        BlockState initial = GatewayRunestones.BLOCKS.getEntries().stream()
+                .map(ref -> ref.get())
+                .filter(block -> block instanceof GatewayRunestones.Stone)
+                .findFirst().orElseThrow().defaultBlockState();
+        level.setBlock(clicked, initial, 3);
+        level.setBlock(neighboring, initial, 3);
+        GatewayRunestones.Stone.attuneOnlyClicked(level, clicked, initial);
+        h.assertTrue(level.getBlockState(clicked).getValue(GatewayRunestones.CHARGE) == 2,
+                "Clicked rune failed to charge");
+        h.assertTrue(level.getBlockState(neighboring).getValue(GatewayRunestones.CHARGE) == 0,
+                "Attuning a rune must not charge nearby runes without their own offerings");
+        h.succeed();
+    }
+
 }
