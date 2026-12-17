@@ -71,6 +71,40 @@ public final class SanctuaryTrialVault {
         };
     }
 
+    /** School-specific interior exhibit: nine genuinely different material
+     * signatures in the underground archive, not nine copies of one room.
+     * These are static ruins and never a substitute for registered spell casts.
+     */
+    static BlockState exhibitBase(String school) {
+        return switch (school) {
+            case "fire" -> Blocks.BASALT.defaultBlockState();
+            case "ice" -> Blocks.PACKED_ICE.defaultBlockState();
+            case "lightning" -> Blocks.CUT_COPPER.defaultBlockState();
+            case "holy" -> Blocks.CALCITE.defaultBlockState();
+            case "blood" -> Blocks.NETHER_WART_BLOCK.defaultBlockState();
+            case "evocation" -> Blocks.BOOKSHELF.defaultBlockState();
+            case "ender" -> Blocks.PURPUR_PILLAR.defaultBlockState();
+            case "nature" -> Blocks.MOSS_BLOCK.defaultBlockState();
+            case "eldritch" -> Blocks.SCULK.defaultBlockState();
+            default -> Blocks.AIR.defaultBlockState();
+        };
+    }
+
+    private static BlockState exhibitCrown(String school) {
+        return switch (school) {
+            case "fire" -> Blocks.SHROOMLIGHT.defaultBlockState();
+            case "ice" -> Blocks.BLUE_ICE.defaultBlockState();
+            case "lightning" -> Blocks.LIGHTNING_ROD.defaultBlockState();
+            case "holy" -> Blocks.SEA_LANTERN.defaultBlockState();
+            case "blood" -> Blocks.REDSTONE_BLOCK.defaultBlockState();
+            case "evocation" -> Blocks.AMETHYST_BLOCK.defaultBlockState();
+            case "ender" -> Blocks.END_ROD.defaultBlockState();
+            case "nature" -> Blocks.FLOWERING_AZALEA.defaultBlockState();
+            case "eldritch" -> Blocks.CRYING_OBSIDIAN.defaultBlockState();
+            default -> Blocks.AIR.defaultBlockState();
+        };
+    }
+
     private static ItemStack clue(String school) {
         return ForgottenAcademyJournals.sanctuaryVaultGuide(school);
     }
@@ -156,6 +190,11 @@ public final class SanctuaryTrialVault {
                 world.setBlock(origin.offset(-3,-7,z),accent,2);
             }
         }
+
+        // The rear scholar's exhibit is kept against the western wall,
+        // clear of the descent, chest and two-block central exit route.
+        world.setBlock(origin.offset(-3,-8,0),exhibitBase(school),2);
+        world.setBlock(origin.offset(-3,-7,0),exhibitCrown(school),2);
 
         // Lit niches mark the approach and ensure the underground archive
         // can be visited as an exploration lesson without mob-farm spawners.
