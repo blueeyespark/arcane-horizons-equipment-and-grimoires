@@ -10,7 +10,10 @@ root = Path(__file__).resolve().parents[1]
 tab = (root / "src/main/java/com/blueeyespark/schoolequipment/registry/ModCreativeTabs.java").read_text(encoding="utf-8")
 registry = (root / "src/main/java/com/blueeyespark/schoolequipment/gateway/GatewayRunestones.java").read_text(encoding="utf-8")
 assert 'ITEMS.register("arcane_glyph"' in registry, "Existing worlds still need the internal floor-glyph ID"
-assert 'item.getId().getPath().equals("arcane_glyph")' in tab, "Internal floor marker leaked back into creative items"
+assert '"arcane_glyph", "arcane_chalk"' in tab, "Internal floor marker leaked into creative items"
+assert '.contains(item.getId().getPath())' in tab, "Creative exclusion filter is missing"
+assert 'GatewayRunestones.ARCANE_CHALK.get()' in tab
+assert 'GatewayRunestones.ARCANE_BRUSH.get()' in tab
 assert 'forEach(item -> output.accept(item.get()))' in tab, "Gameplay items no longer exposed"
 for name in ("arcane_chalk", "infused_chalk", "ancient_chalk", "arcane_brush"):
     assert f'ITEMS.register("{name}"' in registry, name
