@@ -128,6 +128,41 @@ public final class GatewayDimensionTravel {
     }
 
     /**
+     * Operator-only PLAYTEST shortcut. Unlike a raw /execute in ... tp, this
+     * initializes the same persistent Academy builder as a real Gateway visit
+     * and writes a normal per-player return ticket. Does not create a fake
+     * source portal or a public permanent Gateway link.
+     */
+    public static boolean testingEnterAcademy(ServerPlayer player) {
+        if (player.serverLevel().dimension().equals(FORGOTTEN_REALM)) return false;
+        ServerLevel realm = player.server.getLevel(FORGOTTEN_REALM);
+        if (realm == null) return false;
+        BlockPos academyFeet = GatewayArrival.getOrCreate(realm);
+        if (academyFeet == null || !safeFeet(realm, academyFeet)) return false;
+
+        CompoundTag data = travelData(player);
+        // Never overwrite an unresolved normal-travel return record.
+        if (data.contains("return", 10) && !data.getCompound("return").isEmpty())
+            return false;
+        CompoundTag ticket = new CompoundTag();
+        ticket.putString("dimension", player.serverLevel().dimension().location().toString());
+        ticket.putDouble("x", player.getX());
+        ticket.putDouble("y", player.getY());
+        ticket.putDouble("z", player.getZ());
+        ticket.putFloat("yaw", player.getYRot());
+        ticket.putFloat("pitch", player.getXRot());
+
+        player.teleportTo(realm, academyFeet.getX() + 0.5D,
+                academyFeet.getY(), academyFeet.getZ() + 0.5D,
+                player.getYRot(), player.getXRot());
+        if (player.serverLevel() != realm) return false;
+        data.put("return", ticket);
+        data.putLong("cooldown", player.server.overworld().getGameTime() + COOLDOWN_TICKS);
+        player.fallDistance = 0;
+        return true;
+    }
+
+    /**
      * Emergency school-navigation feature, with no new blocks, items, or
      * dangerous last-second world generation. Useful when exploration leads
      * a player very far from the central portal.
