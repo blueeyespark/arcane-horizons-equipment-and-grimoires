@@ -32,7 +32,7 @@ public final class SanctuaryTrialVault {
      * Never excavate structures, ores or unknown addon terrain.
      * A skipped optional vault must leave the surface sanctuary intact.
      */
-    private static boolean safeNaturalTerrain(BlockState state) {
+    static boolean safeNaturalTerrain(BlockState state) {
         return state.isAir()
             || state.is(BlockTags.BASE_STONE_OVERWORLD)
             || state.is(BlockTags.DIRT)
