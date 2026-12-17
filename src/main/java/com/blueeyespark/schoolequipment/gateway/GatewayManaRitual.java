@@ -49,15 +49,47 @@ public final class GatewayManaRitual {
     private GatewayManaRitual() {
     }
 
-    private static boolean portalSpaceFree(ServerLevel level, BlockPos focus) {
-        for (int dy = 1; dy <= 6; ++dy) {
-            for (int dx = -2; dx <= 2; ++dx) {
-                BlockState old = level.getBlockState(focus.offset(dx, dy, 0));
-                if (old.isAir() || old.is((Block)GatewayRunestones.GATEWAY_VEIL.get())) continue;
-                return false;
+    /** Read-only preview for real ritual testing; never places or charges blocks. */
+    static BlockPos firstPortalObstruction(ServerLevel level, BlockPos focus) {
+        for (int dy = 1; dy <= PORTAL_HEIGHT; dy++) {
+            for (int dx = -WIDTH_RADIUS; dx <= WIDTH_RADIUS; dx++) {
+                BlockPos pos = focus.offset(dx, dy, 0);
+                BlockState old = level.getBlockState(pos);
+                if (!old.isAir() && !old.is(GatewayRunestones.GATEWAY_VEIL.get())) return pos;
             }
         }
-        return true;
+        return null;
+    }
+
+    private static boolean portalSpaceFree(ServerLevel level, BlockPos focus) {
+        return firstPortalObstruction(level, focus) == null;
+    }
+
+    /** Report only genuine runestone states at the nine canonical positions. */
+    public static String inspection(ServerLevel level, BlockPos focus) {
+        int ready = 0;
+        StringBuilder missing = new StringBuilder();
+        for (int i = 0; i < OFFSETS.length; i++) {
+            int[] d = OFFSETS[i];
+            BlockPos position = focus.offset(d[0], 2, d[1]);
+            BlockState stone = level.getBlockState(position);
+            Block required = ForgeRegistries.BLOCKS.getValue(
+                    new ResourceLocation(GatewayRunestones.MODID, SCHOOLS[i] + "_runestone"));
+            if (required != null && stone.getBlock() == required
+                    && stone.hasProperty(GatewayRunestones.CHARGE)
+                    && stone.getValue(GatewayRunestones.CHARGE) == 2) {
+                ready++;
+            } else {
+                if (missing.length() > 0) missing.append(", ");
+                missing.append(SCHOOLS[i]).append(" [")
+                        .append(d[0]).append(",+2,").append(d[1]).append("]");
+            }
+        }
+        BlockPos obstruction = firstPortalObstruction(level, focus);
+        return "Gateway attunement: " + ready + "/9. Missing: "
+                + (missing.length() == 0 ? "none" : missing)
+                + ". Portal opening: " + (obstruction == null ? "clear"
+                    : "blocked at " + obstruction.toShortString());
     }
 
     @SubscribeEvent
@@ -84,19 +116,7 @@ public final class GatewayManaRitual {
             level.setBlock(center, (BlockState)state.setValue((Property)CHARGED, (Comparable)Boolean.valueOf(false)), 3);
             player2.displayClientMessage((Component)Component.literal((String)"Gateway reset. Attuned school runes are preserved."), true);
         } else if (!((Boolean)state.getValue((Property)CHARGED)).booleanValue()) {
-            int ready = 0;
-            String missing = "";
-            for (int i = 0; i < OFFSETS.length; ++i) {
-                int[] d = OFFSETS[i];
-                BlockState stone = level.getBlockState(center.offset(d[0], 2, d[1]));
-                Block required = (Block)ForgeRegistries.BLOCKS.getValue(new ResourceLocation("school_equipment_complements", SCHOOLS[i] + "_runestone"));
-                if (stone.getBlock() == required && stone.hasProperty((Property)GatewayRunestones.CHARGE) && (Integer)stone.getValue((Property)GatewayRunestones.CHARGE) == 2) {
-                    ++ready;
-                    continue;
-                }
-                missing = missing.isEmpty() ? SCHOOLS[i] : missing + ", " + SCHOOLS[i];
-            }
-            player2.displayClientMessage((Component)Component.literal((String)("Gateway attunement: " + ready + "/9. Missing: " + (missing.isEmpty() ? "none" : missing))), false);
+            player2.displayClientMessage(Component.literal(inspection(level, center)), false);
         } else {
             player2.displayClientMessage((Component)Component.literal((String)"The gateway is open. Sneak and right-click its focus to reset."), true);
         }
@@ -154,6 +174,83 @@ public final class GatewayManaRitual {
         level.playSound(null, center, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 2.0f, 0.8f);
     }
 
+    private static BlockState expectedArchBlock(int x, int y) {
+        if (Math.abs(x) == 3 && (y == 2 || y == 5))
+            return Blocks.AMETHYST_BLOCK.defaultBlockState();
+        if (y == 7 && x == 0)
+            return Blocks.CRYING_OBSIDIAN.defaultBlockState();
+        return Blocks.POLISHED_DEEPSLATE.defaultBlockState();
+    }
+
+    /**
+     * A seven-wide arch frames the *existing* five-wide six-high veil.
+     * Decorative frame generation is optional and never overwrites a world
+     * block, other mod content, or an established player structure.
+     */
+    static boolean canCreateGatewayArch(ServerLevel level, BlockPos focus) {
+        for (int y = 1; y <= 7; y++)
+            for (int x = -3; x <= 3; x++) {
+                if (Math.abs(x) != 3 && y != 7) continue;
+                BlockPos pos = focus.offset(x, y, 0);
+                if (!level.hasChunkAt(pos) || !level.getWorldBorder().isWithinBounds(pos)
+                        || level.getBlockEntity(pos) != null) return false;
+                BlockState state = level.getBlockState(pos);
+                // A real Gateway arch persists when its veil is reset.
+                // Existing identical frame material is safe to reuse, never
+                // destroyed or duplicated on reactivation.
+                if (!state.isAir() && !state.equals(expectedArchBlock(x, y)))
+                    return false;
+            }
+        return true;
+    }
+
+    /** Construct only after all adjacent arch positions were validated. */
+    private static boolean createGatewayArch(ServerLevel level, BlockPos focus) {
+        if (!canCreateGatewayArch(level, focus)) return false;
+        for (int y = 1; y <= 7; y++)
+            for (int x = -3; x <= 3; x++) {
+                if (Math.abs(x) != 3 && y != 7) continue;
+                BlockPos piece = focus.offset(x, y, 0);
+                if (level.getBlockState(piece).isAir())
+                    level.setBlock(piece, expectedArchBlock(x, y), 3);
+            }
+        return true;
+    }
+
+    /** Nine school-specific visual voices join the real Gateway ritual. */
+    static ParticleOptions schoolParticle(int school) {
+        return switch (school) {
+            case 0 -> ParticleTypes.FLAME;
+            case 1 -> ParticleTypes.SNOWFLAKE;
+            case 2 -> ParticleTypes.ELECTRIC_SPARK;
+            case 3 -> ParticleTypes.END_ROD;
+            case 4 -> ParticleTypes.ENCHANT;
+            case 5 -> ParticleTypes.PORTAL;
+            case 6 -> ParticleTypes.CRIMSON_SPORE;
+            case 7 -> ParticleTypes.HAPPY_VILLAGER;
+            case 8 -> ParticleTypes.SOUL_FIRE_FLAME;
+            case 9 -> ParticleTypes.CLOUD; // Verified optional Wind school
+            default -> ParticleTypes.ENCHANT;
+        };
+    }
+
+    private static void showSchoolConvergence(ServerLevel level, BlockPos focus, int ticks) {
+        // Ten-tick pacing keeps particle traffic modest in a large modpack.
+        if (ticks % 10 != 0) return;
+        int unlocked = Math.min(SCHOOLS.length, 3 + (ticks / 30) * 2);
+        for (int i = 0; i < unlocked; i++) {
+            int[] rune = OFFSETS[i];
+            double startX = focus.getX() + rune[0] + .5;
+            double startY = focus.getY() + 3.0;
+            double startZ = focus.getZ() + rune[1] + .5;
+            double fraction = Math.min(.95, ticks / (double) DURATION);
+            double x = startX + (focus.getX() + .5 - startX) * fraction;
+            double z = startZ + (focus.getZ() + .5 - startZ) * fraction;
+            double y = startY + (focus.getY() + 1.8 - startY) * fraction;
+            level.sendParticles(schoolParticle(i), x, y, z, 2, .08, .12, .08, .002);
+        }
+    }
+
     @SubscribeEvent
     public static void tick(TickEvent.LevelTickEvent e) {
         Level level;
@@ -190,14 +287,19 @@ public final class GatewayManaRitual {
                     level2.sendParticles((ParticleOptions)ParticleTypes.ENCHANT, (double)center.getX() + 0.5 + radius * Math.cos(theta), (double)center.getY() + 1.1, (double)center.getZ() + 0.5 + radius * Math.sin(theta), 3, 0.15, 0.08, 0.15, 0.025);
                 }
             }
+            showSchoolConvergence(level2, center, t);
             if (t >= 120) {
                 // Construction may change during the animation. Never open a partial or obstructed gate.
                 if (!portalSpaceFree(level2, center) || !allSchoolsReady(level2, center)) {
+                    level2.sendParticles(ParticleTypes.SMOKE, center.getX() + .5,
+                            center.getY() + 1.4, center.getZ() + .5,
+                            35, 1.1, .6, .8, .025);
                     ServerPlayer owner = level2.getServer().getPlayerList().getPlayer(p.owner());
                     if (owner != null) owner.displayClientMessage(Component.literal("The gateway changed during convergence. Restore its opening and school altars, then retry."), false);
                     it.remove();
                     continue;
                 }
+                boolean archBuilt = createGatewayArch(level2, center);
                 BlockState state = level2.getBlockState(center);
                 level2.setBlock(center, (BlockState)state.setValue((Property)CHARGED, (Comparable)Boolean.valueOf(true)), 3);
                 for (int dy = 1; dy <= 6; ++dy) {
@@ -211,7 +313,9 @@ public final class GatewayManaRitual {
                 level2.playSound(null, center, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 2.5f, 1.0f);
                 ServerPlayer owner = level2.getServer().getPlayerList().getPlayer(p.owner());
                 if (owner != null) {
-                    owner.displayClientMessage((Component)Component.literal((String)"The gateway opens! Step through to enter the Forgotten Realm."), true);
+                    owner.displayClientMessage(Component.literal(archBuilt
+                            ? "The Gateway opens beneath its completed magical arch! Step through."
+                            : "The Gateway opens! Adjacent blocks prevented a decorative arch; no terrain was replaced."), false);
                 }
                 it.remove();
                 continue;
@@ -262,10 +366,28 @@ public final class GatewayManaRitual {
             super(BlockBehaviour.Properties.copy((BlockBehaviour)Blocks.NETHER_PORTAL).noCollission().noOcclusion().lightLevel(s -> 11).strength(-1.0f, 3600000.0f));
         }
 
+        /** Subtle client-side dimension-gate shimmer at rest.
+         * No ticking block entities, no network packets and no shader hooks;
+         * Minecraft renders it only around nearby visible blocks.
+         */
+        @Override
+        public void animateTick(BlockState state, Level level, BlockPos pos,
+                                net.minecraft.util.RandomSource random) {
+            if (random.nextInt(12) != 0) return;
+            double x = pos.getX() + random.nextDouble();
+            double y = pos.getY() + random.nextDouble();
+            double z = pos.getZ() + .45 + random.nextDouble() * .1;
+            level.addParticle(random.nextBoolean() ? ParticleTypes.ENCHANT
+                            : ParticleTypes.END_ROD,
+                    x, y, z, (random.nextDouble() - .5) * .025,
+                    .02 + random.nextDouble() * .03,
+                    (random.nextDouble() - .5) * .018);
+        }
+
         public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
             if (!level.isClientSide && entity instanceof ServerPlayer) {
                 ServerPlayer player = (ServerPlayer)entity;
-                GatewayDimensionTravel.onPortalCollision(player);
+                GatewayDimensionTravel.onPortalCollision(player, pos);
             }
         }
     }

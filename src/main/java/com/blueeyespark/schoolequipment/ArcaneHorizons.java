@@ -63,6 +63,8 @@ public final class ArcaneHorizons {
       ArcaneHorizonsNetwork.register();
       BookSchoolHints.registerDefaults();
       MinecraftForge.EVENT_BUS.addListener(this::serverStarted);
+      MinecraftForge.EVENT_BUS.addListener(com.blueeyespark.schoolequipment.gateway.AcademyLivingLibrary::levelTick);
+      MinecraftForge.EVENT_BUS.addListener(com.blueeyespark.schoolequipment.gateway.AcademyLivingLibrary::onInteract);
       MinecraftForge.EVENT_BUS.addListener(this::commands);
       // Native Iron configuration must resolve addon schools before our cached census.
       MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, this::datapackSync);
@@ -71,8 +73,11 @@ public final class ArcaneHorizons {
       MinecraftForge.EVENT_BUS.addListener(ArmorTooltipEvents::label);
       MinecraftForge.EVENT_BUS.addListener(SlotUpgradeTradeEvents::addTrades);
       MinecraftForge.EVENT_BUS.addListener(GrimoireMasteryEvents::onSpellCast);
+      MinecraftForge.EVENT_BUS.addListener(com.blueeyespark.schoolequipment.gateway.SanctuarySpellProof::onSpellCast);
       MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, GrimoireMasteryEvents::onSpellPreCast);
       MinecraftForge.EVENT_BUS.addListener(GrimoireMasteryEvents::playerLoggedOut);
+      MinecraftForge.EVENT_BUS.addListener(com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind::playerTick);
+      MinecraftForge.EVENT_BUS.addListener(com.blueeyespark.schoolequipment.grimoire.GrimoireSoulbind::playerCloned);
       MinecraftForge.EVENT_BUS.addListener(FieldResearchEvents::playerTick);
       MinecraftForge.EVENT_BUS.addListener(FieldResearchEvents::livingDeath);
       MinecraftForge.EVENT_BUS.addListener(FieldResearchEvents::crafted);
@@ -100,6 +105,10 @@ public final class ArcaneHorizons {
       CastingCompatibility.configureOptionalAddons();
       IronSpellBridge.INSTANCE.refresh(event.getServer().registryAccess());
       logCompatibilityCensus();
+      var schoolCoverage = com.blueeyespark.schoolequipment.school.SchoolFeatureRegistry.discovered();
+      long pendingGlyphs = schoolCoverage.stream().filter(school -> !school.hasChalkGlyph()).count();
+      LOGGER.info("Arcane Horizons magic school features: {} registered identities, {} implemented legacy glyphs, {} addon schools discovered but still awaiting unique artwork and rituals.",
+         schoolCoverage.size(), schoolCoverage.size() - pendingGlyphs, pendingGlyphs);
       for (String problem : GrimoireValidation.check()) LOGGER.warn("Master Grimoire validation: {}", problem);
    }
 
@@ -109,6 +118,7 @@ public final class ArcaneHorizons {
 
    private void commands(RegisterCommandsEvent event) {
       ArcaneHorizonsCommands.register(event);
+      com.blueeyespark.schoolequipment.command.AcademyCommands.register(event);
       GrimoireAdminCommands.register(event);
       InsightCommands.register(event);
       LoadoutProfileCommands.register(event);
@@ -120,6 +130,7 @@ public final class ArcaneHorizons {
 
    private void addReloadListeners(AddReloadListenerEvent event) {
       event.addListener(FieldResearchDefinitions.INSTANCE);
+      event.addListener(com.blueeyespark.schoolequipment.gateway.ChalkRitualDefinitions.INSTANCE);
       event.addListener(com.blueeyespark.schoolequipment.research.ResearchContractDefinitions.INSTANCE);
       event.addListener(com.blueeyespark.schoolequipment.research.ResearchLeadDefinitions.INSTANCE);
       event.addListener(com.blueeyespark.schoolequipment.research.CaseFileDefinitions.INSTANCE);

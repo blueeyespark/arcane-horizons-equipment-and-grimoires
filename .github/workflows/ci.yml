@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, experimental]
   workflow_dispatch:
 
 permissions:
@@ -50,6 +50,11 @@ jobs:
       - name: Validate dependencies and resources
         run: |
           python tools/validate_project_inputs.py
+          python tools/verify_chalk_models.py
+          python tools/check_creative_registry_items.py
+          python tools/check_gateway_polish.py
+          python tools/audit_pack_rune_readiness.py
+          python tools/check_wind_runestone.py
           ./gradlew --no-daemon verifyDependencyManifest
       - name: Compile and package
         run: >-
@@ -89,6 +94,8 @@ jobs:
           else
             cp "build/libs/arcane_horizons_equipment_and_grimoires-${MOD_VERSION}-iron34.jar" build/native-review/historical.jar
           fi
+      - name: Assert playtest commands are present in development artifact
+        run: python tools/check_testing_command_packaging.py --mode dev --jar build/native-review/${{ matrix.family }}.jar
       - uses: actions/upload-artifact@v4
         with:
           name: product-${{ matrix.family }}
@@ -118,3 +125,25 @@ jobs:
           python tools/verify_native_artifact_parity.py
           --modern build/native-review/modern/modern.jar
           --historical build/native-review/historical/historical.jar
+
+  production-package-safety:
+    name: Production JAR excludes testing tools
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile actual production candidate with testing tools disabled
+        run: ./gradlew --no-daemon clean build -PbuildProfile=portable -PproductionRelease=true --stacktrace
+      - name: Verify packaged development commands are absent
+        run: |
+          MOD_VERSION="$(sed -n 's/^mod_version=//p' gradle.properties)"
+          python tools/check_testing_command_packaging.py --mode release \
+            --jar "build/libs/arcane_horizons_equipment_and_grimoires-${MOD_VERSION}.jar"
