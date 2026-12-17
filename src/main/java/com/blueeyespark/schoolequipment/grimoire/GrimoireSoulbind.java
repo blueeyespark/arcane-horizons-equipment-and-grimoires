@@ -109,6 +109,7 @@ public final class GrimoireSoulbind {
         carrier.containerMenu.broadcastChanges();
         owner.containerMenu.broadcastChanges();
         setPending(owner, false);
+        recallFlourish(owner);
         say(owner, "Your Master Grimoire returned from " + carrier.getGameProfile().getName() + ".", true);
         say(carrier, "A soulbound Master Grimoire returned to its original owner.", false);
         return true;
@@ -146,6 +147,7 @@ public final class GrimoireSoulbind {
             chest.setChanged();
             owner.getInventory().setChanged();
             setPending(owner, false);
+            recallFlourish(owner);
             say(owner, "Your Master Grimoire returned from the carrier's Ender Chest.", true);
             say(carrier, "A soulbound Master Grimoire returned to its original owner.", false);
             return true;
@@ -205,6 +207,7 @@ public final class GrimoireSoulbind {
                 carrier.containerMenu.broadcastChanges();
                 owner.containerMenu.broadcastChanges();
                 setPending(owner, false);
+                recallFlourish(owner);
                 say(owner, "Your Master Grimoire returned from an equipped Curios slot.", true);
                 say(carrier, "A soulbound Master Grimoire returned to its original owner.", false);
                 return true;
@@ -300,6 +303,7 @@ public final class GrimoireSoulbind {
                 drop.discard(); // Transfer succeeded; retire the original entity.
                 owner.getInventory().setChanged();
                 setPending(owner, false);
+                recallFlourish(owner);
                 say(owner, "Your dropped Master Grimoire returned safely.", true);
                 return true;
             }
@@ -307,6 +311,19 @@ public final class GrimoireSoulbind {
         setPending(owner, true);
         say(owner, "Soulcall recorded. Your exact book will return when it enters a loaded online player's inventory while you are online. No duplicate was made; unopened containers and dropped items in unloaded chunks still need integration.", false);
         return false;
+    }
+
+    /** Magic return flourish uses only native particles/sounds; the physical
+     * Master Grimoire is already transferred by the server transaction.
+     */
+    private static void recallFlourish(ServerPlayer owner) {
+        var level = owner.serverLevel();
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.ENCHANT,
+            owner.getX(), owner.getY() + 1.1D, owner.getZ(), 32,
+            0.45D, 0.5D, 0.45D, 0.07D);
+        level.playSound(null, owner.blockPosition(),
+            net.minecraft.sounds.SoundEvents.ENCHANTMENT_TABLE_USE,
+            net.minecraft.sounds.SoundSource.PLAYERS, 0.6F, 1.4F);
     }
 
     private static void say(ServerPlayer player, String text, boolean positive) {
