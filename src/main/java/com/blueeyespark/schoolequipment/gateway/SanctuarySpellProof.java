@@ -52,11 +52,15 @@ public final class SanctuarySpellProof {
             if (!level.hasChunkAt(near)) continue;
             if (!level.getBlockState(near).is(rune)
                     || !ForgottenSanctuaryTrial.isChargedSanctuary(level, near,
-                        level.getBlockState(near), player)) continue;
+                        level.getBlockState(near), player, school.getPath())) continue;
             double dist = near.distSqr(feet);
             if (dist < closest) { closest = dist; found = near.immutable(); }
         }
         if (found == null) return;
+        // Forbidden Eldritch spells cannot establish a provisional trial
+        // until the eight genuine public school records are complete.
+        if ("eldritch".equals(school.getPath())
+                && !ForgottenSanctuaryTrial.eightFoundationsComplete(player)) return;
 
         CompoundTag retained = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
         CompoundTag proofs = retained.getCompound(ROOT);
