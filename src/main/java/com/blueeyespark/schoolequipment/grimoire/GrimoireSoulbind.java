@@ -45,6 +45,22 @@ public final class GrimoireSoulbind {
         owner.getPersistentData().put(Player.PERSISTED_NBT_TAG, data);
     }
 
+    /** Retain only this mod's soulbinding claim and pending recall across
+     * Minecraft death respawns. Avoid overwriting Forge/other mod persistent
+     * data; the actual physical book remains in its existing inventory/entity.
+     */
+    public static void playerCloned(net.minecraftforge.event.entity.player.PlayerEvent.Clone event) {
+        CompoundTag original = event.getOriginal().getPersistentData()
+            .getCompound(Player.PERSISTED_NBT_TAG);
+        if (!original.hasUUID(PLAYER_KEY)) return;
+        CompoundTag retained = event.getEntity().getPersistentData()
+            .getCompound(Player.PERSISTED_NBT_TAG);
+        if (!retained.hasUUID(PLAYER_KEY))
+            retained.putUUID(PLAYER_KEY, original.getUUID(PLAYER_KEY));
+        if (original.getBoolean(PENDING)) retained.putBoolean(PENDING, true);
+        event.getEntity().getPersistentData().put(Player.PERSISTED_NBT_TAG, retained);
+    }
+
     /** Recheck when a stolen book re-enters a loaded player inventory after login,
      * without editing an offline player's file or making a replacement copy.
      */
