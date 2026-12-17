@@ -200,6 +200,18 @@ public final class ArcaneChalkItem extends Item {
             return InteractionResult.FAIL;
         // Existing addon marks survive missing providers, but new inscriptions
         // may only be placed when the provider actually registered this ID.
+        // Addon schools can currently draw persistent ID-aware glyphs, but
+        // LINE/ARC/CIRCLE require a legacy 0..8 floor-block color slot.
+        // Never silently paint FIRE (index zero) when an addon school is
+        // selected: that looks valid while actually corrupting ritual art.
+        if (mode >= 1 && mode <= 3
+                && SchoolFeatureRegistry.legacyIndex(selectedSchoolId(stack)).isEmpty()) {
+            if (!level.isClientSide)
+                player.displayClientMessage(Component.literal(
+                    "This addon school's line/arc/circle artwork is not implemented yet. "
+                    + "Use GLYPH mode, or choose one of the nine native schools."), true);
+            return InteractionResult.FAIL;
+        }
         if (mode == 0 && SchoolFeatureRegistry.find(selectedSchoolId(stack)).isEmpty()) {
             if (!level.isClientSide)
                 player.displayClientMessage(Component.literal(
@@ -230,6 +242,9 @@ public final class ArcaneChalkItem extends Item {
                                 mode == 1
                                     ? snapConnectorFacing(level, target, player.getDirection())
                                     : player.getDirection());
+                // Clicking an identical existing drawing must not damage
+                // the held chalk, play a writing sound, or send effects.
+                if (prior.equals(mark)) return InteractionResult.CONSUME;
                 level.setBlock(target, mark, 3);
             }
         }
