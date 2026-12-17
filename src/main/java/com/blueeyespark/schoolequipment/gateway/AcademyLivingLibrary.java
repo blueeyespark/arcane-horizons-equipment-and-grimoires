@@ -99,6 +99,20 @@ public final class AcademyLivingLibrary {
                 + ("library_gate".equals(name) ? -0.5D : 0.25D);
             book.setPos(x, y, z);
             book.setYRot((float)(horizontal * 160D - 75D));
+            // Subtle real-time enchantment dust as the codex leaves the shelf.
+            // Only five displays and one particle per moving book per 12 ticks.
+            // No new mobs, expensive paths or foreign-mod rendering hooks.
+            if (phase > 25 && phase < 80 && level.getGameTime() % 12L == 0L) {
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.ENCHANT,
+                    x, y + 0.15D, z, 1, 0.08D, 0.12D, 0.08D, 0.0D);
+            }
+            // Quiet chime only when a book begins its outward flight; server-
+            // side audible near the Academy, never in a player inventory.
+            if (phase == 27) {
+                level.playSound(null, book.blockPosition(),
+                    net.minecraft.sounds.SoundEvents.ENCHANTMENT_TABLE_USE,
+                    net.minecraft.sounds.SoundSource.BLOCKS, 0.12F, 1.25F);
+            }
         }
     }
 }
