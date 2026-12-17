@@ -142,6 +142,20 @@ public final class AcademyCommands {
             return; // Production release JARs omit this marker: no test commands registered.
         event.getDispatcher().register(Commands.literal("arcane_horizons")
             .then(Commands.literal("test").requires(source -> source.hasPermission(2))
+                .then(Commands.literal("ritual").executes(ctx -> {
+                    var player = ctx.getSource().getPlayerOrException();
+                    var focus = player.blockPosition().below();
+                    var state = player.serverLevel().getBlockState(focus);
+                    if (!state.is(com.blueeyespark.schoolequipment.gateway.GatewayRunestones.MANA_FOCUS.get())) {
+                        ctx.getSource().sendFailure(Component.literal(
+                            "Stand directly on your real Mana Focus; its block must be beneath your feet."));
+                        return 0;
+                    }
+                    ctx.getSource().sendSuccess(() -> Component.literal(
+                        com.blueeyespark.schoolequipment.gateway.GatewayManaRitual
+                            .inspection(player.serverLevel(), focus)), false);
+                    return 1;
+                }))
                 .then(Commands.literal("gateway").executes(ctx -> {
                     var player = ctx.getSource().getPlayerOrException();
                     if (!com.blueeyespark.schoolequipment.gateway.GatewayTestArena.build(player))
@@ -196,7 +210,7 @@ public final class AcademyCommands {
                 }))
                 .then(Commands.literal("help").executes(ctx -> {
                     ctx.getSource().sendSuccess(() -> Component.literal(
-                        "Testing commands: /arcane_horizons test gateway | enter | leave | academy | status. "
+                        "Testing commands: /arcane_horizons test gateway | ritual | enter | leave | academy | status. "
                         + "These are operator-only and do not simulate the nine-school ritual."), false);
                     return 1;
                 }))));
