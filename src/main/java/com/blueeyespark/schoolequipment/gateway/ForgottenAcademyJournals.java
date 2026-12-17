@@ -23,6 +23,16 @@ public final class ForgottenAcademyJournals {
             "An apprentice's note: use Arcane Chalk in CONNECTION mode for the missing northern line. Sneak-click the center glyph with chalk to inspect the pattern. The old archive may still open even if you ignore the ritual.");
     }
 
+    /** Found in the Chapel itself. A physical clue, not a spell unlock. */
+    public static ItemStack chapelRitualGuide() {
+        return book("The Broken Convergence", "Chapel Curator",
+            "The chapel's first lesson was never combat. Every apprentice learned to repair a broken magical sentence before casting it.",
+            "The Evocation glyph stands at the middle. Fire is two steps north, Ice two east, Lightning two south, and Holy two west. Each school must be joined to Evocation by one straight chalk connection.",
+            "The eastern connection was deliberately erased. Hold Arcane Chalk, select the straight LINE mode, face east or west, and draw one connection immediately east of the central Evocation glyph.",
+            "Sneak and click the center with chalk to inspect the nine required marks. To try the Convergence Ward, keep the main hand empty and put one amethyst shard in your offhand. The active Ward consumes 75 mana in Survival.",
+            "The Ward grants nearby scholars Absorption for a short lesson. It is NOT the nine-school Gateway that opens the Forgotten Realm.");
+    }
+
     public static ItemStack buriedJournal() {
         return book("Scholar's Fragments", "Unknown Researcher",
             "I was ordered to remove the ninth lectern from the archive. The request arrived before the Night of Severance, not after it.",
