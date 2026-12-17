@@ -115,6 +115,10 @@ public final class ForgottenSchoolSanctuaryFeature extends Feature<NoneFeatureCo
         BlockState focus = SanctuarySchoolFocus.initial(school.school());
         if (focus.is(Blocks.AIR)) return false;
         level.setBlock(SanctuarySchoolFocus.position(origin.above()), focus, 2);
+        // Additional exploration depth, bounded to this same 9x9 feature.
+        // The original outdoor sanctuary still exists if local groundwater
+        // or an underground block entity makes excavation unsafe.
+        SanctuaryTrialVault.generate(level, origin, school.school());
         return true;
     }
 }
