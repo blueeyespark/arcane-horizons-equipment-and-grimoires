@@ -12,6 +12,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
@@ -46,6 +47,22 @@ public final class ForgottenSanctuaryTrial {
         };
     }
 
+    /** Every real generated shrine has a distinctive school-palette tip on
+     * all four cardinal obelisks. Generic Gateway runes are NOT enough.
+     */
+    static Block expectedSanctuaryAccent(String schoolPath) {
+        return switch (schoolPath) {
+            case "fire" -> Blocks.MAGMA_BLOCK;
+            case "ice", "holy" -> Blocks.SEA_LANTERN;
+            case "lightning" -> Blocks.OXIDIZED_COPPER;
+            case "blood" -> Blocks.REDSTONE_BLOCK;
+            case "evocation", "ender" -> Blocks.AMETHYST_BLOCK;
+            case "nature" -> Blocks.GLOWSTONE;
+            case "eldritch" -> Blocks.CRYING_OBSIDIAN;
+            default -> Blocks.AIR;
+        };
+    }
+
     /** Read-only saved progression. Never creates a new trial or grants a reward. */
     public static boolean completed(ServerPlayer player, String schoolPath) {
         ResourceLocation id = new ResourceLocation("irons_spellbooks", schoolPath);
@@ -68,23 +85,29 @@ public final class ForgottenSanctuaryTrial {
 
     /** Do not grant school proof for a regular Gateway or reconstructed fake altar. */
     static boolean isChargedSanctuary(ServerLevel level, BlockPos pos, BlockState state,
-                                     ServerPlayer player) {
+                                     ServerPlayer player, String schoolPath) {
         if (!level.dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM)
                 || !state.hasProperty(GatewayRunestones.CHARGE)
                 || state.getValue(GatewayRunestones.CHARGE) != 2
                 || player.isSpectator()) return false;
         if (player.distanceToSqr(pos.getX()+0.5, pos.getY()+0.5, pos.getZ()+0.5) > 36) return false;
         if (!level.getBlockState(pos.below()).is(Blocks.CHISELED_DEEPSLATE)) return false;
+        Block accent = expectedSanctuaryAccent(schoolPath);
+        if (accent == Blocks.AIR) return false;
         for (int[] offsets : new int[][]{{3,0},{-3,0},{0,3},{0,-3}}) {
             BlockPos obelisk = pos.offset(offsets[0],0,offsets[1]);
-            if (!level.hasChunkAt(obelisk) || level.getBlockState(obelisk).isAir()) return false;
+            // The registered feature puts pillars beside the altar and
+            // the school's genuine accent block on their tips at runeY+1.
+            if (!level.hasChunkAt(obelisk) || !level.hasChunkAt(obelisk.above())
+                    || level.getBlockState(obelisk).isAir()
+                    || !level.getBlockState(obelisk.above()).is(accent)) return false;
         }
         return true;
     }
 
     public static boolean attempt(ServerLevel level, BlockPos pos, BlockState state,
                                   ServerPlayer player, String schoolPath) {
-        if (!isChargedSanctuary(level, pos, state, player)) return false;
+        if (!isChargedSanctuary(level, pos, state, player, schoolPath)) return false;
 
         ResourceLocation school = new ResourceLocation("irons_spellbooks", schoolPath);
         if (SchoolFeatureRegistry.legacyIndex(school).isEmpty()) return false;
