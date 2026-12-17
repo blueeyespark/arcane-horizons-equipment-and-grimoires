@@ -196,5 +196,7 @@
   "item.school_equipment_complements.academy_recall_sigil": "Academy Recall Sigil",
   "item.school_equipment_complements.arcane_brush": "Arcane Ritual Brush",
   "block.school_equipment_complements.addon_runestone": "Addon Convergence Runestone",
-  "item.school_equipment_complements.addon_runestone": "Unbound Convergence Runestone"
+  "item.school_equipment_complements.addon_runestone": "Unbound Convergence Runestone",
+  "block.school_equipment_complements.wind_runestone": "Wind Runestone",
+  "item.school_equipment_complements.wind_runestone": "Wind Runestone"
 }
