@@ -1,3 +1,7 @@
+# December 17: Realm 19 expanded-pack runtime repair
+
+**Candidate testing in progress, not a production release.** New Magic has 365 active jars; the installed profile still has Realm 18 pending acceptance. The isolated copy uses latest experimental source plus shared compatibility fixes and official Small Ships 2.0.2. [Current source, evidence, remaining tests](docs/testing/REALM19_PACK_RUNTIME_2026-12-17.md). [Draft integration PR #25](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/25). All actual jar files will accompany the final handoff. Historical Gateway 17 and Realm 18 receipts below are not current install instructions.
+
 # Start here — current Arcane Horizons and modpack handoff
 
 Updated December 15–16, 2026. **Read on `main`**; Gateway source, the latest GPT edit Grimoire and New Magic 0.10 were integrated through [PR #7](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/7) and [PR #9](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/9). The single source-of-truth for branch status, acceptance gates and outstanding prototypes is [the consolidation register](docs/CONSOLIDATION_STATUS.md). This is the current shared development handoff for Codex and ChatGPT.

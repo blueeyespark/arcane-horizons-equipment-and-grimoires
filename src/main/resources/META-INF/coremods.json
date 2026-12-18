@@ -12,5 +12,14 @@
   "arcane_horizons_legacy_forge_addons": "coremods/arcane_horizons_legacy_forge_addons.js",
   "arcane_horizons_special_addons": "coremods/arcane_horizons_special_addons.js",
   "arcane_horizons_remaining_addons": "coremods/arcane_horizons_remaining_addons.js",
-  "arcane_horizons_content_batch": "coremods/arcane_horizons_content_batch.js"
+  "arcane_horizons_content_batch": "coremods/arcane_horizons_content_batch.js",
+  "arcane_horizons_stack_limit_composition": "coremods/arcane_horizons_stack_limit_composition.js",
+  "arcane_horizons_pack_api_composition": "coremods/arcane_horizons_pack_api_composition.js",
+  "arcane_horizons_gaia_coral_composition": "coremods/arcane_horizons_gaia_coral_composition.js",
+  "arcane_horizons_pack_api_names": "coremods/arcane_horizons_pack_api_names.js",
+  "arcane_horizons_mana_overlay_composition": "coremods/arcane_horizons_mana_overlay_composition.js",
+  "arcane_horizons_monster_raid_composition": "coremods/arcane_horizons_monster_raid_composition.js",
+  "arcane_horizons_scroll_forge_filters": "coremods/arcane_horizons_scroll_forge_filters.js",
+  "arcane_horizons_sigil_catalog": "coremods/arcane_horizons_sigil_catalog.js",
+  "arcane_horizons_colony_discovery": "coremods/arcane_horizons_colony_discovery.js"
 }
