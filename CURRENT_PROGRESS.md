@@ -1,6 +1,6 @@
 # December 17: Realm 19 expanded-pack runtime repair
 
-**Candidate testing in progress, not a production release.** New Magic has 365 active jars; the installed profile still has Realm 18 pending acceptance. The isolated copy uses latest experimental source plus shared compatibility fixes and official Small Ships 2.0.2. [Current source, evidence, remaining tests](docs/testing/REALM19_PACK_RUNTIME_2026-12-17.md). [Draft integration PR #25](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/25). All actual jar files will accompany the final handoff. Historical Gateway 17 and Realm 18 receipts below are not current install instructions.
+**Candidate testing in progress, not a production release.** New Magic has 365 active jars; the installed profile still has Realm 18 pending acceptance. The isolated copy uses latest experimental source plus shared compatibility fixes and official Small Ships 2.0.2. [Current source, evidence, remaining tests](docs/testing/REALM19_PACK_RUNTIME_2026-12-17.md). [Draft integration PR #25](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/25). The canonical [365-jar lock](modpack/new-magic/pack.lock.json) and [mod list](modpack/new-magic/MOD_LIST.md) now describe this candidate. All actual jar files will accompany the final handoff. Native verification: 33 Forge runs plus one separate algorithm fixture and 5,000 rune matches pass. The rebuilt candidate includes quest sync, YSM/Epic rendering coexistence and compact Lyra component-map capacities and native rune book-policy JEI indexing and parallel AutoConfig registration; its final play/memory check is pending. Historical Gateway 17 and Realm 18 receipts below are not current install instructions.
 
 # Start here — current Arcane Horizons and modpack handoff
 
@@ -14,7 +14,7 @@ Gateway17 restores the **exact five physical-book assets from the latest install
 
 **New Magic Mod Pack is the March end-goal profile.** Owner-added content is retained. The current repair adds missing Babel Core 2.0.0, retires only superseded duplicate copies, and adds an owned safe manuscript-colour adapter for Iron Restrictions / Origin and Finality. Forge profile and agent cache agree on 47.4.28. See [crash findings and exact scope](modpack/new-magic/MARCH_STABILITY_0_9.md). Current acceptance is in VERIFICATION.json; earlier dated receipts retain their original scope.
 
-## Current files and runtime
+## Historical files and runtime
 
 - **Our mod:** `arcane_horizons_equipment_and_grimoires-5.1.0-gateway.17-dev.jar`.
   SHA256: `c2ebcddb8cd4df380fb784f39e7a69d4dd51e8e2e784432fb80ada91d75ced58`.

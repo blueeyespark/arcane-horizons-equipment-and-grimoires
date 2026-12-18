@@ -1,5 +1,6 @@
 {
   "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar",
-  "sha256": "f754aa8aa076da250e79db5de4e9feadb1bf68e90e5a4658c0bf1f1405c82549",
-  "source_base": "625c6e5"
+  "sha256": "934809f2d8e0e99629ab7ac4fc29a3769e6ad198e62a0b11cd77f1445567adcd",
+  "source_base": "625c6e5",
+  "test_attempt": 23
 }

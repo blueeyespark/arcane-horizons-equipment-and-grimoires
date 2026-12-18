@@ -1,0 +1,4 @@
+2026-12-18 10:02:51,917 main WARN Advanced terminal features are not available in this environment
+AH_JEI_RUNE_BOOK_GUARD native Stones book policy retained; native rune gameplay and other enchantments unchanged
+AH_JEI_RUNE_BOOK_POLICY native Stones book eligibility respected; rune items and Runestone progression unchanged
+PASS: exact original JEI matching/exception bodies preserved; frames/idempotence/disabled and unsupported layout controls pass. Native Stones activation/book-policy getter projection verifies dormant and active book-ineligible runes are excluded only from JEI book combinations; unknown/non-Stones paths are retained. No native Stones gameplay constructor or full JEI gameplay acceptance is claimed by this fixture.

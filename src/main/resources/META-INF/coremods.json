@@ -21,5 +21,10 @@
   "arcane_horizons_monster_raid_composition": "coremods/arcane_horizons_monster_raid_composition.js",
   "arcane_horizons_scroll_forge_filters": "coremods/arcane_horizons_scroll_forge_filters.js",
   "arcane_horizons_sigil_catalog": "coremods/arcane_horizons_sigil_catalog.js",
-  "arcane_horizons_colony_discovery": "coremods/arcane_horizons_colony_discovery.js"
+  "arcane_horizons_colony_discovery": "coremods/arcane_horizons_colony_discovery.js",
+  "arcane_horizons_large_quest_sync": "coremods/arcane_horizons_large_quest_sync.js",
+  "arcane_horizons_ysm_epic_render": "coremods/arcane_horizons_ysm_epic_render.js",
+  "arcane_horizons_lyra_component_capacity": "coremods/arcane_horizons_lyra_component_capacity.js",
+  "arcane_horizons_jei_dormant_runes": "coremods/arcane_horizons_jei_dormant_runes.js",
+  "arcane_horizons_autoconfig_registration": "coremods/arcane_horizons_autoconfig_registration.js"
 }

@@ -1,0 +1,31 @@
+{
+  "reference_sha256": "2e3ca0ed8a9fd45ccab9183d87643d5445ff8ee13691c93a2986164063b7f454",
+  "candidate_sha256": "934809f2d8e0e99629ab7ac4fc29a3769e6ad198e62a0b11cd77f1445567adcd",
+  "assets": [
+    {
+      "asset": "assets/school_equipment_complements/models/item/master_grimoire.json",
+      "sha256": "38345f42562c073226f07c1e0cf95a532f8244d5f0da03c7c3f5a6932f2b328d",
+      "identical": true
+    },
+    {
+      "asset": "assets/school_equipment_complements/models/item/master_grimoire_gui.json",
+      "sha256": "4a4814f94fe11009fbb974871d3e8978de9a083a1fc1ce43fc973439b470194d",
+      "identical": true
+    },
+    {
+      "asset": "assets/school_equipment_complements/models/item/master_grimoire_model.json",
+      "sha256": "b2924731228170c6a7dc7f5a67a7f3ed8b54ea5fb01478aef2e39541bb2fa428",
+      "identical": true
+    },
+    {
+      "asset": "assets/school_equipment_complements/textures/item/master_grimoire.png",
+      "sha256": "078f29164ff78397fbb6a6f587aea8e64a46e35a37e621c66d1b45f4d0b0efdb",
+      "identical": true
+    },
+    {
+      "asset": "assets/school_equipment_complements/textures/item/master_grimoire_physical.png",
+      "sha256": "54820884fabf41b5d2c66c2b4d365b98d303768f3f2bc4f23caa132f11ae9b3d",
+      "identical": true
+    }
+  ]
+}

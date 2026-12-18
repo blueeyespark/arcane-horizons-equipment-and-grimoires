@@ -12,12 +12,17 @@ CASTING_TARGETS=["com/cappleapple/temponottime/mixin/SpellBarOverlayMixin","dev/
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--java-home',type=Path,required=True);p.add_argument('--classpath',type=Path,required=True);p.add_argument('--coremods',type=Path,required=True);p.add_argument('--mods',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  paths=a.classpath.read_text().splitlines();paths=[x for x in paths if '/net/minecraftforge/coremods/' not in x.replace(chr(92),'/') and Path(x).is_file()];cp=os.pathsep.join([str(a.coremods.resolve()),*paths]);java=a.java_home/'bin'/('java.exe' if os.name=='nt' else 'java');javac=a.java_home/'bin'/('javac.exe' if os.name=='nt' else 'javac')
- names=['ForgeStackLimitScriptCheck','ForgePackApiScriptCheck','ForgeCastingScriptCheck','ForgeCoralScriptCheck','ForgeNamespaceScriptCheck','ForgeInkApiScriptCheck','ForgeManaOverlayScriptCheck','ForgeMonsterRaidScriptCheck','ForgeScrollFilterScriptCheck','ForgeSigilCatalogScriptCheck','ForgeColonyDiscoveryScriptCheck'];sources=[str(ROOT/'tools/compatibility'/(x+'.java')) for x in names]
+ names=['ForgeStackLimitScriptCheck','ForgePackApiScriptCheck','ForgeCastingScriptCheck','ForgeCoralScriptCheck','ForgeNamespaceScriptCheck','ForgeInkApiScriptCheck','ForgeManaOverlayScriptCheck','ForgeMonsterRaidScriptCheck','ForgeScrollFilterScriptCheck','ForgeSigilCatalogScriptCheck','ForgeColonyDiscoveryScriptCheck','ForgeLoginRuntimeScriptCheck','ForgeLyraStorageScriptCheck','ForgeJeiRuneScriptCheck','ForgeAutoConfigScriptCheck'];sources=[str(ROOT/'tools/compatibility'/(x+'.java')) for x in names]
  sources.append(str(ROOT/'src/main/java/com/blueeyespark/schoolequipment/compat/SigilCatalogCompatibility.java'))
+ sources.append(str(ROOT/'src/main/java/com/blueeyespark/schoolequipment/compat/JeiRuneIndexing.java'))
  sources.extend([str(ROOT/'src/main/java/com/blueeyespark/schoolequipment/compat/MinecoloniesDiscoverySet.java'),str(ROOT/'tools/compatibility/MinecoloniesDiscoverySetCheck.java')])
  result=subprocess.run([str(javac),'-cp',cp,'-d',str(a.out),*sources],capture_output=True,text=True);assert result.returncode==0,result.stdout+result.stderr
  needed=set(CASTING_TARGETS)|{'com/otectus/runicskills/mixin/MixPackMulePacketListener','com/freezen/unholyhexcraft/mixin/CreativeSlotStackLimitMixin','net/foxelocklear/atlas_additions/item/curios/DescriptiveCurio','com/eclipsearcana/mixin/LivingEntityRendererMixin','com/teampotato/safefall/mixin/MixinStarfallSpell','com/inolia_zaicek/barrier_spell/mixin/compat/AbstractSpellImbuedCompatMixin','com/example/chaotic_world_content/mixin/client/DoorsGweenMixin','com/rinko1231/gogspells/compat/traveloptics/entity/SummonedSiren','io/redspace/ironsspellbooks/item/InkItem','com/recolortablet/mixin/irons/ManaBarOverlayMixin','net/redreaper/monsterspellbooks/mixins/entity/AddCustomRaidMemberMixin','io/myf/fortune/mixin/client/BossScrollForgeScreenMixin','cn/blockforge/generated/moyanssuperiorsorcery/mixin/ScrollForgeScreenMixin','com/rpgs/arcana/mixin/GuardianForgeScreenMixin','com/igoa/issspellresearch/mixin/ScrollForgeScreenMixin','com/myday/sigilcast/spell/SpellCatalog','com/minecolonies/api/compatibility/CompatibilityManager'}
  needed.update(NAMESPACE_TARGETS)
+ needed.add('me/shedaniel/autoconfig/AutoConfig')
+ needed.update({'mezz/jei/library/plugins/vanilla/anvil/AnvilRecipeMaker$EnchantmentData','net/stones/enchantment/RuneEnchantment'})
+ needed.add('first/lyra/compat/component/ItemComponentStorage')
+ needed.update({'dev/ftb/mods/ftbquests/net/FTBQuestsNetHandler','dev/architectury/networking/NetworkManager','yesman/epicfight/client/events/engine/RenderEngine$Events'})
  jars={};inputs={}
  for archive in a.mods.glob('*.jar'):
   with zipfile.ZipFile(archive) as z:
@@ -40,6 +45,10 @@ def main():
  run(names[8],'arcane_horizons_scroll_forge_filters.js',[jars['com/igoa/issspellresearch/mixin/ScrollForgeScreenMixin'],jars['com/rpgs/arcana/mixin/GuardianForgeScreenMixin'],jars['io/myf/fortune/mixin/client/BossScrollForgeScreenMixin'],jars['cn/blockforge/generated/moyanssuperiorsorcery/mixin/ScrollForgeScreenMixin']])
  run(names[9],'arcane_horizons_sigil_catalog.js',[jars['com/myday/sigilcast/spell/SpellCatalog']])
  run(names[10],'arcane_horizons_colony_discovery.js',[jars['com/minecolonies/api/compatibility/CompatibilityManager']])
+ run(names[11],'arcane_horizons_large_quest_sync.js',[ROOT/'src/main/resources/coremods/arcane_horizons_ysm_epic_render.js',jars['dev/ftb/mods/ftbquests/net/FTBQuestsNetHandler'],jars['dev/architectury/networking/NetworkManager'],jars['yesman/epicfight/client/events/engine/RenderEngine$Events']])
+ run(names[12],'arcane_horizons_lyra_component_capacity.js',[jars['first/lyra/compat/component/ItemComponentStorage']],['--add-opens=java.base/java.util=ALL-UNNAMED'])
+ run(names[13],'arcane_horizons_jei_dormant_runes.js',[jars['mezz/jei/library/plugins/vanilla/anvil/AnvilRecipeMaker$EnchantmentData'],jars['net/stones/enchantment/RuneEnchantment']])
+ run(names[14],'arcane_horizons_autoconfig_registration.js',[jars['me/shedaniel/autoconfig/AutoConfig']])
  run('MinecoloniesDiscoverySetCheck','arcane_horizons_colony_discovery.js',[],main_class='com.blueeyespark.schoolequipment.compat.MinecoloniesDiscoverySetCheck',category='algorithm_fixture')
  print('PASS: '+str(len(results)-1)+' native Forge script runs and one discovery-index algorithm fixture; original-archive hashes recorded; gameplay remains a separate check.')
 if __name__=='__main__':main()

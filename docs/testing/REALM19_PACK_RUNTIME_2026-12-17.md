@@ -1,89 +1,62 @@
-# Realm 19: expanded New Magic pack runtime integration
+# Realm 19: expanded New Magic pack repair
 
-Status: candidate under full-pack testing. No completed gameplay acceptance yet.
+Current status (December 18): full-pack play check in progress. Installed New Magic remains Realm 18 until the candidate passes its guarded acceptance. This is experimental shared source, not a production release or universal addon certification.
 
-Source base: latest fetched experimental `625c6e5acfdd305ca738497aae8112bda53c1fca`. Candidate `5.1.0-realm.19-dev`. Installed Realm 18 remains the rollback reference. All five physical Master Grimoire model/icon/texture assets are byte-identical; newer experimental source's documented Wind/chalk work is retained. Foreign archives are unmodified.
+## Exact candidate and scope
 
-## Shared repairs
+- Minecraft 1.20.1, Forge 47.4.28, Iron Spells 3.16.4; 365 active mod archives (nested mod IDs increase the loader's displayed count).
+- `arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar`, SHA256 `934809f2d8e0e99629ab7ac4fc29a3769e6ad198e62a0b11cd77f1445567adcd`.
+- Source continues latest reviewed experimental base `625c6e5acfdd305ca738497aae8112bda53c1fca`, with the current physical Master Grimoire reference. All five model/icon/texture resources remain byte-identical to Realm 18. Wind/chalk/Gateway source is retained.
+- All compatibility implementation belongs to this shared mod. Foreign jars are unchanged; official Small Ships 2.0.2 replaces its obsolete beta. No active mod is removed. Prior owner-approved inactive Artu/Touhou/DragonMineZ family and rejected Spell Recycling stay outside the active roster.
+- Native quest fragmentation requires matching client/server builds; the owned network protocol is 103.
 
-- Runic Skills 2.4.8 / Unholyhexcraft 1.2.7: compose the inspected creative-stack constant modifiers with MixinExtras. Preserve both original handler bodies and inventory/count serialization hooks. Runic's real slot-capacity check runs last so the packet limit cannot multiply an already enlarged slot limit. Exact instruction fingerprints/signatures reject changed inputs. Native inventory and creative-packet gameplay checks remain required.
-- Casting: extend our existing operation adapters for Tempo Not Time, Magic Team, WS Effect Lib, Star Guardians, Bielgg Spells, Stormbringer, Forgotten Legends and Apprentice Codex. Preserve original handler policies, including intentionally replaced/suppressed operations. Zero-fallback handlers explicitly declare invocation kind. Cross-addon precedence and spell-cost behavior require gameplay acceptance.
-- Atlas Additions 1.3: when Iron lacks SimpleAttributeCurio, adapt the inspected superclass/constructor references to our LegacyAttributeCurio on Iron's retained CurioBaseItem. Preserve the provided attribute, modifier UUID, amount, operation and Atlas tooltip. No replacement classes are placed in Iron's namespace.
-- Eclipse Arcana 1.8.0: with the checksum-reviewed Apoli renderer, shift four tint arguments to account for its explicit model receiver. Companion-absent behavior remains identical.
-- SafeFall 0.0.1: with checksum-reviewed Iron 3.16.4 Starfall, replace the obsolete four-argument overwrite with a tag-only spawn-argument adapter on the native five-argument method. Iron retains aim, trajectory, damage, radius, spawn and sound. SafeFall's protection tag is added before spawn. Older/unreviewed APIs keep the original path.
-- Candidate pack uses official Small Ships 2.0.2 instead of the old beta, removing its camera-constant collision with Modular Golems.
+## Repairs retained in shared source
 
-## Evidence and boundaries
+| Area | Behavior and preservation |
+|---|---|
+| Creative stacks | Compose Runic Skills and Unholyhexcraft policies; native count/packet behavior retained. |
+| Casting/input/HUD | Compose 19 native addon classes. Preserve their original handler bodies, independent policies and explicit priority. Pathbound's compact HUD is global. |
+| Legacy Curios | Atlas keeps its original modifiers/UUIDs/amounts on the native retained Curio base. |
+| Tint/Starfall APIs | Guarded receiver-index correction; SafeFall supplies its tag while native Starfall retains its trajectory, damage and spawn behavior. |
+| Projectiles/namespaces | Native Coral Bolt colors, travel registries and packet targets replace obsolete caller names; constructor data is retained. |
+| Ink/mana overlay | Native ink constructor delegation and typed overlay operation wrappers preserve original policies. |
+| Monster raids | Native Forge enum registration retains all three original mobs and wave counts; runtime ordinals 5/6/7 confirmed. |
+| Scroll Forge | Compose Fortune/Moyan filters with Guardian/Research providers; preserve native school foci and original policy methods. |
+| Elven structures | Conditional owned resource layer adds only missing `spawn_overrides` to three original jigsaw definitions. |
+| Unknown-school catalog | Preserve SigilCast's null school classification in an immutable detached map; retain all spell IDs, tiers, chants and native allocation. No false school aliasing. |
+| Rune capacity | Owner-approved native-library expansion preserves original glyph IDs/shapes and grows tiers deterministically with native factories and similarity rejection. No spells are dropped. |
+| MineColonies discovery | Index only the temporary seen set. Keep native equality, checked-NBT/wildcard fallback, classification and discovery limits. |
+| Large quest sync | Four exact native class hashes gate Architectury's splitter for only FTB quest sync; native codec/receiver retained, fragments carried by a vanilla bundle. |
+| YSM/Epic Fight | Leave the nested custom YSM player-renderer pass to YSM; retain Epic's original callback for normal renderers. This is coexistence, not a complete custom-animation bridge. Upstream warning remains visible. |
+| Dormant rune index | Only JEI-generated enchantment-book/anvil combinations consult Stones' native activation and `isAllowedOnBooks` flags. Rune items, Runestone upgrades, non-Stones matching, registry contents and gameplay rules are unchanged. Two exact class hashes gate this repair. |
+| Parallel config registration | Wrap the two private native AutoConfig maps with synchronized maps under an exact class checksum. Preserve all config/serializer/validation/lookup method bodies and null-key/value support. Fixes the observed register-then-lookup loss during parallel Better Combat setup; no config file is edited. |
+| Component allocations | Exact Lyra class hash gates two native IdentityHashMap constructors from default to initial capacity zero. Empty tables have 8 rather than 64 slots and grow normally. No component, serialization or item policy is replaced. |
 
-`tools/check_pack_runtime_adapters.py` runs Forge's real sandbox on original addon classes and records archive hashes. **28 native script runs pass**: 19 casting/input/HUD classes and nine focused fixtures for stack limits, native APIs, coral projectiles, namespace mappings, ink constructors, mana overlays, raid registration, scroll-forge filters and unknown-school catalog snapshots. Fixtures check relevant original policy preservation, frames, idempotence and unsupported-input controls. Native class checks are separate from full client/gameplay acceptance.
+## Verification completed
 
-Gradle `check build` passed. Book layout validation and Gateway resources pass (nine reviewed biomes, 853 pinned assets). These are separate from client acceptance.
+- Gradle `check build` passes. Project inputs/resources and Gateway assets pass their required validators. Nine reviewed biomes and 853 pinned Gateway assets remain intact.
+- **33 original-archive Forge sandbox runs and one separate discovery-index algorithm fixture pass.** Native bytecode checks cover frames, idempotence, preservation of original policies and applicable unsupported/disabled-input controls. The Lyra fixture constructs both original and transformed classes, tests 1,000-key growth plus equal-but-distinct keys, null, removal and clear. Other component/serialization methods are byte-identical.
+- **5,000 native rune assignments and gesture matches pass**, plus 25 perturbed samples, global shape/ID uniqueness, original glyph preservation, packed-ID round trips and staged/direct growth parity. These are template tests, not human drawing approval. Native spell-to-rune allocation still depends on the active spell roster; saved-binding migration across different rosters is not certified.
+- Full pack previously reached title, fresh-world registry/startup and login. MineColonies discovered 31,593 items. SigilCast compiled **2,512 enabled spells** (Common 683, Uncommon 343, Rare 541, Epic 401, Legendary 544). The Grimoire's separate census reports 132 schools and 2,511 enabled spells because its own filtering differs.
+- The native 1,230,214-byte quest sync split into two packets, clearing the preceding invalid-player-data rejection in two attempts. Final rebuilt memory candidate is being retested before installation.
 
-The full-pack client cleared the original stack-limit failure, followed by the first Atlas/rendering/casting/camera failures. Its next attempt exposed SafeFall and continuous-casting collisions; the current candidate includes their fixes. Final client/gameplay status will be appended after testing.
+## Intermittent startup and memory investigation
 
-The older 365-jar installed snapshot and draft actual-jar release remain historical inputs. The final handoff must include source, exact candidate/installed hashes, actual jar assets and unresolved work. DragonMineZ and its two mandatory addons, Artu's Arcana and Touhou remain inactive per owner decisions. Spell Recycling is owner-rejected. Keep Epic Fight and Better Combat.
+One repeated 8 GiB launch exposed Better Combat registering a client config and immediately failing to find it. Native AutoConfig used shared plain HashMaps during parallel setup. Its guarded initializer now adds synchronized wrappers only; native config and serializer methods remain byte-identical. The original transformed initializer passes 80,000 concurrent publications/readbacks on each map, single compute factory, null, clear, frames, idempotence and unsupported-input tests. Full-pack repeated startup remains a separate acceptance gate.
 
+The 6 GiB and 8 GiB disposable tests filled their heaps during JEI's native anvil recipe simulation. A live sample contained roughly 170,000 anvil recipe objects/946,000 item stacks; the later sample reached about 1.54 million stacks and 2.61 million identity maps. This demonstrates allocation/retention pressure during indexing, not by itself a persistent world leak.
 
-## Further registry-stage repairs
+Native Stones logging confirms 103 runes are activated before JEI indexes. Its unused reserved slots inherited broad item matching and a default maximum level of 20, so JEI expanded nonfunctional dormant reservations into large book/anvil combinations. Filtering dormant slots alone did not finish the index. Stones also explicitly returns false from native `isAllowedOnBooks`; JEI's generator had ignored that policy. The final owned guard consults both native flags only for JEI's generated book combinations. Native rune items, Runestone upgrades, attributes and application behavior remain unchanged; no registry entries or mods are removed. No eligibility boolean is cached. Its native JEI body/frame checks and projected native-getter helper checks pass; the latter deliberately avoids exercising Stones' gameplay constructor. Full-pack retesting is in progress.
 
-After constructor acceptance, the client exposed stale TravelOptics attributes/school packages in Elemental Synergies, Gaia Spells and an optional Bielgg integration, plus SBFC's old Iron explosion-particle packet class. The shared adapter now maps these seven exact caller classes to the installed native registry and packet classes, including nested injection annotation targets. It is conditional on the reviewed native APIs and preserves caller instructions and packet constructor arguments.
+The owned Lyra change reduces each empty map's table from 64 to 8 references while retaining native map semantics. This is an allocation optimization, not a claim to repair every memory leak. ModernFix 5.26.2 and FerriteCore 6.0.1 remain installed. ModernFix reports reclaiming leaked render buffers. Its default leak repairs remain enabled.
 
-The complete suite now has **21 native Forge script runs**: 17 casting/input/focus classes, one stack fixture, one five-class pack-API fixture, one four-color projectile fixture, and one seven-caller namespace fixture. Original archive SHA256 inputs and results are in `evidence/realm19-pack-runtime/ADAPTER_CHECKS.json`. The two siren adapters are also tested together in both orders, with identical output and verified frames (`CORAL_COMPOSITION.txt`).
+A 12 GiB test subsequently failed native allocation during spawn preparation, before JEI. Its crash report recorded only 1,628 MiB physical memory and 513 MiB pagefile headroom, with a 19,415 MiB process commit. More heap therefore reduced native headroom rather than resolving stability. The current disposable retest uses **8 GiB**, `-XX:+UseStringDeduplication` and summary native-memory tracking. These are test-launcher settings; the actual CurseForge profile has not been edited. Whole-process/native usage exceeds Java heap usage. Compare post-GC world counts and memory across unload/reload before claiming a leak fix or a minimum recommended memory amount. Long-session multiplayer/retention acceptance remains separate.
 
-Project-input validation passes: 689 JSON resources, three dependency profiles and portable paths. The dependency-manifest check passes. Current full-pack startup has reached registry setup; the next attempt includes the repaired namespace references. Installed profile still retains Realm 18 until candidate acceptance.
+## Remaining findings and handoff gate
 
+- Player rendering, book/forge screens, save/reload and post-unload memory checks of the final rebuilt candidate are pending.
+- **68 unique recipe parse failures** were observed; exact IDs/causes are in `evidence/realm19-pack-runtime/OBSERVED_RECIPE_WARNINGS.json`. Many reference missing optional integrations; others are upstream malformed/obsolete recipes. They are retained as findings, not hidden by disabling mods. No all-recipes/all-spells gameplay claim is made.
+- Optional native-API review warnings, model/animation warnings and YSM's upstream incompatibility notice remain. Every spell, custom YSM animation and multiplayer scenario has not been tested.
+- The actual-jar draft handoff must be refreshed to this exact accepted candidate, with all 365 archives, source, roster, hashes, installed receipt and measured test limitations. Earlier draft assets/snapshots remain historical until replacement is verified server-side. Do not label them the final candidate.
 
-## Ink and overlay follow-up
-
-The repaired registry namespaces eliminated the cascading missing-item failures. Moyan then exposed a missing legacy two-argument InkItem constructor. The shared bridge now delegates that overload to the native modern constructor with native material properties, retaining every existing method and the supplied rarity/fluid. It preserves the preceding forward adapter as well. Original Iron 3.16.4 and the reference pack's 3.16.3 inputs pass method preservation, frame checks, idempotence and unsupported-field rejection.
-
-The next client attempt passed registry/common setup and reached GUI overlay registration. Recolor Tablet's four ModifyArg hooks conflicted with redirected GuiGraphics calls that expose the receiver as argument zero. The owned adapter retains the original policy methods and supplies four typed WrapOperation wrappers that preserve original argument positions. Its native class fixture checks original bodies, generated frames, idempotence and unsupported signatures. These changes bring the reproducible suite to 23 runs; final full-client/gameplay acceptance is still pending.
-
-The tested Forge loader could not load the synthetic Args classes produced by the first GUI prototype. The candidate uses typed MixinExtras operation wrappers instead, matching the proven casting adapter mechanism. Original Recolor policy bodies are retained; no generated argument-array classes or client helper are needed.
-
-The typed mana operation wrappers cleared the preceding GUI modifier/class-loader failures. Startup then exposed competing Tempo and Pathbound spell-bar list/index redirects. Both are composed; Pathbound intentionally keeps its global compact presentation (priority 900), while Tempo retains its independent casting/slot-management hooks. This is a presentation precedence rule, not an own-book gate. The suite includes both original spell-bar classes.
-
-
-## Raid and scroll-forge composition
-
-The full client confirmed Monster Spellbooks' three original raid mobs register through Forge's native enum API at distinct ordinals 5, 6 and 7. The adapter replaces the mixin's mutable enum backing-array manipulation, preserving the original entity types, public registration fields and wave counts. Original-jar checks cover the guarded transformation, frames and idempotence.
-
-The next client attempt reached sided setup and exposed Fortune Spells and Moyan competing for Stream.toList in ScrollForgeScreen. Both policies are filters: the adapter preserves their instructions, supplies each the preceding collected result as a stream, and composes their intersection through ModifyExpressionValue. Neither policy is disabled. Original-class tests check both policy bodies, frames, idempotence and rejection of unsupported signatures. A new full-client attempt is in progress; no gameplay pass is claimed.
-
-
-A complete scan found four scroll-forge collection hooks. Forgotten Legends' Guardian focus and Spell Research's report focus are now included in the same adapter. Report and Guardian spell providers run before Fortune/Moyan restrictions. Native school foci are retained alongside report detection, and the report list replaces the native list only when a report with spells is present. All four original policy method bodies remain; generated wrappers provide the composition. Their native fixture passes. Full-client acceptance remains pending.
-
-
-## First world-creation check
-
-The complete client reached TitleScreen with all 365 jars; selecting world creation then failed on Elven Realms 1.0.0's three jigsaw structures, each missing the required spawn_overrides setting. A scan of every installed jigsaw structure found exactly those three affected resources. The owned ElvenStructureCompatibility built-in resource layer adds an empty spawn_overrides object to the original JSON only when absent, preserving every existing field and reference. It is conditional on the addon and does nothing when upstream fixes the files. The addon jar is unchanged. Retest is in progress.
-
-Remaining warning: YSM 2.6.5 declares Epic Fight incompatible. This warning has not been suppressed; reaching the menu is not evidence that player-model/combat rendering works. There are also nonfatal optional recipe, model/animation and compatibility warnings to review after world acceptance.
-
-
-## First integrated-server startup
-
-The Elven repair passed native world-registry loading: CreateWorldScreen opened and an isolated new world began server startup. SigilCast 1.1.3 then crashed in SpellCatalog.rebuild because its schoolOf helper deliberately returns null for addon school IDs outside its own enum, while Map.copyOf rejects null values. The owned adapter changes only the schoolById snapshot call to an immutable detached map that retains null values. All spell IDs, registry filtering, tier maps, codex, chant generation and original classification behavior remain unchanged. Distinct addon IDs are retained, not aliased to a core school. SigilCast-specific school bonuses for schools outside its enum remain unsupported; Arcane Horizons' school pages retain their separate native IDs. The original-class fixture verifies the one-call change, original instruction equivalence, frames, idempotence and immutable snapshot behavior with two distinct unknown-school IDs. A further client/world test is in progress.
-
-
-## Current acceptance: world startup blocked by SigilCast capacity
-
-The school-snapshot adapter passed the next native server-start attempt. SigilCast then throws `Rune library exhausted for COMMON: 683 spells, 189 shapes` in RuneCodex.of. Its original code requires a unique native shape for every spell in each tier and explicitly rejects overflow. No spells have been dropped, no duplicate glyphs assigned, and no whole-addon startup hook suppressed. A safe expansion needs native drawing/recognition and uniqueness tests; limiting SigilCast bindings changes feature coverage. The owner has been asked which approach to take. The candidate remains draft and **fresh-world acceptance has not passed**. Actual New Magic retains Realm 18; the guarded installer rejects this incomplete playcheck.
-
-The GitHub handoff includes all 365 actual candidate jar archives and the standalone Realm 19 artifact, with server SHA256 verification. It is a diagnostic development handoff, not an accepted playable pack. `modpack/new-magic/snapshots/2026-12-17-realm19/playcheck.json` records the exact artifact and remaining checks.
-
-
-## Owner-approved native rune-capacity expansion
-
-The owner chose to expand the rune library and retain every spell. SigilRuneCapacity appends native RuneGlyph/Stroke objects through the addon's own factories, obeys every native tier's stroke range and reuses its original global shape-similarity rejection. Existing glyph IDs, geometry and packed IDs remain unchanged. Every growth round appends one glyph to each native tier in stable order, so staged versus direct catalog rebuilds retain identical ID prefixes. No spells, tiers or school identities are discarded or merged. The 16-bit native index boundary is enforced. The shared RuneCodex hook supplies capacity before the original allocation algorithm; the original one-to-one allocation and rejection checks remain.
-
-The first native functional run passed 5,000 assignments (1,000 per tier), original glyph preservation, unique shape/ID checks, native packing round trips, deterministic staged/direct rebuilds and 25 full-tier gesture-recognition samples. Exhaustive recognition of all 5,000 glyphs plus perturbed sample drawings is now running. Full client/world retesting of the expanded candidate is also in progress. The preceding capacity blocker and unaccepted snapshots remain historical evidence. No fresh-world pass is claimed yet.
-
-
-## Exhaustive rune acceptance and discovery-scan performance
-
-All 5,000 native glyph-recognition checks passed (1,000 assignments in each native tier), along with 25 perturbed drawing samples, immutable original glyph IDs/shapes, native packed-ID round trips, shape/ID uniqueness and staged/direct rebuild parity. These are native template-recognition tests, not a human drawing or multiplayer acceptance claim. Original SigilCast allocation still depends on the active spell roster; preserving glyph geometry does not establish migration of prepared spell bindings across different mod lists.
-
-The expanded full pack passed SigilCast's prior blocker and compiled its actual 2,512 enabled spells: Common 683, Uncommon 343, Rare 541, Epic 401, Legendary 544. World loading then spent many minutes in MineColonies 1.1.1318's temporary creative-discovery HashSet comparing scroll variants with item-only hashes. The owned adapter changes only that local seen-set constructor. Its indexed set retains native equals checks; unknown/wildcard modes use full matching, and registered CheckedNbtKey items avoid full-NBT hashing to preserve partial-tag semantics. Native discovery limits, creative-tab classification and global ItemStorage matching are unchanged.
-
-The original-class constructor transform passes frame, idempotence, exact-policy preservation and unknown-layout checks. A separate generic algorithm fixture retains/deduplicates 50,000 tagged variants with 50,000 comparisons and covers checked-tag, wildcard, mutation and iteration cases. The complete reproducible script suite passes **29 original-archive Forge runs plus this separate algorithm fixture**. Full client/world acceptance of the performance adapter is in progress.
+The raw diagnosis history is retained under `evidence/realm19-pack-runtime/DIAGNOSTIC_HISTORY.md`; the native fixture runner is `tools/check_pack_runtime_adapters.py`. No player saves, account credentials or user controls belong in the GitHub bundle.

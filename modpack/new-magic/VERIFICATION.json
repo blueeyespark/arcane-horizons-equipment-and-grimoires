@@ -1,79 +1,18 @@
 {
-  "pack_version": "0.10.0-latest-gpt-book",
+  "status": "Candidate menu and native fixtures pass; final world, book, render, fresh creation, save/reload and memory acceptance pending",
   "target_profile": "new magic mod pack",
-  "gpt_edit_role": "Read-only latest-model reference; original reference jar preserved per owner clarification",
-  "march_end_goal": true,
   "minecraft": "1.20.1",
   "forge": "47.4.28",
   "iron": "1.20.1-3.16.4",
-  "irons_lib": "1.20.1-2.4.0",
-  "archives": 234,
-  "owner_artifact": "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.17-dev.jar",
-  "owner_sha256": "c2ebcddb8cd4df380fb784f39e7a69d4dd51e8e2e784432fb80ada91d75ced58",
-  "source_sha256": "c25077ce70a335772775809c769ed1d78688545f91d0df77ba03cf7715cbdfea",
-  "native_tests": [
-    {
-      "profile": "yay-47.4.10-iron-3.15.6",
-      "passed": true,
-      "reported_pass_counts": [
-        127
-      ],
-      "source_sha256": "c25077ce70a335772775809c769ed1d78688545f91d0df77ba03cf7715cbdfea",
-      "source_unchanged": true
-    },
-    {
-      "profile": "upgraded-47.4.28-iron-3.16.4",
-      "passed": true,
-      "reported_pass_counts": [
-        127
-      ],
-      "source_sha256": "c25077ce70a335772775809c769ed1d78688545f91d0df77ba03cf7715cbdfea",
-      "source_unchanged": true
-    },
-    {
-      "profile": "medieval-upgraded-47.4.28",
-      "passed": true,
-      "reported_pass_counts": [
-        1
-      ],
-      "source_sha256": "c25077ce70a335772775809c769ed1d78688545f91d0df77ba03cf7715cbdfea",
-      "source_unchanged": true
-    }
-  ],
-  "native_passed_checks": 255,
-  "exact_visual_parity": {
-    "reference": "Arcane-Horizons-Gateway-Test-12.8.1-Registry-Fix.jar",
-    "reference_sha256": "0522fc93d918d7c53b36f6534a0ba56158b51af7626eefb7bae9bd22d6126d1d",
-    "candidate": "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.17-dev.jar",
-    "candidate_sha256": "c2ebcddb8cd4df380fb784f39e7a69d4dd51e8e2e784432fb80ada91d75ced58",
-    "exact_visual_assets": 5,
-    "native_equipped_renderer": true,
-    "crash_repairs_retained": true,
-    "passed": true,
-    "live_visual_acceptance": "Requires restart and graphical acceptance; exact archive parity is separate."
-  },
-  "check_build_passed": true,
-  "build_command": "gradlew.bat check build --rerun-tasks --console=plain (checked-in portable Forge 47.4.10 / Iron 3.15.6 / IronsLib 1.0.2 defaults; native tests additionally cover upgraded New Magic runtime)",
-  "json_resources_validated": 600,
-  "installed": true,
-  "installed_hashes_match_lock": true,
-  "retained_other_archives": 233,
-  "metadata_preflight": {
-    "archives": 234,
-    "version_checks": 742,
-    "declared_conflicts": 0,
-    "unresolved": 46,
-    "metadata_warnings": 1
-  },
-  "new_candidate_live_visual_acceptance": "Pending Minecraft restart and graphical approval of hand/body poses; exact reference archive parity passed",
-  "previous_gameplay_receipt": "history/0.9.0-march-stability/VERIFICATION.json",
-  "previous_gameplay_scope": "Gateway16 full-pack world/JEI/inventory acceptance is historical, not a new Gateway17 client pass",
-  "known_remaining": [
-    "Prior full-pack JEI indexing took 7.281 minutes",
-    "Prior roster has 55 optional recipe diagnostics",
-    "Thaumic Strike ResourcePackInfo warning",
-    "Somake optional Born in Chaos effect-attribute patch diagnostics",
-    "Exact Finality item, controlled combat, multiplayer and long-session acceptance remain pending"
-  ],
-  "production_release": false
+  "archives": 365,
+  "owner_artifact": "arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar",
+  "owner_sha256": "934809f2d8e0e99629ab7ac4fc29a3769e6ad198e62a0b11cd77f1445567adcd",
+  "native_forge_script_runs": 33,
+  "separate_discovery_algorithm_fixture_passed": true,
+  "native_rune_recognition_checks": 5000,
+  "perturbed_rune_samples": 25,
+  "five_reference_book_resources_identical": true,
+  "candidate_installed": false,
+  "multiplayer_passed": false,
+  "details": "../../docs/testing/REALM19_PACK_RUNTIME_2026-12-17.md"
 }

@@ -1,240 +1,373 @@
-# March target inventory - 0.10.0-latest-gpt-book
+# New Magic current inventory: Realm 19 development
 
-234 installed archives. Gateway 17 restores the exact latest GPT edit physical Grimoire visuals and equipped renderer while retaining the current native compatibility, Wind rune and Gateway repairs. All 233 other jar hashes are preserved. See LATEST_GPT_BOOK_RECONCILIATION.md and VERIFICATION.json.
+365 active candidate archives. Minecraft 1.20.1 / Forge 47.4.28 / Iron Spells 3.16.4. See [current testing and remaining findings](../../docs/testing/REALM19_PACK_RUNTIME_2026-12-17.md). Installation is gated on full-pack play acceptance. Previously approved inactive mods remain inactive; no additional active mod is removed.
 
-| Mod / archive | Version | Role | Source |
-|---|---|---|---|
-| reward_box (`150kb_reward_box_1.20.1_1.0.4.jar`) | 1.0.4 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/reward-boxes-by-karl-karlmann) |
-| Acolyte (`acolyte-1.20.1-1.0.0.jar`) | 1.0.3 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/acolyte) |
-| actionbar (`actionbar_1.20.1_forge_1.0.5.jar`) | 1.0.5 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/actionbar-by-karlkarlmann) |
-| aether (`aether-1.20.1-1.5.2-neoforge.jar`) | 1.20.1-1.5.2-neoforge | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/aether) |
-| aether_chronicles (`aether_chronicles-1.0.1.jar`) | 1.0.1 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/aether-chronicles) |
-| alexscaves (`alexscaves-2.0.2.jar`) | 2.0.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/alexs-caves) |
-| Amendments (`amendments-1.20-2.2.6.jar`) | 1.20-2.2.6 | building | [Source](https://modrinth.com/mod/6iTJugQR) |
-| Apothic Attributes (`ApothicAttributes-1.20.1-1.3.7.jar`) | 1.3.7 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/apothic-attributes) |
-| AppleSkin (`appleskin-forge-mc1.20.1-2.5.1.jar`) | 2.5.1+mc1.20.1 | interface | [Source](https://www.curseforge.com/minecraft/mc-mods/appleskin) |
-| ArcaneEssenceBlock (`Arcane_EssencePlus.jar`) | 1.0.0 | magic-materials | [Source](https://www.curseforge.com/minecraft/mc-mods/irons-spell-books-arcane-essence-blocks) |
-| arcane_framework (`arcane_framework-1.20.1-0.0.5.jar`) | 0.0.5 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/arcane-framework-library-for-the-almanac-mods) |
-| Arcane Spell Sword (`arcane_spell_sword-1.0.6.jar`) | 1.0.6 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/ass-arcane-spell-sword) |
-| Architectury (`architectury-9.2.14-forge.jar`) | 9.2.14 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/architectury-api) |
-| Artifacts (`artifacts-forge-9.5.19.jar`) | 9.5.19 | exploration | [Source](https://www.curseforge.com/minecraft/mc-mods/artifacts) |
-| artificers_almanac (`artificers_almanac-1.20.1-1.1.3.jar`) | 1.1.3 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/artificiers-almanac) |
-| ashen_grimoire (`ashen_grimoire-0.4.2-forge-1.20.1.jar`) | 0.4.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/ashen-grimoire-occultism-x-irons-spells-addon) |
-| AzureLib (`azurelib-neo-1.20.1-3.1.20.jar`) | 3.1.20 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/azurelib) |
-| Balm (`balm-forge-1.20.1-7.3.44.jar`) | 7.3.44 | library | [Source](https://modrinth.com/mod/MBAkmtvl) |
-| beyond_legendary (`beyond-legendary-1.20.1-1.2.2.jar`) | 1.20.1-1.2.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/beyond-legendary) |
-| Biomes O' Plenty (`BiomesOPlenty-forge-1.20.1-19.0.0.96.jar`) | 19.0.0.96 | world | [Source](https://modrinth.com/mod/HXF82T3G) |
-| blue_skies (`blue_skies-1.20.1-1.3.31.jar`) | 1.3.31 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/blue-skies) |
-| bookbinders_almanac (`bookbinders-almanac-1.20.1-0.18.0.jar`) | 0.18.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/bookbinders-almanac) |
-| Bookshelf (`Bookshelf-Forge-1.20.1-20.2.15.jar`) | 20.2.15 | library | [Source](https://modrinth.com/mod/uy4Cnpcm) |
-| botania (`Botania-1.20.1-456-FORGE.jar`) | 1.20.1-456-FORGE | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/botania) |
-| breathtaking_magic (`breathtaking_magic-4.7.3-telekinesis-particle-lock.jar`) | 4.7.3-telekinesis-particle-lock | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/bm-breathtaking-magic-irons-spells-addon) |
-| Brewin' And Chewin' (`BrewinAndChewin-1.20.1-3.2.1.jar`) | 1.20.1-3.2.1 | farming | [Source](https://modrinth.com/mod/hIu9KJTT) |
-| bsspellbooks (`bsspellbooks-1.0.0-beta.jar`) | 1.0.0-beta | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/blue-skies-spellbooks-irons-spells-n-spellbooks) |
-| Caelus API (`caelus-forge-3.2.0+1.20.1.jar`) | 3.2.0+1.20.1 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/caelus) |
-| Cataclysm: Spellbooks (`cataclysm_spellbooks-1.2.9-1.20.1-all.jar`) | 1.2.9-1.20.1 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/cataclysm-spellbooks) |
-| irons_chronomancy (`Chronomancy-forge-1.20.1-1.5.jar`) | 1.5 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/chronomancy-irons-spells-addon) |
-| Citadel (`citadel-2.6.3-1.20.1.jar`) | 2.6.3 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/citadel) |
-| class_enhancement_irons_spells (`class-enhancement-irons-spells-1.0.0.jar`) | 1.0.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/class-enhancements-irons-spells-addon) |
-| class_api (`class_api-1.0.1.jar`) | 1.0.1 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/class-api) |
-| class_enhancement (`class_enhancement-1.0.2.jar`) | 1.0.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/class-enhancement) |
-| Cloth Config v10 API (`cloth-config-11.1.136-forge.jar`) | 11.1.136 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/cloth-config) |
-| Clumps (`Clumps-forge-1.20.1-12.0.0.4.jar`) | 12.0.0.4 | performance | [Source](https://modrinth.com/mod/Wnxd13zP) |
-| CodinGlitch's Sorcery (`codinglitchs_sorcery-1.20.1-1.0.0.jar`) | 1.20.1-1.0.0 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/codinglitchs-sorcery) |
-| Controlling (`Controlling-forge-1.20.1-12.0.2.jar`) | 12.0.2 | interface | [Source](https://modrinth.com/mod/xv94TkTM) |
-| Corpse (`corpse-forge-1.20.1-1.0.23.jar`) | 1.20.1-1.0.23 | recovery | [Source](https://modrinth.com/mod/WrpuIfhw) |
-| Cristel Lib (`cristellib-1.1.6-forge.jar`) | 1.1.6 | library | [Source](https://modrinth.com/mod/cl223EMc) |
-| Curios API (`curios-forge-5.14.1+1.20.1.jar`) | 5.14.1+1.20.1 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/curios) |
-| cursed_school (`cursed_school-1.20.1-1.0.16.jar`) | 1.20.1-1.0.16 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/cursed-school-irons-spells-n-spellbooks-addon) |
-| cursespells (`cursespells-1.20.1-1.0.0.jar`) | 1.20.1-1.0.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/cs-curse-spells-irons-spells-addon) |
-| dacxirons (`dacxirons-1.5.4.jar`) | 1.5.4 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/dungeons-and-combat-x-irons-spells) |
-| darkdoppelganger (`darkdoppelganger-10.1.0-1.20.1.jar`) | 10.1.0-1.20.1 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/dark-doppelganger) |
-| Decorative Blocks (`decorative_blocks-forge-1.20.1-4.1.3.jar`) | 4.1.3 | building | [Source](https://modrinth.com/mod/t6BIRVZn) |
-| diegesis (`diegesis-forge-1.20.1-1.0.0-beta.27.jar`) | 1.0.0-beta.27 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/diegesis) |
-| Draconic_spells (`draconic_spells-1.6.jar`) | 1.6 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/draconicspells) |
-| draconicimpulse (`draconicimpulse-3.0.2.jar`) | 3.0.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/draconic-impulse) |
-| dungeons_and_combat (`dungeons_and_combat-1.2.4-forge-1.20.1.jar`) | 1.2.4 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/dungeons-and-combat) |
-| ec_isasb_plugin (`ec_isasb_plugin-1.20.1-1.0.1-all.jar`) | 1.0.1 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/ec-irons-spells-compat) |
-| echo_spellbooks (`Echo-Spellbooks-1.20.1-1.5.0.jar`) | 1.5.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/echo-spellbooks-irons-spells-addon) |
-| eclipse_arcana (`eclipse_arcana-1.20.1-1.7.1.jar`) | 1.20.1-1.7.1 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/eclipse-arcana-irons-spells-addon) |
-| Eldritch Arcana (`eldritch_arcana-1.0.0.jar`) | 1.0.0 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/eldritch-arcana-irons-spells-n-spellbooks-addon) |
-| Elegant spells (`elegant_spells-1.0.0-forge-1.20.1.jar`) | 1.0.0 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/elegant-spells) |
-| testmod (`elemental_mask-1.5.2.jar`) | 1.5.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/elemental-mask-irons-spells-n-spellbooks) |
-| Elemental Reactions (`elemental_reactions-1.3.4.jar`) | 1.3.4 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/elemental-reactions-iss-addon) |
-| Embeddium, Rubidium (Embeddium) (`embeddium-0.3.31+mc1.20.1.jar`) | 0.3.31+mc1.20.1, 0.7.1 | client-performance | [Source](https://www.curseforge.com/minecraft/mc-mods/embeddium) |
-| EnchantmentDescriptions (`EnchantmentDescriptions-Forge-1.20.1-17.1.21.jar`) | 17.1.21 | interface | [Source](https://modrinth.com/mod/UVtY3ZAC) |
-| EntityCulling (`entityculling-forge-1.12.3-mc1.20.1.jar`) | 1.12.3 | client-performance | [Source](https://modrinth.com/mod/NNAgCjsB) |
-| epicfight (`epic-fight-20.14.17-mc1.20.1-forge.jar`) | 20.14.17 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/epic-fight-mod) |
-| Esoteric Spell (`esoteric_spell-1.3.71-all.jar`) | 1.3.71 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/es-esoteric-spells-irons-spells-addon) |
-| ExpandAbility (`expandability-9.0.4.jar`) | 9.0.4 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/expandability) |
-| expanded_combat (`expanded_combat-1.20.1-3.2.7-all.jar`) | 3.2.7 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/expanded-combat) |
-| Explorer's Compass (`ExplorersCompass-1.20.1-1.4.0-forge.jar`) | 1.20.1-1.4.0-forge | exploration | [Source](https://modrinth.com/mod/RV1qfVQ8) |
-| fargo_soul (`fargo_soul-1.20.1.13.jar`) | 1.20.1.13 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/fargo-soul) |
-| Farmer's Delight (`FarmersDelight-1.20.1-1.3.4.jar`) | 1.20.1-1.3.4 | farming | [Source](https://www.curseforge.com/minecraft/mc-mods/farmers-delight) |
-| Ferrite Core (`ferritecore-6.0.1-forge.jar`) | 6.0.1 | performance | [Source](https://modrinth.com/mod/uXXizFIs) |
-| tickinghours (`fivecelestialpillars-1.27.2-forge-1.20.1.jar`) | 1.27.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/five-celestial-pillars-irons-spells-addon) |
-| fortune_spells (`fortune_spells-0.2.21-rc3.jar`) | 0.2.21-rc3 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/meet-your-fight-irons-spells-expansion) |
-| frierenvoid (`frierenvoid-1.20.1-forge-1.11.7.jar`) | 1.11.7 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/frieren-spells-zoltraak-singularity-irons-spells) |
-| Fzzy Config (`fzzy_config-0.7.7+1.20.1+forge.jar`) | 0.7.7+1.20.1+forge | library | [Source](https://modrinth.com/mod/hYykXjDp) |
-| GeckoLib 4 (`geckolib-forge-1.20.1-4.8.4.jar`) | 4.8.4 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/geckolib) |
-| GlitchCore (`GlitchCore-forge-1.20.1-0.0.1.1.jar`) | 0.0.1.1 | library | [Source](https://modrinth.com/mod/s3dmwKy5) |
-| goety (`goety-2.5.61.1.jar`) | 2.5.61.1 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/goety) |
-| goetyiron (`GoetyIron-1.20.1-Forge-2.2.jar`) | 2.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/goety-iron) |
-| grandsigil (`grandsigil-1.20.1-forge-1.6.2.jar`) | 1.6.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/apex-arcana-irons-spells-n-spellbooks-addon) |
-| gtbcs_geomancy_plus (`gtbcs_geomancy_plus-2.0.0-1.20.1.jar`) | 2.0.0-1.20.1 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/gtbcs-geomancy-plus) |
-| GTBC's SpellLib (`gtbcs_spell_lib-2.2.0-1.20.1.jar`) | 2.2.0-1.20.1 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/gtbcs-spelllib) |
-| Guard Villagers (`guardvillagers-1.20.1-1.6.20.jar`) | 1.20.1-1.6.20 | villages | [Source](https://modrinth.com/mod/H1sntfo8) |
-| Handcrafted (`handcrafted-forge-1.20.1-3.0.6.jar`) | 3.0.6 | building | [Source](https://modrinth.com/mod/pJmCFF0p) |
-| diegesis_cauldron (`hands-on-alchemy-forge-mc1.20.1-1.1.0.jar`) | 1.1.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/hands-on-alchemy-irons-alchemist-cauldron) |
-| hydromancy (`hydromancy-forge-mc1.20.1-0.2.0.jar`) | 0.2.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/hydromancy-water-school-for-irons-spells-n) |
-| ias_spellbooks (`ias_spellbooks-1.5.0-1.20.1.jar`) | 1.5.0-1.20.1 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/illage-and-spell-age) |
-| Ice and Fire: Spellbooks (`ice_and_fire_spellbooks-2.3.2-1.20.1.jar`) | 2.3.2-1.20.1 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/ice-and-fire-spellbooks) |
-| Ice and Fire (`iceandfire-2.1.13-1.20.1-beta-5.jar`) | 2.1.13-1.20.1 | encounters | [Source](https://www.curseforge.com/minecraft/mc-mods/ice-and-fire-dragons) |
-| illageandspillage (`illageandspillagerespillaged-1.2.8.jar`) | 1.2.8 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/illage-and-spillage-finally-ported) |
-| iron_spell_soul (`iron_spell_soul-1.20.1.2.jar`) | 1.20.1.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/ironspellsoul) |
-| chixue (`Irons-Spells-Blood-Manipulation-Addon.jar`) | 1.8.13 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/irons-spells-blood-manipulation-addon) |
-| irons_restrictions (`irons_restrictions-1.20.1-1.4.0.jar`) | 1.20.1-1.4.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks-restrictions) |
-| irons_spellbooks_emc (`irons_spellbooks_emc-0.2.0+forge-1.20.1.jar`) | 0.1.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/projecte-emc-for-irons-spellbooks) |
-| Iron's Spell's Delight (`irons_spells_delight-1.1.41.jar`) | 1.1.41 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/isd-irons-spells-delight) |
-| irons_spells_enchantments (`irons_spells_enchantments-1.0.9.jar`) | 1.0.9 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/irons-spells-enchantments-irons-spells-addon) |
-| ironsbotany (`ironsbotany-2.1.3.jar`) | 2.1.3 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/irons-botany) |
-| iss_csw (`iss_csw-0.4.5.jar`) | 0.4.5 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/interlace-spellweaves-irons-spells-and-spellbooks) |
-| iss_elden_ring (`iss_elden_ring-1.2.3.jar`) | 1.2.3 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks-elden-ring) |
-| Jade (`Jade-1.20.1-Forge-11.13.3.jar`) | 11.13.3+forge | interface | [Source](https://modrinth.com/mod/nvQzSEkH) |
-| Just Enough Items (`jei-1.20.1-forge-15.20.0.129.jar`) | 15.20.0.129 | interface | [Source](https://modrinth.com/mod/u6dRKJwZ) |
-| JinxedLib (`JinxedLib-forge-1.20.1-1.0.3.jar`) | 1.0.3 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/jinxedlib) |
-|  (`kotlinforforge-4.13.0-all.jar`) |  | library | [Source](https://modrinth.com/mod/ordsPcFz) |
-| kubejs (`kubejs-forge-2001.6.5-build.26.jar`) | 2001.6.5-build.26 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/kubejs) |
-| l2library (`l2library-2.5.8.jar`) | 2.5.8 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/l2library) |
-| cataclysm (`L_Enders_Cataclysm-3.31.jar`) | 3.31 | encounters | [Source](https://www.curseforge.com/minecraft/mc-mods/lendercataclysm) |
-| LionfishAPI (`lionfishapi-3.0.jar`) | 3.0 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/lionfish-api) |
-| Lootr (`lootr-forge-1.20-0.7.35.94.jar`) | 0.7.35.94 | exploration | [Source](https://modrinth.com/mod/EltpO5cN) |
-| lyra (`lyra-1.20.1.43.jar`) | 1.20.1.43 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/lyra) |
-| Magic Team (`magic_team-2.3.1.jar`) | 2.3.1 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/magic-team) |
-| Magic NPCs (`magicnpcs-0.9.1.jar`) | 0.9.1 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/magic-npcs) |
-| Majo's Spell Enchantment (`MajoSpellEnchantment-Forge-1.20.1-1.2.0.jar`) | 1.20.1-1.2.0 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/majo-spell-enchantment) |
-| Macaw's Bridges (`mcw-bridges-3.1.2-mc1.20.1forge.jar`) | 3.1.2 | building | [Source](https://modrinth.com/mod/GURcjz8O) |
-| Macaw's Doors (`mcw-doors-1.1.5-mc1.20.1forge.jar`) | 1.1.5 | building | [Source](https://modrinth.com/mod/kNxa8z3e) |
-| Macaw's Fences and Walls (`mcw-mcwfences-1.2.1-mc1.20.1forge.jar`) | 1.2.1 | building | [Source](https://modrinth.com/mod/GmwLse2I) |
-| Macaw's Windows (`mcw-mcwwindows-2.4.2-mc1.20.1forge.jar`) | 2.4.2 | building | [Source](https://modrinth.com/mod/C7I0BCni) |
-| Macaw's Roofs (`mcw-roofs-2.3.2-mc1.20.1forge.jar`) | 2.3.2 | building | [Source](https://modrinth.com/mod/B8jaH3P1) |
-| meetyourfight (`meetyourfight-1.20.1-1.6.2.jar`) | 1.20.1-1.6.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/meet-your-fight) |
-| Mine & Spells Bridge (`mine_and_spells-0.60.jar`) | ${file.jarVersion} | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/mine-and-spells) |
-| ModernFix (`modernfix-forge-5.26.2+mc1.20.1.jar`) | 5.26.2+mc1.20.1 | performance | [Source](https://www.curseforge.com/minecraft/mc-mods/modernfix) |
-| Moonlight Library (`moonlight-1.20-2.16.34-forge.jar`) | 1.20-2.16.34 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/selene) |
-| Mouse Tweaks (`MouseTweaks-forge-mc1.20.1-2.25.1.jar`) | 2.25.1 | interface | [Source](https://www.curseforge.com/minecraft/mc-mods/mouse-tweaks) |
-| Mowzie's Mobs (`mowziesmobs-1.8.2.jar`) | 1.8.2 | encounters | [Source](https://www.curseforge.com/minecraft/mc-mods/mowzies-mobs) |
-| Naruto Jutsu - Iron's Spells Addon (`NarutoJutsu-1.20.1-1.3.0.jar`) | 1.3.0 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/naruto-jutsu-irons-spells-addon) |
-| Nature's Compass (`NaturesCompass-1.20.1-1.12.0-forge.jar`) | 1.20.1-1.12.0-forge | exploration | [Source](https://modrinth.com/mod/fPetb5Kh) |
-| nemesis (`nemesis-0.6.0.jar`) | 0.6.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/rivals-that-remember-nemesis-system) |
-| nemesis_arcana (`nemesis_arcana-1.20.1-1.0.1.jar`) | 1.0.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/nemesis-arcana-advanced-nemesis-system-x-irons) |
-| order_quarter_spell (`order_quarter_spell-1.1.0.jar`) | 1.1.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/oqs-order-quarter-spell-irons-spells-addon) |
-| Pact Arcana (`pactmagic-1.20.1-forge-1.0.0.jar`) | 1.0.0 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/pact-arcana-irons-spells-addon) |
-| paladin_spells (`paladin_spells-1.20.1-1.1.4.jar`) | 1.20.1-1.1.4 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/paladin-spells-irons-spells-addon) |
-| Placebo (`Placebo-1.20.1-8.6.3.jar`) | 8.6.3 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/placebo) |
-| Player Animator (`player-animation-lib-forge-1.0.2-rc1+1.20.jar`) | 1.0.2-rc1+1.20 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/playeranimator) |
-| possession_addon (`possession_addon-2.0.0.jar`) | 2.0.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-possession) |
-| penumbra (`Prism-Spellcraft-Forge-1.20.1-1.4.0.jar`) | 1.4.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/prism-spells-irons-spells-addon) |
-| projecte (`ProjectE-1.20.1-PE1.0.1.jar`) | 1.0.1 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/projecte) |
-| pure_spellbook_and_things (`pure_spellbook_and_things-1.2.2-beta.jar`) | 1.2.2-beta | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/pure-spellbook-and-things-irons-spells-n) |
-| Resourceful Lib (`resourcefullib-forge-1.20.1-2.1.29.jar`) | 2.1.29 | library | [Source](https://modrinth.com/mod/G1hIVOrD) |
-| rhino (`rhino-forge-2001.2.3-build.10.jar`) | 2001.2.3-build.10 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/rhino) |
-| An Assotment of Spells (`sarps_spells-0.0.2-beta.jar`) | 0.0.2-beta | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/an-assortment-of-spells) |
-| ScrollShelf (`scrollshelf-1.20.1-1.0.5.jar`) | 1.0.5 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/scrollshelf) |
-| Searchables (`Searchables-forge-1.20.1-1.0.3.jar`) | 1.0.3 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/searchables) |
-| Seven Deadly Sins [Dragonfyre RPG] (`sevendeadlysins-1.2.0-forge-1.20.1.jar`) | 1.2.0 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/seven-deadly-sins-original-sin-awakening) |
-| Simply Swords (`simplyswords-forge-neoforge-1.70.2-1.20.1.jar`) | 1.70.2-1.20.1 | equipment | [Source](https://modrinth.com/mod/bK3Ubu9p) |
-| Simply Tooltips (`SimplyTooltips-forge-0.1.5-1.20.1.jar`) | 0.1.5-1.20.1 | library | [Source](https://modrinth.com/mod/6avVoBVB) |
-| Small Ships (`smallships-forge-1.20.1-2.0.0-b1.4.jar`) | 2.0.0-b1.4 | exploration | [Source](https://www.curseforge.com/minecraft/mc-mods/small-ships) |
-| Sophisticated Backpacks (`sophisticatedbackpacks-1.20.1-3.24.27.1580.jar`) | 3.24.27.1580 | inventory | [Source](https://modrinth.com/mod/TyCTlI4b) |
-| Sophisticated Core (`sophisticatedcore-1.20.1-1.3.8.1524.jar`) | 1.3.8.1524 | library | [Source](https://modrinth.com/mod/nmoqTijg) |
-| specs_irons_spellbooks (`specs_irons_spellbooks-1.6.14-forge-1.20.1.jar`) | 1.6.14 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/spell-codex-irons-spells-n-spellbooks-addon) |
-| Spell Actionbar (`spell_actionbar-1.1.7-forge-1.20.1.jar`) | 1.1.7 | interface | [Source](https://www.curseforge.com/minecraft/mc-mods/spellactionbar) |
-| spell_atlas (`spell_atlas-1.20.1-2.0.8-spellfarer.jar`) | 2.0.8-spellfarer | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/spells-atlas) |
-| spellfarers_journal (`spellfarers_journal-1.20.1-0.1.0.jar`) | 0.1.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/spellfarers-journal) |
-| spells_dwellings (`spells_dwellings-forge-1.20.1-1.1.6.jar`) | 1.1.6 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/spells-dwellings) |
-| Spells Gone Wrong (`spells_gone_wrong-1.20.1-2.0.2.jar`) | 1.20.1-2.0.2 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/spells-gone-wrong) |
-| Spirit Mediumship Spell (`spirit_mediumship_spell-1.4.1-all.jar`) | 1.4.1 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/sms-spirit-mediumship-spell-irons-spells-addon) |
-| starguardian (`starguardian-1.0.6.jar`) | 1.0.6 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/star-guardians-spellbook) |
-| stones (`stones-core_1.20.1_1.1.4.jar`) | 1.1.4 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/stones-core) |
-| stones_irons_bridge (`stones_irons_bridge_1.20.1_forge_1.0.2.1.jar`) | 1.0.2.1 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks-x-stones-compat-reagents) |
-| stormbreaker (`stormbringer-forge-1.20.1-1.10.60.jar`) | 1.10.60 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks-stormbringer) |
-| structure_gel (`structure_gel-1.20.1-2.16.2.jar`) | 2.16.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/structure-gel-api) |
-| Summon Guard (`summon_guard-1.20.1-forge-1.2.0.jar`) | 1.2.0 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/summon-guard-irons-spells-addon) |
-| Supplementaries (`supplementaries-1.20-3.1.43-forge.jar`) | 1.20-3.1.43 | building | [Source](https://www.curseforge.com/minecraft/mc-mods/supplementaries) |
-| tempest_almanac (`tempest_almanac-1.20.1-0.27.1.jar`) | 0.27.1 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/tempest-almanac-irons-spells-n-spellbooks) |
-| TerraBlender (`TerraBlender-forge-1.20.1-3.0.1.10.jar`) | 3.0.1.10 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/terrablender) |
-| Towns and Towers (`Towns-and-Towers-1.12-Fabric+Forge.jar`) | 1.10.2 | villages | [Source](https://modrinth.com/mod/DjLobEOy) |
-| Traveler's Titles (`TravelersTitles-1.20-Forge-4.0.2.jar`) | 1.20-Forge-4.0.2 | interface | [Source](https://modrinth.com/mod/JtifUr64) |
-| traveloptics (`traveloptics-7.2.0-1.20.1.jar`) | 7.2.0-1.20.1 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/to-tweaks-irons-spells) |
-| twilight_spellbooks (`twilight_spellbooks-1.2.0.jar`) | 1.2.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/twilight-spellbooks-irons-spells-n-spellbooks) |
-| twilightforest (`twilightforest-1.20.1-4.3.2508-universal.jar`) | 4.3.2508 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest) |
-| umbral_echoes (`umbral_echoes-1.20.1-0.0.5.jar`) | 0.0.5 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/umbral-echoes-irons-spells-n-spellbooks) |
-| Universal Spell (`universal_spell-1.0.4-all.jar`) | 1.0.4 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/us-universal-spell-irons-spells-addon) |
-| vampire_spells_addon (`vampire_spells_addon-forge-1.20.1-0.0.10.jar`) | 1.20.1-0.0.10 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/vampirism-irons-spells-compatibility) |
-| Waystones (`waystones-forge-1.20.1-14.1.21.jar`) | 14.1.21 | exploration | [Source](https://modrinth.com/mod/LOpKHB2A) |
-| Wind's Spellbooks : Iron's Spells 'n Spellbooks Addon (`wind_spellbooks-1.20.1-1.0.3.jar`) | 1.0.3 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/winds-spellbooks-irons-spells-n-spellbooks-addon) |
-| Ward Ring Extension for Iron's Spells 'n Spellbooks (`wre-1.0.0-forge-1.20.1.jar`) | 1.0.0 | iron-addon | [Source](https://www.curseforge.com/minecraft/mc-mods/ward-ring-extension-for-irons-spells-n-spellbooks) |
-| Xaero's Minimap (`xaerominimap-forge-1.20.1-26.6.0.jar`) | 26.6.0 | interface | [Source](https://modrinth.com/mod/1bokaNcj) |
-| Xaero's World Map (`xaeroworldmap-forge-1.20.1-1.47.0.jar`) | 1.47.0 | interface | [Source](https://modrinth.com/mod/NcUtCpym) |
-| YUNG's API (`YungsApi-1.20-Forge-4.0.6.jar`) | 1.20-Forge-4.0.6 | library | [Source](https://modrinth.com/mod/Ua7DFN59) |
-| YUNG's Better Desert Temples (`YungsBetterDesertTemples-1.20-Forge-3.0.3.jar`) | 1.20-Forge-3.0.3 | structures | [Source](https://modrinth.com/mod/XNlO7sBv) |
-| YUNG's Better Dungeons (`YungsBetterDungeons-1.20-Forge-4.0.4.jar`) | 1.20-Forge-4.0.4 | structures | [Source](https://modrinth.com/mod/o1C1Dkj5) |
-| YUNG's Better Jungle Temples (`YungsBetterJungleTemples-1.20-Forge-2.0.5.jar`) | 1.20-Forge-2.0.5 | structures | [Source](https://modrinth.com/mod/z9Ve58Ih) |
-| YUNG's Better Mineshafts (`YungsBetterMineshafts-1.20-Forge-4.0.4.jar`) | 1.20-Forge-4.0.4 | structures | [Source](https://modrinth.com/mod/HjmxVlSr) |
-| YUNG's Better Nether Fortresses (`YungsBetterNetherFortresses-1.20-Forge-2.0.6.jar`) | 1.20-Forge-2.0.6 | structures | [Source](https://modrinth.com/mod/Z2mXHnxP) |
-| YUNG's Better Ocean Monuments (`YungsBetterOceanMonuments-1.20-Forge-3.0.4.jar`) | 1.20-Forge-3.0.4 | structures | [Source](https://modrinth.com/mod/3dT9sgt4) |
-| YUNG's Better Strongholds (`YungsBetterStrongholds-1.20-Forge-4.0.3.jar`) | 1.20-Forge-4.0.3 | structures | [Source](https://modrinth.com/mod/kidLKymU) |
-| YUNG's Better Witch Huts (`YungsBetterWitchHuts-1.20-Forge-3.0.3.jar`) | 1.20-Forge-3.0.3 | structures | [Source](https://modrinth.com/mod/t5FRdP87) |
-| YUNG's Bridges (`YungsBridges-1.20-Forge-4.0.3.jar`) | 1.20-Forge-4.0.3 | structures | [Source](https://modrinth.com/mod/Ht4BfYp6) |
-| zoltraak_cinematic (`zoltraak_cinematic-forge-1.20.1-2.0.1.jar`) | 2.0.1 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/frieren-flight-irons-spells) |
-| Iron's Spells 'n Spellbooks (`irons_spellbooks-1.20.1-3.16.4.jar`) | 1.20.1-3.16.4 | magic | [Source](https://modrinth.com/mod/s4OWxYQQ) |
-| Iron's Lib (`irons_lib-1.20.1-2.4.0.jar`) | 1.20.1-2.4.0 | library | [Source](https://modrinth.com/mod/9nfaJPtX) |
-| Lodestone (`lodestone-1.20.1-1.6.4.1.jar`) | 1.20.1-1.6.4.1 | library | [Source](https://modrinth.com/mod/bN3xUWdo) |
-| LowDragLib (`ldlib-forge-1.20.1-1.0.52.a.jar`) | 1.0.52.a | library | [Source](https://modrinth.com/mod/B1CBVXHX) |
-| Vampirism, Teamlapen Library (`Vampirism-1.20.1-1.10.17.jar`) | 1.10.17, 1.10.17 | magic-partner | [Source](https://modrinth.com/mod/jVZ0F1wn) |
-| Occultism (`occultism-1.20.1-1.158.0.jar`) | 1.158.0 | magic-partner | [Source](https://modrinth.com/mod/sbJh4AZw) |
-| SmartBrainLib (`SmartBrainLib-forge-1.20.1-1.15.jar`) | 1.15 | library | [Source](https://modrinth.com/mod/PuyPazRT) |
-| Modonomicon (`modonomicon-1.20.1-forge-1.79.3.jar`) | 1.79.3 | library | [Source](https://modrinth.com/mod/692GClaE) |
-| Photon (`photon-forge-1.20.1-1.1.17.jar`) | 1.1.17 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/photon) |
-| attributefix (`AttributeFix-Forge-1.20.1-21.0.5.jar`) | 21.0.5 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/attributefix) |
-| curioslot (`CurioSlot.jar`) | 1.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/curio-slot) |
-| tensura_magic (`Tensura-Magic-Forge-1.20.1-1.27.3.jar`) | 1.27.3 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/tensura-magic-irons-spells-addon) |
-| allthewizardgear (`allthewizardgear-1.20.1-1.1.12.jar`) | 1.20.1-1.1.12 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/all-the-wizard-gear) |
-| icy_iron_spell (`icy_iron_spell-1.0.1.jar`) | 1.0.1 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/icy-iron-spell) |
-| ironbookshelves (`ironbookshelves-1.20.1-1.4.13-forge.jar`) | 1.20.1-1.4.13-forge | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/iron-bookshelves) |
-| isa (`isa-1.20.1-1.2.jar`) | 1.20.1-1.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/irons-spellbooks-recipe-additions-plus) |
-| bigeater_magic (`magic_food_mod-1.23.0-spicystorm.jar`) | 1.23.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/iron-spellbook-bigeater) |
-| origin_and_finality (`origin_and_finality-0.0.7-fix.jar`) | 0.0.12_v13 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/origin-and-finality) |
-| osmiumsmagic (`osmiumsmagic-1.0.5.jar`) | 1.0.5 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/osmiums-magic-irons-spells-n-spellbooks-addon) |
-| recolor_tablet (`recolor_tablet-1.5.0-1.20.1.jar`) | 1.5.0+1.20.1 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks-recolor) |
-| soulmysticism (`soulmysticism-1.0.0.jar`) | 1.0.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/hakoniwa-omen) |
-| thaumicstrike (`thaumicstrike-forge-1.20.1-2.0.4.jar`) | 2.0.4 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/thaumic-skyfall) |
-| thaumicstrike_irons (`thaumicstrike-irons-forge-1.20.1-2.0.3.jar`) | 2.0.3 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/thaumic-skyfall-irons-spells-integration) |
-| wizardshelp (`wizardshelp-1.2.2.jar`) | 1.2.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/wizards-help-irons-spells-n-spellbooks-addon) |
-| Patchouli (`Patchouli-1.20.1-85-FORGE.jar`) | 1.20.1-85-FORGE | library | [Source](https://modrinth.com/mod/nU0bVIaL) |
-| Hazen 'n Stuff (`hazennstuff-watered-down-edition-1.1.2.jar`) | 1.1.2 | iron-addon | [Source](https://modrinth.com/mod/I94FeWYD) |
-| ISS: Magic From The East (`iss_magicfromtheeast-1.20.1-1.1.3.jar`) | 1.20.1-1.1.3 | iron-addon | [Source](https://modrinth.com/mod/NfYqagMx) |
-| Deeper and Darker: Spellbooks (`darkermagic-1.4.0-1.20.1.jar`) | 1.4.0-1.20.1 | iron-addon | [Source](https://modrinth.com/mod/bY4q13Xr) |
-| Deeper and Darker (`deeperdarker-forge-1.20.1-1.3.3.jar`) | 1.3.3 | world | [Source](https://modrinth.com/mod/fnAffV0n) |
-| Galosphere Spellbooks (`galosphere_spellbooks-1.1.3.jar`) | 1.1.3 | iron-addon | [Source](https://modrinth.com/mod/39Nrer0H) |
-| Medieval Buildings (`medieval_buildings-1.20.1-1.1.3-forge.jar`) | 1.1.3 | structures | [Source](https://modrinth.com/mod/sc9lpPiU) |
-| Medieval Buildings [The Nether Edition] (`medieval_buildings_nether_edition-1.20.1-1.0.2-forge.jar`) | 1.0.2 | structures | [Source](https://modrinth.com/mod/9zKI9xOD) |
-| Medieval Buildings [The End Edition] (`forge-medievalend-1.0.1.jar`) | 1.0.1 | structures | [Source](https://modrinth.com/mod/bq6nqeOx) |
-| Epic-Knights: Shields, Armor and Weapons (`epic-knights-1.20.1-forge-10.15.jar`) | 10.15 | equipment | [Source](https://modrinth.com/mod/L6jvzao4) |
-| Medieval Paintings (`medieval_paintings-forge-1.20-1.20.6-7.1.jar`) | 7.1 | building | [Source](https://modrinth.com/mod/mfHP09ru) |
-| The Lost Castle (`tlc_forge-1.0.3-R-1.20.X.jar`) | 1.0.2 | structures | [Source](https://modrinth.com/mod/FGlHZl7X) |
-| Born in Chaos  (`born_in_chaos_[Forge]1.20.1_1.7.5.jar`) | 1.7.5 | encounters | [Source](https://www.curseforge.com/minecraft/mc-mods/born-in-chaos) |
-| Galosphere (`Galosphere-1.20.1-1.5.1-Forge.jar`) | 1.5.0 | world | [Source](https://modrinth.com/mod/Kn7xyQ1v) |
-| ADV's Spell Arts (`advs_spells_arts-1.0.0.a-forge-1.20.1.jar`) | 1.0.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/advs-spell-arts-iss-addon) |
-| Alshanex Familiars Mod (`alshanex_familiars-1.20.1_v4.1.2.jar`) | 1.20.1_v4.1.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/alshanexs-familiars) |
-| FamiliarsLib (`familiarslib-1.20.1-1.11.jar`) | 1.20.1-1.11 | library | [Source](https://www.curseforge.com/minecraft/mc-mods/familiarslib/files/9762521) |
-| 诡厄铁法：黄昏 (`goety_iron_twilight-1.0.0-r69.jar`) | 1.0.0-r69 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/goety-iron-twilight) |
-| Homosapien's Dormant Magic (Iron's Spells Addon) (`homosapiens-dormant-magic-1.0.13.jar`) | 1.0.13 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/homosapiens-dormant-magic-irons-spells-addon) |
-| Hyper 'N Hiei's Shenanigans (`hyper_n_hieis_shenanigans-forge-1.20.1-1.1.2.jar`) | 1.1.2 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/hyper-n-hieis-shenanigans) |
-| Iron's Pockets (`ironspockets-1.20.1-0.0.3.jar`) | 0.0.3 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/irons-pockets-quick-scribe-loadouts-irons-spells-n) |
-| Irons Spell Scroll Ponder (`iss_ponder-forge1.20.1-1.0.3-all.jar`) | 1.0.3 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/irons-spells-3d-cast-preview) |
-| Scrollkeeper's Satchel (`scrollkeepers_satchel-1.20.1-0.0.3.jar`) | 0.0.3 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/scrollkeepers-sachel-irons-spells-n-spellbooks) |
-| SomakeSpells (`somakespells-1.1.0-1.20.1.jar`) | 1.1.0 | owner-added | [Source](https://www.curseforge.com/minecraft/mc-mods/somake-spells-irons-spells-addon) |
-| Babel Core (`babel_core-2.0.0.jar`) | 2.0.0 | library | [Source](https://modrinth.com/mod/ew9qW5hd) |
-| Arcane Horizons: Equipment & Grimoires (`arcane_horizons_equipment_and_grimoires-5.1.0-gateway.17-dev.jar`) | 5.1.0-gateway.17-dev | arcane-horizons | [Source](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/pull/9) |
+The exact hashes are in [pack.lock.json](pack.lock.json). Actual jars accompany the verified GitHub development handoff as three ZIP parts. Mod IDs/versions below are native metadata, not complete server/gameplay certification. Nested jar mods can increase the loader count.
+
+| Archive | Native mod IDs | Native versions |
+|---|---|---|
+| `150kb_reward_box_1.20.1_1.0.4.jar` | reward_box | 1.0.4 |
+| `aaa_particles-forge-1.20.1-2.2.3.jar` | aaa_particles | 2.2.3 |
+| `aces_spell_utils-1.1.1-1.20.1.jar` | aces_spell_utils | 1.1.1-1.20.1 |
+| `acolyte-1.20.1-1.0.0.jar` | acolyte | 1.0.3 |
+| `actionbar_1.20.1_forge_1.0.5.jar` | actionbar | 1.0.5 |
+| `advanced-spell-slot-upgrade-forge-1.20.1-1.0.1.jar` | advanced_spell_slot_upgrade | 1.0.1 |
+| `advs_spells_arts-1.0.0.a-forge-1.20.1.jar` | advs_spells_arts | 1.0.0 |
+| `aether-1.20.1-1.5.2-neoforge.jar` | aether | 1.20.1-1.5.2-neoforge |
+| `aether_chronicles-1.0.1.jar` | aether_chronicles | 1.0.1 |
+| `aether_spellbooks-1.20.1-1.2.3.jar` | aether_spellbooks | 1.2.3 |
+| `alexs_caves_spellbooks-1.2.0.jar` | alexs_caves_spellbooks | 1.2.0 |
+| `alexscaves-2.0.2.jar` | alexscaves | 2.0.2 |
+| `allthewizardgear-1.20.1-1.1.12.jar` | allthewizardgear | 1.20.1-1.1.12 |
+| `alshanex_familiars-1.20.1_v4.1.2.jar` | alshanex_familiars | 1.20.1_v4.1.2 |
+| `amendments-1.20-2.2.6.jar` | amendments | 1.20-2.2.6 |
+| `animewands-1.0.5.jar` | animewands | 1.0.5 |
+| `antimagic-1.0.0.jar` | antimagic | 1.0.0 |
+| `ApothicAttributes-1.20.1-1.3.7.jar` | attributeslib | 1.3.7 |
+| `appleskin-forge-mc1.20.1-2.5.1.jar` | appleskin | 2.5.1+mc1.20.1 |
+| `apprentice_codex-1.0.1.1-mc1.20.1.jar` | apprenticecodex | 1.0.1.1 |
+| `arcane_additions-1.52.0.jar` | arcane_additions | 1.52.0 |
+| `Arcane_EssencePlus.jar` | arcaneessenceblock | 1.0.0 |
+| `arcane_framework-1.20.1-0.0.5.jar` | arcane_framework | 0.0.5 |
+| `arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar` | school_equipment_complements | 5.1.0-realm.19-dev |
+| `arcane_regalia-1.20.1-forge-1.1.4.jar` | arcane_regalia | 1.1.4 |
+| `arcane_spell_sword-1.0.6.jar` | arcane_spell_sword | 1.0.6 |
+| `ArcaneManifestation-1.1.1-forge-1.20.1.jar` | arcane_manifestation | 1.1.1 |
+| `arcanists_equipage-1.0.2-20.1.jar` | arcanists_equipage | 1.0.2-20.1 |
+| `architectury-9.2.14-forge.jar` | architectury | 9.2.14 |
+| `Armed_Mobs_Warfare-1.7.0-1.20.1-forge.jar` | armedmobswarfare | 1.7.0 |
+| `artifacts-forge-9.5.19.jar` | artifacts | 9.5.19 |
+| `artificers_almanac-1.20.1-1.1.3.jar` | artificers_almanac | 1.1.3 |
+| `ashen_grimoire-0.4.2-forge-1.20.1.jar` | ashen_grimoire | 0.4.2 |
+| `atlas_additions-1.3.jar` | atlas_additions | 1.3 |
+| `AttributeFix-Forge-1.20.1-21.0.5.jar` | attributefix | 21.0.5 |
+| `azurelib-neo-1.20.1-3.2.14.jar` | azurelib | 3.2.14 |
+| `babel_core-2.0.0.jar` | babel_core | 2.0.0 |
+| `balm-forge-1.20.1-7.3.44.jar` | balm | 7.3.44 |
+| `better_spellcasting-1.20.1-1.2.0.jar` | better_spellcasting | 1.0.0 |
+| `bettercombat-forge-1.9.0+1.20.1.jar` | bettercombat | 1.9.0+1.20.1 |
+| `beyond-legendary-1.20.1-1.2.2.jar` | beyond_legendary | 1.20.1-1.2.2 |
+| `bielgg_spells-1.7-2-Hotfix2.jar` | bielgg_spells | 1.7-2-Hotfix2 |
+| `BiomesOPlenty-forge-1.20.1-19.0.0.96.jar` | biomesoplenty | 19.0.0.96 |
+| `blatium-1.20.1+0.9.jar` | blatium | 1.20.1+0.9 |
+| `blatium_spellbooks-1.20.1+0.3.jar` | blatium_spellbooks | 1.20.1+0.3 |
+| `blockui-1.20.1-1.0.193.jar` | blockui | 1.20.1-1.0.193 |
+| `BloodMagic-1.18-1.20.1-3.3.8-50.jar` | bloodmagic | 3.3.8-50 |
+| `blue_skies-1.20.1-1.3.31.jar` | blue_skies | 1.3.31 |
+| `blueprint-1.20.1-7.1.5.jar` | blueprint | 7.1.5 |
+| `bookbinders-almanac-1.20.1-0.18.0.jar` | bookbinders_almanac | 0.18.0 |
+| `Bookshelf-Forge-1.20.1-20.2.15.jar` | bookshelf | 20.2.15 |
+| `born_in_chaos_[Forge]1.20.1_1.7.5.jar` | born_in_chaos_v1 | 1.7.5 |
+| `Botania-1.20.1-456-FORGE.jar` | botania | 1.20.1-456-FORGE |
+| `breathtaking_magic-4.7.3-telekinesis-particle-lock.jar` | breathtaking_magic | 4.7.3-telekinesis-particle-lock |
+| `BrewinAndChewin-1.20.1-3.2.1.jar` | brewinandchewin | 1.20.1-3.2.1 |
+| `bsspellbooks-1.0.0-beta.jar` | bsspellbooks | 1.0.0-beta |
+| `caelus-forge-3.2.0+1.20.1.jar` | caelus | 3.2.0+1.20.1 |
+| `calamity_spells-1.20.1-4.1.2.jar` | calamity_spells | 4.1.2 |
+| `CasterCuriosBonus-1.20.1-1.1.5.jar` | caster_curios_bonus | 1.20.1-1.1.5 |
+| `Cataclysm-SpellBosses-Forge-1.20.1-1.20.jar` | cataclysm_spellbosses | 1.20.1-1.20 |
+| `cataclysm_spellbooks-1.2.9-1.20.1-all.jar` | cataclysm_spellbooks | 1.2.9-1.20.1 |
+| `caverns_and_chasms-1.20.1-2.1.3.jar` | caverns_and_chasms | 2.1.3 |
+| `caverns_and_chasms_spellbooks-1.1.2.jar` | caverns_and_chasms_spellbooks | 1.1.2 |
+| `chilib-1.4.0-1.20.1.jar` | chilib | 1.4.0-1.20.1 |
+| `ChronicleMatrix-1.20.1-1.0.0.jar` | arcanetree | 1.0.0 |
+| `Chronomancy-forge-1.20.1-1.5.jar` | irons_chronomancy | 1.5 |
+| `citadel-2.6.3-1.20.1.jar` | citadel | 2.6.3 |
+| `class-enhancement-irons-spells-1.0.0.jar` | class_enhancement_irons_spells | 1.0.0 |
+| `class_api-1.0.1.jar` | class_api | 1.0.1 |
+| `class_enhancement-1.0.2.jar` | class_enhancement | 1.0.2 |
+| `cloth-config-11.1.136-forge.jar` | cloth_config | 11.1.136 |
+| `Clumps-forge-1.20.1-12.0.0.4.jar` | clumps | 12.0.0.4 |
+| `codinglitchs_sorcery-1.20.1-1.0.0.jar` | codinglitchs_sorcery | 1.20.1-1.0.0 |
+| `CombatEvolution-2.3.8.1-Forge-1.20.1.jar` | combat_evolution | 2.3.8.1 |
+| `combatroll-forge-1.3.3+1.20.1.jar` | combatroll | 1.3.3+1.20.1 |
+| `constructs_casting-2.2.5.jar` | constructs_casting | 2.2.5 |
+| `ContractMaid-1.0.4-1.20.1.jar` | maidgacha | 1.0.4 |
+| `Controlling-forge-1.20.1-12.0.2.jar` | controlling | 12.0.2 |
+| `corpse-forge-1.20.1-1.0.23.jar` | corpse | 1.20.1-1.0.23 |
+| `cosmeticarmorreworked-1.20.1-v1a.jar` | cosmeticarmorreworked | 1.20.1-v1a |
+| `covenant_of_the_seven-2.2.6-hotfix.jar` | covenant_of_the_seven | 2.2.6-hotfix |
+| `cristellib-1.1.6-forge.jar` | cristellib | 1.1.6 |
+| `curios-forge-5.14.1+1.20.1.jar` | curios | 5.14.1+1.20.1 |
+| `CurioSlot.jar` | curioslot | 1.0 |
+| `cursed_school-1.20.1-1.0.16.jar` | cursed_school | 1.20.1-1.0.16 |
+| `cursespells-1.20.1-1.0.0.jar` | cursespells | 1.20.1-1.0.0 |
+| `dac_epicfied-2.0.1.jar` | dac_epicfied | 2.0.1 |
+| `dacxirons-1.5.4.jar` | dacxirons | 1.5.4 |
+| `darkdoppelganger-10.1.0-1.20.1.jar` | darkdoppelganger | 10.1.0-1.20.1 |
+| `darkermagic-1.4.0-1.20.1.jar` | darkermagic | 1.4.0-1.20.1 |
+| `decorative_blocks-forge-1.20.1-4.1.3.jar` | decorative_blocks | 4.1.3 |
+| `deeperdarker-forge-1.20.1-1.3.3.jar` | deeperdarker | 1.3.3 |
+| `demonlordboss-1.0.0.jar` | demonlordboss | 1.0.0 |
+| `diegesis-forge-1.20.1-1.0.0-beta.27.jar` | diegesis | 1.0.0-beta.27 |
+| `dnmmod-1.1.2-1.20.1-hotfix.jar` | dnmmod | 1.1.2-1.20.1-hotfix |
+| `doggy_talents_magic-0.1-SNAPSHOT.jar` | doggy_talents_magic | 0.1-SNAPSHOT |
+| `DoggyTalentsNext-1.20.1-1.19.3.jar` | doggytalents | 1.19.3 |
+| `domum_ornamentum-1.20.1-1.0.296-universal.jar` | domum_ornamentum | 1.20.1-1.0.296 |
+| `draconic_spells-1.6.jar` | draconic_spells | 1.6 |
+| `draconicimpulse-3.0.2.jar` | draconicimpulse | 3.0.2 |
+| `dungeons_and_combat-1.2.4-forge-1.20.1.jar` | dungeons_and_combat | 1.2.4 |
+| `ec_isasb_plugin-1.20.1-1.0.1-all.jar` | ec_isasb_plugin | 1.0.1 |
+| `Echo-Spellbooks-1.20.1-1.5.0.jar` | echo_spellbooks | 1.5.0 |
+| `eclipse_arcana-1.20.1-1.8.0.jar` | eclipse_arcana | 1.20.1-1.8.0 |
+| `efiscompat-2.6.0.jar` | efiscompat | 2.6.0 |
+| `eldersorcery-1.20.1-0.23.2.jar` | eldersorcery | 0.23.2 |
+| `eldritch_arcana-1.0.0.jar` | eldritch_arcana | 1.0.0 |
+| `elegant_spells-1.0.0-forge-1.20.1.jar` | elegant_spells | 1.0.0 |
+| `elemental_mask-1.5.2.jar` | testmod | 1.5.2 |
+| `elemental_reactions-1.3.4.jar` | elemental_reactions | 1.3.4 |
+| `elemental_synergies-1.0.4-free-trial-edition-without-cs.jar` | elemental_synergies | 1.0.4 |
+| `elven_realms_arcana-1.0.0.jar` | elven_realms_arcana | 1.0.0 |
+| `embeddium-0.3.31+mc1.20.1.jar` | embeddium, rubidium | 0.3.31+mc1.20.1, 0.7.1 |
+| `EnchantmentDescriptions-Forge-1.20.1-17.1.21.jar` | enchdesc | 17.1.21 |
+| `EnigmaticLegacy-2.30.1.jar` | enigmaticlegacy | 2.30.1 |
+| `entityculling-forge-1.12.3-mc1.20.1.jar` | entityculling | 1.12.3 |
+| `entomology_spell-1.6.3.jar` | entomology_spell | 1.6.3 |
+| `epic-fight-20.14.17-mc1.20.1-forge.jar` | epicfight | 20.14.17 |
+| `epic-fight-invincible-lib-20.14.8.2-mc1.20.1-forge.jar` | invincible | 20.14.8.2 |
+| `epic-knights-1.20.1-forge-10.15.jar` | magistuarmory | 10.15 |
+| `epic_fight_avalon-20.12.6.5.jar` | epic_fight_avalon | 20.12.6.5 |
+| `EpicFight Nightfall-3.4.2-all.jar` | efn | 3.4.2 |
+| `epicfight-extra-1.2.1-mc1.20.1-forge-all.jar` | epicfightx | 1.2.1 |
+| `EpicFight-Resurrection-forge1.20.1-0.20.12.2.jar` | cdmoveset | 2.0 |
+| `esoteric_spell-1.3.71-all.jar` | esoteric_spell | 1.3.71 |
+| `expandability-9.0.4.jar` | expandability | 9.0.4 |
+| `expanded_combat-1.20.1-3.2.7-all.jar` | expanded_combat | 3.2.7 |
+| `ExplorersCompass-1.20.1-1.4.0-forge.jar` | explorerscompass | 1.20.1-1.4.0-forge |
+| `familiarslib-1.20.1-1.11.jar` | familiarslib | 1.20.1-1.11 |
+| `fantasy-armor-1.3.1-1.20.1-forge.jar` | fantasy_armor | 1.3.1-1.20.1 |
+| `fargo_soul-1.20.1.13.jar` | fargo_soul | 1.20.1.13 |
+| `farmers_spell-1.0.7-1.20.1.jar` | farmers_spell | 1.0.7-1.20.1 |
+| `FarmersDelight-1.20.1-1.3.4.jar` | farmersdelight | 1.20.1-1.3.4 |
+| `ferritecore-6.0.1-forge.jar` | ferritecore | 6.0.1 |
+| `fivecelestialpillars-1.27.2-forge-1.20.1.jar` | tickinghours | 1.27.2 |
+| `FlowerField-Forge-mc1.20.1-1.0.2.jar` | flowerfield | 1.0.2 |
+| `forge-medievalend-1.0.1.jar` | medievalend | 1.0.1 |
+| `forgotten-gods-1.20.1-forge-1.5.1.jar` | forgottengods | 1.5.1 |
+| `forgotten-gods-irons-1.20.1-forge-1.0.0.jar` | forgotten_gods_irons | 1.0.0 |
+| `forgotten_legends-1.9.14.jar` | forgotten_legends | 1.9.14 |
+| `fortune_spells-0.2.21-rc3.jar` | fortune_spells | 0.2.21-rc3 |
+| `frierenvoid-1.20.1-forge-1.11.7.jar` | frierenvoid | 1.11.7 |
+| `Frozen_Dominion_Spells-1.0.7.jar` | frozen_dominion_spells | 1.0.7 |
+| `ftb-library-forge-2001.2.13.jar` | ftblibrary | 2001.2.13 |
+| `ftb-quests-forge-2001.4.22.jar` | ftbquests | 2001.4.22 |
+| `ftb-teams-forge-2001.3.2.jar` | ftbteams | 2001.3.2 |
+| `fzzy_config-0.7.7+1.20.1+forge.jar` | fzzy_config | 0.7.7+1.20.1+forge |
+| `Galosphere-1.20.1-1.5.1-Forge.jar` | galosphere | 1.5.0 |
+| `galosphere_spellbooks-1.1.3.jar` | galosphere_spellbooks | 1.1.3 |
+| `geckolib-forge-1.20.1-4.8.4.jar` | geckolib | 4.8.4 |
+| `GlitchCore-forge-1.20.1-0.0.1.1.jar` | glitchcore | 0.0.1.1 |
+| `goety-2.5.61.1.jar` | goety | 2.5.61.1 |
+| `goety_iron_twilight-1.0.0-r69.jar` | goety_iron_twilight | 1.0.0-r69 |
+| `GoetyIron-1.20.1-Forge-2.2.jar` | goetyiron | 2.2 |
+| `golemmagicka-0.2.1.jar` | golemmagicka | 0.2.1 |
+| `grandsigil-1.20.1-forge-1.6.2.jar` | grandsigil | 1.6.2 |
+| `GrimoireOfGaia4-1.20.1-4.0.0-alpha.12.jar` | grimoireofgaia | 4.0.0-alpha.12 |
+| `GrimoireOfGaiaSpells-1.20.1-1.2.0.jar` | gogspells | 1.20.1-1.2.0 |
+| `gtbcs_geomancy_plus-2.0.0-1.20.1.jar` | gtbcs_geomancy_plus | 2.0.0-1.20.1 |
+| `gtbcs_spell_lib-2.2.0-1.20.1.jar` | gtbcs_spell_lib | 2.2.0-1.20.1 |
+| `guardvillagers-1.20.1-1.6.20.jar` | guardvillagers | 1.20.1-1.6.20 |
+| `handcrafted-forge-1.20.1-3.0.6.jar` | handcrafted | 3.0.6 |
+| `hands-on-alchemy-forge-mc1.20.1-1.1.0.jar` | diegesis_cauldron | 1.1.0 |
+| `hazennstuff-watered-down-edition-1.1.2.jar` | hazennstuff | 1.1.2 |
+| `HealthLimitFix-1.0.0-forge-1.20.1.jar` | healthlimitfix | 1.0.0 |
+| `hexcasting-forge-1.20.1-0.11.4.jar` | hexcasting | 0.11.4 |
+| `hmag-forge-mc1.20.1-9.0.39.jar` | hmag | 9.0.39 |
+| `HMaGSpells-1.20.1-1.1.0.jar` | hmagspells | 1.20.1-1.1.0 |
+| `homosapiens-dormant-magic-1.0.13.jar` | dormantmagic | 1.0.13 |
+| `hydromancy-forge-mc1.20.1-0.2.0.jar` | hydromancy | 0.2.0 |
+| `hyper_n_hieis_shenanigans-forge-1.20.1-1.1.2.jar` | hyper_n_hieis_shenanigans | 1.1.2 |
+| `ias_spellbooks-1.5.0-1.20.1.jar` | ias_spellbooks | 1.5.0-1.20.1 |
+| `ice_and_fire_spellbooks-2.3.2-1.20.1.jar` | ice_and_fire_spellbooks | 2.3.2-1.20.1 |
+| `iceandfire-2.1.13-1.20.1-beta-5.jar` | iceandfire | 2.1.13-1.20.1 |
+| `icy_iron_spell-1.0.1.jar` | icy_iron_spell | 1.0.1 |
+| `illageandspillagerespillaged-1.2.8.jar` | illageandspillage | 1.2.8 |
+| `inline-forge-1.20.1-1.2.2.jar` | inline | 1.20.1-1.2.2 |
+| `ioticspellbooks-1.1.0.jar` | ioticspellbooks | 1.1.0 |
+| `iron_rune_forging-1.D.jar` | iron_rune_forging | 1.D |
+| `iron_spell_soul-1.20.1.2.jar` | iron_spell_soul | 1.20.1.2 |
+| `ironbookshelves-1.20.1-1.4.13-forge.jar` | ironbookshelves | 1.20.1-1.4.13-forge |
+| `Irons-Spells-Blood-Manipulation-Addon.jar` | chixue | 1.8.13 |
+| `irons_lib-1.20.1-2.4.0.jar` | irons_lib | 1.20.1-2.4.0 |
+| `irons_restrictions-1.20.1-1.4.0.jar` | irons_restrictions | 1.20.1-1.4.0 |
+| `irons_spellbooks-1.20.1-3.16.4.jar` | irons_spellbooks | 1.20.1-3.16.4 |
+| `irons_spellbooks_emc-0.2.0+forge-1.20.1.jar` | irons_spellbooks_emc | 0.1.0 |
+| `irons_spells_delight-1.1.41.jar` | irons_spells_delight | 1.1.41 |
+| `irons_spells_enchantments-1.0.9.jar` | irons_spells_enchantments | 1.0.9 |
+| `irons_spells_js-1.20.1-6.5-3.16-r3-release.jar` | irons_spells_js | 6.5-3.16-r3 |
+| `ironsbotany-2.1.3.jar` | ironsbotany | 2.1.3 |
+| `ironspockets-1.20.1-0.0.3.jar` | ironspockets | 0.0.3 |
+| `isa-1.20.1-1.2.jar` | isa | 1.20.1-1.2 |
+| `iss_csw-0.4.5.jar` | iss_csw | 0.4.5 |
+| `iss_elden_ring-1.2.3.jar` | iss_elden_ring | 1.2.3 |
+| `iss_fantasy_addon-1.0.4-1.20.1-forge.jar` | iss_fantasy_addon | 1.0.4 |
+| `iss_magicfromtheeast-1.20.1-1.1.3.jar` | iss_magicfromtheeast | 1.20.1-1.1.3 |
+| `iss_ponder-forge1.20.1-1.0.3-all.jar` | iss_ponder | 1.0.3 |
+| `iss_scroll_description-1.0.0.jar` | iss_scroll_description | 1.0.0 |
+| `ISS_VirtualWitchArrangement-Forge-1.20.1-1.0.0.jar` | virtualwitcharrangement | 1.20.1-1.0.0 |
+| `issbotania-1.20.1-1.0.1.jar` | issbotania | 1.0.1 |
+| `issspell_research-1.1.0.jar` | issspell_research | 1.1.0 |
+| `Jade-1.20.1-Forge-11.13.3.jar` | jade | 11.13.3+forge |
+| `jei-1.20.1-forge-15.75.0.244.jar` | jei | 15.75.0.244 |
+| `JinxedLib-forge-1.20.1-1.0.3.jar` | jinxedlib | 1.0.3 |
+| `kotlinforforge-4.13.0-all.jar` | (library/metadata review) | see archive |
+| `kubejs-forge-2001.6.5-build.26.jar` | kubejs | 2001.6.5-build.26 |
+| `l2library-2.5.8.jar` | l2library | 2.5.8 |
+| `L_Enders_Cataclysm-3.31.jar` | cataclysm | 3.31 |
+| `ldlib-forge-1.20.1-1.0.52.a.jar` | ldlib | 1.0.52.a |
+| `lionfishapi-3.0.jar` | lionfishapi | 3.0 |
+| `lla_rings-1.1.0-forge-1.20.1.jar` | lla_rings | 1.0.0 |
+| `lodestone-1.20.1-1.6.4.1.jar` | lodestone | 1.20.1-1.6.4.1 |
+| `lootr-forge-1.20-0.7.35.94.jar` | lootr | 0.7.35.94 |
+| `lyra-1.20.1.43.jar` | lyra | 1.20.1.43 |
+| `magic_food_mod-1.23.0-spicystorm.jar` | bigeater_magic | 1.23.0 |
+| `magic_team-2.3.1.jar` | magic_team | 2.3.1 |
+| `magiccircles-1.2.2-1.20.1.jar` | magiccircles | 1.2.2-1.20.1 |
+| `magicnpcs-0.9.1.jar` | magicnpcs | 0.9.1 |
+| `majobroom-forge-1.20.1-2.0.2.jar` | majobroom | 2.0.2 |
+| `MajoSpellEnchantment-Forge-1.20.1-1.2.0.jar` | majospellenchantment | 1.20.1-1.2.0 |
+| `Mantle-1.20.1-1.11.128.jar` | mantle | 1.11.128 |
+| `mcw-bridges-3.1.2-mc1.20.1forge.jar` | mcwbridges | 3.1.2 |
+| `mcw-doors-1.1.5-mc1.20.1forge.jar` | mcwdoors | 1.1.5 |
+| `mcw-mcwfences-1.2.1-mc1.20.1forge.jar` | mcwfences | 1.2.1 |
+| `mcw-mcwwindows-2.4.2-mc1.20.1forge.jar` | mcwwindows | 2.4.2 |
+| `mcw-roofs-2.3.2-mc1.20.1forge.jar` | mcwroofs | 2.3.2 |
+| `medieval_buildings-1.20.1-1.1.3-forge.jar` | medieval_buildings | 1.1.3 |
+| `medieval_buildings_nether_edition-1.20.1-1.0.2-forge.jar` | medieval_nether | 1.0.2 |
+| `medieval_paintings-forge-1.20-1.20.6-7.1.jar` | medieval_paintings | 7.1 |
+| `meetyourfight-1.20.1-1.6.0.jar` | meetyourfight | 1.20.1-1.6.0 |
+| `mezz_config-1.20.1-forge-0.7.4.jar` | mezz_config | 0.7.4 |
+| `mine_and_spells-0.60.jar` | mine_and_spells | ${file.jarVersion} |
+| `minecolonies-1.20.1-1.1.1318.jar` | minecolonies | 1.20.1-1.1.1318 |
+| `minecolonies-mages-v2.5.0-forge-1.20.1.jar` | minecoloniesmages | 2.5.0 |
+| `modernfix-forge-5.26.2+mc1.20.1.jar` | modernfix | 5.26.2+mc1.20.1 |
+| `modonomicon-1.20.1-forge-1.79.3.jar` | modonomicon | 1.79.3 |
+| `modulargolems-2.7.9.jar` | modulargolems | 2.7.9 |
+| `monsterspellbooks-1.20.1-0.0.14.jar` | monsterspellbooks | 1.20.1-0.0.14 |
+| `moonlight-1.20-2.16.34-forge.jar` | moonlight | 1.20-2.16.34 |
+| `MouseTweaks-forge-mc1.20.1-2.25.1.jar` | mousetweaks | 2.25.1 |
+| `mowziesmobs-1.8.2.jar` | mowziesmobs | 1.8.2 |
+| `moyan_s_superior_sorcery-1.2.0.jar` | moyan_s_superior_sorcery | 1.2.0 |
+| `multipiston-1.20-1.2.43-RELEASE.jar` | multipiston | 1.20-1.2.43-RELEASE |
+| `mysterious_spells-1.42.jar` | wangs_spells | 1.0.0 |
+| `MythicArts-Runic-1.0.6.jar` | mythicarts_runic | 1.0.6 |
+| `NarutoJutsu-1.20.1-1.3.0.jar` | narutojutsu | 1.3.0 |
+| `NaturesAura-39.4.jar` | naturesaura | 39.4 |
+| `NaturesCompass-1.20.1-1.12.0-forge.jar` | naturescompass | 1.20.1-1.12.0-forge |
+| `nemesis-0.6.0.jar` | nemesis | 0.6.0 |
+| `nemesis_arcana-1.20.1-1.0.1.jar` | nemesis_arcana | 1.0.0 |
+| `NEO_Armor_Layers_Compat-0.1.1-forge-1.20.1.jar` | neo_armor_layers_compat | 0.1.1 |
+| `obsidian_arsenal-1.0.14.jar` | obsidian_arsenal | 1.0.14 |
+| `occultism-1.20.1-1.158.0.jar` | occultism | 1.158.0 |
+| `order_quarter_spell-1.1.0.jar` | order_quarter_spell | 1.1.0 |
+| `origin_and_finality-0.0.7-fix.jar` | origin_and_finality | 0.0.12_v13 |
+| `origins-forge-1.20.1-1.10.0.9-all.jar` | origins | 1.20.1-1.10.0.9 |
+| `osmiumsmagic-1.0.5.jar` | osmiumsmagic | 1.0.5 |
+| `overlord_spells-1.20.1-1.5.0.jar` | overlord_spells | 1.5.0 |
+| `pactmagic-1.20.1-forge-1.0.0.jar` | pactmagic | 1.0.0 |
+| `paladin_spells-1.20.1-1.1.4.jar` | paladin_spells | 1.20.1-1.1.4 |
+| `Patchouli-1.20.1-85-FORGE.jar` | patchouli | 1.20.1-85-FORGE |
+| `pathbound-0.1.0-alpha49.jar` | pathbound | 0.1.0-alpha49 |
+| `paucal-0.6.0+1.20.1-forge.jar` | paucal | 0.6.0+1.20.1-forge |
+| `Pehkui-3.8.2+1.20.1-forge.jar` | pehkui | 3.8.2+1.20.1-forge |
+| `photon-forge-1.20.1-1.1.17.jar` | photon | 1.1.17 |
+| `Placebo-1.20.1-8.6.3.jar` | placebo | 8.6.3 |
+| `player-animation-lib-forge-1.0.2-rc1+1.20.jar` | playeranimator | 1.0.2-rc1+1.20 |
+| `possession_addon-2.0.0.jar` | possession_addon | 2.0.0 |
+| `Prism-Spellcraft-Forge-1.20.1-1.4.0.jar` | penumbra | 1.4.0 |
+| `ProjectE-1.20.1-PE1.0.1.jar` | projecte | 1.0.1 |
+| `pure_spellbook_and_things-1.2.2-beta.jar` | pure_spellbook_and_things | 1.2.2-beta |
+| `Rats-1.20.1-8.1.3.jar` | rats | 1.20.1-8.1.3 |
+| `rats_and_magic-1.0.24.jar` | pandace_ratlantean, pandace_ratarcana | 1.16.5, 1.1.0 |
+| `recolor_tablet-1.5.0-1.20.1.jar` | recolor_tablet | 1.5.0+1.20.1 |
+| `resourcefullib-forge-1.20.1-2.1.29.jar` | resourcefullib | 2.1.29 |
+| `rhino-forge-2001.2.3-build.10.jar` | rhino | 2001.2.3-build.10 |
+| `roacw-1.2.4.jar` | roacw | 1.2.4 |
+| `runicclasses-0.1.5.jar` | runicclasses | 0.1.5 |
+| `runicskills-2.4.8.jar` | runicskills | 2.4.8 |
+| `safefall-1.20.1-0.0.1.jar` | safefall | 1.20.1-0.0.1 |
+| `sarps_spells-0.0.4-beta.jar` | sarps_spells | 0.0.4-beta |
+| `sbfc-1.20.1-1.0.1.jar` | sbfc | 1.0.1 |
+| `scrollkeepers_satchel-1.20.1-0.0.3.jar` | scrollkeepers_satchel | 0.0.3 |
+| `scrollshelf-1.20.1-1.0.5.jar` | scrollshelf | 1.0.5 |
+| `Searchables-forge-1.20.1-1.0.3.jar` | searchables | 1.0.3 |
+| `sevendeadlysins-1.2.0-forge-1.20.1.jar` | sevendeadlysins | 1.2.0 |
+| `sigilcast-1.1.3-mc1.20.1-forge.jar` | sigilcast | 1.1.3 |
+| `simplyswords-forge-neoforge-1.70.2-1.20.1.jar` | simplyswords | 1.70.2-1.20.1 |
+| `SimplyTooltips-forge-0.1.5-1.20.1.jar` | simplytooltips | 0.1.5-1.20.1 |
+| `Skillbound-Origins-Forge-1.20.1-2.7.1.jar` | skillbound_origins | 2.7.1 |
+| `smallships-2.0.2-forge-1.20.1.jar` | smallships | 2.0.2 |
+| `SmartBrainLib-forge-1.20.1-1.15.jar` | smartbrainlib | 1.15 |
+| `somakespells-1.1.0-1.20.1.jar` | somakespells | 1.1.0 |
+| `sophisticatedbackpacks-1.20.1-3.24.27.1580.jar` | sophisticatedbackpacks | 3.24.27.1580 |
+| `sophisticatedcore-1.20.1-1.3.8.1524.jar` | sophisticatedcore | 1.3.8.1524 |
+| `soulmysticism-1.0.0.jar` | soulmysticism | 1.0.0 |
+| `specs_irons_spellbooks-1.6.14-forge-1.20.1.jar` | specs_irons_spellbooks | 1.6.14 |
+| `spell_actionbar-1.1.7-forge-1.20.1.jar` | spell_actionbar | 1.1.7 |
+| `spell_atlas-1.20.1-2.1.0.jar` | spell_atlas | 2.1.0 |
+| `spellfarers_journal-1.20.1-0.1.0.jar` | spellfarers_journal | 0.1.0 |
+| `spellranks-1.5.4-1.20.1.jar` | spellranks | 1.5.4-1.20.1 |
+| `SpellRanks-Vampirism-1.0-Forge-1.20.1.jar` | spellranks_vampirism | 1.3.0 |
+| `spells_dwellings-forge-1.20.1-1.1.6.jar` | spells_dwellings | 1.1.6 |
+| `spells_gone_wrong-1.20.1-2.0.2.jar` | spells_gone_wrong | 1.20.1-2.0.2 |
+| `spelltrails-forge-mc1.20.1-0.1.1.jar` | spelltrails | 0.1.1 |
+| `spirit_mediumship_spell-1.4.1-all.jar` | spirit_mediumship_spell | 1.4.1 |
+| `starguardian-1.0.8.jar` | starguardian | 1.0.8 |
+| `statusmod-1.17.0.jar` | statusmod | 1.17.0 |
+| `stones-core_1.20.1_1.1.4.jar` | stones | 1.1.4 |
+| `stones_irons_bridge_1.20.1_forge_1.0.2.1.jar` | stones_irons_bridge | 1.0.2.1 |
+| `stormbringer-forge-1.20.1-1.10.60.jar` | stormbreaker | 1.10.60 |
+| `structure_gel-1.20.1-2.16.2.jar` | structure_gel | 2.16.2 |
+| `structurize-1.20.1-1.0.826.jar` | structurize | 1.20.1-1.0.826 |
+| `summon_guard-1.20.1-forge-1.2.0.jar` | summon_guard | 1.2.0 |
+| `supplementaries-1.20-3.1.43-forge.jar` | supplementaries | 1.20-3.1.43 |
+| `TConstruct-1.20.1-3.12.1.231.jar` | tconstruct | 3.12.1.231 |
+| `tempest_almanac-1.20.1-0.27.1.jar` | tempest_almanac | 0.27.1 |
+| `temponottime-forge-1.20.1-1.4.1.jar` | temponottime | 1.4.1 |
+| `Tensura-Magic-Forge-1.20.1-1.27.3.jar` | tensura_magic | 1.27.3 |
+| `TerraBlender-forge-1.20.1-3.0.1.10.jar` | terrablender | 3.0.1.10 |
+| `thaumicstrike-forge-1.20.1-2.0.4.jar` | thaumicstrike | 2.0.4 |
+| `thaumicstrike-irons-forge-1.20.1-2.0.3.jar` | thaumicstrike_irons | 2.0.3 |
+| `tinkers_spellbooks-1.20.1-forge-1.0.0.jar` | tinkers_spellbooks | 1.0.0 |
+| `tlc_forge-1.0.3-R-1.20.X.jar` | tlc | 1.0.2 |
+| `touhou_little_maid_spell-1.9.4.2-forge-mc1.20.1-all.jar` | (library/metadata review) | see archive |
+| `touhoulittlemaid-1.5.3-forge+mc1.20.1.jar` | touhou_little_maid | 1.5.3-forge+mc1.20.1 |
+| `Towns-and-Towers-1.12-Fabric+Forge.jar` | t_and_t | 1.10.2 |
+| `towntalk-1.20.1-1.1.0.jar` | towntalk | 1.1.0 |
+| `TravelersTitles-1.20-Forge-4.0.2.jar` | travelerstitles | 1.20-Forge-4.0.2 |
+| `traveloptics-7.2.0-1.20.1.jar` | traveloptics | 7.2.0-1.20.1 |
+| `twilight_spellbooks-1.2.0.jar` | twilight_spellbooks | 1.2.0 |
+| `twilightforest-1.20.1-4.3.2508-universal.jar` | twilightforest | 4.3.2508 |
+| `umbral_echoes-1.20.1-0.0.5.jar` | umbral_echoes | 0.0.5 |
+| `unholyhexcraft-forge-1.2.7.jar` | unholyhexcraft | 1.2.7 |
+| `unified_combat-1.20.1-1.0.1.jar` | unified_combat | 1.0.0 |
+| `universal_spell-1.0.4-all.jar` | universal_spell | 1.0.4 |
+| `unraveling_spells-1.20.1-1.3.0b.jar` | unraveling_spells | 1.20.1-1.3.0b |
+| `vampire_spells_addon-forge-1.20.1-0.0.10.jar` | vampire_spells_addon | 1.20.1-0.0.10 |
+| `Vampirism-1.20.1-1.10.17.jar` | vampirism, teamlapenlib | 1.10.17 |
+| `VIRA_Arcana-1.20.1-1.0.0-forge.jar` | vira_arcana | 1.0.0 |
+| `voicechat-forge-1.20.1-2.6.22.jar` | voicechat, voicechat_api | 1.20.1-2.6.22, 2.6.20 |
+| `waystones-forge-1.20.1-14.1.21.jar` | waystones | 14.1.21 |
+| `WeaponsOfMiracles-2.0.171-mc1.20.1-forge.jar` | wom | 2.0.171 |
+| `wildkin_mythic_realms-1.0.0.jar` | wildkin_mythic_realms | 1.0.0 |
+| `wind_spellbooks-1.20.1-1.0.3.jar` | wind_spellbooks | 1.0.3 |
+| `witchbroomcompat-1.0.1.jar` | witchbroomcompat | 1.0.1 |
+| `wizardshelp-1.2.2.jar` | wizardshelp | 1.2.2 |
+| `womplus-20.14.1.3.7.jar` | womplus | 20.14.1.3.7 |
+| `wre-1.0.0-forge-1.20.1.jar` | wre | 1.0.0 |
+| `ws_effect_lib-1.61.jar` | ws_effect_lib | 1.0 |
+| `xaerominimap-forge-1.20.1-26.6.0.jar` | xaerominimap | 26.6.0 |
+| `xaeroworldmap-forge-1.20.1-1.47.0.jar` | xaeroworldmap | 1.47.0 |
+| `ypfundamentals-1.20.1-1.1.7.2.jar` | ypfundamentals | 1.20.1-1.1.7.2 |
+| `ysm-2.6.5-forge+mc1.20.1-release.jar` | yes_steve_model | 2.6.5-forge+mc1.20.1 |
+| `YungsApi-1.20-Forge-4.0.6.jar` | yungsapi | 1.20-Forge-4.0.6 |
+| `YungsBetterDesertTemples-1.20-Forge-3.0.3.jar` | betterdeserttemples | 1.20-Forge-3.0.3 |
+| `YungsBetterDungeons-1.20-Forge-4.0.4.jar` | betterdungeons | 1.20-Forge-4.0.4 |
+| `YungsBetterJungleTemples-1.20-Forge-2.0.5.jar` | betterjungletemples | 1.20-Forge-2.0.5 |
+| `YungsBetterMineshafts-1.20-Forge-4.0.4.jar` | bettermineshafts | 1.20-Forge-4.0.4 |
+| `YungsBetterNetherFortresses-1.20-Forge-2.0.6.jar` | betterfortresses | 1.20-Forge-2.0.6 |
+| `YungsBetterOceanMonuments-1.20-Forge-3.0.4.jar` | betteroceanmonuments | 1.20-Forge-3.0.4 |
+| `YungsBetterStrongholds-1.20-Forge-4.0.3.jar` | betterstrongholds | 1.20-Forge-4.0.3 |
+| `YungsBetterWitchHuts-1.20-Forge-3.0.3.jar` | betterwitchhuts | 1.20-Forge-3.0.3 |
+| `YungsBridges-1.20-Forge-4.0.3.jar` | yungsbridges | 1.20-Forge-4.0.3 |
+| `zoltraak_cinematic-forge-1.20.1-2.0.1.jar` | zoltraak_cinematic | 2.0.1 |

@@ -1,0 +1,15 @@
+{
+  "attempt": 21,
+  "owner_sha256": "46ac2d354c10cf1a84718e06259b55ccc653e114d5a0d497649547348d5ac8d2",
+  "heap_gib": 12,
+  "stage": "world spawn preparation before JEI book-policy retest",
+  "failure": "Native malloc failed to allocate 1460736 bytes; Chunk::new",
+  "physical_memory_mb": 32634,
+  "physical_free_mb": 1628,
+  "pagefile_total_mb": 39815,
+  "pagefile_available_mb": 513,
+  "process_working_set_mb": 16771,
+  "process_private_bytes_mb": 19415,
+  "resolution_under_test": "Same candidate at 8 GiB to leave native/OS headroom; no mods removed",
+  "scope": "Native host commit/headroom failure; not a Java mod exception or evidence of persistent world retention."
+}

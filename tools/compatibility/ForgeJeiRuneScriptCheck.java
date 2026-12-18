@@ -1,0 +1,27 @@
+package net.minecraftforge.coremod;
+import java.nio.file.*;import java.util.*;import java.util.function.*;import java.util.jar.*;import javax.script.*;import org.objectweb.asm.*;import org.objectweb.asm.tree.*;import org.objectweb.asm.tree.analysis.*;
+import com.blueeyespark.schoolequipment.compat.JeiRuneIndexing;
+public class ForgeJeiRuneScriptCheck {
+ static ClassNode read(byte[] b){var n=new ClassNode();new ClassReader(b).accept(n,0);return n;}static byte[] bytes(ClassNode n){var w=new ClassWriter(0);n.accept(w);return w.toByteArray();}static void require(boolean b,String m){if(!b)throw new IllegalStateException(m);}
+ static byte[] entry(String jar,String name)throws Exception{try(var z=new JarFile(jar)){return z.getInputStream(z.getJarEntry(name+".class")).readAllBytes();}}
+ static class Loader extends ClassLoader {Loader(){super(ForgeJeiRuneScriptCheck.class.getClassLoader());}Class<?> make(byte[] b){return defineClass("net.stones.enchantment.RuneEnchantment",b,0,b.length);}}
+ public static class Unknown {public boolean isAwake(){return false;}}
+ public static void main(String[] args)throws Exception{
+  String flag="arcanehorizons.compat.jei.dormant_stones_runes";System.setProperty(flag,"true");System.setProperty("coremod."+flag,flag);
+  var engine=NashornFactory.createEngine();engine.eval(Files.readString(Path.of(args[0])));var defs=(Bindings)((Invocable)engine).invokeFunction("initializeCoreMod");Function<ClassNode,ClassNode> t=NashornFactory.getFunction((Bindings)((Bindings)defs.get("jei_dormant_runes")).get("transformer"));
+  byte[] original=entry(args[1],"mezz/jei/library/plugins/vanilla/anvil/AnvilRecipeMaker$EnchantmentData");var before=read(original);var after=t.apply(read(original));for(var m:after.methods)new Analyzer<BasicValue>(new BasicVerifier()).analyze(after.name,m);byte[] once=bytes(after);require(Arrays.equals(once,bytes(t.apply(after))),"Not idempotent");int changed=0;
+  for(int i=0;i<before.methods.size();i++){var a=after.methods.get(i);var b=before.methods.get(i);int count=a.instructions.size()-b.instructions.size();if(count!=0){require(a.name.equals("canEnchant")&&count>0,"Wrong JEI policy changed");for(int q=0;q<count;q++)a.instructions.remove(a.instructions.getFirst());a.maxStack=b.maxStack;changed++;}}
+  require(changed==1&&Arrays.equals(bytes(before),bytes(after)),"Original active/non-Stones matching, exception handler or other JEI methods changed");System.setProperty(flag,"false");require(Arrays.equals(bytes(before),bytes(t.apply(read(original)))),"Disabled/unreviewed input changed");System.setProperty(flag,"true");
+  var bad=read(original);bad.fields.removeIf(f->f.name.equals("enchantment"));byte[] badBefore=bytes(bad);require(Arrays.equals(badBefore,bytes(t.apply(bad))),"Unsupported field layout changed");
+  // Project only the real native boolean getter into a fixture class, avoiding
+  // game registry bootstrap. This does not exercise Stones' gameplay constructor.
+  var nativeRune=read(entry(args[2],"net/stones/enchantment/RuneEnchantment"));var getter=nativeRune.methods.stream().filter(m->m.name.equals("isAwake")&&m.desc.equals("()Z")).findFirst().orElseThrow();
+  var ops=new ArrayList<Integer>();for(var x=getter.instructions.getFirst();x!=null;x=x.getNext())if(x.getOpcode()>=0)ops.add(x.getOpcode());require(ops.equals(List.of(Opcodes.ALOAD,Opcodes.GETFIELD,Opcodes.IRETURN)),"Native activation getter changed");
+  var projected=new ClassNode();projected.version=Opcodes.V17;projected.access=Opcodes.ACC_PUBLIC;projected.name=nativeRune.name;projected.superName="java/lang/Object";projected.fields.add(new FieldNode(Opcodes.ACC_PRIVATE,"isAwake","Z",null,null));projected.methods.add(getter);
+  var bookGetter=nativeRune.methods.stream().filter(m->m.name.equals("isAllowedOnBooks")&&m.desc.equals("()Z")).findFirst().orElseThrow();var bookOps=new ArrayList<Integer>();for(var x=bookGetter.instructions.getFirst();x!=null;x=x.getNext())if(x.getOpcode()>=0)bookOps.add(x.getOpcode());require(bookOps.equals(List.of(Opcodes.ICONST_0,Opcodes.IRETURN)),"Native book policy changed");projected.methods.add(bookGetter);
+  var ctor=new MethodNode(Opcodes.ACC_PUBLIC,"<init>","(Z)V",null,null);ctor.visitVarInsn(Opcodes.ALOAD,0);ctor.visitMethodInsn(Opcodes.INVOKESPECIAL,"java/lang/Object","<init>","()V",false);ctor.visitVarInsn(Opcodes.ALOAD,0);ctor.visitVarInsn(Opcodes.ILOAD,1);ctor.visitFieldInsn(Opcodes.PUTFIELD,projected.name,"isAwake","Z");ctor.visitInsn(Opcodes.RETURN);ctor.maxStack=2;ctor.maxLocals=2;projected.methods.add(ctor);
+  var type=new Loader().make(bytes(projected));Object rune=type.getConstructor(boolean.class).newInstance(false);var state=type.getDeclaredField("isAwake");state.setAccessible(true);
+  require(!JeiRuneIndexing.canIndex(rune),"Dormant reservation indexed");state.setBoolean(rune,true);require(!JeiRuneIndexing.canIndex(rune),"Native book-ineligible rune indexed");state.setBoolean(rune,false);require(!JeiRuneIndexing.canIndex(rune),"Activation state cached");require(JeiRuneIndexing.canIndex(new Unknown())&&JeiRuneIndexing.canIndex(null),"Unknown/non-Stones input lost");
+  System.out.println("PASS: exact original JEI matching/exception bodies preserved; frames/idempotence/disabled and unsupported layout controls pass. Native Stones activation/book-policy getter projection verifies dormant and active book-ineligible runes are excluded only from JEI book combinations; unknown/non-Stones paths are retained. No native Stones gameplay constructor or full JEI gameplay acceptance is claimed by this fixture.");
+ }
+}

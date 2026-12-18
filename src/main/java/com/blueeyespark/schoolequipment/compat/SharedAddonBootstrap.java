@@ -78,6 +78,29 @@ public final class SharedAddonBootstrap implements IMixinConfigPlugin {
                 catch (IOException | NoSuchAlgorithmException exception) { System.err.println("[Arcane Horizons] Could not inspect Coral Bolt API: " + exception); }
             }
         }
+        boolean questTransport=false;
+        if(mods!=null){
+            var arch=mods.getModFileById("architectury");var ftb=mods.getModFileById("ftbquests");
+            if(arch!=null&&ftb!=null)questTransport=
+                matchesHash(arch.getFile().findResource("dev/architectury/networking/NetworkManager.class"),"06f780acac4f0b021d642627f767c3dadc0fd0b9b0baef3cc1c96c8af29b5518")&&
+                matchesHash(arch.getFile().findResource("dev/architectury/networking/simple/SimpleNetworkManager.class"),"636922e3ac9b24517e102003d54cf6028e99e5547683d5f4286f685bc2ed6185")&&
+                matchesHash(arch.getFile().findResource("dev/architectury/networking/transformers/SplitPacketTransformer.class"),"f120bf657ae0a2dd7f49d30803c4306a4c9147409cd121cfdbce365719cd4458")&&
+                matchesHash(ftb.getFile().findResource("dev/ftb/mods/ftbquests/net/FTBQuestsNetHandler.class"),"24e949b6054e4cf1355f79aedf5db5b74e449dedbf4d921fa1db1e001c2f7ff3");
+        }
+        String questFlag="arcanehorizons.compat.ftb.large_quest_sync";
+        System.setProperty(questFlag,Boolean.toString(questTransport));System.setProperty("coremod."+questFlag,questFlag);
+        String lyraFlag="arcanehorizons.compat.lyra.compact_component_maps";
+        var lyra=mods==null?null:mods.getModFileById("lyra");
+        boolean compactLyra=lyra!=null&&matchesHash(lyra.getFile().findResource("first/lyra/compat/component/ItemComponentStorage.class"),"8dfcf2b403d6fb86d446a7eabd30a7d7e57d9da1c76d71c76ef93a78c6879df3");
+        System.setProperty(lyraFlag,Boolean.toString(compactLyra));System.setProperty("coremod."+lyraFlag,lyraFlag);
+        String runeIndexFlag="arcanehorizons.compat.jei.dormant_stones_runes";
+        var jei=mods==null?null:mods.getModFileById("jei");var stones=mods==null?null:mods.getModFileById("stones");
+        boolean dormantRunes=jei!=null&&stones!=null&&matchesHash(jei.getFile().findResource("mezz/jei/library/plugins/vanilla/anvil/AnvilRecipeMaker$EnchantmentData.class"),"90dba786b71256e6d5287dd7a601600b115498b14a5fce263cdeb9784f4e23d7")&&matchesHash(stones.getFile().findResource("net/stones/enchantment/RuneEnchantment.class"),"769b5697e3936675f72397d86507136ae8c8164afdb289a6fcdf1e9e14b338ef");
+        System.setProperty(runeIndexFlag,Boolean.toString(dormantRunes));System.setProperty("coremod."+runeIndexFlag,runeIndexFlag);
+        String configFlag="arcanehorizons.compat.autoconfig.parallel_registration";
+        var cloth=mods==null?null:mods.getModFileById("cloth_config");
+        boolean concurrentConfig=cloth!=null&&matchesHash(cloth.getFile().findResource("me/shedaniel/autoconfig/AutoConfig.class"),"47c5111f681aeacb3ca72b4eef38c04c9102d872db3cdcbe324303c92fee17d1");
+        System.setProperty(configFlag,Boolean.toString(concurrentConfig));System.setProperty("coremod."+configFlag,configFlag);
         String coralFlag = "arcanehorizons.compat.gaia.coral72";
         System.setProperty(coralFlag, Boolean.toString(gaiaCoral));
         System.setProperty("coremod." + coralFlag, coralFlag);
@@ -99,6 +122,11 @@ public final class SharedAddonBootstrap implements IMixinConfigPlugin {
         System.setProperty(MONSTERS, Boolean.toString(monsters));
         System.setProperty("coremod." + CGM, CGM);
         System.setProperty("coremod." + MONSTERS, MONSTERS);
+    }
+
+    private static boolean matchesHash(java.nio.file.Path path,String expected){
+        try{return Files.isRegularFile(path)&&HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path))).equals(expected);}
+        catch(IOException|NoSuchAlgorithmException exception){System.err.println("[Arcane Horizons] Could not inspect optional quest transport API: "+exception);return false;}
     }
 
     @Override public String getRefMapperConfig() { return null; }
