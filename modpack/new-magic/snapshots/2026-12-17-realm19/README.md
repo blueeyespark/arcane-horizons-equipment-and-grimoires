@@ -1,3 +1,11 @@
+# Latest: owner-approved rune expansion under testing
+
+The owner chose full native rune-capacity expansion. The current candidate retains existing glyphs and all spell assignments; original-addon tests and full client/world retesting are underway. Earlier blocked results below describe the preceding candidate. Realm 19 is still experimental and has not been installed in the actual profile.
+
+# Current status: integrated-server startup blocked
+
+The client and native world-registry loading pass. SigilCast's native RuneCodex rejects this roster: 683 Common spells exceed its 189 Common shapes. No spell or addon was removed to hide the failure. The owner is choosing the desired capacity/coverage behavior. Realm 19 remains a draft candidate and has not been installed into the actual profile. See [exact playcheck](playcheck.json).
+
 # New Magic: Realm 19 development candidate
 
 Minecraft 1.20.1 / Forge 47.4.28 / Iron Spells 3.16.4. This snapshot records all **365 active candidate jars** and their exact hashes. It supersedes the historical 234-jar Gateway list for this test only. The real profile remains Realm 18 until gameplay acceptance and a guarded installation receipt are recorded.

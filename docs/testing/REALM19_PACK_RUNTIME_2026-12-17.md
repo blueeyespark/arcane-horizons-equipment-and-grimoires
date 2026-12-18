@@ -64,3 +64,17 @@ Remaining warning: YSM 2.6.5 declares Epic Fight incompatible. This warning has 
 ## First integrated-server startup
 
 The Elven repair passed native world-registry loading: CreateWorldScreen opened and an isolated new world began server startup. SigilCast 1.1.3 then crashed in SpellCatalog.rebuild because its schoolOf helper deliberately returns null for addon school IDs outside its own enum, while Map.copyOf rejects null values. The owned adapter changes only the schoolById snapshot call to an immutable detached map that retains null values. All spell IDs, registry filtering, tier maps, codex, chant generation and original classification behavior remain unchanged. Distinct addon IDs are retained, not aliased to a core school. SigilCast-specific school bonuses for schools outside its enum remain unsupported; Arcane Horizons' school pages retain their separate native IDs. The original-class fixture verifies the one-call change, original instruction equivalence, frames, idempotence and immutable snapshot behavior with two distinct unknown-school IDs. A further client/world test is in progress.
+
+
+## Current acceptance: world startup blocked by SigilCast capacity
+
+The school-snapshot adapter passed the next native server-start attempt. SigilCast then throws `Rune library exhausted for COMMON: 683 spells, 189 shapes` in RuneCodex.of. Its original code requires a unique native shape for every spell in each tier and explicitly rejects overflow. No spells have been dropped, no duplicate glyphs assigned, and no whole-addon startup hook suppressed. A safe expansion needs native drawing/recognition and uniqueness tests; limiting SigilCast bindings changes feature coverage. The owner has been asked which approach to take. The candidate remains draft and **fresh-world acceptance has not passed**. Actual New Magic retains Realm 18; the guarded installer rejects this incomplete playcheck.
+
+The GitHub handoff includes all 365 actual candidate jar archives and the standalone Realm 19 artifact, with server SHA256 verification. It is a diagnostic development handoff, not an accepted playable pack. `modpack/new-magic/snapshots/2026-12-17-realm19/playcheck.json` records the exact artifact and remaining checks.
+
+
+## Owner-approved native rune-capacity expansion
+
+The owner chose to expand the rune library and retain every spell. SigilRuneCapacity appends native RuneGlyph/Stroke objects through the addon's own factories, obeys every native tier's stroke range and reuses its original global shape-similarity rejection. Existing glyph IDs, geometry and packed IDs remain unchanged. Every growth round appends one glyph to each native tier in stable order, so staged versus direct catalog rebuilds retain identical ID prefixes. No spells, tiers or school identities are discarded or merged. The 16-bit native index boundary is enforced. The shared RuneCodex hook supplies capacity before the original allocation algorithm; the original one-to-one allocation and rejection checks remain.
+
+The first native functional run passed 5,000 assignments (1,000 per tier), original glyph preservation, unique shape/ID checks, native packing round trips, deterministic staged/direct rebuilds and 25 full-tier gesture-recognition samples. Exhaustive recognition of all 5,000 glyphs plus perturbed sample drawings is now running. Full client/world retesting of the expanded candidate is also in progress. The preceding capacity blocker and unaccepted snapshots remain historical evidence. No fresh-world pass is claimed yet.
