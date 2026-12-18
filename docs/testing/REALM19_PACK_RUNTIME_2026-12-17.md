@@ -15,7 +15,7 @@ Source base: latest fetched experimental `625c6e5acfdd305ca738497aae8112bda53c1f
 
 ## Evidence and boundaries
 
-`tools/check_pack_runtime_adapters.py` runs Forge's real sandbox on original addon classes and records archive hashes: thirteen casting-class checks plus stack and pack-API fixtures total fifteen runs. Checks cover preserved stack bodies/frames, unsupported inputs, idempotence, disabled-companion identity, integer RGBA indices, Atlas/SafeFall API references and cooperative operation descriptors.
+`tools/check_pack_runtime_adapters.py` runs Forge's real sandbox on original addon classes and records archive hashes. **27 native script runs pass**: 19 casting/input/HUD classes and eight focused fixtures for stack limits, native APIs, coral projectiles, namespace mappings, ink constructors, mana overlays, raid registration and scroll-forge filters. Fixtures check relevant original policy preservation, frames, idempotence and unsupported-input controls. Native class checks are separate from full client/gameplay acceptance.
 
 Gradle `check build` passed. Book layout validation and Gateway resources pass (nine reviewed biomes, 853 pinned assets). These are separate from client acceptance.
 
@@ -31,3 +31,21 @@ After constructor acceptance, the client exposed stale TravelOptics attributes/s
 The complete suite now has **21 native Forge script runs**: 17 casting/input/focus classes, one stack fixture, one five-class pack-API fixture, one four-color projectile fixture, and one seven-caller namespace fixture. Original archive SHA256 inputs and results are in `evidence/realm19-pack-runtime/ADAPTER_CHECKS.json`. The two siren adapters are also tested together in both orders, with identical output and verified frames (`CORAL_COMPOSITION.txt`).
 
 Project-input validation passes: 689 JSON resources, three dependency profiles and portable paths. The dependency-manifest check passes. Current full-pack startup has reached registry setup; the next attempt includes the repaired namespace references. Installed profile still retains Realm 18 until candidate acceptance.
+
+
+## Ink and overlay follow-up
+
+The repaired registry namespaces eliminated the cascading missing-item failures. Moyan then exposed a missing legacy two-argument InkItem constructor. The shared bridge now delegates that overload to the native modern constructor with native material properties, retaining every existing method and the supplied rarity/fluid. It preserves the preceding forward adapter as well. Original Iron 3.16.4 and the reference pack's 3.16.3 inputs pass method preservation, frame checks, idempotence and unsupported-field rejection.
+
+The next client attempt passed registry/common setup and reached GUI overlay registration. Recolor Tablet's four ModifyArg hooks conflicted with redirected GuiGraphics calls that expose the receiver as argument zero. The owned adapter retains the original policy methods and supplies four typed WrapOperation wrappers that preserve original argument positions. Its native class fixture checks original bodies, generated frames, idempotence and unsupported signatures. These changes bring the reproducible suite to 23 runs; final full-client/gameplay acceptance is still pending.
+
+The tested Forge loader could not load the synthetic Args classes produced by the first GUI prototype. The candidate uses typed MixinExtras operation wrappers instead, matching the proven casting adapter mechanism. Original Recolor policy bodies are retained; no generated argument-array classes or client helper are needed.
+
+The typed mana operation wrappers cleared the preceding GUI modifier/class-loader failures. Startup then exposed competing Tempo and Pathbound spell-bar list/index redirects. Both are composed; Pathbound intentionally keeps its global compact presentation (priority 900), while Tempo retains its independent casting/slot-management hooks. This is a presentation precedence rule, not an own-book gate. The suite includes both original spell-bar classes.
+
+
+## Raid and scroll-forge composition
+
+The full client confirmed Monster Spellbooks' three original raid mobs register through Forge's native enum API at distinct ordinals 5, 6 and 7. The adapter replaces the mixin's mutable enum backing-array manipulation, preserving the original entity types, public registration fields and wave counts. Original-jar checks cover the guarded transformation, frames and idempotence.
+
+The next client attempt reached sided setup and exposed Fortune Spells and Moyan competing for Stream.toList in ScrollForgeScreen. Both policies are filters: the adapter preserves their instructions, supplies each the preceding collected result as a stream, and composes their intersection through ModifyExpressionValue. Neither policy is disabled. Original-class tests check both policy bodies, frames, idempotence and rejection of unsupported signatures. A new full-client attempt is in progress; no gameplay pass is claimed.

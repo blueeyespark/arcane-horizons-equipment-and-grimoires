@@ -294,6 +294,52 @@ var CAST_CONTRACTS = {
       "callName": "m_6201_",
       "fallbacks": 1
     }
+  ],
+  "com/cappleapple/temponottime/mixin/SpellBarOverlayMixin": [
+    {
+      "name": "temponottime$getVisibleSpellCount",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/magic/SpellSelectionManager;)I",
+      "target": "Lio/redspace/ironsspellbooks/api/magic/SpellSelectionManager;getSpellCount()I",
+      "fallbacks": 0,
+      "isStatic": false
+    },
+    {
+      "name": "temponottime$generateVisibleSlotLocations",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/magic/SpellSelectionManager;II)V",
+      "target": "Lio/redspace/ironsspellbooks/player/ClientRenderCache;generateRelativeLocations(Lio/redspace/ironsspellbooks/api/magic/SpellSelectionManager;II)V",
+      "fallbacks": 0,
+      "isStatic": true
+    },
+    {
+      "name": "temponottime$getVisibleSpells",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/magic/SpellSelectionManager;)Ljava/util/List;",
+      "target": "Lio/redspace/ironsspellbooks/api/magic/SpellSelectionManager;getAllSpells()Ljava/util/List;",
+      "fallbacks": 0,
+      "isStatic": false
+    },
+    {
+      "name": "temponottime$getVisibleSelectionIndex",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/magic/SpellSelectionManager;)I",
+      "target": "Lio/redspace/ironsspellbooks/api/magic/SpellSelectionManager;getGlobalSelectionIndex()I",
+      "fallbacks": 0,
+      "isStatic": false
+    }
+  ],
+  "dev/pathbound/codex/mixin/CompactSpellBar": [
+    {
+      "name": "arcane$onlyCurrent",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/magic/SpellSelectionManager;)Ljava/util/List;",
+      "target": "Lio/redspace/ironsspellbooks/api/magic/SpellSelectionManager;getAllSpells()Ljava/util/List;",
+      "fallbacks": 0,
+      "isStatic": false
+    },
+    {
+      "name": "arcane$highlightCompactSlot",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/magic/SpellSelectionManager;)I",
+      "target": "Lio/redspace/ironsspellbooks/api/magic/SpellSelectionManager;getGlobalSelectionIndex()I",
+      "fallbacks": 0,
+      "isStatic": false
+    }
   ]
 };
 
@@ -492,6 +538,14 @@ function initializeCoreMod() {
                 method.instructions.set(call, new MethodInsnNode(O.INVOKESTATIC, node.name, prepared.helper.name, prepared.helper.desc, false));
             }
             method.maxLocals++; method.maxStack++;
+        }
+        // Pathbound intentionally owns the global compact presentation. Run it last
+        // while retaining Tempo's independent casting and slot-management hooks.
+        if(plans.length>0 && String(node.name)==='dev/pathbound/codex/mixin/CompactSpellBar' && node.invisibleAnnotations!=null) {
+            for(var i=0;i<node.invisibleAnnotations.size();i++){var a=node.invisibleAnnotations.get(i);if(String(a.desc)==='Lorg/spongepowered/asm/mixin/Mixin;'){
+                var found=false;for(var j=0;a.values!=null&&j<a.values.size();j+=2)if(String(a.values.get(j))==='priority'){a.values.set(j+1,900);found=true;}
+                if(!found){a.values.add('priority');a.values.add(900);}
+            }}
         }
         if (plans.length > 0) print('AH_CASTING_BRIDGE_APPLIED ' + node.name + ' handlers=' + plans.length);
         return node;

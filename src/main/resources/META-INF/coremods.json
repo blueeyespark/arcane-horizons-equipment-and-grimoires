@@ -16,5 +16,8 @@
   "arcane_horizons_stack_limit_composition": "coremods/arcane_horizons_stack_limit_composition.js",
   "arcane_horizons_pack_api_composition": "coremods/arcane_horizons_pack_api_composition.js",
   "arcane_horizons_gaia_coral_composition": "coremods/arcane_horizons_gaia_coral_composition.js",
-  "arcane_horizons_pack_api_names": "coremods/arcane_horizons_pack_api_names.js"
+  "arcane_horizons_pack_api_names": "coremods/arcane_horizons_pack_api_names.js",
+  "arcane_horizons_mana_overlay_composition": "coremods/arcane_horizons_mana_overlay_composition.js",
+  "arcane_horizons_monster_raid_composition": "coremods/arcane_horizons_monster_raid_composition.js",
+  "arcane_horizons_scroll_forge_filters": "coremods/arcane_horizons_scroll_forge_filters.js"
 }

@@ -1,0 +1,6 @@
+2026-12-17 22:36:16,824 main WARN Advanced terminal features are not available in this environment
+AH_SCROLL_FORGE_FILTER_COMPOSITION fortune$filterInkTier
+AH_SCROLL_FORGE_FILTER_COMPOSITION fortune$filterInkTier
+AH_SCROLL_FORGE_FILTER_COMPOSITION superior$filterAscensionRecipes
+AH_SCROLL_FORGE_FILTER_COMPOSITION superior$filterAscensionRecipes
+PASS: both original scroll-forge filter bodies preserved; cooperative list intersection, frames, idempotence, unsupported-signature rejection verified.
