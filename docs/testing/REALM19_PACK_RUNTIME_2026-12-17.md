@@ -52,3 +52,10 @@ The next client attempt reached sided setup and exposed Fortune Spells and Moyan
 
 
 A complete scan found four scroll-forge collection hooks. Forgotten Legends' Guardian focus and Spell Research's report focus are now included in the same adapter. Report and Guardian spell providers run before Fortune/Moyan restrictions. Native school foci are retained alongside report detection, and the report list replaces the native list only when a report with spells is present. All four original policy method bodies remain; generated wrappers provide the composition. Their native fixture passes. Full-client acceptance remains pending.
+
+
+## First world-creation check
+
+The complete client reached TitleScreen with all 365 jars; selecting world creation then failed on Elven Realms 1.0.0's three jigsaw structures, each missing the required spawn_overrides setting. A scan of every installed jigsaw structure found exactly those three affected resources. The owned ElvenStructureCompatibility built-in resource layer adds an empty spawn_overrides object to the original JSON only when absent, preserving every existing field and reference. It is conditional on the addon and does nothing when upstream fixes the files. The addon jar is unchanged. Retest is in progress.
+
+Remaining warning: YSM 2.6.5 declares Epic Fight incompatible. This warning has not been suppressed; reaching the menu is not evidence that player-model/combat rendering works. There are also nonfatal optional recipe, model/animation and compatibility warnings to review after world acceptance.
