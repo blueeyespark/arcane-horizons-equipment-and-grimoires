@@ -15,7 +15,7 @@ Source base: latest fetched experimental `625c6e5acfdd305ca738497aae8112bda53c1f
 
 ## Evidence and boundaries
 
-`tools/check_pack_runtime_adapters.py` runs Forge's real sandbox on original addon classes and records archive hashes. **27 native script runs pass**: 19 casting/input/HUD classes and eight focused fixtures for stack limits, native APIs, coral projectiles, namespace mappings, ink constructors, mana overlays, raid registration and scroll-forge filters. Fixtures check relevant original policy preservation, frames, idempotence and unsupported-input controls. Native class checks are separate from full client/gameplay acceptance.
+`tools/check_pack_runtime_adapters.py` runs Forge's real sandbox on original addon classes and records archive hashes. **28 native script runs pass**: 19 casting/input/HUD classes and nine focused fixtures for stack limits, native APIs, coral projectiles, namespace mappings, ink constructors, mana overlays, raid registration, scroll-forge filters and unknown-school catalog snapshots. Fixtures check relevant original policy preservation, frames, idempotence and unsupported-input controls. Native class checks are separate from full client/gameplay acceptance.
 
 Gradle `check build` passed. Book layout validation and Gateway resources pass (nine reviewed biomes, 853 pinned assets). These are separate from client acceptance.
 
