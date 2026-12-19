@@ -21,7 +21,7 @@ public final class JeiGrindstoneOutputs extends ArrayList<Object> {
    if(previous!=null&&ItemStack.matches(previous,stack)&&previous.areCapsCompatible(stack)&&stack.areCapsCompatible(previous)&&previous.serializeNBT().equals(key)){
     index.hits++;return previous;
    }
-   if(previous==null)index.results.put(key.copy(),stack);
+   if(previous==null&&index.results.size()<32768)index.results.put(key.copy(),stack);
   }catch(RuntimeException ignored){/* An uncooperative provider retains its original detached result. */}
   return stack;
  }

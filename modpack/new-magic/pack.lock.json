@@ -506,10 +506,10 @@
     },
     {
       "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar",
-      "size": 5963730,
-      "sha1": "22a54a978b9abd9b4fbd4e1636ebbd721385824f",
-      "sha256": "521e99d5bbf5b82bfd95145bf14d81bb786b440290458f6604cbca597450aa0c",
-      "sha512": "02848b49f8c24321b275a9df7a4d311200c3d95533d2739b3d5bcebf4415336cc2b49f8808bd63f56188f34b2859f5a15521d2f52c6a680a58135d550a37eb77",
+      "size": 5966176,
+      "sha1": "4cf49543038208037cd3ddfa0688ba69373217c3",
+      "sha256": "f3ffb7844be516968f8603f22b7d47b7d6d013b050bd59fa11553351869f1129",
+      "sha512": "7361db8ac093eacf8c664e262e52ab5f51339b455b731ce67da4f6d524c293c650172005b08e0789488a8e749bf69ded676a4861f67ff81bd35c2a1a9d76b313",
       "mods": [
         {
           "modId": "school_equipment_complements",

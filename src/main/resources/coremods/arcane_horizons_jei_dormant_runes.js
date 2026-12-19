@@ -26,5 +26,14 @@ function initializeCoreMod(){
    var p=new Method();p.visitMethodInsn(O.INVOKESTATIC,helper,'activeForGrindstone','(Ljava/util/stream/Stream;)Ljava/util/stream/Stream;',false);m.instructions.insertBefore(lists[0],p.instructions);
    print('AH_JEI_GRINDSTONE_GUARD inactive reservations excluded; equal detached display results shared only during construction; active recipes retained');return n;
   }return n;
+ }},jei_snapshot_tags:{target:{type:'CLASS',name:'mezz.jei.common.ingredients.itemStacks.NormalizedTypedItemStack'},transformer:function(n){
+  if(!API.getSystemPropertyFlag('arcanehorizons.compat.jei.immutable_snapshot_tags'))return n;
+  var helper='com/blueeyespark/schoolequipment/compat/JeiSnapshotTags';
+  for(var i=0;i<n.methods.size();i++){var m=n.methods.get(i);if(String(m.name)!=='<init>'||String(m.desc)!=='(Lnet/minecraft/core/Holder;Lnet/minecraft/nbt/CompoundTag;)V')continue;
+   var copy=null,count=0;for(var x=m.instructions.getFirst();x!=null;x=x.getNext())if(x.getType()===5){if(String(x.owner)===helper)return n;if(String(x.owner)===String(n.name)&&String(x.name)==='copyTag'&&String(x.desc)==='(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag;'){copy=x;count++;}}
+   if(count!==1)return n;
+   var p=new Method();p.visitMethodInsn(O.INVOKESTATIC,helper,'internDetached','(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag;',false);m.instructions.insert(copy,p.instructions);
+   print('AH_JEI_SNAPSHOT_GUARD weak sharing of equal private defensive tag copies; native copies returned to callers unchanged');return n;
+  }return n;
  }}};
 }

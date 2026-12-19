@@ -100,6 +100,9 @@ public final class SharedAddonBootstrap implements IMixinConfigPlugin {
         String grindstoneFlag="arcanehorizons.compat.jei.dormant_grindstone";
         boolean dormantGrindstone=jei!=null&&stones!=null&&matchesHash(jei.getFile().findResource("mezz/jei/library/plugins/vanilla/grindstone/GrindstoneRecipeMaker.class"),"8418236dd2c002f88a2b4e7d803751d314f9d0b023e96266fb6af2989d8ec33f")&&matchesHash(stones.getFile().findResource("net/stones/enchantment/RuneEnchantment.class"),"769b5697e3936675f72397d86507136ae8c8164afdb289a6fcdf1e9e14b338ef");
         System.setProperty(grindstoneFlag,Boolean.toString(dormantGrindstone));System.setProperty("coremod."+grindstoneFlag,grindstoneFlag);
+        String snapshotFlag="arcanehorizons.compat.jei.immutable_snapshot_tags";
+        boolean sharedSnapshots=jei!=null&&matchesHash(jei.getFile().findResource("mezz/jei/common/ingredients/itemStacks/NormalizedTypedItemStack.class"),"9d0e2b849fa288f82c7a729b64eee0e6d0453925f469455c2283008e5db91291");
+        System.setProperty(snapshotFlag,Boolean.toString(sharedSnapshots));System.setProperty("coremod."+snapshotFlag,snapshotFlag);
         String configFlag="arcanehorizons.compat.autoconfig.parallel_registration";
         var cloth=mods==null?null:mods.getModFileById("cloth_config");
         boolean concurrentConfig=cloth!=null&&matchesHash(cloth.getFile().findResource("me/shedaniel/autoconfig/AutoConfig.class"),"47c5111f681aeacb3ca72b4eef38c04c9102d872db3cdcbe324303c92fee17d1");
