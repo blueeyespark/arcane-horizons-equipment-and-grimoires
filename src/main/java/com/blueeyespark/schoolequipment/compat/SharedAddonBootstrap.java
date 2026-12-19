@@ -95,8 +95,11 @@ public final class SharedAddonBootstrap implements IMixinConfigPlugin {
         System.setProperty(lyraFlag,Boolean.toString(compactLyra));System.setProperty("coremod."+lyraFlag,lyraFlag);
         String runeIndexFlag="arcanehorizons.compat.jei.dormant_stones_runes";
         var jei=mods==null?null:mods.getModFileById("jei");var stones=mods==null?null:mods.getModFileById("stones");
-        boolean dormantRunes=jei!=null&&stones!=null&&matchesHash(jei.getFile().findResource("mezz/jei/library/plugins/vanilla/anvil/AnvilRecipeMaker$EnchantmentData.class"),"90dba786b71256e6d5287dd7a601600b115498b14a5fce263cdeb9784f4e23d7")&&matchesHash(stones.getFile().findResource("net/stones/enchantment/RuneEnchantment.class"),"769b5697e3936675f72397d86507136ae8c8164afdb289a6fcdf1e9e14b338ef");
+        boolean dormantRunes=jei!=null&&stones!=null&&matchesHash(jei.getFile().findResource("mezz/jei/library/plugins/vanilla/anvil/AnvilRecipeMaker$EnchantmentData.class"),"90dba786b71256e6d5287dd7a601600b115498b14a5fce263cdeb9784f4e23d7")&&matchesHash(stones.getFile().findResource("net/stones/enchantment/RuneEnchantment.class"),"769b5697e3936675f72397d86507136ae8c8164afdb289a6fcdf1e9e14b338ef")&&matchesHash(stones.getFile().findResource("net/stones/enchantment/AmplifyEnchantment.class"),"fac72d658d2870d0525eb8d5f60effd7b21f55727cedfc6036953541b60960d0");
         System.setProperty(runeIndexFlag,Boolean.toString(dormantRunes));System.setProperty("coremod."+runeIndexFlag,runeIndexFlag);
+        String grindstoneFlag="arcanehorizons.compat.jei.dormant_grindstone";
+        boolean dormantGrindstone=jei!=null&&stones!=null&&matchesHash(jei.getFile().findResource("mezz/jei/library/plugins/vanilla/grindstone/GrindstoneRecipeMaker.class"),"8418236dd2c002f88a2b4e7d803751d314f9d0b023e96266fb6af2989d8ec33f")&&matchesHash(stones.getFile().findResource("net/stones/enchantment/RuneEnchantment.class"),"769b5697e3936675f72397d86507136ae8c8164afdb289a6fcdf1e9e14b338ef");
+        System.setProperty(grindstoneFlag,Boolean.toString(dormantGrindstone));System.setProperty("coremod."+grindstoneFlag,grindstoneFlag);
         String configFlag="arcanehorizons.compat.autoconfig.parallel_registration";
         var cloth=mods==null?null:mods.getModFileById("cloth_config");
         boolean concurrentConfig=cloth!=null&&matchesHash(cloth.getFile().findResource("me/shedaniel/autoconfig/AutoConfig.class"),"47c5111f681aeacb3ca72b4eef38c04c9102d872db3cdcbe324303c92fee17d1");
