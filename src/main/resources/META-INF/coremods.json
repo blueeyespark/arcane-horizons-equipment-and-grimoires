@@ -26,5 +26,8 @@
   "arcane_horizons_ysm_epic_render": "coremods/arcane_horizons_ysm_epic_render.js",
   "arcane_horizons_lyra_component_capacity": "coremods/arcane_horizons_lyra_component_capacity.js",
   "arcane_horizons_jei_dormant_runes": "coremods/arcane_horizons_jei_dormant_runes.js",
-  "arcane_horizons_autoconfig_registration": "coremods/arcane_horizons_autoconfig_registration.js"
+  "arcane_horizons_autoconfig_registration": "coremods/arcane_horizons_autoconfig_registration.js",
+  "arcane_horizons_sigil_cottage": "coremods/arcane_horizons_sigil_cottage.js",
+  "arcane_horizons_tetra_precision": "coremods/arcane_horizons_tetra_precision.js",
+  "arcane_horizons_tetra_models": "coremods/arcane_horizons_tetra_models.js"
 }

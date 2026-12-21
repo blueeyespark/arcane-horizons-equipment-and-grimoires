@@ -1,18 +1,20 @@
 {
-  "status": "33 native adapter checks and build pass; attempt 27 weak private-snapshot memory optimization under full-pack retest",
+  "status": "Build and43 checks pass; current380-jar attempt44 loading/playability pending",
   "target_profile": "new magic mod pack",
   "minecraft": "1.20.1",
   "forge": "47.4.28",
   "iron": "1.20.1-3.16.4",
-  "archives": 365,
+  "archives": 380,
   "owner_artifact": "arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar",
-  "owner_sha256": "f3ffb7844be516968f8603f22b7d47b7d6d013b050bd59fa11553351869f1129",
-  "native_forge_script_runs": 33,
+  "owner_sha256": "3383da5ac4ffe994db99a68a5ee0e01404ee9178e1cf73c95bd4954773da41c6",
+  "native_forge_script_runs": 38,
   "separate_discovery_algorithm_fixture_passed": true,
   "native_rune_recognition_checks": 5000,
   "perturbed_rune_samples": 25,
   "five_reference_book_resources_identical": true,
   "candidate_installed": false,
   "multiplayer_passed": false,
-  "details": "../../docs/testing/REALM19_PACK_RUNTIME_2026-12-17.md"
+  "details": "../../docs/testing/REALM19_PACK_RUNTIME_2026-12-17.md",
+  "separate_algorithm_fixtures_passed": 5,
+  "playcheck_evidence": "../../docs/testing/evidence/realm19-pack-runtime/OWNER_ADDITIONS_2026-12-21.json"
 }

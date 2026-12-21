@@ -78,6 +78,27 @@ public final class SharedAddonBootstrap implements IMixinConfigPlugin {
                 catch (IOException | NoSuchAlgorithmException exception) { System.err.println("[Arcane Horizons] Could not inspect Coral Bolt API: " + exception); }
             }
         }
+        String tetraFlag="arcanehorizons.compat.tetra.crossbow617";
+        var tetra=mods==null?null:mods.getModFileById("tetra");var tetraBook=mods==null?null:mods.getModFileById("tetra_spell_book");
+        boolean tetraCrossbow=tetra!=null&&tetraBook!=null&&!"false".equals(System.getProperty(tetraFlag))
+            &&!Files.exists(tetra.getFile().findResource("se/mickelus/tetra/items/modular/impl/crossbow/ModularCrossbowItem.class"))
+            &&matchesHash(tetra.getFile().findResource("se/mickelus/tetra/items/modular/impl/crossbow/ModularCrossbowItemImpl.class"),"26183d4c08ba52ade970fb9877fc4a51e9d429b6f7b761be45b98bae532572c5")
+            &&matchesHash(tetraBook.getFile().findResource("com/inolia_zaicek/tetra_spell_book/TetraSpellBook.class"),"c1671e3fdc0ebd54166b11c9e95200837ea11a7a373ccb59c95d9affd6324a3a")
+            &&matchesHash(tetraBook.getFile().findResource("com/inolia_zaicek/tetra_spell_book/Modular/ars/ModularArsSpellBow.class"),"37b7d783779be8c6f7bc17d563a1b82e75c2390ce828e66c3bb084a45ea58709")
+            &&matchesHash(tetraBook.getFile().findResource("com/inolia_zaicek/tetra_spell_book/Modular/ars/ModularArsSpellCrossBow.class"),"a6b3930dbc969aedd94f953d111777d151ba6bcac0bae5c53dcb43d58c91e7fd");
+        System.setProperty(tetraFlag,Boolean.toString(tetraCrossbow));System.setProperty("coremod."+tetraFlag,tetraFlag);
+        String tetraPrecisionFlag="arcanehorizons.compat.tetra.rounding617";
+        var tetraRebalance=mods==null?null:mods.getModFileById("tetra_attribute_rebalancing");
+        boolean tetraPrecision=tetra!=null&&tetraRebalance!=null&&!"false".equals(System.getProperty(tetraPrecisionFlag))
+            &&matchesHash(tetra.getFile().findResource("se/mickelus/tetra/properties/AttributeHelper.class"),"3e3ac8924eb984580cd42aa0d3557c5b47a2f06e88562fc50163be58aab18bd2")
+            &&matchesHash(tetraRebalance.getFile().findResource("net/yiran/rebalancing/core/mixins/AttributeHelperMixin.class"),"28b7650d1069fa3f8aff3126038bb5f99705c21fc667aab7b9059172c907b7c6");
+        System.setProperty(tetraPrecisionFlag,Boolean.toString(tetraPrecision));System.setProperty("coremod."+tetraPrecisionFlag,tetraPrecisionFlag);
+        String tetraModelFlag="arcanehorizons.compat.tetra.model_schema617";
+        boolean tetraModels=tetra!=null&&tetraBook!=null&&!"false".equals(System.getProperty(tetraModelFlag))
+            &&matchesHash(tetra.getFile().findResource("se/mickelus/tetra/module/model/ModuleModelRegistry$Deserializer.class"),"d903b76a4186bc22760ca0beb8b0843e24a9b7564229f16e9073ea5f79d4bda3")
+            &&matchesHash(tetra.getFile().findResource("se/mickelus/tetra/module/model/GridTextureModelDeserializer.class"),"b2134843b7cc50b3dccb52e596518283cd1a5e0551b417a365090fd842562559")
+            &&matchesHash(tetra.getFile().findResource("se/mickelus/tetra/module/model/FilteredGridTextureModelDeserializer.class"),"1b4df3039314a2f1e95194aa18a29219c7a5806b2860591255e24a443154fa2d");
+        System.setProperty(tetraModelFlag,Boolean.toString(tetraModels));System.setProperty("coremod."+tetraModelFlag,tetraModelFlag);
         boolean questTransport=false;
         if(mods!=null){
             var arch=mods.getModFileById("architectury");var ftb=mods.getModFileById("ftbquests");
@@ -87,6 +108,12 @@ public final class SharedAddonBootstrap implements IMixinConfigPlugin {
                 matchesHash(arch.getFile().findResource("dev/architectury/networking/transformers/SplitPacketTransformer.class"),"f120bf657ae0a2dd7f49d30803c4306a4c9147409cd121cfdbce365719cd4458")&&
                 matchesHash(ftb.getFile().findResource("dev/ftb/mods/ftbquests/net/FTBQuestsNetHandler.class"),"24e949b6054e4cf1355f79aedf5db5b74e449dedbf4d921fa1db1e001c2f7ff3");
         }
+        String cottageFlag="arcanehorizons.compat.sigil.cottage_chunk_safety";
+        var sigil=mods==null?null:mods.getModFileById("sigilcast");
+        boolean cottageSafety=sigil!=null&&!"false".equals(System.getProperty(cottageFlag))
+            &&matchesHash(sigil.getFile().findResource("com/myday/sigilcast/event/ServerEvents.class"),"b894bf796322615e1fc5f2bd3a290a69e6fd1c6a2f6aa521e4dac2ccdc31ef70")
+            &&matchesHash(sigil.getFile().findResource("com/myday/sigilcast/spell/CottageBooks.class"),"b06a685b7be672a28f9ab5f636ea9f4800e1bbf62404e161854b90a9aef6969a");
+        System.setProperty(cottageFlag,Boolean.toString(cottageSafety));System.setProperty("coremod."+cottageFlag,cottageFlag);
         String questFlag="arcanehorizons.compat.ftb.large_quest_sync";
         System.setProperty(questFlag,Boolean.toString(questTransport));System.setProperty("coremod."+questFlag,questFlag);
         String lyraFlag="arcanehorizons.compat.lyra.compact_component_maps";
@@ -103,6 +130,20 @@ public final class SharedAddonBootstrap implements IMixinConfigPlugin {
         String snapshotFlag="arcanehorizons.compat.jei.immutable_snapshot_tags";
         boolean sharedSnapshots=jei!=null&&matchesHash(jei.getFile().findResource("mezz/jei/common/ingredients/itemStacks/NormalizedTypedItemStack.class"),"9d0e2b849fa288f82c7a729b64eee0e6d0453925f469455c2283008e5db91291");
         System.setProperty(snapshotFlag,Boolean.toString(sharedSnapshots));System.setProperty("coremod."+snapshotFlag,snapshotFlag);
+        String snapshotRecordsFlag="arcanehorizons.compat.jei.compact_snapshot_columns";
+        boolean snapshotRecords=sharedSnapshots&&matchesHash(jei.getFile().findResource("mezz/jei/common/ingredients/itemStacks/TypedItemStack.class"),"7823cc0b3c72d2fdbc802cdca32f629334b15327ad875578e858e60c79598d8e")&&matchesHash(jei.getFile().findResource("mezz/jei/library/ingredients/RecipeIngredientSupplier.class"),"aa985dc8bbf2ff388178a6818125ba2163b15109900dc2a4a0a0c91fccd27c30")&&matchesHash(jei.getFile().findResource("mezz/jei/library/ingredients/RecipeIngredientSupplier$FocusLink$Slot.class"),"137d8316a5571eab206d686e3349d0ee1792f535b42c7e4e2e9a48544afe189a");
+        System.setProperty(snapshotRecordsFlag,Boolean.toString(snapshotRecords));System.setProperty("coremod."+snapshotRecordsFlag,snapshotRecordsFlag);
+        String uidFlag="arcanehorizons.compat.jei.immutable_index_uids";
+        var uidIron=mods==null?null:mods.getModFileById("irons_spellbooks");
+        boolean indexUids=snapshotRecords&&uidIron!=null&&!"false".equals(System.getProperty(uidFlag))
+            &&matchesHash(jei.getFile().findResource("mezz/jei/library/recipes/collect/RecipeMap.class"),"18852a3846bde95b1ed1ec902b80a469a22b608ef7f5defb70e46a7cfe6c6b00")
+            &&matchesHash(jei.getFile().findResource("mezz/jei/library/plugins/vanilla/ingredients/ItemStackHelper.class"),"1f3903585e5d29ea1cef7b69207999dc57267c8dc9ffc539a718bbe3bfbdfbf6")
+            &&matchesHash(jei.getFile().findResource("mezz/jei/library/ingredients/subtypes/SubtypeManager.class"),"d853693d598a8ea22b86620b9b0986517f459f0aa868725fa542dfd2b9f2723d")
+            &&matchesHash(jei.getFile().findResource("mezz/jei/library/ingredients/subtypes/SubtypeInterpreters.class"),"b2d3ca8770af79a6d2383f49c911890dc99fad95322436d6f3736501c45861e9")
+            &&matchesHash(jei.getFile().findResource("mezz/jei/library/ingredients/subtypes/LegacyInterpreterAdapter.class"),"9ac7b3eff1f4325adc0435cd8de4a166a7061a41089dbfe2c3bfb7412d9fe04d")
+            &&matchesHash(jei.getFile().findResource("mezz/jei/common/util/StackHelper.class"),"acb4e6054538d0493f2a4815e6a8c174b5bdd9465d075b2df36ecc93e3e8381f")
+            &&matchesHash(uidIron.getFile().findResource("io/redspace/ironsspellbooks/jei/ScrollJeiInterpreter.class"),"a647d1c6a2a2c0b944f9ce17b668b2683adf48d37a5b4890b89f3e15f1ec08dc");
+        System.setProperty(uidFlag,Boolean.toString(indexUids));System.setProperty("coremod."+uidFlag,uidFlag);
         String configFlag="arcanehorizons.compat.autoconfig.parallel_registration";
         var cloth=mods==null?null:mods.getModFileById("cloth_config");
         boolean concurrentConfig=cloth!=null&&matchesHash(cloth.getFile().findResource("me/shedaniel/autoconfig/AutoConfig.class"),"47c5111f681aeacb3ca72b4eef38c04c9102d872db3cdcbe324303c92fee17d1");

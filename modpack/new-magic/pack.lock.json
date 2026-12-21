@@ -1,12 +1,12 @@
 {
   "name": "New Magic Mod Pack",
-  "version": "0.11.0-realm19-development",
+  "version": "0.12.0-realm19-development",
   "minecraft": "1.20.1",
   "forge": "47.4.28",
   "iron": "1.20.1-3.16.4",
   "theme": "Medieval fantasy; Iron Spells is the primary magic system",
-  "status": "candidate under play check; see REALM19_PACK_RUNTIME_2026-12-17.md; not yet installed",
-  "jar_count": 365,
+  "status": "candidate under play check; loading/playability prioritized, speed work deferred; not yet installed",
+  "jar_count": 380,
   "mods": [
     {
       "filename": "150kb_reward_box_1.20.1_1.0.4.jar",
@@ -439,15 +439,15 @@
       "metadata_homepage": "https://www.curseforge.com/minecraft/mc-mods/apprentices-codex"
     },
     {
-      "filename": "arcane_additions-1.52.0.jar",
-      "size": 1792053,
-      "sha1": "7f29e61c400eb7f464ea98b91e0bd02aa3a2b72c",
-      "sha256": "e4968db29efe814f5a467f1d50259ad737875a0c085c84ef2010e04854c7fa3c",
-      "sha512": "c2222f4f36bc1029329025b9b72a201853f2a955f11b2046eb56c1eaa95261a6f7278d57a5f20b492b9bbee7e34fbb36d70c12a79fa3b2b707056ca97963ec37",
+      "filename": "arcane_additions-1.56.4.jar",
+      "size": 1833505,
+      "sha1": "b2c42b779cb4e5c0509f6c6937d46e84da14996b",
+      "sha256": "fd2772b7a527bae16e8e8fdc0a3037ca5ab8c3c6d056b55f4f7127427a9c04c9",
+      "sha512": "09cecb854979b5b1619d56a98f9e00fa226d28aabc8586725486d2b5f662670d9558ba71e26514dcf9eff703ff4f9ebd38fc95bac12cbfe09087f0b7b24cd3e2",
       "mods": [
         {
           "modId": "arcane_additions",
-          "version": "1.52.0",
+          "version": "1.56.4",
           "displayName": "Arcane Additions"
         }
       ],
@@ -506,10 +506,10 @@
     },
     {
       "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar",
-      "size": 5966176,
-      "sha1": "4cf49543038208037cd3ddfa0688ba69373217c3",
-      "sha256": "f3ffb7844be516968f8603f22b7d47b7d6d013b050bd59fa11553351869f1129",
-      "sha512": "7361db8ac093eacf8c664e262e52ab5f51339b455b731ce67da4f6d524c293c650172005b08e0789488a8e749bf69ded676a4861f67ff81bd35c2a1a9d76b313",
+      "size": 6003309,
+      "sha1": "02ece3f0cdc72c8c6681590742c8bb745a6ca349",
+      "sha256": "3383da5ac4ffe994db99a68a5ee0e01404ee9178e1cf73c95bd4954773da41c6",
+      "sha512": "91fd686f3bc697a0e241854992f06b3e95a871e9dea3287954f2e0980cd8a618e0d68832305b7b049f0b76b05a3cb7861713130952324c84b0ba1ab36366e1e2",
       "mods": [
         {
           "modId": "school_equipment_complements",
@@ -711,6 +711,22 @@
       "project_id": 1744773,
       "file_id": 9499197,
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/ashen-grimoire-occultism-x-irons-spells-addon"
+    },
+    {
+      "filename": "Astral-Space-Forge-1.20.1-1.9.0.jar",
+      "size": 7309609,
+      "sha1": "5ac6460d597a23cebf43b6d7157cdf2daa8b9130",
+      "sha256": "18b2135587adac503943cf3a2106ae331f2fe81cd81985fd5969a0f9dd12133b",
+      "sha512": "1d194847d4955b713dcaf5850d637616690c0fadde5847894c96041f0a92653f1145955218c8cdc13f920a8c5a4ec05ffecdb0d4cf057f84232ea69b884c15b8",
+      "mods": [
+        {
+          "modId": "nox_eclipse",
+          "version": "1.9.0",
+          "displayName": "Astral Space"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review."
     },
     {
       "filename": "atlas_additions-1.3.jar",
@@ -2162,6 +2178,39 @@
       "project_id": 1128235,
       "file_id": 7193486,
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/dungeons-and-combat"
+    },
+    {
+      "filename": "easy-villagers-forge-1.20.1-1.1.23.jar",
+      "size": 411343,
+      "sha1": "97690e4039eb71258892edde8b2da8661dffbf5c",
+      "sha256": "14338c76517912a248eaa9ae77db7c67f28b858d762f71e01373602909706cb1",
+      "sha512": "2758519efa6521c3d9f2b5f0408726f2c319a00be2617c1fb769d97921194b1c689d82b493016341f9c5d341daab1ba24efe9b64c107e2c598cb06ce8b90473f",
+      "mods": [
+        {
+          "modId": "easy_villagers",
+          "version": "1.20.1-1.1.23",
+          "displayName": "Easy Villagers"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review.",
+      "metadata_homepage": "https://www.curseforge.com/minecraft/mc-mods/easy-villagers"
+    },
+    {
+      "filename": "easy_villagers_iron_spells_compat-1.20.1-forge-1.1.jar",
+      "size": 20205,
+      "sha1": "b4db31361ee8f4a7551c1f1756fe87a60156b934",
+      "sha256": "258f82fe2b97f6805a2e172e3a70ce8f5cd7ef80bfccafeb16bac9e2cd127a1f",
+      "sha512": "e6176b2406e40aa9ad9a4e8a734398fd1d22b513b5f9345906420785635e815daa2006fc5b1294d69a2042fba64ad06fc1321faa430e0a89b4f90adfe7fc551b",
+      "mods": [
+        {
+          "modId": "easy_villagers_iron_spells_compat",
+          "version": "1.20.1-forge-1.1",
+          "displayName": "Easy Villagers Iron Spells Compat"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review."
     },
     {
       "filename": "ec_isasb_plugin-1.20.1-1.0.1-all.jar",
@@ -4458,6 +4507,40 @@
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/kubejs"
     },
     {
+      "filename": "l2complements-2.6.1.jar",
+      "size": 1211184,
+      "sha1": "dd629647a184b3d42503a1ce53a1dd3f3be2290d",
+      "sha256": "2aae9d5fc4286f2952939f9edda636ad85d6a9451c960d1c2ece6732b8862e43",
+      "sha512": "7429e2cd87c00086a2a017c933cb313d7b493463213d87eaae85867d4983feb4e89e675a13cb6bfef7639b246fbc9b7be2c462d5655c242575c9af123f6256cc",
+      "mods": [
+        {
+          "modId": "l2complements",
+          "version": "2.6.1",
+          "displayName": "L2 Complements"
+        }
+      ],
+      "category": "required-dependency",
+      "provenance": "Official Forge CDN archive; required by L2 Hostility; gameplay acceptance pending",
+      "source_url": "https://www.curseforge.com/minecraft/mc-mods/l2-complements/files/7606338"
+    },
+    {
+      "filename": "l2hostility-2.5.19.jar",
+      "size": 1410582,
+      "sha1": "d48b7d69844828f15fdfd84e3a73ed565206b451",
+      "sha256": "168665d887b34c5bd79311f0f302531cbed3f1954c43d59c23ff8564dc16c65b",
+      "sha512": "4c3e2ebafff8c7c97e0903feffe8f1c137e24621673430a2b35728b6cdc8b90e3037060435093c2bdee489e668c061c34ced4c144e34aef721f45709e113d67c",
+      "mods": [
+        {
+          "modId": "l2hostility",
+          "version": "2.5.19",
+          "displayName": "L2 Hostility"
+        }
+      ],
+      "category": "required-dependency",
+      "provenance": "Official Forge CDN archive; required by owner-added LHS; gameplay acceptance pending",
+      "source_url": "https://www.curseforge.com/minecraft/mc-mods/l2hostility/files/7815389"
+    },
+    {
       "filename": "l2library-2.5.8.jar",
       "size": 981484,
       "sha1": "65629d74a55af6b7dff7c1a3a8510d7988586dec",
@@ -4532,6 +4615,22 @@
       ],
       "version_type": "release",
       "official_hash_verified": true
+    },
+    {
+      "filename": "lhs-1.0.0.jar",
+      "size": 88933,
+      "sha1": "ab0aa23ae9b3395bcdaed7783f10ba4874775a33",
+      "sha256": "14eed09cbbd6fce0817da9fef17fa6dc4e02d236fb3bf6cbab8cda4b85c02048",
+      "sha512": "f862aabe5ce2d014d1ce2fba0ae359ab9d785a730b6b428f98db91df40ea702f43ecdba65af7dbf1e1a4ae27100f6e8dd0442625121ea5c433640e0bdceaf79c",
+      "mods": [
+        {
+          "modId": "lhs",
+          "version": "1.0.0",
+          "displayName": "L2 Hostility Spellcaster"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review."
     },
     {
       "filename": "lionfishapi-3.0.jar",
@@ -4650,6 +4749,22 @@
       "project_id": 1644229,
       "file_id": 10228518,
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/lyra"
+    },
+    {
+      "filename": "magiadecorte-1.0.0.jar",
+      "size": 310845,
+      "sha1": "5c62662a635b5810d5431f3687f7a1484d6a460c",
+      "sha256": "cfd5bac07b1f0a61b9d5c43b65781f028cbe527a71cd7937da6e4d4ce038ead2",
+      "sha512": "3be3262c0e458fc99e15ab6cb8df60044c80cabf1ff4860447be1c1f1f32d1943b7253fbbd4ba1812d82486256ae341a8047e6bca0c91abe8a6b4c63fcb67288",
+      "mods": [
+        {
+          "modId": "magiadecorte",
+          "version": "1.0.0",
+          "displayName": "Clover Spells Additionals"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review."
     },
     {
       "filename": "magic_food_mod-1.23.0-spicystorm.jar",
@@ -5289,6 +5404,22 @@
       "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review."
     },
     {
+      "filename": "mutil-1.20.1-6.3.0.jar",
+      "size": 100449,
+      "sha1": "29a233bbe5b156f16bfe67e402681a490c843062",
+      "sha256": "a027af93336e820e95072f3d9d913497e3883f7fa487f1381e42023fcd2ec3c8",
+      "sha512": "c66851d7a1b8ae8faed39fb2974e126433db3ca107ead21edae99788cd335700073812920648bcc2b0d30ef1712697ded050c2e0c314484c6f420d5150a0bdeb",
+      "mods": [
+        {
+          "modId": "mutil",
+          "version": "6.3.0",
+          "displayName": "mutil"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review."
+    },
+    {
       "filename": "mysterious_spells-1.42.jar",
       "size": 5194320,
       "sha1": "853e01554f34bdc83e43e2d72a33364b6b09279f",
@@ -5628,6 +5759,22 @@
       "official_hash_verified": true
     },
     {
+      "filename": "painting_spell-1.0.0.jar",
+      "size": 2477770,
+      "sha1": "df769c139d6ba74a0312abe1b41bcf0fe1a99876",
+      "sha256": "1e48500de4c2d39c798fe621b08068f3dc86cc49a98d3a3bf4a9ac3072144d3d",
+      "sha512": "05fdd55cea82b100f6cc1cd11393adedd7ff51862ac0b1551e05bc2845e1ddc2bc2623d41429e084b46e8870327d6484c3ff6135cd76b28182b6cf316991c3e3",
+      "mods": [
+        {
+          "modId": "painting_spell",
+          "version": "1.0.0",
+          "displayName": "Painting Spell"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review."
+    },
+    {
       "filename": "paladin_spells-1.20.1-1.1.4.jar",
       "size": 1864979,
       "sha1": "5d88051f24541a19b3cc60c80d6401408a1ef4f1",
@@ -5801,6 +5948,22 @@
         "https://edge.forgecdn.net/files/4587/214/player-animation-lib-forge-1.0.2-rc1%2b1.20.jar"
       ],
       "official_hash_verified": true
+    },
+    {
+      "filename": "player_system-0.0.20-forge1.20.1.jar",
+      "size": 5646828,
+      "sha1": "108359437c5ea19e59a57aba0db8ce2653cd623e",
+      "sha256": "a74ea4be4be9edef4dc65728081119cb9019a4a333db0df1aa5a35619cbeac6a",
+      "sha512": "0dc53dd5cdb008477a1d4e508589fe7655b7e7d610cdbd067518c44fc048ab426de295e3cfdc4236b246fc7501f6aacf0fb0cdb5798b89aeb4fe9a4657a63372",
+      "mods": [
+        {
+          "modId": "player_system",
+          "version": "0.0.20",
+          "displayName": "Player System"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review."
     },
     {
       "filename": "possession_addon-2.0.0.jar",
@@ -6296,6 +6459,22 @@
       "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review."
     },
     {
+      "filename": "slimes_and_slimebooks-1.0.2.jar",
+      "size": 107345,
+      "sha1": "5c1caf0337f568db50b5e62ceca64e693b8ce1c4",
+      "sha256": "6fdb87fdf549d558a0f0736fd6c9ce50989587f03bd8f3e174737db2f0f4a9ae",
+      "sha512": "9232a73b637b91f28faaab7f26f9c6e3093612e0f76a1bec5f692dbb962de0d94931aeaba407293925547c3912a2a698d25acea087f110e9ab8bb5c1ada756ce",
+      "mods": [
+        {
+          "modId": "slimes_and_slimebooks",
+          "version": "1.20.1",
+          "displayName": "Slimes and Slimebooks"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review."
+    },
+    {
       "filename": "smallships-2.0.2-forge-1.20.1.jar",
       "size": 2964478,
       "sha1": "f2721b59e7fe3f6c9423f3f4b70c54bec21412d3",
@@ -6414,28 +6593,19 @@
     },
     {
       "filename": "soulmysticism-1.0.0.jar",
-      "size": 14385689,
-      "sha1": "49bee64bba915daf65f3b2c725cbbad3da121477",
-      "sha256": "8a969f05586c0db8ab9c71c64d1e1b01f7786e613a1d9b2ccd2c1e63ac68ac4a",
-      "sha512": "b1c88abb4eb7ebf8740ca45179b5c0485912aa2392322899432346faa553ac47fff11893ed1499e13b1f94452bbf57a4ffcb00fc78ec1afd4f16060953409cb5",
+      "size": 14778129,
+      "sha1": "c285c9b1b57352dcb1dcb7edaf23ef3524e975a4",
+      "sha256": "85e9f6a459d5fd9529d151f034461c5ffa436367fcde16be69a343032597c757",
+      "sha512": "26f1bef80e3143c6d9a4e4c865cf236fdb8a006aa0cf2f2b4883c9840fbfc4636e1ebc48ba9babafdfb638b2051a90b50e3d6b5001bba3fd2f861b6d08a0c1f6",
       "mods": [
         {
           "modId": "soulmysticism",
           "version": "1.0.0",
-          "displayName": "soulmysticism"
+          "displayName": "\u7bb1\u5ead\u5384\u5146"
         }
       ],
-      "category": "owner-added",
-      "client": "required",
-      "server": "required",
-      "source": "curseforge",
-      "downloads": [
-        "https://edge.forgecdn.net/files/10116/798/soulmysticism-1.0.0.jar"
-      ],
-      "official_hash_verified": true,
-      "project_id": 1854032,
-      "file_id": 10116798,
-      "project_url": "https://www.curseforge.com/minecraft/mc-mods/hakoniwa-omen"
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review."
     },
     {
       "filename": "specs_irons_spellbooks-1.6.14-forge-1.20.1.jar",
@@ -6961,6 +7131,54 @@
       "official_hash_verified": true
     },
     {
+      "filename": "Tetra Attribute Rebalancing-6.9.0-1.0.0-PrecisionFix.jar",
+      "size": 6686,
+      "sha1": "5aed02584d694ecf60a33828b48d00d74083cd6d",
+      "sha256": "0faaba4c680e80e4da742d9b36b73d6ac78a8e0f7cdf6b31b014c84532112176",
+      "sha512": "f245b37a8b907b21a16ace4de8bf9a861497e33e84dc15971afdfd9fecb8f4058203801920d786f788781954764f8a41be661819c8ad4e71ff3482ea25a9555f",
+      "mods": [
+        {
+          "modId": "tetra_attribute_rebalancing",
+          "version": "6.9.0-1.0.0-PrecisionFix",
+          "displayName": "Tetra Attribute Rebalancing"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review."
+    },
+    {
+      "filename": "tetra-1.20.1-6.17.1.jar",
+      "size": 4125744,
+      "sha1": "d615d9b5a85ff0191120bbd1832da2a3b74149cf",
+      "sha256": "f9074a4fef664117edd086ec4d0061e8c123e90ab4f7a5df5debbb4fd522719c",
+      "sha512": "2ab6c7384bca5088ebae8971fe3fe4a6d37b7c60f7b18a1df0c286e09a56268f3890c85ab77669824ffc8d095f48d079af68fe1c22c4d796b43df02e0a540762",
+      "mods": [
+        {
+          "modId": "tetra",
+          "version": "6.17.1",
+          "displayName": "tetra"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review."
+    },
+    {
+      "filename": "tetra_spell_book-1.1.9.jar",
+      "size": 360593,
+      "sha1": "57d84399f77a178bdb7e6b7d3889045790a0cfe4",
+      "sha256": "176ade311617f41edb999b2919bb5321f682d84b4782d2365fc8a31d6f84b0f6",
+      "sha512": "97972c0e81795341666c052a2c86a5df4be1af342afdb49e9632eb7f357892407ae248eeaaf8396b79f6a938a87425de749eb0e51a017f66d9cbd806b3184038",
+      "mods": [
+        {
+          "modId": "tetra_spell_book",
+          "version": "1.1.9",
+          "displayName": "Tetra Spell Book"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review."
+    },
+    {
       "filename": "thaumicstrike-forge-1.20.1-2.0.4.jar",
       "size": 22221479,
       "sha1": "4f2808ddd776e076bfc1f2d3de6ff50a5d9a49a8",
@@ -7414,6 +7632,23 @@
       "category": "owner-provided",
       "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review.",
       "metadata_homepage": "https://modrepo.de/minecraft/voicechat/overview"
+    },
+    {
+      "filename": "voidrealms-1.0.0.jar",
+      "size": 122788,
+      "sha1": "b734c54b796552be0926e8ccc02c8d98a9f569f1",
+      "sha256": "92b0e366953688c7ef293874351922b37812c32630a08baea9b2daebb4413300",
+      "sha512": "87dc985651f129a1eaa8d81c71fb65447fedb1881da717fd6d5a1e7f99eef5e347d981975366b8ae205f5659ffced65165af0178c34fc4e314cd9e2ecf19e241",
+      "metadata_note": "Original metadata contains invalid UTF-8; replaced only during text extraction; archive unchanged",
+      "mods": [
+        {
+          "modId": "voidrealms",
+          "version": "1.0.0",
+          "displayName": "Void Realms"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review."
     },
     {
       "filename": "waystones-forge-1.20.1-14.1.21.jar",

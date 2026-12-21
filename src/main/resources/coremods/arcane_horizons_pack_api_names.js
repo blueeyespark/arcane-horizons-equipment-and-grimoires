@@ -1,5 +1,6 @@
 // Reviewed API namespace migrations; preserve original code and native registry objects.
 var REMAPS = [
+  ["se/mickelus/tetra/items/modular/impl/crossbow/ModularCrossbowItem", "se/mickelus/tetra/items/modular/impl/crossbow/ModularCrossbowItemImpl", "arcanehorizons.compat.tetra.crossbow617", "exact"],
   [
     "com/gametechbc/traveloptics/api/init/TravelopticsAttributes",
     "com/gametechbc/traveloptics/init/TravelopticsAttributes",
@@ -17,6 +18,9 @@ var REMAPS = [
   ]
 ];
 var TARGETS = [
+  "com.inolia_zaicek.tetra_spell_book.TetraSpellBook",
+  "com.inolia_zaicek.tetra_spell_book.Modular.ars.ModularArsSpellBow",
+  "com.inolia_zaicek.tetra_spell_book.Modular.ars.ModularArsSpellCrossBow",
   "com.example.chaotic_world_content.mixin.armor_of_remnants.TravelopticsAquaAttributeMixin",
   "net.hazen.elemental_synergies.Entities.Mobs.Mages.Deeplings.DeeplingArchmage.DeeplingArchmageEntity",
   "net.hazen.elemental_synergies.Entities.Mobs.Mages.Deeplings.DeeplingSorcerest.DeeplingSorcerestEntity",
@@ -28,7 +32,12 @@ var TARGETS = [
 function remap(value) {
     if (typeof value !== 'string') return value;
     for (var i = 0; i < REMAPS.length; i++) {
-        if (Java.type('net.minecraftforge.coremod.api.ASMAPI').getSystemPropertyFlag(REMAPS[i][2])) { value = value.split(REMAPS[i][0]).join(REMAPS[i][1]);value = value.split(REMAPS[i][0].replace(/\//g,'.')).join(REMAPS[i][1].replace(/\//g,'.')); }
+        if (Java.type('net.minecraftforge.coremod.api.ASMAPI').getSystemPropertyFlag(REMAPS[i][2])) {
+            if (REMAPS[i][3] === 'exact') {
+                if(value===REMAPS[i][0])value=REMAPS[i][1];
+                else value=value.split('L'+REMAPS[i][0]+';').join('L'+REMAPS[i][1]+';');
+            } else {value = value.split(REMAPS[i][0]).join(REMAPS[i][1]);value = value.split(REMAPS[i][0].replace(/\//g,'.')).join(REMAPS[i][1].replace(/\//g,'.'));}
+        }
     }
     return value;
 }

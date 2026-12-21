@@ -1,8 +1,8 @@
 # New Magic current inventory: Realm 19 development
 
-365 active candidate archives. Minecraft 1.20.1 / Forge 47.4.28 / Iron Spells 3.16.4. See [current testing and remaining findings](../../docs/testing/REALM19_PACK_RUNTIME_2026-12-17.md). Installation is gated on full-pack play acceptance. Previously approved inactive mods remain inactive; no additional active mod is removed.
+380 active candidate archives. Minecraft 1.20.1 / Forge 47.4.28 / Iron Spells 3.16.4. See [current testing and remaining findings](../../docs/testing/REALM19_PACK_RUNTIME_2026-12-17.md). Installation is gated on full-pack play acceptance. Previously approved inactive mods remain inactive; no additional active mod is removed.
 
-The exact hashes are in [pack.lock.json](pack.lock.json). Actual jars accompany the verified GitHub development handoff as three ZIP parts. Mod IDs/versions below are native metadata, not complete server/gameplay certification. Nested jar mods can increase the loader count.
+The exact hashes are in [pack.lock.json](pack.lock.json). The prior GitHub handoff contains365 archives; the updated380-jar handoff is pending acceptance and upload. Mod IDs/versions below are native metadata, not complete server/gameplay certification. Nested jar mods can increase the loader count.
 
 | Archive | Native mod IDs | Native versions |
 |---|---|---|
@@ -26,7 +26,7 @@ The exact hashes are in [pack.lock.json](pack.lock.json). Actual jars accompany 
 | `ApothicAttributes-1.20.1-1.3.7.jar` | attributeslib | 1.3.7 |
 | `appleskin-forge-mc1.20.1-2.5.1.jar` | appleskin | 2.5.1+mc1.20.1 |
 | `apprentice_codex-1.0.1.1-mc1.20.1.jar` | apprenticecodex | 1.0.1.1 |
-| `arcane_additions-1.52.0.jar` | arcane_additions | 1.52.0 |
+| `arcane_additions-1.56.4.jar` | arcane_additions | 1.56.4 |
 | `Arcane_EssencePlus.jar` | arcaneessenceblock | 1.0.0 |
 | `arcane_framework-1.20.1-0.0.5.jar` | arcane_framework | 0.0.5 |
 | `arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar` | school_equipment_complements | 5.1.0-realm.19-dev |
@@ -39,6 +39,7 @@ The exact hashes are in [pack.lock.json](pack.lock.json). Actual jars accompany 
 | `artifacts-forge-9.5.19.jar` | artifacts | 9.5.19 |
 | `artificers_almanac-1.20.1-1.1.3.jar` | artificers_almanac | 1.1.3 |
 | `ashen_grimoire-0.4.2-forge-1.20.1.jar` | ashen_grimoire | 0.4.2 |
+| `Astral-Space-Forge-1.20.1-1.9.0.jar` | nox_eclipse | 1.9.0 |
 | `atlas_additions-1.3.jar` | atlas_additions | 1.3 |
 | `AttributeFix-Forge-1.20.1-21.0.5.jar` | attributefix | 21.0.5 |
 | `azurelib-neo-1.20.1-3.2.14.jar` | azurelib | 3.2.14 |
@@ -107,6 +108,8 @@ The exact hashes are in [pack.lock.json](pack.lock.json). Actual jars accompany 
 | `draconic_spells-1.6.jar` | draconic_spells | 1.6 |
 | `draconicimpulse-3.0.2.jar` | draconicimpulse | 3.0.2 |
 | `dungeons_and_combat-1.2.4-forge-1.20.1.jar` | dungeons_and_combat | 1.2.4 |
+| `easy-villagers-forge-1.20.1-1.1.23.jar` | easy_villagers | 1.20.1-1.1.23 |
+| `easy_villagers_iron_spells_compat-1.20.1-forge-1.1.jar` | easy_villagers_iron_spells_compat | 1.20.1-forge-1.1 |
 | `ec_isasb_plugin-1.20.1-1.0.1-all.jar` | ec_isasb_plugin | 1.0.1 |
 | `Echo-Spellbooks-1.20.1-1.5.0.jar` | echo_spellbooks | 1.5.0 |
 | `eclipse_arcana-1.20.1-1.8.0.jar` | eclipse_arcana | 1.20.1-1.8.0 |
@@ -212,14 +215,18 @@ The exact hashes are in [pack.lock.json](pack.lock.json). Actual jars accompany 
 | `JinxedLib-forge-1.20.1-1.0.3.jar` | jinxedlib | 1.0.3 |
 | `kotlinforforge-4.13.0-all.jar` | (library/metadata review) | see archive |
 | `kubejs-forge-2001.6.5-build.26.jar` | kubejs | 2001.6.5-build.26 |
+| `l2complements-2.6.1.jar` | l2complements | 2.6.1 |
+| `l2hostility-2.5.19.jar` | l2hostility | 2.5.19 |
 | `l2library-2.5.8.jar` | l2library | 2.5.8 |
 | `L_Enders_Cataclysm-3.31.jar` | cataclysm | 3.31 |
 | `ldlib-forge-1.20.1-1.0.52.a.jar` | ldlib | 1.0.52.a |
+| `lhs-1.0.0.jar` | lhs | 1.0.0 |
 | `lionfishapi-3.0.jar` | lionfishapi | 3.0 |
 | `lla_rings-1.1.0-forge-1.20.1.jar` | lla_rings | 1.0.0 |
 | `lodestone-1.20.1-1.6.4.1.jar` | lodestone | 1.20.1-1.6.4.1 |
 | `lootr-forge-1.20-0.7.35.94.jar` | lootr | 0.7.35.94 |
 | `lyra-1.20.1.43.jar` | lyra | 1.20.1.43 |
+| `magiadecorte-1.0.0.jar` | magiadecorte | 1.0.0 |
 | `magic_food_mod-1.23.0-spicystorm.jar` | bigeater_magic | 1.23.0 |
 | `magic_team-2.3.1.jar` | magic_team | 2.3.1 |
 | `magiccircles-1.2.2-1.20.1.jar` | magiccircles | 1.2.2-1.20.1 |
@@ -249,6 +256,7 @@ The exact hashes are in [pack.lock.json](pack.lock.json). Actual jars accompany 
 | `mowziesmobs-1.8.2.jar` | mowziesmobs | 1.8.2 |
 | `moyan_s_superior_sorcery-1.2.0.jar` | moyan_s_superior_sorcery | 1.2.0 |
 | `multipiston-1.20-1.2.43-RELEASE.jar` | multipiston | 1.20-1.2.43-RELEASE |
+| `mutil-1.20.1-6.3.0.jar` | mutil | 6.3.0 |
 | `mysterious_spells-1.42.jar` | wangs_spells | 1.0.0 |
 | `MythicArts-Runic-1.0.6.jar` | mythicarts_runic | 1.0.6 |
 | `NarutoJutsu-1.20.1-1.3.0.jar` | narutojutsu | 1.3.0 |
@@ -265,6 +273,7 @@ The exact hashes are in [pack.lock.json](pack.lock.json). Actual jars accompany 
 | `osmiumsmagic-1.0.5.jar` | osmiumsmagic | 1.0.5 |
 | `overlord_spells-1.20.1-1.5.0.jar` | overlord_spells | 1.5.0 |
 | `pactmagic-1.20.1-forge-1.0.0.jar` | pactmagic | 1.0.0 |
+| `painting_spell-1.0.0.jar` | painting_spell | 1.0.0 |
 | `paladin_spells-1.20.1-1.1.4.jar` | paladin_spells | 1.20.1-1.1.4 |
 | `Patchouli-1.20.1-85-FORGE.jar` | patchouli | 1.20.1-85-FORGE |
 | `pathbound-0.1.0-alpha49.jar` | pathbound | 0.1.0-alpha49 |
@@ -273,6 +282,7 @@ The exact hashes are in [pack.lock.json](pack.lock.json). Actual jars accompany 
 | `photon-forge-1.20.1-1.1.17.jar` | photon | 1.1.17 |
 | `Placebo-1.20.1-8.6.3.jar` | placebo | 8.6.3 |
 | `player-animation-lib-forge-1.0.2-rc1+1.20.jar` | playeranimator | 1.0.2-rc1+1.20 |
+| `player_system-0.0.20-forge1.20.1.jar` | player_system | 0.0.20 |
 | `possession_addon-2.0.0.jar` | possession_addon | 2.0.0 |
 | `Prism-Spellcraft-Forge-1.20.1-1.4.0.jar` | penumbra | 1.4.0 |
 | `ProjectE-1.20.1-PE1.0.1.jar` | projecte | 1.0.1 |
@@ -296,6 +306,7 @@ The exact hashes are in [pack.lock.json](pack.lock.json). Actual jars accompany 
 | `simplyswords-forge-neoforge-1.70.2-1.20.1.jar` | simplyswords | 1.70.2-1.20.1 |
 | `SimplyTooltips-forge-0.1.5-1.20.1.jar` | simplytooltips | 0.1.5-1.20.1 |
 | `Skillbound-Origins-Forge-1.20.1-2.7.1.jar` | skillbound_origins | 2.7.1 |
+| `slimes_and_slimebooks-1.0.2.jar` | slimes_and_slimebooks | 1.20.1 |
 | `smallships-2.0.2-forge-1.20.1.jar` | smallships | 2.0.2 |
 | `SmartBrainLib-forge-1.20.1-1.15.jar` | smartbrainlib | 1.15 |
 | `somakespells-1.1.0-1.20.1.jar` | somakespells | 1.1.0 |
@@ -326,6 +337,9 @@ The exact hashes are in [pack.lock.json](pack.lock.json). Actual jars accompany 
 | `temponottime-forge-1.20.1-1.4.1.jar` | temponottime | 1.4.1 |
 | `Tensura-Magic-Forge-1.20.1-1.27.3.jar` | tensura_magic | 1.27.3 |
 | `TerraBlender-forge-1.20.1-3.0.1.10.jar` | terrablender | 3.0.1.10 |
+| `Tetra Attribute Rebalancing-6.9.0-1.0.0-PrecisionFix.jar` | tetra_attribute_rebalancing | 6.9.0-1.0.0-PrecisionFix |
+| `tetra-1.20.1-6.17.1.jar` | tetra | 6.17.1 |
+| `tetra_spell_book-1.1.9.jar` | tetra_spell_book | 1.1.9 |
 | `thaumicstrike-forge-1.20.1-2.0.4.jar` | thaumicstrike | 2.0.4 |
 | `thaumicstrike-irons-forge-1.20.1-2.0.3.jar` | thaumicstrike_irons | 2.0.3 |
 | `tinkers_spellbooks-1.20.1-forge-1.0.0.jar` | tinkers_spellbooks | 1.0.0 |
@@ -347,6 +361,7 @@ The exact hashes are in [pack.lock.json](pack.lock.json). Actual jars accompany 
 | `Vampirism-1.20.1-1.10.17.jar` | vampirism, teamlapenlib | 1.10.17 |
 | `VIRA_Arcana-1.20.1-1.0.0-forge.jar` | vira_arcana | 1.0.0 |
 | `voicechat-forge-1.20.1-2.6.22.jar` | voicechat, voicechat_api | 1.20.1-2.6.22, 2.6.20 |
+| `voidrealms-1.0.0.jar` | voidrealms | 1.0.0 |
 | `waystones-forge-1.20.1-14.1.21.jar` | waystones | 14.1.21 |
 | `WeaponsOfMiracles-2.0.171-mc1.20.1-forge.jar` | wom | 2.0.171 |
 | `wildkin_mythic_realms-1.0.0.jar` | wildkin_mythic_realms | 1.0.0 |

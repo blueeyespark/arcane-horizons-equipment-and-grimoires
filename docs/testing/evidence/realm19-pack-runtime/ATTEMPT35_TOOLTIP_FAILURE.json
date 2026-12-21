@@ -1,0 +1,16 @@
+{
+  "attempt": 35,
+  "owner_sha256": "4f81cdf321ffbaa8a42fdec96a6fc8af5f2bcd08d0e1c931db2fcbd5e24ed6da",
+  "world": "New World (8)",
+  "outcome": "Client crash during ingredient tooltip indexing; native cooldown Redirect conflict",
+  "evidence": [
+    "[14:17:46] [Render thread/INFO] [me.je.li.lo.PluginCallerTimerRunnable/]: Registering recipes: irons_spellbooks:jei_plugin took 28.60 minutes",
+    "Caused by: org.spongepowered.asm.mixin.injection.throwables.InjectionError: Critical injection failure: Redirector fortune$scrollCooldown(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/entity/player/Player;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;)I in fortune_spells.mixins.json:client.BossCooldownTooltipMixin failed injection check, (0/1) succeeded. Scanned 1 target(s). Using refmap fortune_spells.refmap.json",
+    "Caused by: org.spongepowered.asm.mixin.injection.throwables.InjectionError: Critical injection failure: Redirector fortune$scrollCooldown(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/entity/player/Player;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;)I in fortune_spells.mixins.json:client.BossCooldownTooltipMixin failed injection check, (0/1) succeeded. Scanned 1 target(s). Using refmap fortune_spells.refmap.json",
+    "Caused by: org.spongepowered.asm.mixin.injection.throwables.InjectionError: Critical injection failure: Redirector fortune$scrollCooldown(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/entity/player/Player;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;)I in fortune_spells.mixins.json:client.BossCooldownTooltipMixin failed injection check, (0/1) succeeded. Scanned 1 target(s). Using refmap fortune_spells.refmap.json",
+    "Caused by: org.spongepowered.asm.mixin.injection.throwables.InjectionError: Critical injection failure: Redirector fortune$scrollCooldown(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/entity/player/Player;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;)I in fortune_spells.mixins.json:client.BossCooldownTooltipMixin failed injection check, (0/1) succeeded. Scanned 1 target(s). Using refmap fortune_spells.refmap.json"
+  ],
+  "startup_passed": false,
+  "gameplay_passed": false,
+  "index_memory_pressure": "See measured attempt35-index-pressure histogram/post-GC heap; no Java heap OOM claimed."
+}

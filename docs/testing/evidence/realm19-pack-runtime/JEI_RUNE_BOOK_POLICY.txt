@@ -1,6 +1,12 @@
-2026-12-18 18:27:30,089 main WARN Advanced terminal features are not available in this environment
+2026-12-21 11:19:55,485 main WARN Advanced terminal features are not available in this environment
 AH_JEI_RUNE_BOOK_GUARD native Stones book policy retained; native rune gameplay and other enchantments unchanged
 AH_JEI_GRINDSTONE_GUARD inactive reservations excluded; equal detached display results shared only during construction; active recipes retained
 AH_JEI_SNAPSHOT_GUARD weak sharing of equal private defensive tag copies; native copies returned to callers unchanged
+AH_JEI_COLUMN_BRIDGE native snapshot constructors retained; complete immutable data gains value equality and detached reads
+AH_JEI_DETACHED_READ_GUARD canonical snapshots return independent native stacks; all other ingredient cache paths unchanged
+AH_JEI_PRIVATE_COPY_INGRESS reviewed count-one native copies reused; full-count and external constructor paths retained
+AH_JEI_ROLE_COLUMNS every native ingredient row retained in immutable columns
+AH_JEI_FOCUS_COLUMNS native focus positions and null placeholders retained
+AH_JEI_INDEX_UID_GUARD native matching, queries, visibility and recipe tables retained; registration-local immutable UID memoization
 AH_JEI_RUNE_BOOK_POLICY native Stones book eligibility respected; rune items and Runestone progression unchanged
 PASS: native anvil and grindstone bodies/frames/idempotence/disabled and unsupported layout controls pass. Native Rune/Amplify getter projections verify book eligibility separately from grindstone activation: active runes and Amplify retained, dormant reservations excluded, unknown inputs preserved. No native Stones gameplay constructor or full JEI gameplay acceptance is claimed by this fixture.

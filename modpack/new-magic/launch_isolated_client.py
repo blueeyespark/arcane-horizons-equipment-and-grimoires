@@ -3,7 +3,7 @@
 No account tokens, launcher sessions or player worlds are read. The supplied
 game directory must be an explicit workspace test directory with its own mods.
 """
-import argparse,json,os,re,subprocess,zipfile
+import argparse,json,os,re,subprocess,zipfile,sys
 from pathlib import Path
 
 def allowed(rules):
@@ -64,6 +64,10 @@ def main():
         process=subprocess.Popen(args,cwd=game,stdout=log,stderr=subprocess.STDOUT,startupinfo=startup)
     (game/'OFFLINE_CLIENT_PROCESS.json').write_text(json.dumps(dict(pid=process.pid,game_directory=str(game),forge=a.forge,heap_gib=a.heap_gib,native_memory_tracking=a.native_memory_tracking,string_deduplication=a.string_deduplication,
         account='offline synthetic identity; no user token',scope='Disposable client and optional explicit disposable world only; no player-profile saves.'),indent=2)+'\n')
+    subprocess.Popen([sys.executable,str(Path(__file__).with_name('record_client_exit.py')),
+                      '--pid',str(process.pid),'--game',str(game)],
+                     stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
+                     startupinfo=startup,creationflags=subprocess.CREATE_NO_WINDOW)
     print('OFFLINE_CLIENT_PID',process.pid)
 
 if __name__=='__main__':main()

@@ -1,5 +1,28 @@
 /* Shared caller repair. Keep addon jars and native handler policies unchanged. */
 var CAST_CONTRACTS = {
+  "io/myf/fortune/mixin/client/BossCooldownTooltipMixin": [
+    {
+      "name": "fortune$bookCooldown",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/entity/player/Player;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lnet/minecraft/world/item/ItemStack;Lio/redspace/ironsspellbooks/api/spells/SpellData;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lnet/minecraft/client/player/LocalPlayer;)I",
+      "target": "Lio/redspace/ironsspellbooks/capabilities/magic/MagicManager;getEffectiveSpellCooldown(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/entity/player/Player;Lio/redspace/ironsspellbooks/api/spells/CastSource;)I",
+      "fallbacks": 1
+    },
+    {
+      "name": "fortune$scrollCooldown",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/entity/player/Player;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;)I",
+      "target": "Lio/redspace/ironsspellbooks/capabilities/magic/MagicManager;getEffectiveSpellCooldown(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/entity/player/Player;Lio/redspace/ironsspellbooks/api/spells/CastSource;)I",
+      "fallbacks": 1
+    }
+  ],
+  "jp/aquafactory/apprenticecodex/mixin/TooltipsUtilsMixin": [
+    {
+      "name": "apprentice_codex$redirectActiveSpellTooltipCooldown",
+      "descriptor": "(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/entity/player/Player;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lnet/minecraft/world/item/ItemStack;Lio/redspace/ironsspellbooks/api/spells/SpellData;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lnet/minecraft/client/player/LocalPlayer;)I",
+      "target": "Lio/redspace/ironsspellbooks/capabilities/magic/MagicManager;getEffectiveSpellCooldown(Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;Lnet/minecraft/world/entity/player/Player;Lio/redspace/ironsspellbooks/api/spells/CastSource;)I",
+      "fallbacks": 0,
+      "isStatic": true
+    }
+  ],
   "cn/blockforge/generated/mod246e6364/mixin/OriginRarityTooltipMixin": [
     {
       "name": "origin$showScrollRarity",
@@ -541,10 +564,11 @@ function initializeCoreMod() {
         }
         // Pathbound intentionally owns the global compact presentation. Run it last
         // while retaining Tempo's independent casting and slot-management hooks.
-        if(plans.length>0 && String(node.name)==='dev/pathbound/codex/mixin/CompactSpellBar' && node.invisibleAnnotations!=null) {
+        var classPriority=String(node.name)==='jp/aquafactory/apprenticecodex/mixin/TooltipsUtilsMixin'?1100:900;
+        if(plans.length>0 && (String(node.name)==='dev/pathbound/codex/mixin/CompactSpellBar'||String(node.name)==='jp/aquafactory/apprenticecodex/mixin/TooltipsUtilsMixin') && node.invisibleAnnotations!=null) {
             for(var i=0;i<node.invisibleAnnotations.size();i++){var a=node.invisibleAnnotations.get(i);if(String(a.desc)==='Lorg/spongepowered/asm/mixin/Mixin;'){
-                var found=false;for(var j=0;a.values!=null&&j<a.values.size();j+=2)if(String(a.values.get(j))==='priority'){a.values.set(j+1,900);found=true;}
-                if(!found){a.values.add('priority');a.values.add(900);}
+                var found=false;for(var j=0;a.values!=null&&j<a.values.size();j+=2)if(String(a.values.get(j))==='priority'){a.values.set(j+1,classPriority);found=true;}
+                if(!found){a.values.add('priority');a.values.add(classPriority);}
             }}
         }
         if (plans.length > 0) print('AH_CASTING_BRIDGE_APPLIED ' + node.name + ' handlers=' + plans.length);

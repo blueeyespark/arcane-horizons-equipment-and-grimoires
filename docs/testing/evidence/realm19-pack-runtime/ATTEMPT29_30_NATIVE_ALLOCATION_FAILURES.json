@@ -1,0 +1,24 @@
+[
+  {
+    "pid": 37680,
+    "failure": "# Native memory allocation (mmap) failed to map 1619001344 bytes. Error detail: G1 virtual space",
+    "heap": [
+      "garbage-first heap   total 8880128K, used 6255625K [0x0000000580000000, 0x0000000800000000)"
+    ],
+    "memory": [
+      "\nTotal: reserved=13482554KB, committed=10633142KB",
+      "Memory: 4k page, system-wide physical 32634M (3423M free)"
+    ]
+  },
+  {
+    "pid": 13496,
+    "failure": "# Native memory allocation (mmap) failed to map 3112173568 bytes. Error detail: G1 virtual space",
+    "heap": [
+      "garbage-first heap   total 7446528K, used 6770786K [0x00000003d5000000, 0x0000000655000000)"
+    ],
+    "memory": [
+      "\nTotal: reserved=13763419KB, committed=9415315KB",
+      "Memory: 4k page, system-wide physical 32634M (4433M free)"
+    ]
+  }
+]

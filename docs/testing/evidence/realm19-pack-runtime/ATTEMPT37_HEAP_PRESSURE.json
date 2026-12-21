@@ -1,0 +1,15 @@
+{
+  "owner_sha256": "0fede918646abd9949b2d6bbd850e8a6859ca4c184bb9b1ee5c880d4e4b63c88",
+  "test_attempt": 37,
+  "world": "AH37 Performance",
+  "seed": 4086049570040626393,
+  "outcome": "Controlled stop of verified disposable PID27384 after observed full-GC pressure; no Java OOM claimed",
+  "heap_gib": 8,
+  "old_generation_percent": 99.99,
+  "full_collections_observed": 126,
+  "full_gc_seconds": 212.827,
+  "vanilla_registration_minutes": 4.182,
+  "live_baked_quads": 218654,
+  "prior_attempt35_live_baked_quads": 4745776,
+  "interpretation": "Dynamic models materially reduced baked-model retention, but 8GiB still failed smooth-loading acceptance. One client world/player remained; no persistent world-leak certification."
+}

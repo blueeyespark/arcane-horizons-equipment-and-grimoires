@@ -32,6 +32,9 @@
     "stormbringer-forge-1.20.1-1.10.60.jar": "38151c242b3e9ed94bd53ed4d4b121346a2502c4e70f337898b2b646767a666c",
     "temponottime-forge-1.20.1-1.4.1.jar": "2db89bae6f55d0dc8a90645ade6fb162bdd5814c026871fa69cda6e2686d950d",
     "Tensura-Magic-Forge-1.20.1-1.27.3.jar": "545953a5d6fd5e8d9d9780c2d183597fe3f4dd1536708d714442f331163b172c",
+    "Tetra Attribute Rebalancing-6.9.0-1.0.0-PrecisionFix.jar": "0faaba4c680e80e4da742d9b36b73d6ac78a8e0f7cdf6b31b014c84532112176",
+    "tetra-1.20.1-6.17.1.jar": "f9074a4fef664117edd086ec4d0061e8c123e90ab4f7a5df5debbb4fd522719c",
+    "tetra_spell_book-1.1.9.jar": "176ade311617f41edb999b2919bb5321f682d84b4782d2365fc8a31d6f84b0f6",
     "unholyhexcraft-forge-1.2.7.jar": "0fb5dbe7234db947638802d6f8ad44140f5689d15d3b8aead785acc0810faa92",
     "ws_effect_lib-1.61.jar": "1f3edc82f03d3952b3f14908964e9ae2b39b4c39ff3a3d47f728a1ebef734f0f"
   },
@@ -43,7 +46,7 @@
       "passed": true,
       "script": "arcane_horizons_stack_limit_composition.js",
       "script_sha256": "653a03daf02ee899251750034c42136eb301d129dbe2a7ec6a473fad5e461dc7",
-      "output": "2026-12-18 18:26:24,796 main WARN Advanced terminal features are not available in this environment\nAH_STACK_LIMIT_COMPOSITION com/otectus/runicskills/mixin/MixPackMulePacketListener\nINPUT_FINGERPRINT com.otectus.runicskills.mixin.MixPackMulePacketListener 2160:3035722989\nAH_STACK_LIMIT_COMPOSITION com/otectus/runicskills/mixin/MixPackMulePacketListener\nAH_STACK_LIMIT_UNREVIEWED com/otectus/runicskills/mixin/MixPackMulePacketListener\nAH_STACK_LIMIT_COMPOSITION com/freezen/unholyhexcraft/mixin/CreativeSlotStackLimitMixin\nINPUT_FINGERPRINT com.freezen.unholyhexcraft.mixin.CreativeSlotStackLimitMixin 1434:534810668\nAH_STACK_LIMIT_COMPOSITION com/freezen/unholyhexcraft/mixin/CreativeSlotStackLimitMixin\nAH_STACK_LIMIT_UNREVIEWED com/freezen/unholyhexcraft/mixin/CreativeSlotStackLimitMixin\nPASS: two original addon mixins composed; bodies/frames preserved, ASM verified, idempotent, unsupported signatures unchanged.\n"
+      "output": "2026-12-21 11:18:40,720 main WARN Advanced terminal features are not available in this environment\nAH_STACK_LIMIT_COMPOSITION com/otectus/runicskills/mixin/MixPackMulePacketListener\nINPUT_FINGERPRINT com.otectus.runicskills.mixin.MixPackMulePacketListener 2160:3035722989\nAH_STACK_LIMIT_COMPOSITION com/otectus/runicskills/mixin/MixPackMulePacketListener\nAH_STACK_LIMIT_UNREVIEWED com/otectus/runicskills/mixin/MixPackMulePacketListener\nAH_STACK_LIMIT_COMPOSITION com/freezen/unholyhexcraft/mixin/CreativeSlotStackLimitMixin\nINPUT_FINGERPRINT com.freezen.unholyhexcraft.mixin.CreativeSlotStackLimitMixin 1434:534810668\nAH_STACK_LIMIT_COMPOSITION com/freezen/unholyhexcraft/mixin/CreativeSlotStackLimitMixin\nAH_STACK_LIMIT_UNREVIEWED com/freezen/unholyhexcraft/mixin/CreativeSlotStackLimitMixin\nPASS: two original addon mixins composed; bodies/frames preserved, ASM verified, idempotent, unsupported signatures unchanged.\n"
     },
     {
       "fixture": "ForgePackApiScriptCheck",
@@ -52,7 +55,7 @@
       "passed": true,
       "script": "arcane_horizons_pack_api_composition.js",
       "script_sha256": "db0a571b108a871dd932af36e68d96d8a405bd669985cc760d6e02ff51e9d4bc",
-      "output": "2026-12-18 18:26:26,538 main WARN Advanced terminal features are not available in this environment\nAH_ESOTERIC_IMBUED_PRIORITY_COMPOSITION\nAH_SAFEFALL_MODERN_COMET native trajectory preserved, protection tag retained\nAH_ATLAS_CURIO_API_COMPOSITION\nAH_RENDER_TINT_COMPOSITION com/eclipsearcana/mixin/LivingEntityRendererMixin\nAH_RENDER_TINT_COMPOSITION com/example/chaotic_world_content/mixin/client/DoorsGweenMixin\nPASS: original Atlas/Eclipse/SafeFall classes; companion-absent identity, correct owner/constructor references, integer RGBA indices, ASM verification and idempotence.\n"
+      "output": "2026-12-21 11:18:43,298 main WARN Advanced terminal features are not available in this environment\nAH_ESOTERIC_IMBUED_PRIORITY_COMPOSITION\nAH_SAFEFALL_MODERN_COMET native trajectory preserved, protection tag retained\nAH_ATLAS_CURIO_API_COMPOSITION\nAH_RENDER_TINT_COMPOSITION com/eclipsearcana/mixin/LivingEntityRendererMixin\nAH_RENDER_TINT_COMPOSITION com/example/chaotic_world_content/mixin/client/DoorsGweenMixin\nPASS: original Atlas/Eclipse/SafeFall classes; companion-absent identity, correct owner/constructor references, integer RGBA indices, ASM verification and idempotence.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -63,8 +66,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:26:28,355 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/cappleapple/temponottime/mixin/SpellBarOverlayMixin handlers=4\nAH_CASTING_BRIDGE_UNSUPPORTED com/cappleapple/temponottime/mixin/SpellBarOverlayMixin.temponottime$getVisibleSelectionIndex\nPASS production Forge script: 1 caller classes, 4 handlers, 10 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:18:45,919 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/cappleapple/temponottime/mixin/SpellBarOverlayMixin handlers=4\nAH_CASTING_BRIDGE_UNSUPPORTED com/cappleapple/temponottime/mixin/SpellBarOverlayMixin.temponottime$getVisibleSelectionIndex\nPASS production Forge script: 1 caller classes, 4 handlers, 10 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -75,8 +78,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:26:30,271 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED dev/pathbound/codex/mixin/CompactSpellBar handlers=2\nAH_CASTING_BRIDGE_UNSUPPORTED dev/pathbound/codex/mixin/CompactSpellBar.arcane$highlightCompactSlot\nPASS production Forge script: 1 caller classes, 2 handlers, 8 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:18:48,736 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED dev/pathbound/codex/mixin/CompactSpellBar handlers=2\nAH_CASTING_BRIDGE_UNSUPPORTED dev/pathbound/codex/mixin/CompactSpellBar.arcane$highlightCompactSlot\nPASS production Forge script: 1 caller classes, 2 handlers, 8 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -87,8 +90,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:26:32,205 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/rpgs/arcana/mixin/ReleaseNativeInputMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED com/rpgs/arcana/mixin/ReleaseNativeInputMixin.arcana$consume\nPASS production Forge script: 1 caller classes, 1 handlers, 3 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:18:51,325 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/rpgs/arcana/mixin/ReleaseNativeInputMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED com/rpgs/arcana/mixin/ReleaseNativeInputMixin.arcana$consume\nPASS production Forge script: 1 caller classes, 1 handlers, 3 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -99,8 +102,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:26:34,123 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED dev/pathbound/codex/mixin/IronStaffCastKeyGuard handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED dev/pathbound/codex/mixin/IronStaffCastKeyGuard.pathbound$reserveStaffWheel\nPASS production Forge script: 1 caller classes, 1 handlers, 3 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:18:53,674 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED dev/pathbound/codex/mixin/IronStaffCastKeyGuard handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED dev/pathbound/codex/mixin/IronStaffCastKeyGuard.pathbound$reserveStaffWheel\nPASS production Forge script: 1 caller classes, 1 handlers, 3 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -111,8 +114,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:26:36,049 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED dev/xzcnox/tensuramagic/mixin/CoreFocusRetentionMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED dev/xzcnox/tensuramagic/mixin/CoreFocusRetentionMixin.tensura$keepTrueDragonCore\nPASS production Forge script: 1 caller classes, 1 handlers, 3 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:18:55,953 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED dev/xzcnox/tensuramagic/mixin/CoreFocusRetentionMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED dev/xzcnox/tensuramagic/mixin/CoreFocusRetentionMixin.tensura$keepTrueDragonCore\nPASS production Forge script: 1 caller classes, 1 handlers, 3 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -123,8 +126,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:26:37,962 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/igoa/issspellresearch/mixin/ScrollForgeResultSlotMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED com/igoa/issspellresearch/mixin/ScrollForgeResultSlotMixin.issspell_research$useReport\nPASS production Forge script: 1 caller classes, 1 handlers, 3 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:18:58,365 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/igoa/issspellresearch/mixin/ScrollForgeResultSlotMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED com/igoa/issspellresearch/mixin/ScrollForgeResultSlotMixin.issspell_research$useReport\nPASS production Forge script: 1 caller classes, 1 handlers, 3 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -135,8 +138,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:26:39,877 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/rpgs/arcana/mixin/MagicManagerManaMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED com/rpgs/arcana/mixin/MagicManagerManaMixin.arcana$continuousReserve\nPASS production Forge script: 1 caller classes, 1 handlers, 3 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:19:01,385 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/rpgs/arcana/mixin/MagicManagerManaMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED com/rpgs/arcana/mixin/MagicManagerManaMixin.arcana$continuousReserve\nPASS production Forge script: 1 caller classes, 1 handlers, 3 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -147,8 +150,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:26:41,754 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/example/chaotic_world_content/mixin/irons_spellbooks/MagicManagerThornRingMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED com/example/chaotic_world_content/mixin/irons_spellbooks/MagicManagerThornRingMixin.bielggSpells$useThornRingManaForContinuousSpells\nPASS production Forge script: 1 caller classes, 1 handlers, 3 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:19:04,217 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/example/chaotic_world_content/mixin/irons_spellbooks/MagicManagerThornRingMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED com/example/chaotic_world_content/mixin/irons_spellbooks/MagicManagerThornRingMixin.bielggSpells$useThornRingManaForContinuousSpells\nPASS production Forge script: 1 caller classes, 1 handlers, 3 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -159,8 +162,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:26:43,730 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/example/chaotic_world_content/mixin/irons_spellbooks/TeamSpellTickMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED com/example/chaotic_world_content/mixin/irons_spellbooks/TeamSpellTickMixin.bielgg$continuous\nPASS production Forge script: 1 caller classes, 1 handlers, 6 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:19:06,946 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/example/chaotic_world_content/mixin/irons_spellbooks/TeamSpellTickMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED com/example/chaotic_world_content/mixin/irons_spellbooks/TeamSpellTickMixin.bielgg$continuous\nPASS production Forge script: 1 caller classes, 1 handlers, 6 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -171,8 +174,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:26:45,590 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED jp/aquafactory/apprenticecodex/mixin/MagicManagerMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED jp/aquafactory/apprenticecodex/mixin/MagicManagerMixin.apprentice_codex$suppressInstantTickDuringChargecast\nPASS production Forge script: 1 caller classes, 1 handlers, 5 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:19:09,775 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED jp/aquafactory/apprenticecodex/mixin/MagicManagerMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED jp/aquafactory/apprenticecodex/mixin/MagicManagerMixin.apprentice_codex$suppressInstantTickDuringChargecast\nPASS production Forge script: 1 caller classes, 1 handlers, 5 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -183,8 +186,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:26:47,684 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/gabri/magicteam/mixin/AbstractSpellCallContextMixin handlers=2\nAH_CASTING_BRIDGE_UNSUPPORTED com/gabri/magicteam/mixin/AbstractSpellCallContextMixin.wrapOnCast\nPASS production Forge script: 1 caller classes, 2 handlers, 5 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:19:11,748 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/gabri/magicteam/mixin/AbstractSpellCallContextMixin handlers=2\nAH_CASTING_BRIDGE_UNSUPPORTED com/gabri/magicteam/mixin/AbstractSpellCallContextMixin.wrapOnCast\nPASS production Forge script: 1 caller classes, 2 handlers, 5 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -195,8 +198,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:26:50,140 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/cappleapple/temponottime/mixin/AbstractSpellMixin handlers=4\nAH_CASTING_BRIDGE_UNSUPPORTED com/cappleapple/temponottime/mixin/AbstractSpellMixin.temponottime$skipManaSpend\nPASS production Forge script: 1 caller classes, 4 handlers, 10 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:19:13,802 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/cappleapple/temponottime/mixin/AbstractSpellMixin handlers=4\nAH_CASTING_BRIDGE_UNSUPPORTED com/cappleapple/temponottime/mixin/AbstractSpellMixin.temponottime$skipManaSpend\nPASS production Forge script: 1 caller classes, 4 handlers, 10 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -207,8 +210,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:26:52,461 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED dev/modmind/ws_effect_lib/mixin/ManaCostCheckMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED dev/modmind/ws_effect_lib/mixin/ManaCostCheckMixin.ws$discountedManaCost\nPASS production Forge script: 1 caller classes, 1 handlers, 4 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:19:15,944 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED dev/modmind/ws_effect_lib/mixin/ManaCostCheckMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED dev/modmind/ws_effect_lib/mixin/ManaCostCheckMixin.ws$discountedManaCost\nPASS production Forge script: 1 caller classes, 1 handlers, 4 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -219,8 +222,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:26:54,410 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED dev/modmind/ws_effect_lib/mixin/PlayerCritMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED dev/modmind/ws_effect_lib/mixin/PlayerCritMixin.ws$disableVanillaCritical\nPASS production Forge script: 1 caller classes, 1 handlers, 3 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:19:17,919 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED dev/modmind/ws_effect_lib/mixin/PlayerCritMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED dev/modmind/ws_effect_lib/mixin/PlayerCritMixin.ws$disableVanillaCritical\nPASS production Forge script: 1 caller classes, 1 handlers, 3 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -231,8 +234,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:26:56,759 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/starguardian/mixin/DivineCastMixin handlers=2\nAH_CASTING_BRIDGE_UNSUPPORTED com/starguardian/mixin/DivineCastMixin.starguardian$maraiReleasePrice\nPASS production Forge script: 1 caller classes, 2 handlers, 8 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:19:19,905 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/starguardian/mixin/DivineCastMixin handlers=2\nAH_CASTING_BRIDGE_UNSUPPORTED com/starguardian/mixin/DivineCastMixin.starguardian$maraiReleasePrice\nPASS production Forge script: 1 caller classes, 2 handlers, 8 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -243,8 +246,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:26:59,138 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/starguardian/mixin/PlayerAttackMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED com/starguardian/mixin/PlayerAttackMixin.stellar$critical\nPASS production Forge script: 1 caller classes, 1 handlers, 13 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:19:21,889 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/starguardian/mixin/PlayerAttackMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED com/starguardian/mixin/PlayerAttackMixin.stellar$critical\nPASS production Forge script: 1 caller classes, 1 handlers, 13 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -255,8 +258,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:27:01,284 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/example/chaotic_world_content/mixin/irons_spellbooks/AbstractSpellThornRingMixin handlers=2\nAH_CASTING_BRIDGE_UNSUPPORTED com/example/chaotic_world_content/mixin/irons_spellbooks/AbstractSpellThornRingMixin.bielggSpells$honorThornRingAtPayment\nPASS production Forge script: 1 caller classes, 2 handlers, 5 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:19:23,975 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/example/chaotic_world_content/mixin/irons_spellbooks/AbstractSpellThornRingMixin handlers=2\nAH_CASTING_BRIDGE_UNSUPPORTED com/example/chaotic_world_content/mixin/irons_spellbooks/AbstractSpellThornRingMixin.bielggSpells$honorThornRingAtPayment\nPASS production Forge script: 1 caller classes, 2 handlers, 5 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -267,8 +270,8 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:27:03,446 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/example/chaotic_world_content/mixin/irons_spellbooks/TeamSpellCastMixin handlers=4\nAH_CASTING_BRIDGE_UNSUPPORTED com/example/chaotic_world_content/mixin/irons_spellbooks/TeamSpellCastMixin.bielgg$godModeCastTime\nPASS production Forge script: 1 caller classes, 4 handlers, 13 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:19:26,274 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED com/example/chaotic_world_content/mixin/irons_spellbooks/TeamSpellCastMixin handlers=4\nAH_CASTING_BRIDGE_UNSUPPORTED com/example/chaotic_world_content/mixin/irons_spellbooks/TeamSpellCastMixin.bielgg$godModeCastTime\nPASS production Forge script: 1 caller classes, 4 handlers, 13 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCastingScriptCheck",
@@ -279,8 +282,32 @@
       ],
       "passed": true,
       "script": "arcane_horizons_casting_composition.js",
-      "script_sha256": "1a154878fc491c19939e09a48f50f29a5a919582e950956bd9e313b2b5e59493",
-      "output": "2026-12-18 18:27:05,579 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED dev/stormbreaker/mixin/LightningFormHandMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED dev/stormbreaker/mixin/LightningFormHandMixin.stormbreaker$fadeVanillaHand\nPASS production Forge script: 1 caller classes, 1 handlers, 4 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:19:28,670 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED dev/stormbreaker/mixin/LightningFormHandMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED dev/stormbreaker/mixin/LightningFormHandMixin.stormbreaker$fadeVanillaHand\nPASS production Forge script: 1 caller classes, 1 handlers, 4 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+    },
+    {
+      "fixture": "ForgeCastingScriptCheck",
+      "category": "native_forge_script",
+      "options": [
+        "-Dah.script.target=io.myf.fortune.mixin.client.BossCooldownTooltipMixin",
+        "-Dah.script.handlers=2"
+      ],
+      "passed": true,
+      "script": "arcane_horizons_casting_composition.js",
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:19:30,946 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED io/myf/fortune/mixin/client/BossCooldownTooltipMixin handlers=2\nAH_CASTING_BRIDGE_UNSUPPORTED io/myf/fortune/mixin/client/BossCooldownTooltipMixin.fortune$scrollCooldown\nPASS production Forge script: 1 caller classes, 2 handlers, 5 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
+    },
+    {
+      "fixture": "ForgeCastingScriptCheck",
+      "category": "native_forge_script",
+      "options": [
+        "-Dah.script.target=jp.aquafactory.apprenticecodex.mixin.TooltipsUtilsMixin",
+        "-Dah.script.handlers=1"
+      ],
+      "passed": true,
+      "script": "arcane_horizons_casting_composition.js",
+      "script_sha256": "82fbf553000f989ade3efc53140b128cee64c4e71003a14dd4c33b72a702f224",
+      "output": "2026-12-21 11:19:33,141 main WARN Advanced terminal features are not available in this environment\nAH_CASTING_BRIDGE_APPLIED jp/aquafactory/apprenticecodex/mixin/TooltipsUtilsMixin handlers=1\nAH_CASTING_BRIDGE_UNSUPPORTED jp/aquafactory/apprenticecodex/mixin/TooltipsUtilsMixin.apprentice_codex$redirectActiveSpellTooltipCooldown\nPASS production Forge script: 1 caller classes, 1 handlers, 3 method analyses, 1 unsupported-signature controls; idempotence and original methods preserved.\n"
     },
     {
       "fixture": "ForgeCoralScriptCheck",
@@ -289,7 +316,7 @@
       "passed": true,
       "script": "arcane_horizons_gaia_coral_composition.js",
       "script_sha256": "ec7ee7497c38513c908be2c09278b00f92d7db1de20e5cae641ed63dc0a79b00",
-      "output": "2026-12-18 18:27:07,592 main WARN Advanced terminal features are not available in this environment\nAH_GAIA_CORAL_API_COMPOSITION four native colors retained\nAH_GAIA_CORAL_API_COMPOSITION four native colors retained\nAH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/entity/SummonedSiren\nAH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/entity/SummonedSiren\nAH_GAIA_CORAL_API_COMPOSITION four native colors retained\nPASS: original Gaia siren; four colors and native constructor arguments, no obsolete references, frame verification, idempotence, disabled-companion and unsupported-signature controls.\n"
+      "output": "2026-12-21 11:19:35,082 main WARN Advanced terminal features are not available in this environment\nAH_GAIA_CORAL_API_COMPOSITION four native colors retained\nAH_GAIA_CORAL_API_COMPOSITION four native colors retained\nAH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/entity/SummonedSiren\nAH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/entity/SummonedSiren\nAH_GAIA_CORAL_API_COMPOSITION four native colors retained\nPASS: original Gaia siren; four colors and native constructor arguments, no obsolete references, frame verification, idempotence, disabled-companion and unsupported-signature controls.\n"
     },
     {
       "fixture": "ForgeNamespaceScriptCheck",
@@ -297,8 +324,8 @@
       "options": [],
       "passed": true,
       "script": "arcane_horizons_pack_api_names.js",
-      "script_sha256": "29b957e88ac51881cdc1fec1ff66f8128cb49457ec056698a14b1a04a2a03e24",
-      "output": "2026-12-18 18:27:10,733 main WARN Advanced terminal features are not available in this environment\nAH_PACK_API_NAMESPACE_COMPOSITION com/example/chaotic_world_content/mixin/armor_of_remnants/TravelopticsAquaAttributeMixin\nAH_PACK_API_NAMESPACE_COMPOSITION com/example/chaotic_world_content/mixin/armor_of_remnants/TravelopticsAquaAttributeMixin\nAH_PACK_API_NAMESPACE_COMPOSITION com/example/chaotic_world_content/mixin/armor_of_remnants/TravelopticsAquaAttributeMixin\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Entities/Mobs/Mages/Deeplings/DeeplingArchmage/DeeplingArchmageEntity\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Entities/Mobs/Mages/Deeplings/DeeplingArchmage/DeeplingArchmageEntity\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Entities/Mobs/Mages/Deeplings/DeeplingArchmage/DeeplingArchmageEntity\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Entities/Mobs/Mages/Deeplings/DeeplingSorcerest/DeeplingSorcerestEntity\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Entities/Mobs/Mages/Deeplings/DeeplingSorcerest/DeeplingSorcerestEntity\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Entities/Mobs/Mages/Deeplings/DeeplingSorcerest/DeeplingSorcerestEntity\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Items/Extensions/ESArmorMaterial\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Items/Extensions/ESArmorMaterial\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Items/Extensions/ESArmorMaterial\nAH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/entity/SummonedSiren\nAH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/entity/SummonedSiren\nAH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/entity/SummonedSiren\nAH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/spell/SummonSirenSpell\nAH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/spell/SummonSirenSpell\nAH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/spell/SummonSirenSpell\nAH_PACK_API_NAMESPACE_COMPOSITION com/flarelabsmc/sbfc/mixin/MediumFireballMixin\nAH_PACK_API_NAMESPACE_COMPOSITION com/flarelabsmc/sbfc/mixin/MediumFireballMixin\nAH_PACK_API_NAMESPACE_COMPOSITION com/flarelabsmc/sbfc/mixin/MediumFireballMixin\nPASS: seven original namespace callers, absent-API identity, descriptor/frame/annotation references, ASM verification and idempotence.\n"
+      "script_sha256": "4b527bea5f2982a890e8944f5a7697aa33fb0be3831b512bbfe75c1601c2f2bf",
+      "output": "2026-12-21 11:19:38,055 main WARN Advanced terminal features are not available in this environment\nAH_PACK_API_NAMESPACE_COMPOSITION com/inolia_zaicek/tetra_spell_book/TetraSpellBook\nAH_PACK_API_NAMESPACE_COMPOSITION com/inolia_zaicek/tetra_spell_book/TetraSpellBook\nAH_PACK_API_NAMESPACE_COMPOSITION com/inolia_zaicek/tetra_spell_book/TetraSpellBook\nAH_PACK_API_NAMESPACE_COMPOSITION com/inolia_zaicek/tetra_spell_book/Modular/ars/ModularArsSpellBow\nAH_PACK_API_NAMESPACE_COMPOSITION com/inolia_zaicek/tetra_spell_book/Modular/ars/ModularArsSpellBow\nAH_PACK_API_NAMESPACE_COMPOSITION com/inolia_zaicek/tetra_spell_book/Modular/ars/ModularArsSpellBow\nAH_PACK_API_NAMESPACE_COMPOSITION com/inolia_zaicek/tetra_spell_book/Modular/ars/ModularArsSpellCrossBow\nAH_PACK_API_NAMESPACE_COMPOSITION com/inolia_zaicek/tetra_spell_book/Modular/ars/ModularArsSpellCrossBow\nAH_PACK_API_NAMESPACE_COMPOSITION com/inolia_zaicek/tetra_spell_book/Modular/ars/ModularArsSpellCrossBow\nAH_PACK_API_NAMESPACE_COMPOSITION com/example/chaotic_world_content/mixin/armor_of_remnants/TravelopticsAquaAttributeMixin\nAH_PACK_API_NAMESPACE_COMPOSITION com/example/chaotic_world_content/mixin/armor_of_remnants/TravelopticsAquaAttributeMixin\nAH_PACK_API_NAMESPACE_COMPOSITION com/example/chaotic_world_content/mixin/armor_of_remnants/TravelopticsAquaAttributeMixin\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Entities/Mobs/Mages/Deeplings/DeeplingArchmage/DeeplingArchmageEntity\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Entities/Mobs/Mages/Deeplings/DeeplingArchmage/DeeplingArchmageEntity\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Entities/Mobs/Mages/Deeplings/DeeplingArchmage/DeeplingArchmageEntity\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Entities/Mobs/Mages/Deeplings/DeeplingSorcerest/DeeplingSorcerestEntity\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Entities/Mobs/Mages/Deeplings/DeeplingSorcerest/DeeplingSorcerestEntity\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Entities/Mobs/Mages/Deeplings/DeeplingSorcerest/DeeplingSorcerestEntity\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Items/Extensions/ESArmorMaterial\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Items/Extensions/ESArmorMaterial\nAH_PACK_API_NAMESPACE_COMPOSITION net/hazen/elemental_synergies/Items/Extensions/ESArmorMaterial\nAH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/entity/SummonedSiren\nAH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/entity/SummonedSiren\nAH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/entity/SummonedSiren\nAH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/spell/SummonSirenSpell\nAH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/spell/SummonSirenSpell\nAH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/spell/SummonSirenSpell\nAH_PACK_API_NAMESPACE_COMPOSITION com/flarelabsmc/sbfc/mixin/MediumFireballMixin\nAH_PACK_API_NAMESPACE_COMPOSITION com/flarelabsmc/sbfc/mixin/MediumFireballMixin\nAH_PACK_API_NAMESPACE_COMPOSITION com/flarelabsmc/sbfc/mixin/MediumFireballMixin\nPASS: ten original namespace callers, absent-API identity, descriptor/frame/annotation references, ASM verification and idempotence. Tetra callers use verified current native singleton/velocity signatures; undoing only those references restores complete original class bytes.\n"
     },
     {
       "fixture": "ForgeInkApiScriptCheck",
@@ -307,7 +334,7 @@
       "passed": true,
       "script": "arcane_horizons_ink_constructor.js",
       "script_sha256": "100297d6ab166b130be10d7b5fc74ecee54fbc5ddd97d29685804005e40ec84e",
-      "output": "2026-12-18 18:27:13,449 main WARN Advanced terminal features are not available in this environment\nAH_INK_LEGACY_CONSTRUCTOR_BRIDGE native modern constructor retained\nAH_INK_CONSTRUCTOR_UNSUPPORTED field layout\nPASS: 1 native Ink API inputs; original methods retained, constructor frames verified, idempotence and unsupported-layout controls.\n"
+      "output": "2026-12-21 11:19:41,140 main WARN Advanced terminal features are not available in this environment\nAH_INK_LEGACY_CONSTRUCTOR_BRIDGE native modern constructor retained\nAH_INK_CONSTRUCTOR_UNSUPPORTED field layout\nPASS: 1 native Ink API inputs; original methods retained, constructor frames verified, idempotence and unsupported-layout controls.\n"
     },
     {
       "fixture": "ForgeManaOverlayScriptCheck",
@@ -316,7 +343,7 @@
       "passed": true,
       "script": "arcane_horizons_mana_overlay_composition.js",
       "script_sha256": "93aaade96eb3862ea7e24cb4c6fcabfea0e307871729f3486620620b087f55c6",
-      "output": "2026-12-18 18:27:15,852 main WARN Advanced terminal features are not available in this environment\nAH_RECOLOR_MANA_OPERATION_COMPOSITION original texture/text/color policies retained\nPASS: four receiver-aware mana wrappers; original policies preserved, ASM/frame verification, idempotence and unsupported-signature controls.\n"
+      "output": "2026-12-21 11:19:42,967 main WARN Advanced terminal features are not available in this environment\nAH_RECOLOR_MANA_OPERATION_COMPOSITION original texture/text/color policies retained\nPASS: four receiver-aware mana wrappers; original policies preserved, ASM/frame verification, idempotence and unsupported-signature controls.\n"
     },
     {
       "fixture": "ForgeMonsterRaidScriptCheck",
@@ -325,7 +352,7 @@
       "passed": true,
       "script": "arcane_horizons_monster_raid_composition.js",
       "script_sha256": "d173fa079d74bebdc6180fdc1a0f47c31cee980e1e5cf26ec744a038fa3ce6c4",
-      "output": "2026-12-18 18:27:18,105 main WARN Advanced terminal features are not available in this environment\nAH_MONSTER_RAID_COMPOSITION original mobs and wave data use Forge enum registration\nPASS: original Monster raid mixin uses owned Forge-registration hook; mutable shadow and manual invoker removed, frames/idempotence/layout rejection verified. Live enum registration is a separate runtime check.\n"
+      "output": "2026-12-21 11:19:44,736 main WARN Advanced terminal features are not available in this environment\nAH_MONSTER_RAID_COMPOSITION original mobs and wave data use Forge enum registration\nPASS: original Monster raid mixin uses owned Forge-registration hook; mutable shadow and manual invoker removed, frames/idempotence/layout rejection verified. Live enum registration is a separate runtime check.\n"
     },
     {
       "fixture": "ForgeScrollFilterScriptCheck",
@@ -334,7 +361,7 @@
       "passed": true,
       "script": "arcane_horizons_scroll_forge_filters.js",
       "script_sha256": "c1b0cea62f97014f7b0341aac3f98043e5922d105421149412a27f47f1818b43",
-      "output": "2026-12-18 18:27:19,965 main WARN Advanced terminal features are not available in this environment\nAH_SCROLL_FORGE_RESEARCH_SOURCE native focus plus report focus retained\nAH_SCROLL_FORGE_FILTER_COMPOSITION guardian$list\nAH_SCROLL_FORGE_FILTER_COMPOSITION guardian$list\nAH_SCROLL_FORGE_FILTER_COMPOSITION fortune$filterInkTier\nAH_SCROLL_FORGE_FILTER_COMPOSITION fortune$filterInkTier\nAH_SCROLL_FORGE_FILTER_COMPOSITION superior$filterAscensionRecipes\nAH_SCROLL_FORGE_FILTER_COMPOSITION superior$filterAscensionRecipes\nPASS: all original scroll-forge policy bodies preserved; report/native focus, source ordering and cooperative filters, frames, idempotence, unsupported-signature rejection verified.\n"
+      "output": "2026-12-21 11:19:46,553 main WARN Advanced terminal features are not available in this environment\nAH_SCROLL_FORGE_RESEARCH_SOURCE native focus plus report focus retained\nAH_SCROLL_FORGE_FILTER_COMPOSITION guardian$list\nAH_SCROLL_FORGE_FILTER_COMPOSITION guardian$list\nAH_SCROLL_FORGE_FILTER_COMPOSITION fortune$filterInkTier\nAH_SCROLL_FORGE_FILTER_COMPOSITION fortune$filterInkTier\nAH_SCROLL_FORGE_FILTER_COMPOSITION superior$filterAscensionRecipes\nAH_SCROLL_FORGE_FILTER_COMPOSITION superior$filterAscensionRecipes\nPASS: all original scroll-forge policy bodies preserved; report/native focus, source ordering and cooperative filters, frames, idempotence, unsupported-signature rejection verified.\n"
     },
     {
       "fixture": "ForgeSigilCatalogScriptCheck",
@@ -343,7 +370,7 @@
       "passed": true,
       "script": "arcane_horizons_sigil_catalog.js",
       "script_sha256": "166877b6fb82d75cf3ab73f80a90ef812d9e011cc5b07cb7a7a72d10b7bac340",
-      "output": "2026-12-18 18:27:22,089 main WARN Advanced terminal features are not available in this environment\nAH_SIGIL_CATALOG_NULL_SCHOOL_SNAPSHOT unknown-school spells retained without false classification\nAH_SIGIL_CATALOG_NULL_SCHOOL_SNAPSHOT unknown-school spells retained without false classification\nAH_SIGIL_RUNE_CAPACITY native factories, tier ranges and similarity rules retained\nAH_SIGIL_RUNE_CAPACITY native factories, tier ranges and similarity rules retained\nPASS: original SigilCast catalog unchanged except school snapshot call; frames/idempotence verified, distinct unknown-school spell IDs retained, immutable detached snapshot tested.\n"
+      "output": "2026-12-21 11:19:48,409 main WARN Advanced terminal features are not available in this environment\nAH_SIGIL_CATALOG_NULL_SCHOOL_SNAPSHOT unknown-school spells retained without false classification\nAH_SIGIL_CATALOG_NULL_SCHOOL_SNAPSHOT unknown-school spells retained without false classification\nAH_SIGIL_RUNE_CAPACITY native factories, tier ranges and similarity rules retained\nAH_SIGIL_RUNE_CAPACITY native factories, tier ranges and similarity rules retained\nPASS: original SigilCast catalog unchanged except school snapshot call; frames/idempotence verified, distinct unknown-school spell IDs retained, immutable detached snapshot tested.\n"
     },
     {
       "fixture": "ForgeColonyDiscoveryScriptCheck",
@@ -352,7 +379,7 @@
       "passed": true,
       "script": "arcane_horizons_colony_discovery.js",
       "script_sha256": "e9890b2a1b1ccf36089c099fcfd751db895b1883add2bb42dca1822cf399c41e",
-      "output": "2026-12-18 18:27:24,085 main WARN Advanced terminal features are not available in this environment\nAH_COLONY_DISCOVERY_INDEX temporary seen set indexed; native discovery limits and matching retained\nAH_COLONY_DISCOVERY_INDEX temporary seen set indexed; native discovery limits and matching retained\nPASS: only temporary discovery seen-set constructor changes; native item policies, limits and other containers retained, frames/idempotence/unknown-layout controls verified.\n"
+      "output": "2026-12-21 11:19:50,171 main WARN Advanced terminal features are not available in this environment\nAH_COLONY_DISCOVERY_INDEX temporary seen set indexed; native discovery limits and matching retained\nAH_COLONY_DISCOVERY_INDEX temporary seen set indexed; native discovery limits and matching retained\nPASS: only temporary discovery seen-set constructor changes; native item policies, limits and other containers retained, frames/idempotence/unknown-layout controls verified.\n"
     },
     {
       "fixture": "ForgeLoginRuntimeScriptCheck",
@@ -361,7 +388,7 @@
       "passed": true,
       "script": "arcane_horizons_large_quest_sync.js",
       "script_sha256": "56b863f78d43223aa780fccb540bc7bef57489a5445cc48777a129d1b60fae42",
-      "output": "2026-12-18 18:27:25,850 main WARN Advanced terminal features are not available in this environment\nAH_FTB_QUEST_SPLITTER native quest codec uses Architectury fragmentation\nAH_FTB_QUEST_BUNDLE only FTB quest sync collects native parts into a vanilla bundle\nAH_YSM_EPIC_RENDER_PASS custom YSM player pass retained; native Epic renderers and combat unchanged\nPASS: original FTB registration adds native splitter; only Architectury's collector call changes; YSM-only player-pass guard retains original Epic event body. All three native classes pass frame/idempotence/policy-preservation checks. Native network/render gameplay acceptance is separate.\n"
+      "output": "2026-12-21 11:19:51,856 main WARN Advanced terminal features are not available in this environment\nAH_FTB_QUEST_SPLITTER native quest codec uses Architectury fragmentation\nAH_FTB_QUEST_BUNDLE only FTB quest sync collects native parts into a vanilla bundle\nAH_YSM_EPIC_RENDER_PASS custom YSM player pass retained; native Epic renderers and combat unchanged\nPASS: original FTB registration adds native splitter; only Architectury's collector call changes; YSM-only player-pass guard retains original Epic event body. All three native classes pass frame/idempotence/policy-preservation checks. Native network/render gameplay acceptance is separate.\n"
     },
     {
       "fixture": "ForgeLyraStorageScriptCheck",
@@ -372,7 +399,7 @@
       "passed": true,
       "script": "arcane_horizons_lyra_component_capacity.js",
       "script_sha256": "e6a700f5b8af3d8f89ac1bf37be6b498b17d0a67f870ed0cb418df1fa8edaa98",
-      "output": "2026-12-18 18:27:27,860 main WARN Advanced terminal features are not available in this environment\nAH_LYRA_COMPACT_COMPONENT_MAPS two native identity maps start small and grow normally; component data unchanged\nPASS transientPatch: native identity table 64 -> 8 slots when empty; 1,000-key growth, equal-distinct keys, null, remove and clear retain native behavior.\nPASS persistentCache: native identity table 64 -> 8 slots when empty; 1,000-key growth, equal-distinct keys, null, remove and clear retain native behavior.\nPASS: exact-original Lyra constructor, frames, idempotence, checksum-disabled identity and original serialization/component policy preserved; only two initial map capacities change. Gameplay/memory retention remain separate checks.\n"
+      "output": "2026-12-21 11:19:53,639 main WARN Advanced terminal features are not available in this environment\nAH_LYRA_COMPACT_COMPONENT_MAPS two native identity maps start small and grow normally; component data unchanged\nPASS transientPatch: native identity table 64 -> 8 slots when empty; 1,000-key growth, equal-distinct keys, null, remove and clear retain native behavior.\nPASS persistentCache: native identity table 64 -> 8 slots when empty; 1,000-key growth, equal-distinct keys, null, remove and clear retain native behavior.\nPASS: exact-original Lyra constructor, frames, idempotence, checksum-disabled identity and original serialization/component policy preserved; only two initial map capacities change. Gameplay/memory retention remain separate checks.\n"
     },
     {
       "fixture": "ForgeJeiRuneScriptCheck",
@@ -380,8 +407,8 @@
       "options": [],
       "passed": true,
       "script": "arcane_horizons_jei_dormant_runes.js",
-      "script_sha256": "aeacaadf21937bef373e735adad3cb94d065e8e8405d1fbb9f48af2595d5564d",
-      "output": "2026-12-18 18:27:30,089 main WARN Advanced terminal features are not available in this environment\nAH_JEI_RUNE_BOOK_GUARD native Stones book policy retained; native rune gameplay and other enchantments unchanged\nAH_JEI_GRINDSTONE_GUARD inactive reservations excluded; equal detached display results shared only during construction; active recipes retained\nAH_JEI_SNAPSHOT_GUARD weak sharing of equal private defensive tag copies; native copies returned to callers unchanged\nAH_JEI_RUNE_BOOK_POLICY native Stones book eligibility respected; rune items and Runestone progression unchanged\nPASS: native anvil and grindstone bodies/frames/idempotence/disabled and unsupported layout controls pass. Native Rune/Amplify getter projections verify book eligibility separately from grindstone activation: active runes and Amplify retained, dormant reservations excluded, unknown inputs preserved. No native Stones gameplay constructor or full JEI gameplay acceptance is claimed by this fixture.\n"
+      "script_sha256": "c18713a521d2fb0a326f25f4bd6712251b633ad2ca7264abf94b91d4fb862ffa",
+      "output": "2026-12-21 11:19:55,485 main WARN Advanced terminal features are not available in this environment\nAH_JEI_RUNE_BOOK_GUARD native Stones book policy retained; native rune gameplay and other enchantments unchanged\nAH_JEI_GRINDSTONE_GUARD inactive reservations excluded; equal detached display results shared only during construction; active recipes retained\nAH_JEI_SNAPSHOT_GUARD weak sharing of equal private defensive tag copies; native copies returned to callers unchanged\nAH_JEI_COLUMN_BRIDGE native snapshot constructors retained; complete immutable data gains value equality and detached reads\nAH_JEI_DETACHED_READ_GUARD canonical snapshots return independent native stacks; all other ingredient cache paths unchanged\nAH_JEI_PRIVATE_COPY_INGRESS reviewed count-one native copies reused; full-count and external constructor paths retained\nAH_JEI_ROLE_COLUMNS every native ingredient row retained in immutable columns\nAH_JEI_FOCUS_COLUMNS native focus positions and null placeholders retained\nAH_JEI_INDEX_UID_GUARD native matching, queries, visibility and recipe tables retained; registration-local immutable UID memoization\nAH_JEI_RUNE_BOOK_POLICY native Stones book eligibility respected; rune items and Runestone progression unchanged\nPASS: native anvil and grindstone bodies/frames/idempotence/disabled and unsupported layout controls pass. Native Rune/Amplify getter projections verify book eligibility separately from grindstone activation: active runes and Amplify retained, dormant reservations excluded, unknown inputs preserved. No native Stones gameplay constructor or full JEI gameplay acceptance is claimed by this fixture.\n"
     },
     {
       "fixture": "ForgeAutoConfigScriptCheck",
@@ -390,7 +417,34 @@
       "passed": true,
       "script": "arcane_horizons_autoconfig_registration.js",
       "script_sha256": "f0a9f15a9f1f1d87515e048fde7de54603b8a3bb6635d9e3953d8de3edc8804e",
-      "output": "2026-12-18 18:27:32,546 main WARN Advanced terminal features are not available in this environment\nAH_AUTOCONFIG_PARALLEL_MAPS native registration/lookup/serialization policies retained; shared map operations synchronized\nPASS holders: original native initializer with wrapper; 80,000 concurrent publications/readbacks retained, single compute factory, null and clear semantics preserved.\nPASS guiRegistries: original native initializer with wrapper; 80,000 concurrent publications/readbacks retained, single compute factory, null and clear semantics preserved.\nPASS: exact-original AutoConfig class, frame/idempotence/disabled/unsupported controls; only two private map wrappers added. Native config and serializer methods are byte-identical; full-pack repeated startup remains separate.\n"
+      "output": "2026-12-21 11:19:57,858 main WARN Advanced terminal features are not available in this environment\nAH_AUTOCONFIG_PARALLEL_MAPS native registration/lookup/serialization policies retained; shared map operations synchronized\nPASS holders: original native initializer with wrapper; 80,000 concurrent publications/readbacks retained, single compute factory, null and clear semantics preserved.\nPASS guiRegistries: original native initializer with wrapper; 80,000 concurrent publications/readbacks retained, single compute factory, null and clear semantics preserved.\nPASS: exact-original AutoConfig class, frame/idempotence/disabled/unsupported controls; only two private map wrappers added. Native config and serializer methods are byte-identical; full-pack repeated startup remains separate.\n"
+    },
+    {
+      "fixture": "ForgeSigilCottageScriptCheck",
+      "category": "native_forge_script",
+      "options": [],
+      "passed": true,
+      "script": "arcane_horizons_sigil_cottage.js",
+      "script_sha256": "e5a98944d0bd54d8a3504367ca2d9c65e5d59f87b7e8010217708fb7b52f120c",
+      "output": "2026-12-21 11:19:59,610 main WARN Advanced terminal features are not available in this environment\nAH_SIGIL_COTTAGE_CHUNK_GUARD native bookshelf stocking deferred until server tick END\nPASS: original SigilCast ServerEvents frames, idempotence, disabled/unsupported/ambiguous controls; reversing exactly one callback reproduces the complete original class byte-for-byte. Native CottageBooks stocking is untouched. Live fresh-world replay remains required.\n"
+    },
+    {
+      "fixture": "ForgeTetraPrecisionScriptCheck",
+      "category": "native_forge_script",
+      "options": [],
+      "passed": true,
+      "script": "arcane_horizons_tetra_precision.js",
+      "script_sha256": "3b54d32c5c5ebfac0f91a0d42c35d648d23db37c5b75d41c6cef1c89a97d71c0",
+      "output": "2026-12-21 11:20:01,252 main WARN Advanced terminal features are not available in this environment\nAH_TETRA_PRECISION_STEP original1000factor becomes0.001step; native attribute amounts, UUIDs, operations and other rebalance handlers retained\nPASS: original rebalance precision1000 converted to current native0.001step; original handler projections verify reciprocal units including negative/NaN inputs; exact native STORE2/rounding pipeline, frames/idempotence/disabled/unsupported controls pass. Undoing only selector and2 arithmetic instructions restores entire original addon class; all other rebalance handlers retained.\n"
+    },
+    {
+      "fixture": "ForgeTetraModelScriptCheck",
+      "category": "native_forge_script",
+      "options": [],
+      "passed": true,
+      "script": "arcane_horizons_tetra_models.js",
+      "script_sha256": "679f79368e591563b8d2512954c14a9faa9405ec4d06612005f6dba197ec9fae",
+      "output": "2026-12-21 11:20:03,019 main WARN Advanced terminal features are not available in this environment\nAH_TETRA_MODEL_SCHEMA legacy texture/state discriminators migrated in private JSON copies; all native model parsing and unknown-type errors retained\nPASS: exact native JSON ingress only; original model registry/field parsing/unknown-type error bodies byte-identical after undoing3 instructions; frames/idempotence/disabled/unsupported controls pass.\n"
     },
     {
       "fixture": "MinecoloniesDiscoverySetCheck",
@@ -400,6 +454,42 @@
       "script": "arcane_horizons_colony_discovery.js",
       "script_sha256": "e9890b2a1b1ccf36089c099fcfd751db895b1883add2bb42dca1822cf399c41e",
       "output": "PASS: 50,000 distinct tagged variants retained and deduplicated with 50000 comparisons; strict add/remove/contains parity, checked-NBT fallback, wildcard modes, iterator removal and clear verified. Generic algorithm fixture; native runtime acceptance is separate.\n"
+    },
+    {
+      "fixture": "ForgeJeiColumnDataCheck",
+      "category": "algorithm_fixture",
+      "options": [],
+      "passed": true,
+      "script": "arcane_horizons_jei_dormant_runes.js",
+      "script_sha256": "c18713a521d2fb0a326f25f4bd6712251b633ad2ca7264abf94b91d4fb862ffa",
+      "output": "2026-12-21 11:20:05,217 main WARN Advanced terminal features are not available in this environment\nAH_JEI_COLUMN_BRIDGE native snapshot constructors retained; complete immutable data gains value equality and detached reads\nAH_JEI_DETACHED_READ_GUARD canonical snapshots return independent native stacks; all other ingredient cache paths unchanged\nPASS: real native snapshot constructors with fixture-only SRG-to-Mojmap NBT-copy translation preserve 4096 rows, holder identity, nested NBT, caller/list mutation isolation, bidirectional equality/hash, shared columns, null focus positions, role-null rejection, immutability, idempotence, small/mixed fallback. Synthetic holder payloads are data-only; no native ItemStack, registry, GUI or gameplay acceptance is claimed.\n"
+    },
+    {
+      "fixture": "ForgeJeiUidCacheDataCheck",
+      "category": "algorithm_fixture",
+      "options": [],
+      "passed": true,
+      "script": "arcane_horizons_jei_dormant_runes.js",
+      "script_sha256": "c18713a521d2fb0a326f25f4bd6712251b633ad2ca7264abf94b91d4fb862ffa",
+      "output": "2026-12-21 11:20:07,386 main WARN Advanced terminal features are not available in this environment\nAH_JEI_COLUMN_BRIDGE native snapshot constructors retained; complete immutable data gains value equality and detached reads\nAH_JEI_DETACHED_READ_GUARD canonical snapshots return independent native stacks; all other ingredient cache paths unchanged\nPASS: real native JEI helper/subtype metadata and private snapshot constructors, with synthetic holder payloads and resolver, verify cross-tag no-subtype reuse, full-tag scroll separation, interpreter replacement/removal, unsupported helper/interpreter/snapshot fallback, bounded eviction and cache release. Native ItemStack/getUid behavior and gameplay remain separate live-probe gates.\n"
+    },
+    {
+      "fixture": "JeiSnapshotCopyIngressCheck",
+      "category": "algorithm_fixture",
+      "options": [],
+      "passed": true,
+      "script": "arcane_horizons_jei_dormant_runes.js",
+      "script_sha256": "c18713a521d2fb0a326f25f4bd6712251b633ad2ca7264abf94b91d4fb862ffa",
+      "output": "PASS: native nested NBT mutation/returned-copy isolation, validated source reuse, thread isolation, null/custom-tag fallback, nonmemo behavior, bounded eviction and disconnect cleanup\n"
+    },
+    {
+      "fixture": "TetraLegacyModelSchemaCheck",
+      "category": "algorithm_fixture",
+      "options": [],
+      "passed": true,
+      "script": "arcane_horizons_tetra_models.js",
+      "script_sha256": "679f79368e591563b8d2512954c14a9faa9405ec4d06612005f6dba197ec9fae",
+      "output": "PASS: all22 original addon legacy model entries migrated losslessly; original PNG assets resolve; texture paths, transforms, colors, state labels and other fields retained; private-copy isolation/idempotence/native/unknown/malformed/mixed-schema fallbacks pass. Optional Ars item classes are absent from this pack and not gameplay-certified.\n"
     }
   ]
 }
