@@ -71,6 +71,14 @@ public final class PackControlGameTests {
             dispatcher.execute("arcane_horizons pack spell-block " + spellId + " false", operator);
             if (before == null) System.clearProperty(flag); else System.setProperty(flag, before);
         }
+        // Real Forge player lifecycle: discarded entities must not regain capabilities just to tick.
+        var lifecyclePlayer = FakePlayerFactory.get(helper.getLevel(), new com.mojang.authlib.GameProfile(
+            java.util.UUID.fromString("17123d2b-2044-4d4e-8e7a-9763cb045c2a"), "AHLifecycleProbe"));
+        var liveTick = new net.minecraftforge.event.TickEvent.PlayerTickEvent(net.minecraftforge.event.TickEvent.Phase.END, lifecyclePlayer);
+        helper.assertTrue(!com.blueeyespark.schoolequipment.compat.PlayerTickLifecycle.removed(liveTick), "A live player's native cooldown tick would be skipped");
+        lifecyclePlayer.remove(net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+        helper.assertTrue(com.blueeyespark.schoolequipment.compat.PlayerTickLifecycle.removed(liveTick), "Removed player tick was not guarded");
+        helper.assertTrue(lifecyclePlayer.isRemoved(), "Lifecycle predicate revived a discarded player");
         helper.succeed();
     }
 }

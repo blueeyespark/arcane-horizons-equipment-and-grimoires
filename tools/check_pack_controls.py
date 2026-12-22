@@ -10,13 +10,14 @@ def main():
     paths=[str(Path(x).resolve()) for x in a.classpath.read_text().splitlines() if Path(x).is_file() and '/net/minecraftforge/coremods/' not in x.replace('\\','/')]
     cp=os.pathsep.join([str(a.coremods.resolve()), *paths, str(ROOT/'build/classes/java/main')])
     java=a.java_home/'bin/java.exe'; javac=a.java_home/'bin/javac.exe'
-    fixtures=['ForgePackSelectionScriptCheck','ForgeSafeKeyPollScriptCheck','PackControlRulesCheck','ForgeNativeKeyPollScriptCheck']
+    fixtures=['ForgePackSelectionScriptCheck','ForgeSafeKeyPollScriptCheck','PackControlRulesCheck','ForgeNativeKeyPollScriptCheck','ForgeTempoTickScriptCheck']
     sources=[str(ROOT/'tools/compatibility'/(name+'.java')) for name in fixtures]
     r=subprocess.run([str(javac),'-cp',cp,'-d',str(a.out),*sources],capture_output=True,text=True)
     if r.returncode: raise RuntimeError(r.stdout+r.stderr)
     rows=json.loads((ROOT/'docs/testing/evidence/realm19-pack-runtime/SAFE_KEY_POLL_INPUTS.json').read_text())
     needed={row['class']:row['sha256'] for row in rows}
     needed['com/dhaseal/dac_epicfied/event/CommonEvents']='0f30126e8da8b4e9ffe73fd4a68c30116a9c63043be666075046fc777b453cf5'
+    needed['com/cappleapple/temponottime/casting/CooldownManager']='58aef6d600e0e140f8ff0d24dbad696b00b2f2ac0c22baaa871c56f071f945c2'
     providers={}; hashes={}
     for jar in a.mods.glob('*.jar'):
         with zipfile.ZipFile(jar) as z:
@@ -31,7 +32,8 @@ def main():
     jobs=[('net.minecraftforge.coremod.ForgePackSelectionScriptCheck','arcane_horizons_pack_selection.js',[providers['com/dhaseal/dac_epicfied/event/CommonEvents']]),
           ('net.minecraftforge.coremod.ForgeSafeKeyPollScriptCheck','arcane_horizons_safe_key_poll.js',list(dict.fromkeys(providers[row['class']] for row in rows))),
           ('com.blueeyespark.schoolequipment.policy.PackControlRulesCheck',None,[]),
-          ('net.minecraftforge.coremod.ForgeNativeKeyPollScriptCheck','arcane_horizons_native_key_poll.js',[a.minecraft_client])]
+          ('net.minecraftforge.coremod.ForgeNativeKeyPollScriptCheck','arcane_horizons_native_key_poll.js',[a.minecraft_client]),
+          ('net.minecraftforge.coremod.ForgeTempoTickScriptCheck','arcane_horizons_tempo_player_tick.js',[providers['com/cappleapple/temponottime/casting/CooldownManager']])]
     results=[]
     for name,script,jars in jobs:
         args=[str(ROOT/'src/main/resources/coremods'/script),*map(str,jars)] if script else []

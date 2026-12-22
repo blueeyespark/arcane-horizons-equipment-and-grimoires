@@ -32,5 +32,6 @@
   "arcane_horizons_tetra_models": "coremods/arcane_horizons_tetra_models.js",
   "arcane_horizons_pack_selection": "coremods/arcane_horizons_pack_selection.js",
   "arcane_horizons_safe_key_poll": "coremods/arcane_horizons_safe_key_poll.js",
-  "arcane_horizons_native_key_poll": "coremods/arcane_horizons_native_key_poll.js"
+  "arcane_horizons_native_key_poll": "coremods/arcane_horizons_native_key_poll.js",
+  "arcane_horizons_tempo_player_tick": "coremods/arcane_horizons_tempo_player_tick.js"
 }

@@ -23,6 +23,15 @@ public final class SharedAddonBootstrap implements IMixinConfigPlugin {
     private static void discover() {
         boolean guns = false, monsters = false;
         var mods = FMLLoader.getLoadingModList();
+        {
+            var tempo = mods == null ? null : mods.getModFileById("temponottime");
+            String flag = "arcanehorizons.compat.tempo.removed_player_tick";
+            boolean reviewed = tempo != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(tempo.getFile().findResource("com/cappleapple/temponottime/casting/CooldownManager.class"),
+                    "58aef6d600e0e140f8ff0d24dbad696b00b2f2ac0c22baaa871c56f071f945c2");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
         if (mods != null) {
             var mineAndSlash = mods.getModFileById("mmorpg");
             if (mineAndSlash != null) {
