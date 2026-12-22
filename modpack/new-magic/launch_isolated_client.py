@@ -3,7 +3,7 @@
 No account tokens, launcher sessions or player worlds are read. The supplied
 game directory must be an explicit workspace test directory with its own mods.
 """
-import argparse,json,os,re,subprocess,zipfile,sys
+import argparse,json,os,re,subprocess,zipfile,sys,hashlib,uuid
 from pathlib import Path
 
 def allowed(rules):
@@ -37,10 +37,12 @@ def main():
                             target=natives/Path(name).name;data=z.read(name)
                             if not target.exists() or target.read_bytes()!=data:target.write_bytes(data)
     classpath=os.pathsep.join(str(x) for x in libraries.values())+os.pathsep+str(install/'versions'/version/(version+'.jar'))
+    # Use vanilla's normal offline UUID format rather than a synthetic all-zero ID.
+    offline_uuid=uuid.UUID(bytes=hashlib.md5(b'OfflinePlayer:ArcanePackCheck').digest(),version=3).hex
     values=dict(natives_directory=str(natives),launcher_name='ArcaneHorizonsOfflineCheck',launcher_version='1',classpath=classpath,
                 library_directory=str(install/'libraries'),classpath_separator=os.pathsep,version_name=version,
                 auth_player_name='ArcanePackCheck',game_directory=str(game),assets_root=str(install/'assets'),
-                assets_index_name=vanilla['assetIndex']['id'],auth_uuid='00000000000000000000000000000000',
+                assets_index_name=vanilla['assetIndex']['id'],auth_uuid=offline_uuid,
                 auth_access_token='0',clientid='0',auth_xuid='0',user_type='legacy',version_type='release')
     def expand(arguments):
         out=[]

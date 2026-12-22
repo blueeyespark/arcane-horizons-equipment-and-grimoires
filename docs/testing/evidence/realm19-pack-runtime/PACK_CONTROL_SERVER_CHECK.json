@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "required_tests": 1,
+  "scope": "Isolated native dedicated GameTest fixture, Forge47.4.10/Iron3.15.6; not full385-mod multiplayer acceptance",
+  "checks": [
+    "operator permission2",
+    "operator status",
+    "exact per-mob selection and removal",
+    "global replacement disable/enable",
+    "native Iron pre-cast cancellation and restore",
+    "already-canceled event remains canceled"
+  ],
+  "output": [
+    "[07:36:59] [Server thread/INFO] [minecraft/GameTestServer]: 1 tests are now running!",
+    "[07:37:00] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1 GAME TESTS COMPLETE ======================",
+    "[07:37:00] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)",
+    "BUILD SUCCESSFUL in 58s"
+  ]
+}

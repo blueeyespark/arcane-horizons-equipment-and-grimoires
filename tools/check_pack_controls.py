@@ -5,11 +5,12 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for key in ('java-home','classpath','coremods','mods','out'): p.add_argument('--'+key, type=Path, required=True)
+    p.add_argument('--minecraft-client', type=Path, required=True)
     a=p.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
     paths=[str(Path(x).resolve()) for x in a.classpath.read_text().splitlines() if Path(x).is_file() and '/net/minecraftforge/coremods/' not in x.replace('\\','/')]
     cp=os.pathsep.join([str(a.coremods.resolve()), *paths, str(ROOT/'build/classes/java/main')])
     java=a.java_home/'bin/java.exe'; javac=a.java_home/'bin/javac.exe'
-    fixtures=['ForgePackSelectionScriptCheck','ForgeSafeKeyPollScriptCheck','PackControlRulesCheck']
+    fixtures=['ForgePackSelectionScriptCheck','ForgeSafeKeyPollScriptCheck','PackControlRulesCheck','ForgeNativeKeyPollScriptCheck']
     sources=[str(ROOT/'tools/compatibility'/(name+'.java')) for name in fixtures]
     r=subprocess.run([str(javac),'-cp',cp,'-d',str(a.out),*sources],capture_output=True,text=True)
     if r.returncode: raise RuntimeError(r.stdout+r.stderr)
@@ -24,9 +25,13 @@ def main():
                     assert hashlib.sha256(z.read(name+'.class')).hexdigest()==digest, 'Unreviewed '+name
                     providers[name]=jar; hashes[jar.name]=hashlib.sha256(jar.read_bytes()).hexdigest()
     assert providers.keys()>=needed.keys(), sorted(needed.keys()-providers.keys())
+    with zipfile.ZipFile(a.minecraft_client) as z:
+        assert hashlib.sha256(z.read('com/mojang/blaze3d/platform/InputConstants.class')).hexdigest()=='1a2b5d04a119ed85ea142929f5295d34ec56c420f79dab57e21c0cb7f81e3e9a'
+    hashes[a.minecraft_client.name]=hashlib.sha256(a.minecraft_client.read_bytes()).hexdigest()
     jobs=[('net.minecraftforge.coremod.ForgePackSelectionScriptCheck','arcane_horizons_pack_selection.js',[providers['com/dhaseal/dac_epicfied/event/CommonEvents']]),
           ('net.minecraftforge.coremod.ForgeSafeKeyPollScriptCheck','arcane_horizons_safe_key_poll.js',list(dict.fromkeys(providers[row['class']] for row in rows))),
-          ('com.blueeyespark.schoolequipment.policy.PackControlRulesCheck',None,[])]
+          ('com.blueeyespark.schoolequipment.policy.PackControlRulesCheck',None,[]),
+          ('net.minecraftforge.coremod.ForgeNativeKeyPollScriptCheck','arcane_horizons_native_key_poll.js',[a.minecraft_client])]
     results=[]
     for name,script,jars in jobs:
         args=[str(ROOT/'src/main/resources/coremods'/script),*map(str,jars)] if script else []

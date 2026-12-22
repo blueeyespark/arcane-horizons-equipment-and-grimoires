@@ -206,6 +206,13 @@ public final class SharedAddonBootstrap implements IMixinConfigPlugin {
             System.setProperty(flag, Boolean.toString(reviewed));
             System.setProperty("coremod." + flag, flag);
         }
+        var minecraft = mods == null ? null : mods.getModFileById("minecraft");
+        String nativeKeyFlag = "arcanehorizons.compat.keypoll.minecraft";
+        boolean nativeKeyPoll = minecraft != null && !"false".equals(System.getProperty(nativeKeyFlag))
+            && matchesHash(minecraft.getFile().findResource("com/mojang/blaze3d/platform/InputConstants.class"),
+                "1a2b5d04a119ed85ea142929f5295d34ec56c420f79dab57e21c0cb7f81e3e9a");
+        System.setProperty(nativeKeyFlag, Boolean.toString(nativeKeyPoll));
+        System.setProperty("coremod." + nativeKeyFlag, nativeKeyFlag);
         var dac = mods == null ? null : mods.getModFileById("dac_epicfied");
         String dacFlag = "arcanehorizons.compat.dac.selection";
         boolean dacSelection = dac != null && !"false".equals(System.getProperty(dacFlag))

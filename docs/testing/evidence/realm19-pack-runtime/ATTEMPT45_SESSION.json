@@ -14,8 +14,12 @@
     "joined the game": [
       "[11:49:37] [Server thread/INFO] [minecraft/MinecraftServer]: ArcanePackCheck joined the game"
     ],
-    "JEI started": [],
-    "JEI finished": [],
+    "JEI started": [
+      "[11:49:45] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI..."
+    ],
+    "JEI finished": [
+      "[12:15:54] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI took 26.16 minutes"
+    ],
     "Stopping server": [
       "[13:28:52] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
     ],

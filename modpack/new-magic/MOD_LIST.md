@@ -1,8 +1,8 @@
 # New Magic current inventory: Realm 19 development
 
-385 active candidate archives. Minecraft 1.20.1 / Forge 47.4.28 / Iron Spells 3.16.4. See [current testing and remaining findings](../../docs/testing/REALM19_PACK_RUNTIME_2026-12-17.md). Installation is gated on full-pack play acceptance. Previously approved inactive mods remain inactive; no additional active mod is removed.
+387 active candidate archives. Minecraft 1.20.1 / Forge 47.4.28 / Iron Spells 3.16.4. See [current testing and remaining findings](../../docs/testing/REALM19_PACK_RUNTIME_2026-12-17.md). Installation is gated on full-pack play acceptance. Previously approved inactive mods remain inactive; no additional active mod is removed.
 
-The exact hashes are in [pack.lock.json](pack.lock.json). The prior GitHub handoff contains365 archives; the updated385-jar handoff is pending acceptance and upload. Mod IDs/versions below are native metadata, not complete server/gameplay certification. Nested jar mods can increase the loader count.
+The exact hashes are in [pack.lock.json](pack.lock.json). The prior GitHub handoff contains365 archives; the updated387-jar handoff is pending acceptance and upload. Mod IDs/versions below are native metadata, not complete server/gameplay certification. Nested jar mods can increase the loader count.
 
 | Archive | Native mod IDs | Native versions |
 |---|---|---|
@@ -45,6 +45,7 @@ The exact hashes are in [pack.lock.json](pack.lock.json). The prior GitHub hando
 | `azurelib-neo-1.20.1-3.2.14.jar` | azurelib | 3.2.14 |
 | `babel_core-2.0.0.jar` | babel_core | 2.0.0 |
 | `balm-forge-1.20.1-7.3.44.jar` | balm | 7.3.44 |
+| `baubley-heart-canisters-1.20.1-1.2.0.jar` | bhc | 1.20.1-1.2.0 |
 | `better_spellcasting-1.20.1-1.2.0.jar` | better_spellcasting | 1.0.0 |
 | `bettercombat-forge-1.9.0+1.20.1.jar` | bettercombat | 1.9.0+1.20.1 |
 | `beyond-legendary-1.20.1-1.2.2.jar` | beyond_legendary | 1.20.1-1.2.2 |
@@ -81,6 +82,7 @@ The exact hashes are in [pack.lock.json](pack.lock.json). The prior GitHub hando
 | `cloth-config-11.1.136-forge.jar` | cloth_config | 11.1.136 |
 | `Clumps-forge-1.20.1-12.0.0.4.jar` | clumps | 12.0.0.4 |
 | `codinglitchs_sorcery-1.20.1-1.0.0.jar` | codinglitchs_sorcery | 1.20.1-1.0.0 |
+| `colorfulhearts-forge-1.20.1-4.3.16.jar` | colorfulhearts | 4.3.16 |
 | `CombatEvolution-2.3.8.1-Forge-1.20.1.jar` | combat_evolution | 2.3.8.1 |
 | `combatroll-forge-1.3.3+1.20.1.jar` | combatroll | 1.3.3+1.20.1 |
 | `constructs_casting-2.2.5.jar` | constructs_casting | 2.2.5 |
