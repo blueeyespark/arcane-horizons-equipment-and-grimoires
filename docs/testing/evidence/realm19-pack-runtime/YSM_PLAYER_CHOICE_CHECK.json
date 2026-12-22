@@ -1,0 +1,19 @@
+{
+  "owner_sha256": "526149b94aeab93daf6ebb739c4840eb756fa8f0e07408a9a3b55a0cdd16a87a",
+  "provider_archive": "ysm-2.6.5-forge+mc1.20.1-release.jar",
+  "native_class_inputs": "YSM_PLAYER_CHOICE_INPUTS.json",
+  "native_classes_changed_at_runtime": 4,
+  "reviewed_preference_reads": 6,
+  "provider_archive_modified": false,
+  "provider_config_or_stored_model_selection_modified": false,
+  "exact_native_class_reversal_passed": true,
+  "frames_idempotence_disabled_unknown_layout_passed": true,
+  "real_forge_config_preference_restoration_passed": true,
+  "dedicated_core_server_fixture_passed": true,
+  "configuration": "school_equipment_complements-client.toml / packPresentation.nativeCombatPlayerModels",
+  "commands": ["/arcane_client player-model status", "/arcane_client player-model native", "/arcane_client player-model provider"],
+  "native_mode": "Default true; ordinary player models and hands when Epic Fight and every reviewed YSM input are available. Other content remains native.",
+  "provider_mode": "Default provider preferences restored live, including its own explicit render opt-outs; stored model selections are not reset.",
+  "full_pack_visual_and_combat_regression": "pending candidate52",
+  "limitations": ["No custom YSM animation certification", "Native YSM/Epic Fight warning retained", "Multiplayer not yet tested"]
+}

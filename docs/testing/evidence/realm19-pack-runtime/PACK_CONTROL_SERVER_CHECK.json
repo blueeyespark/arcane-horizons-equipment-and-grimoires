@@ -10,11 +10,12 @@
     "native Iron pre-cast cancellation and restore",
     "already-canceled event remains canceled",
     "native Forge live player is not skipped",
-    "removed Forge player is skipped and remains removed"
+    "removed Forge player is skipped and remains removed",
+    "new CLIENT config registers safely on native dedicated fixture; client commands remain side-isolated"
   ],
   "output": [
-    "[09:00:31] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)",
-    "BUILD SUCCESSFUL in 1m 7s"
+    "[13:08:31] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)",
+    "BUILD SUCCESSFUL in 1m 17s"
   ],
-  "log_sha256": "035c5fcd7ef2cf0eee362a4d54c41f7ee0c14f975954bba069cbf3afe2de62de"
+  "log_sha256": "ca468978be29f8c752f0e2d06788ca40d883be3eb793ee3db84d9cbff62a4f09"
 }

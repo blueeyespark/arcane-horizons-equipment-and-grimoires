@@ -24,6 +24,23 @@ public final class SharedAddonBootstrap implements IMixinConfigPlugin {
         boolean guns = false, monsters = false;
         var mods = FMLLoader.getLoadingModList();
         {
+            var ysm = mods == null ? null : mods.getModFileById("yes_steve_model");
+            String flag = "arcanehorizons.compat.ysm.native_player";
+            boolean reviewed = ysm != null && mods.getModFileById("epicfight") != null
+                && !"false".equals(System.getProperty(flag));
+            String[][] inputs = {
+                {"OoOoOOoOOoOo0OooOOoO00Oo", "108ba1ef2dd1140875884bceb47c8dc6c2852a2120156bc0402e7d064bd334b8"},
+                {"O000O0O00ooo000O0oOOoo00", "9210015ce45d2139b022c16fb3592e99f50da54b526e41d11e6d1bde751e499f"},
+                {"O0oOOo00o0oooOo0OoO0OOo0", "5bc4054b0781b2e61ef478e81b0e8119d95bc31552a181c2d49f037d575aa8f3"},
+                {"ooOOOoOO000oo0o00o00o000", "350610bb60288a39f84900a325422946ae5c9727680cd70956930f939d6dd6fb"},
+                {"o0ooooOo0o000OOo0oO00OoO", "f943559c42a92db296abe3fd51b1349361f72217e348958907ba05d8ffa5c8a7"}
+            };
+            if (reviewed) for (String[] input : inputs) reviewed &= matchesHash(
+                ysm.getFile().findResource("com/elfmcys/yesstevemodel/" + input[0] + ".class"), input[1]);
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        {
             var tempo = mods == null ? null : mods.getModFileById("temponottime");
             String flag = "arcanehorizons.compat.tempo.removed_player_tick";
             boolean reviewed = tempo != null && !"false".equals(System.getProperty(flag))

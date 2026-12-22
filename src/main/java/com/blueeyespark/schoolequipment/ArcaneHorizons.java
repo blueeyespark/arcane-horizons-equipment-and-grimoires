@@ -52,6 +52,9 @@ public final class ArcaneHorizons {
       com.blueeyespark.schoolequipment.policy.MedievalEquipmentPolicy.register(bus);
       com.blueeyespark.schoolequipment.policy.PackControlPolicy.register();
       ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ArcaneHorizonsConfig.SPEC);
+      ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT,
+          com.blueeyespark.schoolequipment.config.ClientPresentationConfig.SPEC,
+          com.blueeyespark.schoolequipment.config.ClientPresentationConfig.FILE);
       ModItems.ITEMS.register(bus);
       com.blueeyespark.schoolequipment.gateway.GatewayRunestones.register(bus);
       com.blueeyespark.schoolequipment.registry.ArchiveMenus.TYPES.register(bus);
