@@ -9,4 +9,8 @@ public final class PlayerTickLifecycle {
     public static boolean removed(TickEvent.PlayerTickEvent event) {
         return event.player.isRemoved();
     }
+
+    public static boolean removedPlayer(net.minecraft.world.entity.player.Player player) {
+        return player != null && player.isRemoved();
+    }
 }

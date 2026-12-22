@@ -1,6 +1,6 @@
 {
   "reference_sha256": "2e3ca0ed8a9fd45ccab9183d87643d5445ff8ee13691c93a2986164063b7f454",
-  "candidate_sha256": "526149b94aeab93daf6ebb739c4840eb756fa8f0e07408a9a3b55a0cdd16a87a",
+  "candidate_sha256": "5603dc2e370ef60f196145ded009db762b6765fe6c6b2d134b9ad057ff38b008",
   "assets": [
     {
       "asset": "assets/school_equipment_complements/models/item/master_grimoire.json",

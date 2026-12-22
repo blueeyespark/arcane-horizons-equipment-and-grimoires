@@ -29,6 +29,7 @@
   "src/main/resources/coremods/arcane_horizons_special_addons.js": "025684041f487937dfbf1a7a103715a849d8a519dd33114703d0e652af9794c2",
   "src/main/resources/coremods/arcane_horizons_spell_atlas_startup_compat.js": "9364df4301c28f744788ba9b485bc8caa9e255b2cfb96f90fbe222c09ff6ae23",
   "src/main/resources/coremods/arcane_horizons_stack_limit_composition.js": "653a03daf02ee899251750034c42136eb301d129dbe2a7ec6a473fad5e461dc7",
+  "src/main/resources/coremods/arcane_horizons_tempo_mana_lifecycle.js": "451eb4498309913a88623a7702469fe554ebfa98133adb512b3bd0432ab726e7",
   "src/main/resources/coremods/arcane_horizons_tempo_player_tick.js": "058ccb3d060abe6faff61dd3584a857dd3cc979a4ea4703567a8d5c38cef058e",
   "src/main/resources/coremods/arcane_horizons_tetra_models.js": "679f79368e591563b8d2512954c14a9faa9405ec4d06612005f6dba197ec9fae",
   "src/main/resources/coremods/arcane_horizons_tetra_precision.js": "3b54d32c5c5ebfac0f91a0d42c35d648d23db37c5b75d41c6cef1c89a97d71c0",
@@ -68,12 +69,12 @@
   "src/main/java/com/blueeyespark/schoolequipment/compat/MonsterRaidCompatibility.java": "a3b0f9b15e954181bd27278980908ac6c8fbce93bb125b5836e8e5253c11e693",
   "src/main/java/com/blueeyespark/schoolequipment/compat/OsmiumAttributeCurio.java": "a4c7456e9da0d007a56b862f9bcb9648c812af0623d12ca60c7fdf7cf67cacd8",
   "src/main/java/com/blueeyespark/schoolequipment/compat/PlayerModelPresentation.java": "94939be23e361db5d8899823faa257076916696828359a11f5e7491afd754501",
-  "src/main/java/com/blueeyespark/schoolequipment/compat/PlayerTickLifecycle.java": "5bc4f32ad8f83ea335d4508bb4723e4aa19d0c9bbbf18b5f77094d9e3250c695",
+  "src/main/java/com/blueeyespark/schoolequipment/compat/PlayerTickLifecycle.java": "24a2e052d332e1416d36a3da4f78fa53bdf1ca3928c6a65979a25a1033191b32",
   "src/main/java/com/blueeyespark/schoolequipment/compat/QuestSyncTransport.java": "81a3d1f897e2884df6216ac272e0cd3035039bdc635043cf4ded54c5fd15729f",
   "src/main/java/com/blueeyespark/schoolequipment/compat/ResearchAuthorityProfile.java": "aec349ed777c757fb45b06bff18fac5567c1a09a1aadef8af8cf2893e19a7c42",
   "src/main/java/com/blueeyespark/schoolequipment/compat/RestrictionsRecipeCompatibility.java": "bffad57937be16bbc09bbb8eef034eb88e59cd90f6186aba69cd0db00017d332",
   "src/main/java/com/blueeyespark/schoolequipment/compat/ReviewedWorkstationIdentity.java": "b39c700ac0d386a1b1d01a9f22c9051b6eba6310b77798c8bb29a5f776fa22c5",
-  "src/main/java/com/blueeyespark/schoolequipment/compat/SharedAddonBootstrap.java": "3e117758ed54701e6314aac3eb618f2945c61e2003fb2dd7e67c78192168e2af",
+  "src/main/java/com/blueeyespark/schoolequipment/compat/SharedAddonBootstrap.java": "d05601cd4e745e97cc5dc8571ccd6532e29003cc149ffdf9667e068fd371b8f0",
   "src/main/java/com/blueeyespark/schoolequipment/compat/SharedEnchantingWorkstation.java": "eeeeeb419ff583518532542f5f3428d00a244ae979bde6ff67c98773dd9b9830",
   "src/main/java/com/blueeyespark/schoolequipment/compat/SigilCatalogCompatibility.java": "844bbf526baff2c85811445ea0d1af6d1bd837ed3338567e0ac054f4ec9721e7",
   "src/main/java/com/blueeyespark/schoolequipment/compat/SigilCottageChunkSafety.java": "8e8af8b45f2c5f8393204c2e1713717f7c3791c31f43a191662c2195946f343c",
@@ -96,5 +97,5 @@
   "src/main/java/com/blueeyespark/schoolequipment/client/compat/SafeKeyboardPoll.java": "77e242f05c2bfbf4cfd38e049be0a4fd4c055fe06caea2c5aed70acf5c0478de",
   "src/main/java/com/blueeyespark/schoolequipment/config/ClientPresentationConfig.java": "3c70135831a8c63ac55ff9b46a7fed93c62636b0bb355f70faff2a533eadd241",
   "src/main/java/com/blueeyespark/schoolequipment/client/ClientModelCommands.java": "142b81b5311757fc594ac4918745a1ce6c22ef31938e40768fb9f2d04e6e7841",
-  "src/main/resources/META-INF/coremods.json": "60f31cdfbdf22d2f64dfd07140229892b24dae258af8be8b414429510a2f7034"
+  "src/main/resources/META-INF/coremods.json": "9d158a87d152e7ae5bcbd47805a3fc0ffdf16b8d76a36f100c736d64810dcd78"
 }

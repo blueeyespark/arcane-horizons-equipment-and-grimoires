@@ -48,4 +48,31 @@ public final class TempoNativeLifecycleGameTests {
         helper.assertTrue(saved.equals(nativeData.save()), "Guard reset native cooldown state");
         helper.succeed();
     }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void removed_mana_read_leaves_native_getter_uncanceled(GameTestHelper helper) throws Exception {
+        var player = FakePlayerFactory.get(helper.getLevel(), new com.mojang.authlib.GameProfile(
+            java.util.UUID.fromString("a3544b14-f68b-4a0a-a2ce-87ee555fe410"), "AHTempoMana"));
+        var folder = java.nio.file.Path.of(System.getProperty("arcanehorizons.fixture.tempoMana"));
+        var guarded = new NativeManagerLoader().define(java.nio.file.Files.readAllBytes(folder.resolve("TempoManaGuarded.class")));
+        var original = new NativeManagerLoader().define(java.nio.file.Files.readAllBytes(folder.resolve("TempoManaOriginal.class")));
+        Object g = guarded.getConstructor().newInstance(), o = original.getConstructor().newInstance();
+        var field = guarded.getDeclaredField("serverPlayer");field.setAccessible(true);field.set(g,player);
+        var oldField = original.getDeclaredField("serverPlayer");oldField.setAccessible(true);oldField.set(o,player);
+        var callback = org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable.class;
+        var method = guarded.getDeclaredMethod("temponottime$reportAvailableCastingReserve",callback);method.setAccessible(true);
+        var oldMethod = original.getDeclaredMethod("temponottime$reportAvailableCastingReserve",callback);oldMethod.setAccessible(true);
+        var nativeLive = new org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Float>("getMana",true,123f);
+        var guardedLive = new org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Float>("getMana",true,123f);
+        oldMethod.invoke(o,nativeLive);method.invoke(g,guardedLive);
+        helper.assertTrue(nativeLive.isCancelled()==guardedLive.isCancelled() && nativeLive.getReturnValue().equals(guardedLive.getReturnValue()),"Live native mana behavior changed");
+        player.remove(Entity.RemovalReason.KILLED);player.invalidateCaps();
+        var removed = new org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Float>("getMana",true,123f);
+        method.invoke(g,removed);
+        helper.assertTrue(!removed.isCancelled() && removed.getReturnValue()==123f,"Removed-player read did not preserve the underlying native getter");
+        helper.assertTrue(player.isRemoved() && !player.getCapability(PlayerCooldownDataProvider.CAPABILITY).isPresent(),"Mana fallback revived capabilities");
+        var reporting = guarded.getDeclaredField("TEMPONOTTIME$REPORTING_MANA");reporting.setAccessible(true);
+        helper.assertTrue(Boolean.FALSE.equals(((ThreadLocal<?>)reporting.get(null)).get()),"Read left native reentrancy flag set");
+        helper.succeed();
+    }
 }

@@ -1,23 +1,28 @@
 {
   "passed": true,
-  "required_tests": 1,
-  "scope": "Isolated Forge47.4.10 server with native Iron3.16.4/IronsLib2.4.0/Tempo1.4.1. Production-script-transformed SRG CooldownManager is child-loaded to retain strict production hash discovery when ForgeGradle remaps its ordinary development copy.",
+  "required_tests": 2,
+  "scope": "Isolated Forge47.4.10 server with native Iron3.16.4/IronsLib2.4.0/Tempo1.4.1. Production-script-transformed SRG CooldownManager is child-loaded to retain strict production hash discovery when ForgeGradle remaps its ordinary development copy. Native mana mixin projections clear only the abstract class flag for instantiation; production annotations/body remain preserved.",
   "checks": [
     "live native Tempo capability attached",
     "native original missing-capability exception reproduced after player removal/invalidation",
     "guarded original native END handler returns without the exception",
     "player remains removed and capabilities remain invalidated",
-    "retained native data serialization unchanged"
+    "retained native data serialization unchanged",
+    "guarded mana callback matches original live callback",
+    "removed-player callback leaves native getter uncanceled and unchanged",
+    "mana callback does not revive capabilities or leave reentrancy flag set"
   ],
   "native_manager_sha256": "ca4f2749f926a117c59281424b51f11440d93ee367b40ff4efcb8dc312878e99",
   "native_script_sha256": "058ccb3d060abe6faff61dd3584a857dd3cc979a4ea4703567a8d5c38cef058e",
-  "log_sha256": "e544a665872fbe10f41225d52aea5f1af50a4e8cfe43a3f9f7da878bad22b2d5",
+  "log_sha256": "62066406e9f225483b8398325bed5ab81e1558416353327a1a27604e061ddb0e",
   "output": [
-    "[13:29:28] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)",
-    "BUILD SUCCESSFUL in 1m 17s"
+    "[14:06:11] [Server thread/INFO] [minecraft/GameTestServer]: All 2 required tests passed :)",
+    "BUILD SUCCESSFUL in 1m 13s"
   ],
   "limitations": [
     "Does not certify full387-mod client or multiplayer",
     "Child-loaded production SRG method executes the removed-player guard path, not live mapped Minecraft calls"
-  ]
+  ],
+  "native_mana_mixin_sha256": "91a5014547f9fcc984e26497f01881477d853a5a5ff417433355325482dd8c10",
+  "mana_script_sha256": "451eb4498309913a88623a7702469fe554ebfa98133adb512b3bd0432ab726e7"
 }

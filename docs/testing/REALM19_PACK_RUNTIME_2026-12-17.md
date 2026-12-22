@@ -5,7 +5,7 @@ Current status (December22): actual owner profile385 jars / Realm18; owner-froze
 ## Exact candidate and scope
 
 - Minecraft 1.20.1, Forge 47.4.28, Iron Spells 3.16.4; 387 active candidate mod archives (nested mod IDs increase the loader's displayed count).
-- `arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar`, SHA256 `526149b94aeab93daf6ebb739c4840eb756fa8f0e07408a9a3b55a0cdd16a87a`.
+- `arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar`, SHA256 `5603dc2e370ef60f196145ded009db762b6765fe6c6b2d134b9ad057ff38b008`.
 - Source continues latest reviewed experimental base `625c6e5acfdd305ca738497aae8112bda53c1fca`, with the current physical Master Grimoire reference. All five model/icon/texture resources remain byte-identical to Realm 18. Wind/chalk/Gateway source is retained.
 - All compatibility implementation belongs to this shared mod. Foreign jars are unchanged; official Small Ships 2.0.2 replaces its obsolete beta. No active mod is removed. Prior owner-approved inactive Artu/Touhou/DragonMineZ family and rejected Spell Recycling stay outside the active roster.
 - Native quest fragmentation requires matching client/server builds; the owned network protocol is 103.

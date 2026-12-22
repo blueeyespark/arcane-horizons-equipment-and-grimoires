@@ -42,6 +42,15 @@ public final class SharedAddonBootstrap implements IMixinConfigPlugin {
         }
         {
             var tempo = mods == null ? null : mods.getModFileById("temponottime");
+            String flag = "arcanehorizons.compat.tempo.removed_mana_read";
+            boolean reviewed = tempo != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(tempo.getFile().findResource("com/cappleapple/temponottime/mixin/MagicDataMixin.class"),
+                    "91a5014547f9fcc984e26497f01881477d853a5a5ff417433355325482dd8c10");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        {
+            var tempo = mods == null ? null : mods.getModFileById("temponottime");
             String flag = "arcanehorizons.compat.tempo.removed_player_tick";
             boolean reviewed = tempo != null && !"false".equals(System.getProperty(flag))
                 && matchesHash(tempo.getFile().findResource("com/cappleapple/temponottime/casting/CooldownManager.class"),

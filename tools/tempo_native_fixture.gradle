@@ -12,5 +12,7 @@ allprojects {
         project.sourceSets.main.java.srcDir project.file('tools/fixtures/tempo-native')
         project.minecraft.runs.getByName('gameTestServer').property('arcanehorizons.fixture.tempoClass',
             project.file('../pack-playcheck-2026-12-17/player-model-control-checks/TempoGuardedNative.class').absolutePath)
+        project.minecraft.runs.getByName('gameTestServer').property('arcanehorizons.fixture.tempoMana',
+            project.file('../pack-playcheck-2026-12-17/player-model-control-checks').absolutePath)
     }
 }
