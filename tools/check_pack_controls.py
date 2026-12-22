@@ -39,6 +39,7 @@ def main():
     results=[]
     for name,script,jars in jobs:
         args=[str(ROOT/'src/main/resources/coremods'/script),*map(str,jars)] if script else []
+        if name.endswith('ForgeTempoTickScriptCheck'): args.append(str(a.out/'TempoGuardedNative.class'))
         r=subprocess.run([str(java),'-cp',str(a.out)+os.pathsep+cp,name,*args],capture_output=True,text=True)
         results.append(dict(fixture=name,passed=r.returncode==0,script=script,script_sha256=hashlib.sha256((ROOT/'src/main/resources/coremods'/script).read_bytes()).hexdigest() if script else None,output=r.stdout+r.stderr))
         (a.out/'RESULTS.json').write_text(json.dumps(dict(original_archive_hashes=hashes,results=results),indent=2)+'\n')

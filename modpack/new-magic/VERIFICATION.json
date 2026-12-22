@@ -1,5 +1,5 @@
 {
-  "status": "Frozen387 candidate52 with reversible normal-player model preference; full client acceptance pending",
+  "status": "Same frozen387 candidate53 retesting after Windows commit failure and owner frees unused apps; native Tempo handler regression passes; full client acceptance pending",
   "target_profile": "new magic mod pack",
   "minecraft": "1.20.1",
   "forge": "47.4.28",
@@ -19,5 +19,6 @@
   "playcheck_evidence": "../../docs/testing/evidence/realm19-pack-runtime/OWNER_ADDITIONS_2026-12-22.json",
   "new_pack_control_fixture_runs": 6,
   "isolated_server_control_test_passed": true,
-  "roster_frozen_by_owner": true
+  "roster_frozen_by_owner": true,
+  "native_tempo_removed_player_test_passed": true
 }

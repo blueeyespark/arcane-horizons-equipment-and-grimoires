@@ -33,6 +33,7 @@ public final class ForgeTempoTickScriptCheck {
         var call=(MethodInsnNode)load.getNext(); var jump=(JumpInsnNode)call.getNext();
         require(call.owner.equals("com/blueeyespark/schoolequipment/compat/PlayerTickLifecycle")&&call.name.equals("removed")&&call.desc.equals("(Lnet/minecraftforge/event/TickEvent$PlayerTickEvent;)Z"),"Wrong lifecycle boundary");
         require(jump.getOpcode()==Opcodes.IFNE,"Live ticks skipped");
+        if(args.length>2)Files.write(Path.of(args[2]),bytes(after));
         var done=jump.label; var frame=done.getNext(); var terminal=frame.getNext();
         require(frame instanceof FrameNode f&&f.type==Opcodes.F_FULL&&f.local.size()==2&&terminal.getOpcode()==Opcodes.RETURN&&terminal.getNext()==null,"Wrong terminal frame or fallthrough");
 

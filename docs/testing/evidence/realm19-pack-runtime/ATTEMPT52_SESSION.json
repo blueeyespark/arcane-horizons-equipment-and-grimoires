@@ -1,0 +1,32 @@
+{
+  "attempt": 52,
+  "accepted": false,
+  "active_jars": 387,
+  "owner_sha256": "526149b94aeab93daf6ebb739c4840eb756fa8f0e07408a9a3b55a0cdd16a87a",
+  "exit_code": 1,
+  "exit_utc": "2026-12-22T20:17:55.601059+00:00",
+  "recipe_index_completed": false,
+  "invalid_key_minus_one": 0,
+  "ysm_player_adapter_classes": [
+    "com/elfmcys/yesstevemodel/O000O0O00ooo000O0oOOoo00",
+    "com/elfmcys/yesstevemodel/O0oOOo00o0oooOo0OoO0OOo0",
+    "com/elfmcys/yesstevemodel/o0ooooOo0o000OOo0oO00OoO",
+    "com/elfmcys/yesstevemodel/ooOOOoOO000oo0o00o00o000"
+  ],
+  "tempo_adapter_active": true,
+  "failure": "Windows commit allocation failed, DOS1455: paging file too small; JVM native G1 virtual-space allocation failed",
+  "requested_bytes": 3858759680,
+  "nmt_committed_kib": 8751831,
+  "nmt_java_heap_committed_kib": 6799360,
+  "process_private_mib": 15504,
+  "process_peak_private_mib": 19183,
+  "physical_free_mib_at_failure": 4076,
+  "commit_available_mib_at_failure": 3745,
+  "provider_config_files_unchanged": true,
+  "limits": [
+    "No visual, combat, absorption or respawn success claimed",
+    "Untracked native/driver memory has not been attributed; this snapshot is not a memory leak diagnosis",
+    "No mods removed and no global memory settings changed"
+  ],
+  "native_error_report_sha256": "91f5c5c439f5298e68fd7b6a545b58128d44b6d43fb0be7a2ec3839ad61848be"
+}

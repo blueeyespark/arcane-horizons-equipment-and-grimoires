@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "required_tests": 1,
+  "scope": "Isolated Forge47.4.10 server with native Iron3.16.4/IronsLib2.4.0/Tempo1.4.1. Production-script-transformed SRG CooldownManager is child-loaded to retain strict production hash discovery when ForgeGradle remaps its ordinary development copy.",
+  "checks": [
+    "live native Tempo capability attached",
+    "native original missing-capability exception reproduced after player removal/invalidation",
+    "guarded original native END handler returns without the exception",
+    "player remains removed and capabilities remain invalidated",
+    "retained native data serialization unchanged"
+  ],
+  "native_manager_sha256": "ca4f2749f926a117c59281424b51f11440d93ee367b40ff4efcb8dc312878e99",
+  "native_script_sha256": "058ccb3d060abe6faff61dd3584a857dd3cc979a4ea4703567a8d5c38cef058e",
+  "log_sha256": "e544a665872fbe10f41225d52aea5f1af50a4e8cfe43a3f9f7da878bad22b2d5",
+  "output": [
+    "[13:29:28] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)",
+    "BUILD SUCCESSFUL in 1m 17s"
+  ],
+  "limitations": [
+    "Does not certify full387-mod client or multiplayer",
+    "Child-loaded production SRG method executes the removed-player guard path, not live mapped Minecraft calls"
+  ]
+}
