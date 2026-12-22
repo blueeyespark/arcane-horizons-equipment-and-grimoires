@@ -6,7 +6,7 @@
   "iron": "1.20.1-3.16.4",
   "theme": "Medieval fantasy; Iron Spells is the primary magic system",
   "status": "candidate under play check; loading/playability prioritized, speed work deferred; not yet installed",
-  "jar_count": 380,
+  "jar_count": 385,
   "mods": [
     {
       "filename": "150kb_reward_box_1.20.1_1.0.4.jar",
@@ -506,10 +506,10 @@
     },
     {
       "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar",
-      "size": 6003309,
-      "sha1": "02ece3f0cdc72c8c6681590742c8bb745a6ca349",
-      "sha256": "3383da5ac4ffe994db99a68a5ee0e01404ee9178e1cf73c95bd4954773da41c6",
-      "sha512": "91fd686f3bc697a0e241854992f06b3e95a871e9dea3287954f2e0980cd8a618e0d68832305b7b049f0b76b05a3cb7861713130952324c84b0ba1ab36366e1e2",
+      "size": 6013896,
+      "sha1": "aad00ebe4dd346e779a990b0b21633cc55879c69",
+      "sha256": "9b13069992cb5fcd6852c13fb9241f56f101927f6017915fcdcf9e1f6d86b51c",
+      "sha512": "b53788f3fa9dc03a705c3955e78db79149b9de5510fa1b21f3ed2abbd1ab4725c092c056704b8f9393bf9bf463bb355e0a47b2ff5ff5417cd36e118bb0703659",
       "mods": [
         {
           "modId": "school_equipment_complements",
@@ -910,6 +910,23 @@
       ],
       "category": "owner-provided",
       "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review."
+    },
+    {
+      "filename": "BiomesOPlenty-1.20.1-18.0.0.592.jar",
+      "size": 21800460,
+      "sha1": "15072eb39c35a3f845d4bb04690d4b7f1808a980",
+      "sha256": "c587b49931e62f89c2673936a5e7269c6daabb713dbcc30813cb0f76da37e01d",
+      "sha512": "cc8aab089379484994f45224804d60bce78020880cdf595f36e0f1514d0decc4faab450ac26f304703311515aa548b75b24d339008fc0cf383b7dd0da853a9fc",
+      "mods": [
+        {
+          "modId": "biomesoplenty",
+          "version": "18.0.0.592",
+          "displayName": "Biomes O' Plenty"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review.",
+      "metadata_homepage": "https://minecraft.curseforge.com/projects/biomes-o-plenty"
     },
     {
       "filename": "BiomesOPlenty-forge-1.20.1-19.0.0.96.jar",
@@ -1671,6 +1688,23 @@
         "https://cdn.modrinth.com/data/xv94TkTM/versions/LH6Bi6Am/Controlling-forge-1.20.1-12.0.2.jar"
       ],
       "official_hash_verified": true
+    },
+    {
+      "filename": "Corgilib-Forge-1.20.1-4.0.3.6.jar",
+      "size": 318788,
+      "sha1": "dc26327631fa34c25139e2d3c95b3274e8978336",
+      "sha256": "6f337ceae789bd31f39c0c4e1bfa1bc094dbfcc2d8e4eee3c8b6f50750891298",
+      "sha512": "877085c2cab93fe23b09b3e52063fee0c2cfa83dfcd40c62c3c130b8a721e68b1b46bd7cda0b15b86e5d00aae7f0132c8438c9a3287846db2b2a1c489d20cf0b",
+      "mods": [
+        {
+          "modId": "corgilib",
+          "version": "4.0.3.6",
+          "displayName": "CorgiLib"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review.",
+      "metadata_homepage": "https://github.com/CorgiTaco/CorgiLib"
     },
     {
       "filename": "corpse-forge-1.20.1-1.0.23.jar",
@@ -5627,6 +5661,40 @@
       "official_hash_verified": true
     },
     {
+      "filename": "Oh-The-Biomes-Weve-Gone-Forge-1.8.3.jar",
+      "size": 19072021,
+      "sha1": "5e68e0034417d9f9a2676f6abffa77e62e1b0c8e",
+      "sha256": "5bab546a8a2e541823f4e39eea1618adc80832c4493a9f691fe2639daa738c17",
+      "sha512": "975e6e170138afb8058de8ccc4d237dc3922779a0d5d26d849da8d6470eff0c7903ef67373eeae631c15dee4acbcf69c49ebeb52291be6c4de710df61419a5ce",
+      "mods": [
+        {
+          "modId": "biomeswevegone",
+          "version": "1.8.3",
+          "displayName": "Oh The Biomes We've Gone"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review.",
+      "metadata_homepage": "https://potionstudios.net/"
+    },
+    {
+      "filename": "Oh-The-Trees-Youll-Grow-forge-1.20.1-1.7.4.jar",
+      "size": 181357,
+      "sha1": "43b2a909525a0dc24a27ab60cd4abeee63a94d18",
+      "sha256": "f44112ed556dcde6fd01cb7f4ae8fa518e4ff167ba3554465410198dbcd27188",
+      "sha512": "dd38a4af1a591cf2fcda2c3eedbb2f1aaae924edf443f56833595455dbe91528539ad73b5cedba398b6de095c75ec94c262d260eaef8be79a826c742a72e2ba1",
+      "mods": [
+        {
+          "modId": "ohthetreesyoullgrow",
+          "version": "1.7.4",
+          "displayName": "Oh The Trees You'll Grow"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review.",
+      "metadata_homepage": "https://curseforge.com/minecraft/mc-mods/oh-the-trees-youll-grow"
+    },
+    {
       "filename": "order_quarter_spell-1.1.0.jar",
       "size": 671138,
       "sha1": "30b95792ca49c641369df33c2952df6b78694abd",
@@ -6602,6 +6670,22 @@
           "modId": "soulmysticism",
           "version": "1.0.0",
           "displayName": "\u7bb1\u5ead\u5384\u5146"
+        }
+      ],
+      "category": "owner-provided",
+      "provenance": "Exact active candidate archive; native metadata extracted. Server/gameplay support and publisher provenance need separate review."
+    },
+    {
+      "filename": "sparsestructures-forge-1.20.1-3.0.jar",
+      "size": 121055,
+      "sha1": "3a14160106a66c54ce47c5e26d8a20c70b44d4c1",
+      "sha256": "7cdd38cf72aa764cccc98c8626b434f05a488a23a1339c2b0a0de6a7edec5435",
+      "sha512": "d4cf093c76af0456ed629ac163753c309f7b7096bb7d826929f9fb64ca29af096705dbe5e12c831a183544506c80067d5eae43882bc65808170ee25fbf482aba",
+      "mods": [
+        {
+          "modId": "sparsestructures",
+          "version": "3.0",
+          "displayName": "SparseStructures"
         }
       ],
       "category": "owner-provided",

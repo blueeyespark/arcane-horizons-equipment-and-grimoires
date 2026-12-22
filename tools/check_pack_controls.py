@@ -1,0 +1,38 @@
+"""Original-archive checks for server selection and safe keyboard polling; no client acceptance claim."""
+import argparse, hashlib, json, os, subprocess, zipfile
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for key in ('java-home','classpath','coremods','mods','out'): p.add_argument('--'+key, type=Path, required=True)
+    a=p.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
+    paths=[str(Path(x).resolve()) for x in a.classpath.read_text().splitlines() if Path(x).is_file() and '/net/minecraftforge/coremods/' not in x.replace('\\','/')]
+    cp=os.pathsep.join([str(a.coremods.resolve()), *paths, str(ROOT/'build/classes/java/main')])
+    java=a.java_home/'bin/java.exe'; javac=a.java_home/'bin/javac.exe'
+    fixtures=['ForgePackSelectionScriptCheck','ForgeSafeKeyPollScriptCheck','PackControlRulesCheck']
+    sources=[str(ROOT/'tools/compatibility'/(name+'.java')) for name in fixtures]
+    r=subprocess.run([str(javac),'-cp',cp,'-d',str(a.out),*sources],capture_output=True,text=True)
+    if r.returncode: raise RuntimeError(r.stdout+r.stderr)
+    rows=json.loads((ROOT/'docs/testing/evidence/realm19-pack-runtime/SAFE_KEY_POLL_INPUTS.json').read_text())
+    needed={row['class']:row['sha256'] for row in rows}
+    needed['com/dhaseal/dac_epicfied/event/CommonEvents']='0f30126e8da8b4e9ffe73fd4a68c30116a9c63043be666075046fc777b453cf5'
+    providers={}; hashes={}
+    for jar in a.mods.glob('*.jar'):
+        with zipfile.ZipFile(jar) as z:
+            for name, digest in needed.items():
+                if name+'.class' in z.namelist():
+                    assert hashlib.sha256(z.read(name+'.class')).hexdigest()==digest, 'Unreviewed '+name
+                    providers[name]=jar; hashes[jar.name]=hashlib.sha256(jar.read_bytes()).hexdigest()
+    assert providers.keys()>=needed.keys(), sorted(needed.keys()-providers.keys())
+    jobs=[('net.minecraftforge.coremod.ForgePackSelectionScriptCheck','arcane_horizons_pack_selection.js',[providers['com/dhaseal/dac_epicfied/event/CommonEvents']]),
+          ('net.minecraftforge.coremod.ForgeSafeKeyPollScriptCheck','arcane_horizons_safe_key_poll.js',list(dict.fromkeys(providers[row['class']] for row in rows))),
+          ('com.blueeyespark.schoolequipment.policy.PackControlRulesCheck',None,[])]
+    results=[]
+    for name,script,jars in jobs:
+        args=[str(ROOT/'src/main/resources/coremods'/script),*map(str,jars)] if script else []
+        r=subprocess.run([str(java),'-cp',str(a.out)+os.pathsep+cp,name,*args],capture_output=True,text=True)
+        results.append(dict(fixture=name,passed=r.returncode==0,script=script,script_sha256=hashlib.sha256((ROOT/'src/main/resources/coremods'/script).read_bytes()).hexdigest() if script else None,output=r.stdout+r.stderr))
+        (a.out/'RESULTS.json').write_text(json.dumps(dict(original_archive_hashes=hashes,results=results),indent=2)+'\n')
+        if r.returncode: raise RuntimeError(r.stdout+r.stderr)
+        print(r.stdout.strip())
+if __name__=='__main__': main()

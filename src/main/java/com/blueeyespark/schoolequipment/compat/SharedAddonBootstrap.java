@@ -78,6 +78,141 @@ public final class SharedAddonBootstrap implements IMixinConfigPlugin {
                 catch (IOException | NoSuchAlgorithmException exception) { System.err.println("[Arcane Horizons] Could not inspect Coral Bolt API: " + exception); }
             }
         }
+        {
+            var provider = mods == null ? null : mods.getModFileById("epicfight");
+            String flag = "arcanehorizons.compat.keypoll.yesman.epicfight.api.client.input.InputManager";
+            boolean reviewed = provider != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(provider.getFile().findResource("yesman/epicfight/api/client/input/InputManager.class"), "fab005b424c5325254993f10da3969e3c311dc6d69f8f917035215a468eb7d87");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        {
+            var provider = mods == null ? null : mods.getModFileById("epicfight");
+            String flag = "arcanehorizons.compat.keypoll.yesman.epicfight.client.events.engine.ControlEngine";
+            boolean reviewed = provider != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(provider.getFile().findResource("yesman/epicfight/client/events/engine/ControlEngine.class"), "34a048017d65efcfbe063625815f592fafb4f2edbb82503eb0910a330779fc8a");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        {
+            var provider = mods == null ? null : mods.getModFileById("efn");
+            String flag = "arcanehorizons.compat.keypoll.com.hm.efn.comboevents.condition.input.EFNAngelKeyCondition";
+            boolean reviewed = provider != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(provider.getFile().findResource("com/hm/efn/comboevents/condition/input/EFNAngelKeyCondition.class"), "67de14595d1aeee79e52e4a4e69ce0edfe001955da406ae0e05e3b86d5d1c2f1");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        {
+            var provider = mods == null ? null : mods.getModFileById("efn");
+            String flag = "arcanehorizons.compat.keypoll.com.hm.efn.comboevents.condition.input.EFNDemonKeyCondition";
+            boolean reviewed = provider != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(provider.getFile().findResource("com/hm/efn/comboevents/condition/input/EFNDemonKeyCondition.class"), "80fe42c0a232d936fb3635a671a317bd0e692c5798b5263d9b325fd05297b937");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        {
+            var provider = mods == null ? null : mods.getModFileById("efn");
+            String flag = "arcanehorizons.compat.keypoll.com.hm.efn.comboevents.condition.input.EFNDownKeyCondition";
+            boolean reviewed = provider != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(provider.getFile().findResource("com/hm/efn/comboevents/condition/input/EFNDownKeyCondition.class"), "2bcf6819c348a1182e7a2f50a79dfa5e73797a77c50d9dc130498b2bd806bc2e");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        {
+            var provider = mods == null ? null : mods.getModFileById("efn");
+            String flag = "arcanehorizons.compat.keypoll.com.hm.efn.comboevents.condition.input.EFNGuardKeyCondition";
+            boolean reviewed = provider != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(provider.getFile().findResource("com/hm/efn/comboevents/condition/input/EFNGuardKeyCondition.class"), "0d02c2b9b0c7de5e11f56123bb13b7062c446045340876055ef95bf6438e4dab");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        {
+            var provider = mods == null ? null : mods.getModFileById("efn");
+            String flag = "arcanehorizons.compat.keypoll.com.hm.efn.comboevents.condition.input.EFNJumpKeyCondition";
+            boolean reviewed = provider != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(provider.getFile().findResource("com/hm/efn/comboevents/condition/input/EFNJumpKeyCondition.class"), "3401c27121647cde168332f7861d893c394d371030c05c9e7bc660ad38c8105f");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        {
+            var provider = mods == null ? null : mods.getModFileById("efn");
+            String flag = "arcanehorizons.compat.keypoll.com.hm.efn.comboevents.condition.input.EFNKey1Condition";
+            boolean reviewed = provider != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(provider.getFile().findResource("com/hm/efn/comboevents/condition/input/EFNKey1Condition.class"), "7f001334b5ebb06698834a3329b3f32ab6b32c7d3497e22d19164d75763d4c1b");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        {
+            var provider = mods == null ? null : mods.getModFileById("efn");
+            String flag = "arcanehorizons.compat.keypoll.com.hm.efn.comboevents.condition.input.EFNKey2Condition";
+            boolean reviewed = provider != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(provider.getFile().findResource("com/hm/efn/comboevents/condition/input/EFNKey2Condition.class"), "b31b9d26efa53dec056cca6d76473e57b23237393483f11811a8b37a656d841c");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        {
+            var provider = mods == null ? null : mods.getModFileById("efn");
+            String flag = "arcanehorizons.compat.keypoll.com.hm.efn.comboevents.condition.input.EFNKey3Condition";
+            boolean reviewed = provider != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(provider.getFile().findResource("com/hm/efn/comboevents/condition/input/EFNKey3Condition.class"), "b1a656e47cd691b5c885e633b9408630359e816cf9efca64d62028fc5e8e43d1");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        {
+            var provider = mods == null ? null : mods.getModFileById("efn");
+            String flag = "arcanehorizons.compat.keypoll.com.hm.efn.comboevents.condition.input.EFNKey4Condition";
+            boolean reviewed = provider != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(provider.getFile().findResource("com/hm/efn/comboevents/condition/input/EFNKey4Condition.class"), "651e76fba1d99473d674b8783925c8586b32db79108650ea2c509b250221a5b0");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        {
+            var provider = mods == null ? null : mods.getModFileById("efn");
+            String flag = "arcanehorizons.compat.keypoll.com.hm.efn.comboevents.condition.input.EFNSneakKeyCondition";
+            boolean reviewed = provider != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(provider.getFile().findResource("com/hm/efn/comboevents/condition/input/EFNSneakKeyCondition.class"), "2c128f6b3dc7099e2bb6f401048a5fcff5f099ab67f25a2a3e7aaa46fd13d17d");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        {
+            var provider = mods == null ? null : mods.getModFileById("efn");
+            String flag = "arcanehorizons.compat.keypoll.com.hm.efn.comboevents.condition.input.EFNSprintKeyCondition";
+            boolean reviewed = provider != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(provider.getFile().findResource("com/hm/efn/comboevents/condition/input/EFNSprintKeyCondition.class"), "54227f2efbcc616621f5e1ee6401fc37de4717c11a2a56b8773c267f835d221f");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        {
+            var provider = mods == null ? null : mods.getModFileById("efn");
+            String flag = "arcanehorizons.compat.keypoll.com.hm.efn.comboevents.condition.input.EFNUpKeyCondition";
+            boolean reviewed = provider != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(provider.getFile().findResource("com/hm/efn/comboevents/condition/input/EFNUpKeyCondition.class"), "43b9cdb93a42889abdecb3489650bdcd38972fa3744eecb4a37b8d5508abf84a");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        {
+            var provider = mods == null ? null : mods.getModFileById("irons_lib");
+            String flag = "arcanehorizons.compat.keypoll.io.redspace.ironslib.internal.client.ClientInputEvents";
+            boolean reviewed = provider != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(provider.getFile().findResource("io/redspace/ironslib/internal/client/ClientInputEvents.class"), "152b52c5b9885477b3c8cffd36c8c1d4df184179da6cf200d84a4ac574500c97");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        {
+            var provider = mods == null ? null : mods.getModFileById("irons_spellbooks");
+            String flag = "arcanehorizons.compat.keypoll.io.redspace.ironsspellbooks.player.ClientInputEvents";
+            boolean reviewed = provider != null && !"false".equals(System.getProperty(flag))
+                && matchesHash(provider.getFile().findResource("io/redspace/ironsspellbooks/player/ClientInputEvents.class"), "4f7ac8e1881536f065cd435ddc8dd8057d9d050a93255cbe6ea350cc51d3b2ec");
+            System.setProperty(flag, Boolean.toString(reviewed));
+            System.setProperty("coremod." + flag, flag);
+        }
+        var dac = mods == null ? null : mods.getModFileById("dac_epicfied");
+        String dacFlag = "arcanehorizons.compat.dac.selection";
+        boolean dacSelection = dac != null && !"false".equals(System.getProperty(dacFlag))
+            && matchesHash(dac.getFile().findResource("com/dhaseal/dac_epicfied/event/CommonEvents.class"),
+                "0f30126e8da8b4e9ffe73fd4a68c30116a9c63043be666075046fc777b453cf5");
+        System.setProperty(dacFlag, Boolean.toString(dacSelection));
+        System.setProperty("coremod." + dacFlag, dacFlag);
         String tetraFlag="arcanehorizons.compat.tetra.crossbow617";
         var tetra=mods==null?null:mods.getModFileById("tetra");var tetraBook=mods==null?null:mods.getModFileById("tetra_spell_book");
         boolean tetraCrossbow=tetra!=null&&tetraBook!=null&&!"false".equals(System.getProperty(tetraFlag))

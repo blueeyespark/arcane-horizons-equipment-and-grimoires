@@ -1,11 +1,11 @@
 # Realm 19: expanded New Magic pack repair
 
-Current status (December21): the actual owner profile has378 jars and Realm18. A380-jar disposable candidate preserves all additions, adds the required official L2 Hostility/Complements dependencies, and includes shared repairs for Tetra Spell Book's crossbow API and Tetra Attribute Rebalancing's precision units. Attempt44 is checking real world creation and playable magic/combat.43 checks pass (38 native Forge runs +5 algorithm fixtures). Loading-speed optimization is deferred by explicit owner instruction. Actual installation and the refreshed GitHub jar handoff remain pending play acceptance. This is experimental shared source, not a production release or universal addon certification.
+Current status (December22): actual owner profile383 jars / Realm18; disposable candidate385 jars. The five new world-generation additions are retained. Shared source now adds reversible DAC mob-replacement selection, exact player spell rules, and reviewed invalid-key polling guards. Existing43 adapter/data checks and three new focused checks pass. Attempt45 previously entered a world, completed JEI, saved and exited0, but controlled feature acceptance remained pending; attempt47 now tests the current385-jar candidate. See [pack direction and control plan](NEW_MAGIC_PACK_DIRECTION_2026-12-22.md). Loading-speed optimization remains deferred. Installation and refreshed GitHub jars remain gated on play acceptance.
 
 ## Exact candidate and scope
 
-- Minecraft 1.20.1, Forge 47.4.28, Iron Spells 3.16.4; 380 active candidate mod archives (nested mod IDs increase the loader's displayed count).
-- `arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar`, SHA256 `3383da5ac4ffe994db99a68a5ee0e01404ee9178e1cf73c95bd4954773da41c6`.
+- Minecraft 1.20.1, Forge 47.4.28, Iron Spells 3.16.4; 385 active candidate mod archives (nested mod IDs increase the loader's displayed count).
+- `arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar`, SHA256 `9b13069992cb5fcd6852c13fb9241f56f101927f6017915fcdcf9e1f6d86b51c`.
 - Source continues latest reviewed experimental base `625c6e5acfdd305ca738497aae8112bda53c1fca`, with the current physical Master Grimoire reference. All five model/icon/texture resources remain byte-identical to Realm 18. Wind/chalk/Gateway source is retained.
 - All compatibility implementation belongs to this shared mod. Foreign jars are unchanged; official Small Ships 2.0.2 replaces its obsolete beta. No active mod is removed. Prior owner-approved inactive Artu/Touhou/DragonMineZ family and rejected Spell Recycling stay outside the active roster.
 - Native quest fragmentation requires matching client/server builds; the owned network protocol is 103.

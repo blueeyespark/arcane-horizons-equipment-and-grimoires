@@ -1,8 +1,8 @@
 # New Magic current inventory: Realm 19 development
 
-380 active candidate archives. Minecraft 1.20.1 / Forge 47.4.28 / Iron Spells 3.16.4. See [current testing and remaining findings](../../docs/testing/REALM19_PACK_RUNTIME_2026-12-17.md). Installation is gated on full-pack play acceptance. Previously approved inactive mods remain inactive; no additional active mod is removed.
+385 active candidate archives. Minecraft 1.20.1 / Forge 47.4.28 / Iron Spells 3.16.4. See [current testing and remaining findings](../../docs/testing/REALM19_PACK_RUNTIME_2026-12-17.md). Installation is gated on full-pack play acceptance. Previously approved inactive mods remain inactive; no additional active mod is removed.
 
-The exact hashes are in [pack.lock.json](pack.lock.json). The prior GitHub handoff contains365 archives; the updated380-jar handoff is pending acceptance and upload. Mod IDs/versions below are native metadata, not complete server/gameplay certification. Nested jar mods can increase the loader count.
+The exact hashes are in [pack.lock.json](pack.lock.json). The prior GitHub handoff contains365 archives; the updated385-jar handoff is pending acceptance and upload. Mod IDs/versions below are native metadata, not complete server/gameplay certification. Nested jar mods can increase the loader count.
 
 | Archive | Native mod IDs | Native versions |
 |---|---|---|
@@ -49,6 +49,7 @@ The exact hashes are in [pack.lock.json](pack.lock.json). The prior GitHub hando
 | `bettercombat-forge-1.9.0+1.20.1.jar` | bettercombat | 1.9.0+1.20.1 |
 | `beyond-legendary-1.20.1-1.2.2.jar` | beyond_legendary | 1.20.1-1.2.2 |
 | `bielgg_spells-1.7-2-Hotfix2.jar` | bielgg_spells | 1.7-2-Hotfix2 |
+| `BiomesOPlenty-1.20.1-18.0.0.592.jar` | biomesoplenty | 18.0.0.592 |
 | `BiomesOPlenty-forge-1.20.1-19.0.0.96.jar` | biomesoplenty | 19.0.0.96 |
 | `blatium-1.20.1+0.9.jar` | blatium | 1.20.1+0.9 |
 | `blatium_spellbooks-1.20.1+0.3.jar` | blatium_spellbooks | 1.20.1+0.3 |
@@ -85,6 +86,7 @@ The exact hashes are in [pack.lock.json](pack.lock.json). The prior GitHub hando
 | `constructs_casting-2.2.5.jar` | constructs_casting | 2.2.5 |
 | `ContractMaid-1.0.4-1.20.1.jar` | maidgacha | 1.0.4 |
 | `Controlling-forge-1.20.1-12.0.2.jar` | controlling | 12.0.2 |
+| `Corgilib-Forge-1.20.1-4.0.3.6.jar` | corgilib | 4.0.3.6 |
 | `corpse-forge-1.20.1-1.0.23.jar` | corpse | 1.20.1-1.0.23 |
 | `cosmeticarmorreworked-1.20.1-v1a.jar` | cosmeticarmorreworked | 1.20.1-v1a |
 | `covenant_of_the_seven-2.2.6-hotfix.jar` | covenant_of_the_seven | 2.2.6-hotfix |
@@ -267,6 +269,8 @@ The exact hashes are in [pack.lock.json](pack.lock.json). The prior GitHub hando
 | `NEO_Armor_Layers_Compat-0.1.1-forge-1.20.1.jar` | neo_armor_layers_compat | 0.1.1 |
 | `obsidian_arsenal-1.0.14.jar` | obsidian_arsenal | 1.0.14 |
 | `occultism-1.20.1-1.158.0.jar` | occultism | 1.158.0 |
+| `Oh-The-Biomes-Weve-Gone-Forge-1.8.3.jar` | biomeswevegone | 1.8.3 |
+| `Oh-The-Trees-Youll-Grow-forge-1.20.1-1.7.4.jar` | ohthetreesyoullgrow | 1.7.4 |
 | `order_quarter_spell-1.1.0.jar` | order_quarter_spell | 1.1.0 |
 | `origin_and_finality-0.0.7-fix.jar` | origin_and_finality | 0.0.12_v13 |
 | `origins-forge-1.20.1-1.10.0.9-all.jar` | origins | 1.20.1-1.10.0.9 |
@@ -313,6 +317,7 @@ The exact hashes are in [pack.lock.json](pack.lock.json). The prior GitHub hando
 | `sophisticatedbackpacks-1.20.1-3.24.27.1580.jar` | sophisticatedbackpacks | 3.24.27.1580 |
 | `sophisticatedcore-1.20.1-1.3.8.1524.jar` | sophisticatedcore | 1.3.8.1524 |
 | `soulmysticism-1.0.0.jar` | soulmysticism | 1.0.0 |
+| `sparsestructures-forge-1.20.1-3.0.jar` | sparsestructures | 3.0 |
 | `specs_irons_spellbooks-1.6.14-forge-1.20.1.jar` | specs_irons_spellbooks | 1.6.14 |
 | `spell_actionbar-1.1.7-forge-1.20.1.jar` | spell_actionbar | 1.1.7 |
 | `spell_atlas-1.20.1-2.1.0.jar` | spell_atlas | 2.1.0 |

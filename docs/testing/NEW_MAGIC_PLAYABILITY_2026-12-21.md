@@ -1,5 +1,7 @@
 # New Magic playability checkpoint — December 21
 
+December22 update: actual383 / candidate385 after five owner biome/tree/structure additions. Three focused pack-control/keyboard checks also pass. Current controlled play test is attempt47; see [the pack control plan](NEW_MAGIC_PACK_DIRECTION_2026-12-22.md). The380-jar details below record the previous checkpoint.
+
 Owner priority: retain the added mods, get the pack to load and remain playable; defer loading-speed optimization.
 
 The actual profile has378 archives and still uses Realm18. The disposable candidate has380: all owner additions, the current shared Realm19 repair, official Small Ships2.0.2, and two required official L2 dependencies. No newly active mod was removed or edited. Installation and the refreshed GitHub jar upload require actual play acceptance.

@@ -18,7 +18,9 @@
   "src/main/resources/coremods/arcane_horizons_mundo_server.js": "8efab31643edd3a9741f3e5411fefe39580b830bc5278c4d54fc7bbb7b2f364a",
   "src/main/resources/coremods/arcane_horizons_pack_api_composition.js": "db0a571b108a871dd932af36e68d96d8a405bd669985cc760d6e02ff51e9d4bc",
   "src/main/resources/coremods/arcane_horizons_pack_api_names.js": "4b527bea5f2982a890e8944f5a7697aa33fb0be3831b512bbfe75c1601c2f2bf",
+  "src/main/resources/coremods/arcane_horizons_pack_selection.js": "e005153285944448a801a038d361dfa23dac26ea2a4859813af51ffbf658f914",
   "src/main/resources/coremods/arcane_horizons_remaining_addons.js": "d64f762f027d17b90166fe6f14138b7ef41bba3048d474c4de376526c537a063",
+  "src/main/resources/coremods/arcane_horizons_safe_key_poll.js": "4ca7d0a9627b809bd81fc4ce17ee49761ce30768c75b9aa5197fe8c31d5a71bf",
   "src/main/resources/coremods/arcane_horizons_scroll_forge_filters.js": "c1b0cea62f97014f7b0341aac3f98043e5922d105421149412a27f47f1818b43",
   "src/main/resources/coremods/arcane_horizons_shared_workstation.js": "065dcbb0438d429558f2a98b9bd1efc311ac9dd082b70ae153868c8447b9cf3e",
   "src/main/resources/coremods/arcane_horizons_sigil_catalog.js": "166877b6fb82d75cf3ab73f80a90ef812d9e011cc5b07cb7a7a72d10b7bac340",
@@ -66,7 +68,7 @@
   "src/main/java/com/blueeyespark/schoolequipment/compat/ResearchAuthorityProfile.java": "aec349ed777c757fb45b06bff18fac5567c1a09a1aadef8af8cf2893e19a7c42",
   "src/main/java/com/blueeyespark/schoolequipment/compat/RestrictionsRecipeCompatibility.java": "bffad57937be16bbc09bbb8eef034eb88e59cd90f6186aba69cd0db00017d332",
   "src/main/java/com/blueeyespark/schoolequipment/compat/ReviewedWorkstationIdentity.java": "b39c700ac0d386a1b1d01a9f22c9051b6eba6310b77798c8bb29a5f776fa22c5",
-  "src/main/java/com/blueeyespark/schoolequipment/compat/SharedAddonBootstrap.java": "0cad55c11432942d711ee0d71cb49475ba5dd90328b41d951f929b97e7edde2f",
+  "src/main/java/com/blueeyespark/schoolequipment/compat/SharedAddonBootstrap.java": "a7a05818a238d1a97430371dd5e6dd7b49c20a9e074ad88ec4f05aea409afb36",
   "src/main/java/com/blueeyespark/schoolequipment/compat/SharedEnchantingWorkstation.java": "eeeeeb419ff583518532542f5f3428d00a244ae979bde6ff67c98773dd9b9830",
   "src/main/java/com/blueeyespark/schoolequipment/compat/SigilCatalogCompatibility.java": "844bbf526baff2c85811445ea0d1af6d1bd837ed3338567e0ac054f4ec9721e7",
   "src/main/java/com/blueeyespark/schoolequipment/compat/SigilCottageChunkSafety.java": "8e8af8b45f2c5f8393204c2e1713717f7c3791c31f43a191662c2195946f343c",
@@ -83,7 +85,9 @@
   "src/main/java/com/blueeyespark/schoolequipment/compat/magic/MagicProvider.java": "bf9bb8c20adc61244457fa4eeecd2e9e5b82d660fc066223a317cfa71c29eb2c",
   "src/main/java/com/blueeyespark/schoolequipment/compat/magic/MagicProviderRegistry.java": "3067adcf08ae40abc8310074266c4e8992b867be405857ad1aeb4d5f3946fe3a",
   "src/main/java/com/blueeyespark/schoolequipment/compat/rei/ArcaneStorageReiPlugin.java": "b6b20cb6326fdbcf6b57c1fdc3cb3a8ef908b58bcc2c60d10d5657a32e425306",
-  "src/main/java/com/blueeyespark/schoolequipment/network/ArcaneHorizonsNetwork.java": "392f1725718fa8ff22a49f2fa74eb0386811929c7b66b9348464d42e89f4315a",
-  "src/main/java/com/blueeyespark/schoolequipment/client/ClientMedievalEquipmentPolicy.java": "8b4697faa5134fb14ae64b88188c479f599392c2d3f40b7fc55b125cd8162749",
-  "src/main/resources/META-INF/coremods.json": "02681c88b79562bc209af9ca962b02f4a660f3c6f8719b0de9acdd7023d46706"
+  "src/main/java/com/blueeyespark/schoolequipment/ArcaneHorizons.java": "292f75f3269ceb41f5ceed892ea063e369409ab8117c5e2c2f9574848df64948",
+  "src/main/java/com/blueeyespark/schoolequipment/policy/PackControlPolicy.java": "c95864464f744f09cf5f277a4cf3a3b2252208341ec90e9322b12a2411b0b610",
+  "src/main/java/com/blueeyespark/schoolequipment/client/compat/SafeKeyboardPoll.java": "77e242f05c2bfbf4cfd38e049be0a4fd4c055fe06caea2c5aed70acf5c0478de",
+  "src/main/resources/META-INF/coremods.json": "7482012a50bbf09f48b890d67aac354f905f960ab3473eef80b90f25788ff94f",
+  "src/main/java/com/blueeyespark/schoolequipment/network/ArcaneHorizonsNetwork.java": "392f1725718fa8ff22a49f2fa74eb0386811929c7b66b9348464d42e89f4315a"
 }
