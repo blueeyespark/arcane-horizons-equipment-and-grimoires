@@ -1,5 +1,7 @@
 # New Magic playability checkpoint — December 21
 
+**December23 current checkpoint:** [Owner-authorized installed387-jar playtest handoff](NEW_MAGIC_PLAYTEST_HANDOFF_2026-12-23.md). Candidate54 completed startup, user play, saving and exit0; controlled gameplay and measured performance remain pending. Earlier dated statuses below are historical.
+
 December22 update: actual385 / frozen candidate387 after five owner biome/tree/structure additions. Four focused pack-control/keyboard checks and one isolated server-control regression also pass. Current controlled play test is attempt47; see [the pack control plan](NEW_MAGIC_PACK_DIRECTION_2026-12-22.md). The380-jar details below record the previous checkpoint.
 
 Owner priority: retain the added mods, get the pack to load and remain playable; defer loading-speed optimization.

@@ -1,0 +1,26 @@
+{
+  "profile": "new magic mod pack",
+  "heap_gib": 11,
+  "render_distance": 8,
+  "simulation_distance": 6,
+  "mipmap_levels": 0,
+  "dynamic_resources": true,
+  "existing_additional_jvm_arguments_preserved": true,
+  "modernfix_config_file_unchanged": true,
+  "keybindings_saves_and_foreign_archives_unchanged": true,
+  "added_profile_jvm_arguments": "-Dmodernfix.config.mixin.perf.dynamic_resources=true -XX:+UseStringDeduplication",
+  "backup_relative": "arcane-pack-backups/2026-12-23-realm19-settings",
+  "files": [
+    {
+      "path": "minecraftinstance.json",
+      "before_sha256": "676f3f13f0fb82b681a933cebf20bdccb10c117391f85bcf13fc787746348319",
+      "after_sha256": "23c692dd990be48882224639832b010ac2d7bf99ba0d81ae862d4474abaa8b3b"
+    },
+    {
+      "path": "options.txt",
+      "before_sha256": "deb843c566af6d894da4aa0b1337a54e3f7a4a93256d6cde72a56eda2ebba690",
+      "after_sha256": "bff49f2b006da16b374675ffec3d5a750e863dc0888a3994092d0f7fe0ac6c52"
+    }
+  ],
+  "test_launch_note": "Same dynamic-resource effective option as the successful client, enabled through the native JVM option contract instead of editing ModernFix config. Diagnostic NMT is not enabled for normal play. FPS/long-duration performance remains unmeasured."
+}

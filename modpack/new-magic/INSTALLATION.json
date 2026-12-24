@@ -1,38 +1,23 @@
 {
-  "status": "Current profile retains prior Realm 18 until candidate play acceptance; no Realm 19 installation yet",
+  "status": "Realm19 installed as owner-authorized playtest checkpoint, not full controlled acceptance",
   "installed_receipt": {
     "profile": "new magic mod pack",
-    "jar_count": 365,
-    "owner_jar_unchanged": true,
-    "backup_directory": "C:\\Users\\adahn\\curseforge\\minecraft\\Instances\\new magic mod pack\\arcane-pack-backups\\2026-12-17-startup-repair",
+    "jar_count": 387,
+    "source_commit": "00387869b13bd02b9e434a7cc793f99300034c6f",
+    "owner_jar": "arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar",
+    "owner_sha256": "5603dc2e370ef60f196145ded009db762b6765fe6c6b2d134b9ad057ff38b008",
     "retired": [
-      "artus_arcana-0.6.0.jar",
-      "azurelib-neo-1.20.1-3.1.20.jar",
-      "dmz_spellbooks-1.0.5.jar",
-      "dmz_spellbooks_regen_fix-1.1.0.jar",
-      "dragonminez-2.2.1.jar",
-      "jei-1.20.1-forge-15.20.0.129.jar",
-      "meetyourfight-1.20.1-1.6.2.jar",
-      "spell_recycling-1.0.0.jar",
-      "starguardian-1.0.6.jar",
-      "touhou_spell_danmaku-1.0.1.jar"
+      "arcane-horizons-5.1.0-realm.18-dev-EXPERIMENTAL.jar",
+      "smallships-forge-1.20.1-2.0.0-b1.4.jar"
     ],
     "added": [
-      "HealthLimitFix-1.0.0-forge-1.20.1.jar",
-      "Pehkui-3.8.2+1.20.1-forge.jar",
-      "aaa_particles-forge-1.20.1-2.2.3.jar",
-      "azurelib-neo-1.20.1-3.2.14.jar",
-      "blatium-1.20.1+0.9.jar",
-      "chilib-1.4.0-1.20.1.jar",
-      "cosmeticarmorreworked-1.20.1-v1a.jar",
-      "forgotten-gods-1.20.1-forge-1.5.1.jar",
-      "jei-1.20.1-forge-15.75.0.244.jar",
-      "meetyourfight-1.20.1-1.6.0.jar",
-      "mezz_config-1.20.1-forge-0.7.4.jar",
-      "runicskills-2.4.8.jar",
-      "starguardian-1.0.8.jar",
-      "ysm-2.6.5-forge+mc1.20.1-release.jar"
+      "arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar",
+      "l2complements-2.6.1.jar",
+      "l2hostility-2.5.19.jar",
+      "smallships-2.0.2-forge-1.20.1.jar"
     ],
+    "backup_relative": "arcane-pack-backups/2026-12-22-realm19-playable",
+    "saves_controls_configs_modified": false,
     "archives": [
       {
         "filename": "150kb_reward_box_1.20.1_1.0.4.jar",
@@ -135,14 +120,9 @@
         "sha256": "d68d13123a4a93d772e9dac15ac3d584c7c8fcc8f2ef974730546cb1eecc591f"
       },
       {
-        "filename": "arcane-horizons-5.1.0-realm.18-dev-EXPERIMENTAL.jar",
-        "size": 5832501,
-        "sha256": "2e3ca0ed8a9fd45ccab9183d87643d5445ff8ee13691c93a2986164063b7f454"
-      },
-      {
-        "filename": "arcane_additions-1.52.0.jar",
-        "size": 1792053,
-        "sha256": "e4968db29efe814f5a467f1d50259ad737875a0c085c84ef2010e04854c7fa3c"
+        "filename": "arcane_additions-1.56.4.jar",
+        "size": 1833505,
+        "sha256": "fd2772b7a527bae16e8e8fdc0a3037ca5ab8c3c6d056b55f4f7127427a9c04c9"
       },
       {
         "filename": "Arcane_EssencePlus.jar",
@@ -153,6 +133,11 @@
         "filename": "arcane_framework-1.20.1-0.0.5.jar",
         "size": 260979,
         "sha256": "8f6c82ad26152ccece5bcf67983949e971fba9cd7e1ba56d718fcf39020d5fbe"
+      },
+      {
+        "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar",
+        "size": 6024730,
+        "sha256": "5603dc2e370ef60f196145ded009db762b6765fe6c6b2d134b9ad057ff38b008"
       },
       {
         "filename": "arcane_regalia-1.20.1-forge-1.1.4.jar",
@@ -200,6 +185,11 @@
         "sha256": "b81d01d6c87ef6193376e1a8260d3486ba4def1d4949198e26751c5c19b65bee"
       },
       {
+        "filename": "Astral-Space-Forge-1.20.1-1.9.0.jar",
+        "size": 7309609,
+        "sha256": "18b2135587adac503943cf3a2106ae331f2fe81cd81985fd5969a0f9dd12133b"
+      },
+      {
         "filename": "atlas_additions-1.3.jar",
         "size": 124559,
         "sha256": "72a9b8bc564a9e4d7a5ac7d8914d1cd853b6afa963aaa9c62b0eac44162ef769"
@@ -225,6 +215,11 @@
         "sha256": "c9dc421214fa3eccdcd5ad4d8974a422acef09396f5ee0f6250ae44cf5902810"
       },
       {
+        "filename": "baubley-heart-canisters-1.20.1-1.2.0.jar",
+        "size": 131759,
+        "sha256": "0bc56a648bb4f5d61a1eb6ddf4539736a64da250c58385d543c0ebbb1ee0cc2f"
+      },
+      {
         "filename": "better_spellcasting-1.20.1-1.2.0.jar",
         "size": 207509,
         "sha256": "eec749101de96850cfda5719737a4ea77be279edcf7d8c9e3b2d07188acadeb2"
@@ -243,6 +238,11 @@
         "filename": "bielgg_spells-1.7-2-Hotfix2.jar",
         "size": 139935781,
         "sha256": "0e943f3e4d5cc9b0519d436ea02f79c0a8494338b09d24de9f6566e9dd09a515"
+      },
+      {
+        "filename": "BiomesOPlenty-1.20.1-18.0.0.592.jar",
+        "size": 21800460,
+        "sha256": "c587b49931e62f89c2673936a5e7269c6daabb713dbcc30813cb0f76da37e01d"
       },
       {
         "filename": "BiomesOPlenty-forge-1.20.1-19.0.0.96.jar",
@@ -400,6 +400,11 @@
         "sha256": "24978b1c47a72a4142efd2fce8fef08fa2a76552a3b54d1f86d403491c9aa93c"
       },
       {
+        "filename": "colorfulhearts-forge-1.20.1-4.3.16.jar",
+        "size": 122868,
+        "sha256": "cff4fe41c167b6bdf15d41ab6778994434daddad833b938602b998890c86b696"
+      },
+      {
         "filename": "CombatEvolution-2.3.8.1-Forge-1.20.1.jar",
         "size": 3329894,
         "sha256": "2200b19f3d95a46a70106be02fe3f16931d6040b7b407fafa88a1ced0e7f3c7d"
@@ -423,6 +428,11 @@
         "filename": "Controlling-forge-1.20.1-12.0.2.jar",
         "size": 115280,
         "sha256": "cff8c3426a77f9e7412262b6d79e423979eff3831e010b3b1ea9677e1ecd74cd"
+      },
+      {
+        "filename": "Corgilib-Forge-1.20.1-4.0.3.6.jar",
+        "size": 318788,
+        "sha256": "6f337ceae789bd31f39c0c4e1bfa1bc094dbfcc2d8e4eee3c8b6f50750891298"
       },
       {
         "filename": "corpse-forge-1.20.1-1.0.23.jar",
@@ -538,6 +548,16 @@
         "filename": "dungeons_and_combat-1.2.4-forge-1.20.1.jar",
         "size": 12598772,
         "sha256": "8c01a97da60dbbc9772147f14f0992e9da8d46868b715dbd95477a505229b255"
+      },
+      {
+        "filename": "easy-villagers-forge-1.20.1-1.1.23.jar",
+        "size": 411343,
+        "sha256": "14338c76517912a248eaa9ae77db7c67f28b858d762f71e01373602909706cb1"
+      },
+      {
+        "filename": "easy_villagers_iron_spells_compat-1.20.1-forge-1.1.jar",
+        "size": 20205,
+        "sha256": "258f82fe2b97f6805a2e172e3a70ce8f5cd7ef80bfccafeb16bac9e2cd127a1f"
       },
       {
         "filename": "ec_isasb_plugin-1.20.1-1.0.1-all.jar",
@@ -1065,6 +1085,16 @@
         "sha256": "1769312192fbf9d72f45054ba61130523bfb471b5f480a4bff8c210ec09400bb"
       },
       {
+        "filename": "l2complements-2.6.1.jar",
+        "size": 1211184,
+        "sha256": "2aae9d5fc4286f2952939f9edda636ad85d6a9451c960d1c2ece6732b8862e43"
+      },
+      {
+        "filename": "l2hostility-2.5.19.jar",
+        "size": 1410582,
+        "sha256": "168665d887b34c5bd79311f0f302531cbed3f1954c43d59c23ff8564dc16c65b"
+      },
+      {
         "filename": "l2library-2.5.8.jar",
         "size": 981484,
         "sha256": "5e08f82034d69b09c9148de635dd1f264419a51d3ec280cb34b8d1a79b57dc03"
@@ -1078,6 +1108,11 @@
         "filename": "ldlib-forge-1.20.1-1.0.52.a.jar",
         "size": 3125867,
         "sha256": "a9b0827d264e0d15f90482de0d4783a28fc2dad9dfb477f344dc5e959168838d"
+      },
+      {
+        "filename": "lhs-1.0.0.jar",
+        "size": 88933,
+        "sha256": "14eed09cbbd6fce0817da9fef17fa6dc4e02d236fb3bf6cbab8cda4b85c02048"
       },
       {
         "filename": "lionfishapi-3.0.jar",
@@ -1103,6 +1138,11 @@
         "filename": "lyra-1.20.1.43.jar",
         "size": 1344063,
         "sha256": "17d731e2ce6670ae94319c73578b12cb6c3e40206b71421146154375428ceca9"
+      },
+      {
+        "filename": "magiadecorte-1.0.0.jar",
+        "size": 310845,
+        "sha256": "cfd5bac07b1f0a61b9d5c43b65781f028cbe527a71cd7937da6e4d4ce038ead2"
       },
       {
         "filename": "magic_food_mod-1.23.0-spicystorm.jar",
@@ -1250,6 +1290,11 @@
         "sha256": "3102eb9915591296d14e22992d0a7baa526161b6e92058c017425c0bff19efb6"
       },
       {
+        "filename": "mutil-1.20.1-6.3.0.jar",
+        "size": 100449,
+        "sha256": "a027af93336e820e95072f3d9d913497e3883f7fa487f1381e42023fcd2ec3c8"
+      },
+      {
         "filename": "mysterious_spells-1.42.jar",
         "size": 5194320,
         "sha256": "511b88c69e01b0839e4a70779099e2eb5b82dd7e6efd5838dd562f48bbfb2000"
@@ -1300,6 +1345,16 @@
         "sha256": "21449cefa0a64ab6a8750cdbf1e0f90408366f6e90497cf4d0367c98b2159754"
       },
       {
+        "filename": "Oh-The-Biomes-Weve-Gone-Forge-1.8.3.jar",
+        "size": 19072021,
+        "sha256": "5bab546a8a2e541823f4e39eea1618adc80832c4493a9f691fe2639daa738c17"
+      },
+      {
+        "filename": "Oh-The-Trees-Youll-Grow-forge-1.20.1-1.7.4.jar",
+        "size": 181357,
+        "sha256": "f44112ed556dcde6fd01cb7f4ae8fa518e4ff167ba3554465410198dbcd27188"
+      },
+      {
         "filename": "order_quarter_spell-1.1.0.jar",
         "size": 671138,
         "sha256": "144ca370d127a077611f288cc2949814e011356a384bc5afbdb099511d806fa9"
@@ -1328,6 +1383,11 @@
         "filename": "pactmagic-1.20.1-forge-1.0.0.jar",
         "size": 248940,
         "sha256": "9339838a380c829e4a52c682ec1f5f9b63f398c69a3e32e64a2c72b0f25092d4"
+      },
+      {
+        "filename": "painting_spell-1.0.0.jar",
+        "size": 2477770,
+        "sha256": "1e48500de4c2d39c798fe621b08068f3dc86cc49a98d3a3bf4a9ac3072144d3d"
       },
       {
         "filename": "paladin_spells-1.20.1-1.1.4.jar",
@@ -1368,6 +1428,11 @@
         "filename": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
         "size": 181437,
         "sha256": "90d9965cb9efdbda29fdc5610be3914cf7008bf5c392ff34f7ab25f96a852691"
+      },
+      {
+        "filename": "player_system-0.0.20-forge1.20.1.jar",
+        "size": 5646828,
+        "sha256": "a74ea4be4be9edef4dc65728081119cb9019a4a333db0df1aa5a35619cbeac6a"
       },
       {
         "filename": "possession_addon-2.0.0.jar",
@@ -1485,9 +1550,14 @@
         "sha256": "c7f89ff89ae2fc81621ff6a69f75be9cb8d4e79f247fbf60f450f23320f0efad"
       },
       {
-        "filename": "smallships-forge-1.20.1-2.0.0-b1.4.jar",
-        "size": 1816687,
-        "sha256": "f79a4dcab3e1c8e4d14467cbfa655f4a16e0f0d0901e8f9bde9e3f5e36735eff"
+        "filename": "slimes_and_slimebooks-1.0.2.jar",
+        "size": 107345,
+        "sha256": "6fdb87fdf549d558a0f0736fd6c9ce50989587f03bd8f3e174737db2f0f4a9ae"
+      },
+      {
+        "filename": "smallships-2.0.2-forge-1.20.1.jar",
+        "size": 2964478,
+        "sha256": "9296279c692e424bbd358bc37170708828ddb4c4f683a2074b5e9dfa867d13c8"
       },
       {
         "filename": "SmartBrainLib-forge-1.20.1-1.15.jar",
@@ -1511,8 +1581,13 @@
       },
       {
         "filename": "soulmysticism-1.0.0.jar",
-        "size": 14385689,
-        "sha256": "8a969f05586c0db8ab9c71c64d1e1b01f7786e613a1d9b2ccd2c1e63ac68ac4a"
+        "size": 14778129,
+        "sha256": "85e9f6a459d5fd9529d151f034461c5ffa436367fcde16be69a343032597c757"
+      },
+      {
+        "filename": "sparsestructures-forge-1.20.1-3.0.jar",
+        "size": 121055,
+        "sha256": "7cdd38cf72aa764cccc98c8626b434f05a488a23a1339c2b0a0de6a7edec5435"
       },
       {
         "filename": "specs_irons_spellbooks-1.6.14-forge-1.20.1.jar",
@@ -1635,6 +1710,21 @@
         "sha256": "c109016f46ca9bdae69976bf080bbf2e8e5968cb66c0a78845f8ca6af5dbbeb1"
       },
       {
+        "filename": "Tetra Attribute Rebalancing-6.9.0-1.0.0-PrecisionFix.jar",
+        "size": 6686,
+        "sha256": "0faaba4c680e80e4da742d9b36b73d6ac78a8e0f7cdf6b31b014c84532112176"
+      },
+      {
+        "filename": "tetra-1.20.1-6.17.1.jar",
+        "size": 4125744,
+        "sha256": "f9074a4fef664117edd086ec4d0061e8c123e90ab4f7a5df5debbb4fd522719c"
+      },
+      {
+        "filename": "tetra_spell_book-1.1.9.jar",
+        "size": 360593,
+        "sha256": "176ade311617f41edb999b2919bb5321f682d84b4782d2365fc8a31d6f84b0f6"
+      },
+      {
         "filename": "thaumicstrike-forge-1.20.1-2.0.4.jar",
         "size": 22221479,
         "sha256": "e7cd662cc9ac69967c4053e86722fc790eb7fbc9030c8723c77d91ea65872572"
@@ -1738,6 +1828,11 @@
         "filename": "voicechat-forge-1.20.1-2.6.22.jar",
         "size": 4923439,
         "sha256": "f171e99fa99f007ef013af5306f6c490fe79a11be7e1b18940147d75ced045b9"
+      },
+      {
+        "filename": "voidrealms-1.0.0.jar",
+        "size": 122788,
+        "sha256": "92b0e366953688c7ef293874351922b37812c32630a08baea9b2daebb4413300"
       },
       {
         "filename": "waystones-forge-1.20.1-14.1.21.jar",
@@ -1860,12 +1955,56 @@
         "sha256": "f4d4c9dab7e5e4bf7a30edbeec341514fc88b159a1c6ae0a73e96402a288b078"
       }
     ],
-    "saves_and_configs_modified": false
+    "playcheck": {
+      "startup_passed": true,
+      "fresh_world_passed": false,
+      "owner_sha256": "5603dc2e370ef60f196145ded009db762b6765fe6c6b2d134b9ad057ff38b008",
+      "active_jar_count": 387,
+      "native_adapter_checks_passed": 38,
+      "separate_discovery_algorithm_fixture_passed": true,
+      "test_attempt": 54,
+      "blocker": null,
+      "actual_profile_realm19_installed": false,
+      "remaining": [
+        "Controlled representative combat and physical casting",
+        "Current-artifact fresh-world creation and controlled save/reopen",
+        "Measured performance and post-unload retention",
+        "Multiplayer"
+      ],
+      "separate_algorithm_fixtures_passed": 5,
+      "priority": "Load and remain playable with all owner additions; loading-speed optimization deferred by owner on December21",
+      "new_pack_control_fixture_runs": 7,
+      "clean_exit_code": 0,
+      "owner_authorized_test_handoff": true,
+      "authorization_date": "2026-12-23",
+      "authorization": "Owner accepted the previous completed run for GitHub handoff and requested performance polish plus every active pack jar.",
+      "controlled_gameplay_acceptance": false
+    }
   },
-  "candidate_owner": {
-    "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar",
-    "sha256": "934809f2d8e0e99629ab7ac4fc29a3769e6ad198e62a0b11cd77f1445567adcd",
-    "source_base": "625c6e5",
-    "test_attempt": 23
+  "performance_settings": {
+    "profile": "new magic mod pack",
+    "heap_gib": 11,
+    "render_distance": 8,
+    "simulation_distance": 6,
+    "mipmap_levels": 0,
+    "dynamic_resources": true,
+    "existing_additional_jvm_arguments_preserved": true,
+    "modernfix_config_file_unchanged": true,
+    "keybindings_saves_and_foreign_archives_unchanged": true,
+    "added_profile_jvm_arguments": "-Dmodernfix.config.mixin.perf.dynamic_resources=true -XX:+UseStringDeduplication",
+    "backup_relative": "arcane-pack-backups/2026-12-23-realm19-settings",
+    "files": [
+      {
+        "path": "minecraftinstance.json",
+        "before_sha256": "676f3f13f0fb82b681a933cebf20bdccb10c117391f85bcf13fc787746348319",
+        "after_sha256": "23c692dd990be48882224639832b010ac2d7bf99ba0d81ae862d4474abaa8b3b"
+      },
+      {
+        "path": "options.txt",
+        "before_sha256": "deb843c566af6d894da4aa0b1337a54e3f7a4a93256d6cde72a56eda2ebba690",
+        "after_sha256": "bff49f2b006da16b374675ffec3d5a750e863dc0888a3994092d0f7fe0ac6c52"
+      }
+    ],
+    "test_launch_note": "Same dynamic-resource effective option as the successful client, enabled through the native JVM option contract instead of editing ModernFix config. Diagnostic NMT is not enabled for normal play. FPS/long-duration performance remains unmeasured."
   }
 }

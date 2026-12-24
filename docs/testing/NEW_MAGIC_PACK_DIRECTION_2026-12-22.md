@@ -1,5 +1,7 @@
 # New Magic: pack direction and component control
 
+**December23 current checkpoint:** [Owner-authorized installed387-jar playtest handoff](NEW_MAGIC_PLAYTEST_HANDOFF_2026-12-23.md). Candidate54 completed startup, user play, saving and exit0; controlled gameplay and measured performance remain pending. Earlier dated statuses below are historical.
+
 Owner direction, December22: this is a coherent medieval/fantasy modpack, with Iron's Spells as the main magic system. Arcane Horizons supplies shared progression and controls which reviewed addon features participate. Keep the content; resolve conflicting behavior without editing provider archives. Finish magic/combat playability before adding slice-of-life content. Loading-speed optimization remains deferred.
 
 ## Pack rules

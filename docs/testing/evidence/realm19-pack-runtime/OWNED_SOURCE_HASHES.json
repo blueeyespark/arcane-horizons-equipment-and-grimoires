@@ -93,7 +93,7 @@
   "src/main/java/com/blueeyespark/schoolequipment/compat/rei/ArcaneStorageReiPlugin.java": "b6b20cb6326fdbcf6b57c1fdc3cb3a8ef908b58bcc2c60d10d5657a32e425306",
   "src/main/java/com/blueeyespark/schoolequipment/network/ArcaneHorizonsNetwork.java": "392f1725718fa8ff22a49f2fa74eb0386811929c7b66b9348464d42e89f4315a",
   "src/main/java/com/blueeyespark/schoolequipment/ArcaneHorizons.java": "8749908dd24dda23ed6e612af65a51f438164c33d8d3da068c5078739d8c745d",
-  "src/main/java/com/blueeyespark/schoolequipment/policy/PackControlPolicy.java": "c95864464f744f09cf5f277a4cf3a3b2252208341ec90e9322b12a2411b0b610",
+  "src/main/java/com/blueeyespark/schoolequipment/policy/PackControlPolicy.java": "d461d030c20deafe277d7e5cb703103c27d1982e89ef7df93bb1f9e77546ac30",
   "src/main/java/com/blueeyespark/schoolequipment/client/compat/SafeKeyboardPoll.java": "77e242f05c2bfbf4cfd38e049be0a4fd4c055fe06caea2c5aed70acf5c0478de",
   "src/main/java/com/blueeyespark/schoolequipment/config/ClientPresentationConfig.java": "3c70135831a8c63ac55ff9b46a7fed93c62636b0bb355f70faff2a533eadd241",
   "src/main/java/com/blueeyespark/schoolequipment/client/ClientModelCommands.java": "142b81b5311757fc594ac4918745a1ce6c22ef31938e40768fb9f2d04e6e7841",

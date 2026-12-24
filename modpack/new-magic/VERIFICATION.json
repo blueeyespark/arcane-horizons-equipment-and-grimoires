@@ -1,5 +1,5 @@
 {
-  "status": "54 removed-player tick and mana-read fallback pass native regressions; full387 client acceptance pending",
+  "status": "Owner-authorized playtest handoff:54 startup and user play/save/exit0; controlled combat and multiplayer pending",
   "target_profile": "new magic mod pack",
   "minecraft": "1.20.1",
   "forge": "47.4.28",
@@ -12,14 +12,21 @@
   "native_rune_recognition_checks": 5000,
   "perturbed_rune_samples": 25,
   "five_reference_book_resources_identical": true,
-  "candidate_installed": false,
+  "candidate_installed": true,
   "multiplayer_passed": false,
   "details": "../../docs/testing/REALM19_PACK_RUNTIME_2026-12-17.md",
   "separate_algorithm_fixtures_passed": 5,
-  "playcheck_evidence": "../../docs/testing/evidence/realm19-pack-runtime/OWNER_ADDITIONS_2026-12-22.json",
+  "playcheck_evidence": "../../docs/testing/evidence/realm19-pack-runtime/ATTEMPT54_SESSION.json",
   "new_pack_control_fixture_runs": 7,
   "isolated_server_control_test_passed": true,
   "roster_frozen_by_owner": true,
   "native_tempo_removed_player_test_passed": true,
-  "native_tempo_removed_player_test_count": 2
+  "native_tempo_removed_player_test_count": 2,
+  "owner_authorized_test_handoff": true,
+  "clean_exit_code": 0,
+  "controlled_gameplay_acceptance": false,
+  "current_artifact_fresh_world_passed": false,
+  "installed_evidence": "../../docs/testing/evidence/realm19-pack-runtime/INSTALLED_PLAYTEST_CHECKPOINT_2026-12-23.json",
+  "performance_evidence": "../../docs/testing/evidence/realm19-pack-runtime/PERFORMANCE_SETTINGS_2026-12-23.json",
+  "performance_improvement_measured": false
 }

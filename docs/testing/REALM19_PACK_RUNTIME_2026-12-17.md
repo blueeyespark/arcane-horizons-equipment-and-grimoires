@@ -1,5 +1,7 @@
 # Realm 19: expanded New Magic pack repair
 
+**December23 current checkpoint:** [Owner-authorized installed387-jar playtest handoff](NEW_MAGIC_PLAYTEST_HANDOFF_2026-12-23.md). Candidate54 completed startup, user play, saving and exit0; controlled gameplay and measured performance remain pending. Earlier dated statuses below are historical.
+
 Current status (December22): actual owner profile385 jars / Realm18; owner-frozen disposable candidate387 jars. The five new world-generation additions are retained. Shared source now adds reversible DAC mob-replacement selection, exact player spell rules, and reviewed invalid-key polling guards. Existing43 adapter/data checks, four new focused checks and one isolated native-server control test pass. Attempt45 previously entered a world, completed JEI, saved and exited0, but controlled feature acceptance remained pending; attempt49 now tests the native-input guard with a valid offline identity in the current387-jar candidate. See [pack direction and control plan](NEW_MAGIC_PACK_DIRECTION_2026-12-22.md). Loading-speed optimization remains deferred. Installation and refreshed GitHub jars remain gated on play acceptance.
 
 ## Exact candidate and scope

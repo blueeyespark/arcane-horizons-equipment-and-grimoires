@@ -5,7 +5,7 @@
   "forge": "47.4.28",
   "iron": "1.20.1-3.16.4",
   "theme": "Medieval fantasy; Iron Spells is the primary magic system",
-  "status": "candidate under play check; loading/playability prioritized, speed work deferred; not yet installed",
+  "status": "Installed owner-authorized387-jar playtest checkpoint; candidate54 completed startup/user play/save/exit0; deeper controlled testing pending",
   "jar_count": 387,
   "mods": [
     {
@@ -1690,7 +1690,7 @@
         {
           "modId": "maidgacha",
           "version": "1.0.4",
-          "displayName": "\u5951\u7ea6\u5973\u4ec6 Contract Maid"
+          "displayName": "契约女仆 Contract Maid"
         }
       ],
       "category": "owner-provided",
@@ -3377,7 +3377,7 @@
         {
           "modId": "goety_iron_twilight",
           "version": "1.0.0-r69",
-          "displayName": "\u8be1\u5384\u94c1\u6cd5\uff1a\u9ec4\u660f"
+          "displayName": "诡厄铁法：黄昏"
         }
       ],
       "sha1": "5a2cd47a9ac60aeddb3aa97e5d8dc2af867f7a1d",
@@ -6701,7 +6701,7 @@
         {
           "modId": "soulmysticism",
           "version": "1.0.0",
-          "displayName": "\u7bb1\u5ead\u5384\u5146"
+          "displayName": "箱庭厄兆"
         }
       ],
       "category": "owner-provided",
@@ -7591,7 +7591,7 @@
         {
           "modId": "unholyhexcraft",
           "version": "1.2.7",
-          "displayName": "\u4e0d\u6d01\u9b54\u6cd5\u5f55"
+          "displayName": "不洁魔法录"
         }
       ],
       "category": "owner-provided",
