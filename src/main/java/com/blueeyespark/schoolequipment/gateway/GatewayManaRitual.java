@@ -182,6 +182,13 @@ public final class GatewayManaRitual {
             player2.displayClientMessage((Component)Component.literal((String)"The central gate is obstructed; clear the opening before casting."), true);
             return;
         }
+        // Check BEFORE consuming any mana. The ritual will construct a 5x6
+        // veil after its animation and must not bypass protected ground.
+        if (!canResetPortal(player2, level, center)) {
+            player2.displayClientMessage(Component.literal(
+                    "The Gateway ritual cannot create a portal in this protected area."), true);
+            return;
+        }
         if (!player2.getAbilities().instabuild) {
             MagicData data = MagicData.getPlayerMagicData((LivingEntity)player2);
             if (!Float.isFinite(data.getMana()) || data.getMana() < 300.0f) {
