@@ -225,7 +225,8 @@ public final class ArcaneChalkItem extends Item {
         }
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (mode == 4) {
-            level.removeBlock(target, false);
+            // A denied/failed erase must not consume chalk durability.
+            if (!level.removeBlock(target, false)) return InteractionResult.FAIL;
         } else {
             ResourceLocation selected = selectedSchoolId(stack);
             var legacyIndex = SchoolFeatureRegistry.legacyIndex(selected);
