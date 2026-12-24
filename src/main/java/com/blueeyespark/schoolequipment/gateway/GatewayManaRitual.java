@@ -322,6 +322,17 @@ public final class GatewayManaRitual {
             }
             showSchoolConvergence(level2, center, t);
             if (t >= 120) {
+                // The caster must still be online and allowed to build.
+                // Permission or protected-claim state may change during the
+                // six-second ritual; never use a stale startup check.
+                ServerPlayer caster = level2.getServer().getPlayerList().getPlayer(p.owner());
+                if (caster == null || caster.serverLevel() != level2
+                        || !canResetPortal(caster, level2, center)) {
+                    if (caster != null) caster.displayClientMessage(Component.literal(
+                            "Convergence cancelled: Gateway access changed during the ritual."), false);
+                    it.remove();
+                    continue;
+                }
                 // Construction may change during the animation. Never open a partial or obstructed gate.
                 if (!portalSpaceFree(level2, center) || !allSchoolsReady(level2, center)) {
                     level2.sendParticles(ParticleTypes.SMOKE, center.getX() + .5,
