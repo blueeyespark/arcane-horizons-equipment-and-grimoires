@@ -170,6 +170,16 @@ public final class GatewayRunestones {
             if ((Integer)state.getValue((Property)CHARGE) >= 2) {
                 return InteractionResult.sidedSuccess((boolean)level.isClientSide);
             }
+            // Charging a block is a real world mutation. Checking this before
+            // the offering is consumed protects other players' runestones and
+            // avoids charging forbidden altar locations on servers.
+            if (!player.mayInteract(level, pos)
+                    || !player.mayUseItemAt(pos, hit.getDirection(), held)) {
+                if (!level.isClientSide) player.displayClientMessage(
+                        net.minecraft.network.chat.Component.literal(
+                            "You cannot attune a runestone in this protected location."), true);
+                return InteractionResult.FAIL;
+            }
             if (!level.isClientSide) {
                 // Each offering empowers only the stone actually clicked.
                 // The old 49x49x25 area scan could charge other players'
