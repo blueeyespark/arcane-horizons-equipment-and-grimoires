@@ -1,0 +1,26 @@
+{
+  "attempt": 36,
+  "owner_sha256": "0fede918646abd9949b2d6bbd850e8a6859ca4c184bb9b1ee5c880d4e4b63c88",
+  "failure": "Native G1 memory commit failure before JEI and gameplay",
+  "exit": {
+    "pid": 10132,
+    "scope": "Exit status only; no command line, account data or game-state changes.",
+    "opened": true,
+    "wait_status": 0,
+    "exit_code": 1,
+    "exit_code_hex": "0x00000001",
+    "utc": "2026-12-20T05:41:00.509460+00:00"
+  },
+  "filtered_fatal_lines": [
+    "# Native memory allocation (mmap) failed to map 56885248 bytes. Error detail: G1 virtual space",
+    "Time: Sat Dec 19 22:40:58 2026 Mountain Standard Time elapsed time: 353.613480 seconds (0d 0h 5m 53s)",
+    "Memory: 4k page, system-wide physical 32634M (5326M free)",
+    "current process WorkingSet (physical memory assigned to process): 13184M, peak: 13185M",
+    "current process commit charge (\"private bytes\"): 19383M, peak: 19437M"
+  ],
+  "native_tracking_committed_kib": 12334299,
+  "process_private_mib": 19383,
+  "system_physical_free_mib_at_failure": 5326,
+  "requested_allocation_bytes": 56885248,
+  "interpretation": "Windows commit headroom exhausted despite available physical RAM; no Java heap OOM or gameplay acceptance claimed."
+}

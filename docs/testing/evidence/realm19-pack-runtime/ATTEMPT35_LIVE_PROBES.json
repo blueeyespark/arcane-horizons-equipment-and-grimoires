@@ -1,0 +1,14 @@
+{
+  "owner_sha256": "4f81cdf321ffbaa8a42fdec96a6fc8af5f2bcd08d0e1c931db2fcbd5e24ed6da",
+  "test_attempt": 35,
+  "world": "New World (8)",
+  "lines": [
+    "[13:43:46] [Server thread/INFO] [STDOUT/]: [com.blueeyespark.schoolequipment.compat.QuestSyncTransport:collect:30]: AH_FTB_QUEST_SYNC_SPLIT bytes=1230214 native_parts=2",
+    "AH_JEI_INDEX_UID_GUARD native matching, queries, visibility and recipe tables retained; registration-local immutable UID memoization",
+    "[13:44:00] [Render thread/INFO] [STDOUT/]: [com.blueeyespark.schoolequipment.compat.JeiImmutableIndexUids:indexedUid:168]: AH_JEI_UID_PROBE PASS native no-subtype cross-tag UID equality/hash; original native resolver retained",
+    "[13:44:00] [Render thread/INFO] [STDOUT/]: [com.blueeyespark.schoolequipment.compat.JeiSnapshotColumns:probe:118]: AH_JEI_COLUMN_PROBE PASS all 294 native rows retain holder identity, complete NBT, order, size, bidirectional list equality and stable hashes; first/middle/last native stack mutations stay detached; list immutable and idempotent",
+    "[13:44:01] [Render thread/INFO] [STDOUT/]: [com.blueeyespark.schoolequipment.compat.JeiImmutableIndexUids:indexedUid:168]: AH_JEI_UID_PROBE PASS native scroll full-tag UID equality/hash; original native resolver retained"
+  ],
+  "index_complete": false,
+  "gameplay_acceptance": false
+}

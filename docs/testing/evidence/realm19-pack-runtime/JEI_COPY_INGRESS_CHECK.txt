@@ -1,0 +1,1 @@
+PASS: native nested NBT mutation/returned-copy isolation, validated source reuse, thread isolation, null/custom-tag fallback, nonmemo behavior, bounded eviction and disconnect cleanup

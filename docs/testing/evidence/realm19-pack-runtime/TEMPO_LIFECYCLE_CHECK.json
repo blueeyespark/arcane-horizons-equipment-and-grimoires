@@ -1,0 +1,19 @@
+{
+  "owner_sha256": "d97ad4ebdb8ed830d5ce9bfadad3dcabe98952dd1504de8dcfc8d168b370c12f",
+  "provider_archive": "temponottime-forge-1.20.1-1.4.1.jar",
+  "provider_source": "https://www.curseforge.com/minecraft/mc-mods/tempo-not-time/files/8944834",
+  "native_class": "com/cappleapple/temponottime/casting/CooldownManager",
+  "native_class_sha256": "58aef6d600e0e140f8ff0d24dbad696b00b2f2ac0c22baaa871c56f071f945c2",
+  "activation_flag": "arcanehorizons.compat.tempo.removed_player_tick",
+  "scope": "Skip only this reviewed handler's late ticks on a player whose Entity removal flag is already set. No live-player fallback or capability revival.",
+  "native_archive_unchanged": true,
+  "native_class_reversal_byte_identical": true,
+  "original_live_cooldown_clone_sync_accounting_retained": true,
+  "native_frame_analysis_passed": true,
+  "executable_removed_live_branch_projection_passed": true,
+  "idempotence_disabled_unknown_layout_passed": true,
+  "isolated_real_forge_live_removed_player_check_passed": true,
+  "isolated_fixture_scope": "Forge47.4.10/Iron3.15.6; lifecycle predicate on native Forge players. Tempo not loaded in this server fixture.",
+  "full_pack_death_respawn_regression": "pending candidate51",
+  "failed_session": "ATTEMPT50_SESSION.json"
+}

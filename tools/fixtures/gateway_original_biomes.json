@@ -1,0 +1,793 @@
+{
+  "baseline_commit": "648521763d433e1753fd003277243608ac4940ed",
+  "biomes": {
+    "arcane_plains": {
+      "has_precipitation": true,
+      "temperature": 0.74,
+      "downfall": 0.6,
+      "effects": {
+        "fog_color": 9142712,
+        "sky_color": 10920430,
+        "water_color": 5604790,
+        "water_fog_color": 2802395,
+        "foliage_color": 10460105,
+        "grass_color": 10329791,
+        "mood_sound": {
+          "sound": "minecraft:ambient.cave",
+          "tick_delay": 6000,
+          "block_search_extent": 8,
+          "offset": 2
+        },
+        "particle": {
+          "options": {
+            "type": "minecraft:enchant"
+          },
+          "probability": 0.003
+        }
+      },
+      "spawners": {
+        "monster": [
+          {
+            "type": "minecraft:zombie",
+            "weight": 60,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:skeleton",
+            "weight": 70,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:spider",
+            "weight": 40,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:enderman",
+            "weight": 10,
+            "minCount": 1,
+            "maxCount": 2
+          }
+        ],
+        "creature": [
+          {
+            "type": "minecraft:sheep",
+            "weight": 12,
+            "minCount": 2,
+            "maxCount": 3
+          }
+        ]
+      },
+      "spawn_costs": {},
+      "carvers": {
+        "air": [
+          "minecraft:cave",
+          "minecraft:cave_extra_underground",
+          "minecraft:canyon"
+        ]
+      },
+      "features": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "minecraft:ore_dirt",
+          "minecraft:ore_gravel",
+          "minecraft:ore_coal_upper",
+          "minecraft:ore_iron_upper",
+          "minecraft:ore_diamond"
+        ],
+        [],
+        [],
+        [
+          "minecraft:trees_plains",
+          "minecraft:patch_grass_plain"
+        ],
+        []
+      ]
+    },
+    "astral_frontier": {
+      "has_precipitation": true,
+      "temperature": 0.35,
+      "downfall": 0.1,
+      "effects": {
+        "fog_color": 6446491,
+        "sky_color": 7828653,
+        "water_color": 4737401,
+        "water_fog_color": 2368700,
+        "foliage_color": 8946621,
+        "grass_color": 7631778,
+        "mood_sound": {
+          "sound": "minecraft:ambient.cave",
+          "tick_delay": 6000,
+          "block_search_extent": 8,
+          "offset": 2
+        },
+        "particle": {
+          "options": {
+            "type": "minecraft:enchant"
+          },
+          "probability": 0.003
+        }
+      },
+      "spawners": {
+        "monster": [
+          {
+            "type": "minecraft:zombie",
+            "weight": 60,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:skeleton",
+            "weight": 70,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:spider",
+            "weight": 40,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:enderman",
+            "weight": 10,
+            "minCount": 1,
+            "maxCount": 2
+          }
+        ],
+        "creature": [
+          {
+            "type": "minecraft:sheep",
+            "weight": 12,
+            "minCount": 2,
+            "maxCount": 3
+          }
+        ]
+      },
+      "spawn_costs": {},
+      "carvers": {
+        "air": [
+          "minecraft:cave",
+          "minecraft:cave_extra_underground",
+          "minecraft:canyon"
+        ]
+      },
+      "features": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "minecraft:ore_dirt",
+          "minecraft:ore_gravel",
+          "minecraft:ore_coal_upper",
+          "minecraft:ore_iron_upper",
+          "minecraft:ore_diamond"
+        ],
+        [],
+        [],
+        [
+          "minecraft:dark_forest_vegetation"
+        ],
+        []
+      ]
+    },
+    "crimson_expanse": {
+      "has_precipitation": true,
+      "temperature": 1.15,
+      "downfall": 0.22,
+      "effects": {
+        "fog_color": 9194857,
+        "sky_color": 13010322,
+        "water_color": 7813999,
+        "water_fog_color": 3906999,
+        "foliage_color": 9981803,
+        "grass_color": 9522526,
+        "mood_sound": {
+          "sound": "minecraft:ambient.cave",
+          "tick_delay": 6000,
+          "block_search_extent": 8,
+          "offset": 2
+        }
+      },
+      "spawners": {
+        "monster": [
+          {
+            "type": "minecraft:zombie",
+            "weight": 60,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:skeleton",
+            "weight": 70,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:spider",
+            "weight": 40,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:enderman",
+            "weight": 10,
+            "minCount": 1,
+            "maxCount": 2
+          }
+        ],
+        "creature": [
+          {
+            "type": "minecraft:sheep",
+            "weight": 12,
+            "minCount": 2,
+            "maxCount": 3
+          }
+        ]
+      },
+      "spawn_costs": {},
+      "carvers": {
+        "air": [
+          "minecraft:cave",
+          "minecraft:cave_extra_underground",
+          "minecraft:canyon"
+        ]
+      },
+      "features": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "minecraft:ore_dirt",
+          "minecraft:ore_gravel",
+          "minecraft:ore_coal_upper",
+          "minecraft:ore_iron_upper",
+          "minecraft:ore_diamond"
+        ],
+        [],
+        [],
+        [
+          "minecraft:dark_forest_vegetation",
+          "minecraft:patch_grass_plain"
+        ],
+        []
+      ]
+    },
+    "forbidden_wastes": {
+      "has_precipitation": true,
+      "temperature": 0.64,
+      "downfall": 0.1,
+      "effects": {
+        "fog_color": 5720166,
+        "sky_color": 8942745,
+        "water_color": 4406636,
+        "water_fog_color": 2203318,
+        "foliage_color": 5852017,
+        "grass_color": 6707064,
+        "mood_sound": {
+          "sound": "minecraft:ambient.cave",
+          "tick_delay": 6000,
+          "block_search_extent": 8,
+          "offset": 2
+        },
+        "particle": {
+          "options": {
+            "type": "minecraft:enchant"
+          },
+          "probability": 0.003
+        }
+      },
+      "spawners": {
+        "monster": [
+          {
+            "type": "minecraft:zombie",
+            "weight": 60,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:skeleton",
+            "weight": 70,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:spider",
+            "weight": 40,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:enderman",
+            "weight": 10,
+            "minCount": 1,
+            "maxCount": 2
+          }
+        ],
+        "creature": [
+          {
+            "type": "minecraft:sheep",
+            "weight": 12,
+            "minCount": 2,
+            "maxCount": 3
+          }
+        ]
+      },
+      "spawn_costs": {},
+      "carvers": {
+        "air": [
+          "minecraft:cave",
+          "minecraft:cave_extra_underground",
+          "minecraft:canyon"
+        ]
+      },
+      "features": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "minecraft:ore_dirt",
+          "minecraft:ore_gravel",
+          "minecraft:ore_coal_upper",
+          "minecraft:ore_iron_upper",
+          "minecraft:ore_diamond"
+        ],
+        [],
+        [],
+        [
+          "minecraft:trees_swamp"
+        ],
+        []
+      ]
+    },
+    "frozen_dominion": {
+      "has_precipitation": true,
+      "temperature": -0.7,
+      "downfall": 0.6,
+      "effects": {
+        "fog_color": 12704236,
+        "sky_color": 10996457,
+        "water_color": 5024462,
+        "water_fog_color": 2512231,
+        "foliage_color": 11392206,
+        "grass_color": 14542570,
+        "mood_sound": {
+          "sound": "minecraft:ambient.cave",
+          "tick_delay": 6000,
+          "block_search_extent": 8,
+          "offset": 2
+        },
+        "particle": {
+          "options": {
+            "type": "minecraft:snowflake"
+          },
+          "probability": 0.006
+        }
+      },
+      "spawners": {
+        "monster": [
+          {
+            "type": "minecraft:zombie",
+            "weight": 60,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:skeleton",
+            "weight": 70,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:spider",
+            "weight": 40,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:enderman",
+            "weight": 10,
+            "minCount": 1,
+            "maxCount": 2
+          }
+        ],
+        "creature": [
+          {
+            "type": "minecraft:sheep",
+            "weight": 12,
+            "minCount": 2,
+            "maxCount": 3
+          }
+        ]
+      },
+      "spawn_costs": {},
+      "carvers": {
+        "air": [
+          "minecraft:cave",
+          "minecraft:cave_extra_underground",
+          "minecraft:canyon"
+        ]
+      },
+      "features": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "minecraft:ore_dirt",
+          "minecraft:ore_gravel",
+          "minecraft:ore_coal_upper",
+          "minecraft:ore_iron_upper",
+          "minecraft:ore_diamond"
+        ],
+        [],
+        [],
+        [
+          "minecraft:trees_taiga",
+          "minecraft:patch_berry_common"
+        ],
+        [
+          "minecraft:freeze_top_layer"
+        ]
+      ]
+    },
+    "pyromancer_highlands": {
+      "has_precipitation": false,
+      "temperature": 1.65,
+      "downfall": 0,
+      "effects": {
+        "fog_color": 10444895,
+        "sky_color": 15309683,
+        "water_color": 7814453,
+        "water_fog_color": 3907226,
+        "foliage_color": 10652491,
+        "grass_color": 10454344,
+        "mood_sound": {
+          "sound": "minecraft:ambient.cave",
+          "tick_delay": 6000,
+          "block_search_extent": 8,
+          "offset": 2
+        }
+      },
+      "spawners": {
+        "monster": [
+          {
+            "type": "minecraft:zombie",
+            "weight": 60,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:skeleton",
+            "weight": 70,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:spider",
+            "weight": 40,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:enderman",
+            "weight": 10,
+            "minCount": 1,
+            "maxCount": 2
+          }
+        ],
+        "creature": [
+          {
+            "type": "minecraft:sheep",
+            "weight": 12,
+            "minCount": 2,
+            "maxCount": 3
+          }
+        ]
+      },
+      "spawn_costs": {},
+      "carvers": {
+        "air": [
+          "minecraft:cave",
+          "minecraft:cave_extra_underground",
+          "minecraft:canyon"
+        ]
+      },
+      "features": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "minecraft:ore_dirt",
+          "minecraft:ore_gravel",
+          "minecraft:ore_coal_upper",
+          "minecraft:ore_iron_upper",
+          "minecraft:ore_diamond"
+        ],
+        [],
+        [],
+        [
+          "minecraft:patch_dead_bush"
+        ],
+        []
+      ]
+    },
+    "radiant_lands": {
+      "has_precipitation": true,
+      "temperature": 0.85,
+      "downfall": 0.65,
+      "effects": {
+        "fog_color": 15781279,
+        "sky_color": 16771779,
+        "water_color": 6530520,
+        "water_fog_color": 3265260,
+        "foliage_color": 11979144,
+        "grass_color": 12963712,
+        "mood_sound": {
+          "sound": "minecraft:ambient.cave",
+          "tick_delay": 6000,
+          "block_search_extent": 8,
+          "offset": 2
+        }
+      },
+      "spawners": {
+        "monster": [
+          {
+            "type": "minecraft:zombie",
+            "weight": 60,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:skeleton",
+            "weight": 70,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:spider",
+            "weight": 40,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:enderman",
+            "weight": 10,
+            "minCount": 1,
+            "maxCount": 2
+          }
+        ],
+        "creature": [
+          {
+            "type": "minecraft:sheep",
+            "weight": 12,
+            "minCount": 2,
+            "maxCount": 3
+          }
+        ]
+      },
+      "spawn_costs": {},
+      "carvers": {
+        "air": [
+          "minecraft:cave",
+          "minecraft:cave_extra_underground",
+          "minecraft:canyon"
+        ]
+      },
+      "features": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "minecraft:ore_dirt",
+          "minecraft:ore_gravel",
+          "minecraft:ore_coal_upper",
+          "minecraft:ore_iron_upper",
+          "minecraft:ore_diamond"
+        ],
+        [],
+        [],
+        [
+          "minecraft:trees_plains",
+          "minecraft:patch_grass_plain"
+        ],
+        []
+      ]
+    },
+    "storm_peaks": {
+      "has_precipitation": true,
+      "temperature": 0.28,
+      "downfall": 0.65,
+      "effects": {
+        "fog_color": 6648980,
+        "sky_color": 8691133,
+        "water_color": 3762850,
+        "water_fog_color": 1881425,
+        "foliage_color": 7378594,
+        "grass_color": 7572369,
+        "mood_sound": {
+          "sound": "minecraft:ambient.cave",
+          "tick_delay": 6000,
+          "block_search_extent": 8,
+          "offset": 2
+        }
+      },
+      "spawners": {
+        "monster": [
+          {
+            "type": "minecraft:zombie",
+            "weight": 60,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:skeleton",
+            "weight": 70,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:spider",
+            "weight": 40,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:enderman",
+            "weight": 10,
+            "minCount": 1,
+            "maxCount": 2
+          }
+        ],
+        "creature": [
+          {
+            "type": "minecraft:sheep",
+            "weight": 12,
+            "minCount": 2,
+            "maxCount": 3
+          }
+        ]
+      },
+      "spawn_costs": {},
+      "carvers": {
+        "air": [
+          "minecraft:cave",
+          "minecraft:cave_extra_underground",
+          "minecraft:canyon"
+        ]
+      },
+      "features": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "minecraft:ore_dirt",
+          "minecraft:ore_gravel",
+          "minecraft:ore_coal_upper",
+          "minecraft:ore_iron_upper",
+          "minecraft:ore_diamond"
+        ],
+        [],
+        [],
+        [
+          "minecraft:trees_windswept_hills",
+          "minecraft:patch_grass_plain"
+        ],
+        []
+      ]
+    },
+    "verdant_wilds": {
+      "has_precipitation": true,
+      "temperature": 0.95,
+      "downfall": 0.9,
+      "effects": {
+        "fog_color": 6859164,
+        "sky_color": 8963247,
+        "water_color": 4034210,
+        "water_fog_color": 2017105,
+        "foliage_color": 3979640,
+        "grass_color": 4434542,
+        "mood_sound": {
+          "sound": "minecraft:ambient.cave",
+          "tick_delay": 6000,
+          "block_search_extent": 8,
+          "offset": 2
+        }
+      },
+      "spawners": {
+        "monster": [
+          {
+            "type": "minecraft:zombie",
+            "weight": 60,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:skeleton",
+            "weight": 70,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:spider",
+            "weight": 40,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "minecraft:enderman",
+            "weight": 10,
+            "minCount": 1,
+            "maxCount": 2
+          }
+        ],
+        "creature": [
+          {
+            "type": "minecraft:sheep",
+            "weight": 12,
+            "minCount": 2,
+            "maxCount": 3
+          }
+        ]
+      },
+      "spawn_costs": {},
+      "carvers": {
+        "air": [
+          "minecraft:cave",
+          "minecraft:cave_extra_underground",
+          "minecraft:canyon"
+        ]
+      },
+      "features": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "minecraft:ore_dirt",
+          "minecraft:ore_gravel",
+          "minecraft:ore_coal_upper",
+          "minecraft:ore_iron_upper",
+          "minecraft:ore_diamond"
+        ],
+        [],
+        [],
+        [
+          "minecraft:trees_flower_forest",
+          "minecraft:patch_grass_plain"
+        ],
+        []
+      ]
+    }
+  }
+}

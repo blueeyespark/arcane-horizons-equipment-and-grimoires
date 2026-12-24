@@ -1,0 +1,4 @@
+2026-12-19 12:46:24,057 main WARN Advanced terminal features are not available in this environment
+AH_JEI_COLUMN_BRIDGE native snapshot constructors retained; complete immutable data gains value equality and detached reads
+AH_JEI_DETACHED_READ_GUARD canonical snapshots return independent native stacks; all other ingredient cache paths unchanged
+PASS: real native snapshot constructors with fixture-only SRG-to-Mojmap NBT-copy translation preserve 4096 rows, holder identity, nested NBT, caller/list mutation isolation, bidirectional equality/hash, shared columns, null focus positions, role-null rejection, immutability, idempotence, small/mixed fallback. Synthetic holder payloads are data-only; no native ItemStack, registry, GUI or gameplay acceptance is claimed.

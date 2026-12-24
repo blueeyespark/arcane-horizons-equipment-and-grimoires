@@ -1,0 +1,42 @@
+{
+  "attempt": 47,
+  "artifact_sha256": "9b13069992cb5fcd6852c13fb9241f56f101927f6017915fcdcf9e1f6d86b51c",
+  "active_archives": 385,
+  "source_commit": "6e13f02",
+  "accepted_for_install": false,
+  "world": "AH47 Play Check",
+  "setup": "Synthetic all-zero UUID; Human + Runic Barbarian + Class Enhancement Knight. Next test must use a valid deterministic offline UUID and fresh character.",
+  "passed": [
+    "Native385-jar startup and fresh-world/player entry",
+    "JEI initialization completed",
+    "Operator status command",
+    "Per-mob exception preserved original dungeons_and_combat:bloodymancer_cultist (20 health)",
+    "Removing exception restored native dac_epicfied:bloodymancer_cultist conversion (40.5 health in this modded scene)",
+    "Global replacement false preserved original; true restored; all test exceptions removed",
+    "Fresh given Master Grimoire server NBT contained Pages:{} and empty spell data"
+  ],
+  "failed_or_pending": [
+    "Invalid key -1 remains after origin selection;16 direct class guards are insufficient. Native InputConstants boundary fix is written, not built/tested yet.",
+    "Absorption, catalog, physical casting, combat and reload acceptance remain pending",
+    "Desktop capture was stale; native F2 screenshots show actual framebuffer and should be used",
+    "Multiple onboarding/class systems and overlapping H/V bindings need input/onboarding review; no accepted unified input layout yet"
+  ],
+  "invalid_key_reports": 23698,
+  "events": [
+    "[01:22:42] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1",
+    "[01:24:38] [Server thread/INFO] [minecraft/MinecraftServer]: ArcanePackCheck joined the game",
+    "[01:51:22] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI took 26.57 minutes",
+    "[01:56:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Arcane Horizons pack controls: DAC replacements=true; original-mob exceptions=0; blocked player spells=0; DAC reviewed adapter=true. Server file: school_equipment_complements-pack-server.toml",
+    "[01:59:53] [Server thread/INFO] [minecraft/MinecraftServer]: [[Titleless] ArcanePackCheck: Pack rule saved: dungeons_and_combat:bloodymancer_cultist = true. See /arcane_horizons pack status.]",
+    "[01:59:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Pack rule saved: dungeons_and_combat:bloodymancer_cultist = true. See /arcane_horizons pack status.",
+    "[01:59:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bloodymancer has the following entity data: 20.0f",
+    "[02:00:19] [Server thread/INFO] [minecraft/MinecraftServer]: [[Titleless] ArcanePackCheck: Pack rule saved: dungeons_and_combat:bloodymancer_cultist = false. See /arcane_horizons pack status.]",
+    "[02:00:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Pack rule saved: dungeons_and_combat:bloodymancer_cultist = false. See /arcane_horizons pack status.",
+    "[02:00:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bloodymancer Cultist has the following entity data: 40.5f",
+    "[02:01:12] [Server thread/INFO] [minecraft/MinecraftServer]: [[Titleless] ArcanePackCheck: DAC replacement rule saved; applies on future entity joins.]",
+    "[02:01:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] DAC replacement rule saved; applies on future entity joins.",
+    "[02:01:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bloodymancer has the following entity data: 20.0f",
+    "[02:01:18] [Server thread/INFO] [minecraft/MinecraftServer]: [[Titleless] ArcanePackCheck: DAC replacement rule saved; applies on future entity joins.]",
+    "[02:01:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] DAC replacement rule saved; applies on future entity joins."
+  ]
+}

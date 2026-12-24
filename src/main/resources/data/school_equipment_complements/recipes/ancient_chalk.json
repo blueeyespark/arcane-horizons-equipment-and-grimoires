@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "NCI",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "C": {
+      "item": "school_equipment_complements:infused_chalk"
+    },
+    "I": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "result": {
+    "item": "school_equipment_complements:ancient_chalk"
+  }
+}

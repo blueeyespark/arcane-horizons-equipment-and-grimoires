@@ -1,0 +1,10 @@
+{
+  "owner_sha256": "0fede918646abd9949b2d6bbd850e8a6859ca4c184bb9b1ee5c880d4e4b63c88",
+  "test_attempt": 37,
+  "world": "AH37 Performance",
+  "seed": 4086049570040626393,
+  "native_debug_lines": [
+    "[19Dec2026 22:52:05.612] [Server thread/DEBUG] [sigilcast/]: SigilCast: stocked a cottage shelf at BlockPos{x=94, y=72, z=130} (3 slots)"
+  ],
+  "scope": "Actual original native stocking callback completed in a fresh world with the prior stall seed; full-pack gameplay and performance still pending."
+}
