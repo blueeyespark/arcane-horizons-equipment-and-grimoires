@@ -26,7 +26,14 @@ def main():
  selected=[]
  for record in lock['mods']:
   if record['server']=='unsupported':continue
-  src=a.staging/record['filename'];assert hashlib.sha512(src.read_bytes()).hexdigest()==record['sha512'];shutil.copy2(src,mods/src.name);selected.append(src.name)
+  src=a.staging/record['filename']; dest=mods/record['filename']
+  # Reuse a fully hash-verified dedicated-server inventory without copying
+  # hundreds of immutable third-party JARs again.
+  if not (a.reuse_mods and dest.is_file()):
+   if hashlib.sha512(src.read_bytes()).hexdigest()!=record['sha512']:
+    raise RuntimeError(f'Staging mod failed SHA-512 verification: {src.name}')
+   shutil.copy2(src,dest)
+  selected.append(dest.name)
  (server/'eula.txt').write_text('eula=true\n')
  # This disposable no-login test has no exported server settings and binds only loopback.
  (server/'server.properties').write_text('server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-seed=20261212\nview-distance=2\nsimulation-distance=2\nmax-players=2\nspawn-protection=0\nlevel-name='+a.level_name+'\n')
