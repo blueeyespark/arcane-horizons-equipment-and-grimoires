@@ -20,6 +20,9 @@ assert "!player.mayInteract(level, focus)" in ritual
 assert "!player.mayInteract(level, pos)" in ritual
 assert "event.setCancellationResult(InteractionResult.FAIL)" in ritual
 assert "attuneOnlyClicked(level, pos, state)" in gateway, "Runestone charging no longer targets only the clicked altar"
+assert "!player.mayInteract(level, pos)" in gateway
+assert "!player.mayUseItemAt(pos, hit.getDirection(), held)" in gateway
+assert gateway.index("You cannot attune a runestone") < gateway.index("held.shrink(1)"), "Runestones must authorize before spending the offering"
 assert "for (int dx = -24; dx <= 24" not in gateway, "Unbounded rune scanning or free neighbor attunement returned"
 assert "held.shrink(1)" in gateway, "Survival rune offering must still cost a valid rune"
 assert "supportsGeometricStroke(selectedSchoolId(stack))" in chalk, "Addon geometry could silently fall back to Fire"
