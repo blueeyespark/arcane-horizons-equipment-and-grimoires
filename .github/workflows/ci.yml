@@ -2,7 +2,7 @@ name: CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, experimental]
   push:
     branches: [main, experimental]
   workflow_dispatch:
@@ -51,6 +51,7 @@ jobs:
         run: |
           python tools/validate_project_inputs.py
           python tools/verify_chalk_models.py
+          python tools/check_arcane_chalk.py
           python tools/check_creative_registry_items.py
           python tools/check_gateway_polish.py
           python tools/audit_pack_rune_readiness.py
