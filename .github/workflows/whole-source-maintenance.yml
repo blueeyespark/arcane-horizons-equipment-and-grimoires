@@ -1,0 +1,32 @@
+name: Whole-mod static maintenance
+on:
+  pull_request:
+    branches: [main, experimental]
+  push:
+    branches: [experimental]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Audit every production Java file and all bundled resources
+        run: |
+          python tools/audit_whole_mod_source.py --json > whole-mod-maintenance.json
+          python -m json.tool whole-mod-maintenance.json > /dev/null
+      - name: Upload full maintenance census for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: whole-mod-static-maintenance
+          path: whole-mod-maintenance.json
+          if-no-files-found: warn
+          retention-days: 30
