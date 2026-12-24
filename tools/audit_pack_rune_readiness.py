@@ -41,6 +41,9 @@ assert "registerAddonRunestoneItemColors" in visual_src
 src = (root / "src/main/java/com/blueeyespark/schoolequipment/gateway/AddonRunestoneBlock.java").read_text()
 entity = (root / "src/main/java/com/blueeyespark/schoolequipment/gateway/AddonRunestoneBlockEntity.java").read_text()
 assert "SchoolFeatureRegistry.find(school)" in src
+assert "void animateTick(BlockState state, Level level, BlockPos pos" in src
+assert "stone.schoolId() == null" in src
+assert "ParticleTypes.ENCHANT" in src
 assert "SchoolFeatureRegistry.legacyIndex(school).isEmpty()" in src
 assert "irons_spellbooks" in src and "blank_rune" in src
 assert "SchoolId" in entity and "getUpdateTag" in entity
