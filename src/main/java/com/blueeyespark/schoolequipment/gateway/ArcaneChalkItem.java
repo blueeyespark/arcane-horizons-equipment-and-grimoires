@@ -230,9 +230,22 @@ public final class ArcaneChalkItem extends Item {
             ResourceLocation selected = selectedSchoolId(stack);
             var legacyIndex = SchoolFeatureRegistry.legacyIndex(selected);
             if (mode == 0 && legacyIndex.isEmpty()) {
-                level.setBlock(target, GatewayRunestones.SCHOOL_CHALK_INSCRIPTION.get().defaultBlockState(), 3);
-                if (level.getBlockEntity(target) instanceof SchoolChalkInscriptionBlockEntity mark)
+                // Repeated use on the same addon inscription is a no-op, not
+                // another durability charge or block-entity replacement.
+                if (prior.is(GatewayRunestones.SCHOOL_CHALK_INSCRIPTION.get())
+                        && level.getBlockEntity(target) instanceof SchoolChalkInscriptionBlockEntity existing
+                        && selected.equals(existing.schoolId())) {
+                    return InteractionResult.CONSUME;
+                }
+                if (!level.setBlock(target,
+                        GatewayRunestones.SCHOOL_CHALK_INSCRIPTION.get().defaultBlockState(), 3)) {
+                    return InteractionResult.FAIL;
+                }
+                if (level.getBlockEntity(target) instanceof SchoolChalkInscriptionBlockEntity mark) {
                     mark.setSchoolId(selected);
+                } else {
+                    return InteractionResult.FAIL;
+                }
             } else {
                 BlockState mark = GatewayRunestones.CHALK_MARK.get().defaultBlockState()
                         .setValue(ChalkMarkBlock.SCHOOL, legacyIndex.orElse(0))
@@ -250,7 +263,7 @@ public final class ArcaneChalkItem extends Item {
                 // Clicking an identical existing drawing must not damage
                 // the held chalk, play a writing sound, or send effects.
                 if (prior.equals(mark)) return InteractionResult.CONSUME;
-                level.setBlock(target, mark, 3);
+                if (!level.setBlock(target, mark, 3)) return InteractionResult.FAIL;
             }
         }
         // Lightweight, server-synchronized writing feedback. Erasure gets a
