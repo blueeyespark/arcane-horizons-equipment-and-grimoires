@@ -41,6 +41,23 @@ public final class AddonRunestoneBlock extends BaseEntityBlock {
 
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
 
+    /** A quiet local-only shimmer shows that this archive stone actually
+     * contains a bound school. It never spends player mana or spawns
+     * entities, and does not load classes from an optional provider.
+     */
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos,
+                            net.minecraft.util.RandomSource random) {
+        if (random.nextInt(32) != 0
+                || !(level.getBlockEntity(pos) instanceof AddonRunestoneBlockEntity stone)
+                || stone.schoolId() == null) return;
+        level.addParticle(net.minecraft.core.particles.ParticleTypes.ENCHANT,
+                pos.getX() + 0.25 + random.nextDouble() * 0.5,
+                pos.getY() + 1.08,
+                pos.getZ() + 0.25 + random.nextDouble() * 0.5,
+                0, 0.015, 0);
+    }
+
     static boolean mayBind(ResourceLocation school) {
         return school != null && SchoolFeatureRegistry.legacyIndex(school).isEmpty()
                 && SchoolFeatureRegistry.find(school).isPresent();
