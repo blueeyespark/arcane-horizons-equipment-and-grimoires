@@ -13,6 +13,8 @@ client = (root / "src/main/java/com/blueeyespark/schoolequipment/gateway/Gateway
 ritual = (root / "src/main/java/com/blueeyespark/schoolequipment/gateway/GatewayManaRitual.java").read_text()
 assert "canResetPortal(player2, level, center)" in ritual, "Reset can mutate protected areas"
 assert ritual.count("canResetPortal(player2, level, center)") >= 2, "Activation must also check protection before mana use"
+assert "caster == null || caster.serverLevel() != level2" in ritual, "Portal can open after ritual caster disconnects"
+assert "!canResetPortal(caster, level2, center)" in ritual, "Portal ignores claim changes during six-second animation"
 assert ritual.index("The Gateway ritual cannot create a portal") < ritual.index("data.setMana("), "Do not charge mana for denied build"
 assert "!player.mayInteract(level, focus)" in ritual
 assert "!player.mayInteract(level, pos)" in ritual
