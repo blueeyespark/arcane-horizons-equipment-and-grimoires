@@ -7,7 +7,7 @@ This file is a **maintenance tracking record**, not a claim that every line has 
 
 Git tree inventory identified **3,083 tracked files**, of which **825** are production Java files under `src/main/java`, **1,152** are `src/main/resources` files, and the repository also contains native Forge GameTests, compatibility fixtures, and hundreds of maintenance tools. There are **102 primary channel packet registrations** with no repeated numeric ID found in the current `ArcaneHorizonsNetwork.java`. A Git tree is only an inventory; actual runtime acceptance is a separate task.
 
-Production Java subsystem file counts, excluding root classes: gametest 212; network 106; research 97; client 91; grimoire 78; compat 55; gateway 46; storage 46; mixin 24; bridge 21; command 13; item 10; remaining folders 34. The new whole-mod audit script produces a complete fresh census for every future commit, rather than relying on these counts.
+Production Java subsystem file counts, excluding root classes: gametest 212; network 106; research 97; client 91; grimoire 78; compat 55; gateway 46; storage 46; mixin 24; bridge 21; command 13; item 10; remaining folders and root classes 26. The new whole-mod audit script produces a complete fresh census for every future commit, rather than relying on these counts.
 
 Resource inventory includes 449 model files, 417 texture files, 16 blockstate files, nine biome definitions within the current realm resources, plus recipes, loot, structure, language, dimension and advancements. Existing project-input/resource and recovered-artifact SHA checks remain authoritative for their separate scope.
 
