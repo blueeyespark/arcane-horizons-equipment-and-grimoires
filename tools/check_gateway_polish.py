@@ -12,6 +12,8 @@ chalk = (root / "src/main/java/com/blueeyespark/schoolequipment/gateway/ArcaneCh
 client = (root / "src/main/java/com/blueeyespark/schoolequipment/gateway/GatewayVisualClient.java").read_text()
 ritual = (root / "src/main/java/com/blueeyespark/schoolequipment/gateway/GatewayManaRitual.java").read_text()
 assert "canResetPortal(player2, level, center)" in ritual, "Reset can mutate protected areas"
+assert ritual.count("canResetPortal(player2, level, center)") >= 2, "Activation must also check protection before mana use"
+assert ritual.index("The Gateway ritual cannot create a portal") < ritual.index("data.setMana("), "Do not charge mana for denied build"
 assert "!player.mayInteract(level, focus)" in ritual
 assert "!player.mayInteract(level, pos)" in ritual
 assert "event.setCancellationResult(InteractionResult.FAIL)" in ritual
