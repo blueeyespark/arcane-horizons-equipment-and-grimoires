@@ -92,6 +92,21 @@ public final class GatewayManaRitual {
                     : "blocked at " + obstruction.toShortString());
     }
 
+    /** No portal-wide mutation without permission to edit the focus and
+     * every actual veil position. Read-only inspection remains available.
+     */
+    static boolean canResetPortal(ServerPlayer player, ServerLevel level, BlockPos focus) {
+        if (!player.mayInteract(level, focus)) return false;
+        for (int dy = 1; dy <= 6; dy++)
+            for (int dx = -2; dx <= 2; dx++) {
+                BlockPos pos = focus.offset(dx, dy, 0);
+                if (!level.hasChunkAt(pos)
+                        || !level.getWorldBorder().isWithinBounds(pos)
+                        || !player.mayInteract(level, pos)) return false;
+            }
+        return true;
+    }
+
     @SubscribeEvent
     public static void focusInteraction(PlayerInteractEvent.RightClickBlock event) {
         Player player = event.getEntity();
@@ -103,6 +118,17 @@ public final class GatewayManaRitual {
         BlockPos center = event.getPos();
         BlockState state = level.getBlockState(center);
         if (!state.is((Block)GatewayRunestones.MANA_FOCUS.get())) {
+            return;
+        }
+        // Inspecting an altar is read-only, but resetting an active portal
+        // mutates a 5x6 block area. Honor server spawn protection and
+        // per-player building permissions before touching any veil block.
+        if (player2.isShiftKeyDown() && state.getValue(CHARGED)
+                && !canResetPortal(player2, level, center)) {
+            player2.displayClientMessage(Component.literal(
+                    "You cannot reset this Gateway in a protected area."), true);
+            event.setCancellationResult(InteractionResult.FAIL);
+            event.setCanceled(true);
             return;
         }
         if (player2.isShiftKeyDown() && ((Boolean)state.getValue((Property)CHARGED)).booleanValue()) {
