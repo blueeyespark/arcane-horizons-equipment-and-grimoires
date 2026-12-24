@@ -10,6 +10,11 @@ root = Path(__file__).resolve().parents[1]
 gateway = (root / "src/main/java/com/blueeyespark/schoolequipment/gateway/GatewayRunestones.java").read_text()
 chalk = (root / "src/main/java/com/blueeyespark/schoolequipment/gateway/ArcaneChalkItem.java").read_text()
 client = (root / "src/main/java/com/blueeyespark/schoolequipment/gateway/GatewayVisualClient.java").read_text()
+ritual = (root / "src/main/java/com/blueeyespark/schoolequipment/gateway/GatewayManaRitual.java").read_text()
+assert "canResetPortal(player2, level, center)" in ritual, "Reset can mutate protected areas"
+assert "!player.mayInteract(level, focus)" in ritual
+assert "!player.mayInteract(level, pos)" in ritual
+assert "event.setCancellationResult(InteractionResult.FAIL)" in ritual
 assert "attuneOnlyClicked(level, pos, state)" in gateway, "Runestone charging no longer targets only the clicked altar"
 assert "for (int dx = -24; dx <= 24" not in gateway, "Unbounded rune scanning or free neighbor attunement returned"
 assert "held.shrink(1)" in gateway, "Survival rune offering must still cost a valid rune"
