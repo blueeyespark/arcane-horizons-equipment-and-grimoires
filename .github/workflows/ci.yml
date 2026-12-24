@@ -55,6 +55,7 @@ jobs:
           python tools/check_gateway_polish.py
           python tools/audit_pack_rune_readiness.py
           python tools/check_wind_runestone.py
+          python tools/check_new_magic_smoke_harness.py
           ./gradlew --no-daemon verifyDependencyManifest
       - name: Compile and package
         run: >-
