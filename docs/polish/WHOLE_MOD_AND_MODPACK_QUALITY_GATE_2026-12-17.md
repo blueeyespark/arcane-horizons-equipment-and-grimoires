@@ -93,3 +93,26 @@ developer-only, and removed with the development dispatcher in production.
 **Status:** Implementation in progress; neither full-mod polish nor final
 addon-specific rune art is declared finished. All of the above are explicit
 gates, not silently assumed passes.
+
+
+## Frozen third-party JAR design-reference branch (December 23, 2026)
+
+The user requested that the other New Magic mod JARs remain available
+independently for studying ideas without risking the working mod.
+
+**Reference-only branch**:
+`archive/new-magic-jar-reference-2026-12-23`
+(commit `0fb5496548c7b05061a17a174bda180b0c0c544a`).
+
+Its `REFERENCE_JAR_ARCHIVE.md` points to the actual 387-mod JAR bytes in
+the existing **GitHub draft release** and freezes their filenames/digests,
+plus the older retained 365-mod snapshots. The `pack.lock.json` on that
+branch is a fixed historical roster; it must NOT be automatically updated
+by VS Code pack edits. A read-only `tools/reference_jar_audit.py` script
+checks unpacked originals against SHA-256 before inspecting rune/chalk
+metadata. The ~2.2 GB original vendor JAR ZIP assets belong in release
+storage, not normal git commits. The reference branch is not a byte-level
+backup if the draft release is later deleted: preserve the release too.
+
+Continue all NEW Arcane Horizons code only on `experimental` and do not
+modify third-party JARs or merge archive metadata into current pack locks.
