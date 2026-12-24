@@ -28,7 +28,26 @@ public final class ModCreativeTabs {
             output.accept((ItemLike)ModItems.ELDRITCH_BOOTS.get());
             output.accept((ItemLike)ModItems.ACCESSORY_SLOT_UPGRADE.get());
             output.accept((ItemLike)ModItems.MASTER_GRIMOIRE.get());
-            com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
+            // The writing toolkit belongs together in Creative, separate
+            // from the runestones and internal worldgen blocks.
+            output.accept(com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ARCANE_CHALK.get());
+            output.accept(com.blueeyespark.schoolequipment.gateway.GatewayRunestones.INFUSED_CHALK.get());
+            output.accept(com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ANCIENT_CHALK.get());
+            output.accept(com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ARCANE_BRUSH.get());
+            // Wind has a verified dedicated rune item in the original
+            // wind_spellbooks 1.0.3 JAR. Hide its OPTIONAL runestone when
+            // that addon is absent, but leave the ID registered for save safety.
+            if (net.minecraftforge.fml.ModList.get().isLoaded("wind_spellbooks"))
+                output.accept(com.blueeyespark.schoolequipment.gateway.GatewayRunestones.WIND_RUNESTONE_ITEM.get());
+            // The large 361-state floor glyph is internal: keep its BlockItem
+            // registry identity for old saves, not as another creative item.
+            // Skip the tools already added above so no duplicates appear.
+            com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ITEMS.getEntries()
+                .stream()
+                .filter(item -> !java.util.Set.of("arcane_glyph", "arcane_chalk",
+                        "infused_chalk", "ancient_chalk", "arcane_brush", "wind_runestone")
+                        .contains(item.getId().getPath()))
+                .forEach(item -> output.accept(item.get()));
             ModItems.INSIGHT_CRYSTALS.forEach(crystal -> output.accept((ItemLike)crystal.get()));
          }).build());
    }

@@ -1,0 +1,10 @@
+{
+  "scope": "Disposable client only; actual CurseForge profile, foreign jars and all other options unchanged.",
+  "setting": "mixin.perf.dynamic_resources=true",
+  "heap_gib": 8,
+  "before_sha256": "3720deebb7e923b97f1c60b910d3590f41fdc80792b18f20b75ba0cd90ec6ebd",
+  "after_sha256": "387133e44a4091bbce2b65c068b37634652b5d55a4a98122dd415c633ba787c9",
+  "backup_relative": "tuning-backups/attempt37/modernfix-mixins.properties",
+  "source": "https://github.com/embeddedt/ModernFix/wiki/Dynamic-Resources-FAQ",
+  "acceptance": "Pending model/texture/UI/casting/combat and full-pack performance checks"
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "filename": "l2hostility-2.5.19.jar",
+    "sha256": "168665d887b34c5bd79311f0f302531cbed3f1954c43d59c23ff8564dc16c65b",
+    "source_url": "https://www.curseforge.com/minecraft/mc-mods/l2hostility/files/7815389",
+    "scope": "Official required dependency in disposable client only; actual installation pending"
+  },
+  {
+    "filename": "l2complements-2.6.1.jar",
+    "sha256": "2aae9d5fc4286f2952939f9edda636ad85d6a9451c960d1c2ece6732b8862e43",
+    "source_url": "https://www.curseforge.com/minecraft/mc-mods/l2-complements/files/7606338",
+    "scope": "Official required dependency in disposable client only; actual installation pending"
+  }
+]

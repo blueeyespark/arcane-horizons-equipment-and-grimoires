@@ -1,0 +1,12 @@
+{
+  "attempt": 47,
+  "active_archives": 385,
+  "source_commit": "6e13f02",
+  "owner_sha256": "9b13069992cb5fcd6852c13fb9241f56f101927f6017915fcdcf9e1f6d86b51c",
+  "scope": "Native discovery/capacity reports only; not every-spell gameplay, unique school artwork or ritual acceptance.",
+  "reports": [
+    "[01:22:44] [Server thread/INFO] [STDOUT/]: [com.blueeyespark.schoolequipment.compat.SigilRuneCapacity:ensure:34]: AH_SIGIL_RUNE_CAPACITY_READY rounds=508 demand={UNCOMMON=349, EPIC=415, RARE=563, LEGENDARY=561, COMMON=697}",
+    "[01:24:01] [Server thread/INFO] [Arcane Horizons/]: Master Grimoire compatibility census: 139 schools, 2584 enabled spells from 101 namespaces, 860 candidate books/containers, 131 registered orb types, adaptive orb tier ENHANCED",
+    "[01:24:01] [Server thread/INFO] [Arcane Horizons/]: Arcane Horizons magic school features: 139 registered identities, 139 implemented legacy glyphs, 0 addon schools discovered but still awaiting unique artwork and rituals."
+  ]
+}

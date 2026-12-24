@@ -1,0 +1,4 @@
+2026-12-17 23:07:54,768 main WARN Advanced terminal features are not available in this environment
+AH_SIGIL_CATALOG_NULL_SCHOOL_SNAPSHOT unknown-school spells retained without false classification
+AH_SIGIL_CATALOG_NULL_SCHOOL_SNAPSHOT unknown-school spells retained without false classification
+PASS: original SigilCast catalog unchanged except school snapshot call; frames/idempotence verified, distinct unknown-school spell IDs retained, immutable detached snapshot tested.

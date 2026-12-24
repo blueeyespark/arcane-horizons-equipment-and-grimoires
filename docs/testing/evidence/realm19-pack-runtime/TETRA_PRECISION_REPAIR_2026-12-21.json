@@ -1,0 +1,17 @@
+{
+  "owner_sha256": "81b438474b4f077bf9bf98f2ff1c4b4b88dc3587d11bbb8acce15e966fb94c4e",
+  "failure": "World setup mouseClicked: legacy multiplier ModifyVariable found0 targets in current Tetra AttributeHelper.round",
+  "repair": "Exact-hash native STORE2 selection and reciprocal factor-to-step conversion: original1000 becomes0.001",
+  "preservation": "Current Tetra version/jar and every other rebalance handler remain unchanged. Native original handler and current rounding pipeline validated. Removing2 arithmetic instructions and restoring selector yields entire original addon class bytes.",
+  "fixture": {
+    "fixture": "ForgeTetraPrecisionScriptCheck",
+    "category": "native_forge_script",
+    "options": [],
+    "passed": true,
+    "script": "arcane_horizons_tetra_precision.js",
+    "script_sha256": "3b54d32c5c5ebfac0f91a0d42c35d648d23db37c5b75d41c6cef1c89a97d71c0",
+    "output": "2026-12-21 11:02:57,049 main WARN Advanced terminal features are not available in this environment\nAH_TETRA_PRECISION_STEP original1000factor becomes0.001step; native attribute amounts, UUIDs, operations and other rebalance handlers retained\nPASS: original rebalance precision1000 converted to current native0.001step; original handler projections verify reciprocal units including negative/NaN inputs; exact native STORE2/rounding pipeline, frames/idempotence/disabled/unsupported controls pass. Undoing only selector and2 arithmetic instructions restores entire original addon class; all other rebalance handlers retained.\n"
+  },
+  "reference_only": "Original Tetra6.9 was inspected only to verify old multiply/round/divide convention; it is not installed or distributed.",
+  "gameplay": "Pending actual380-jar play check"
+}

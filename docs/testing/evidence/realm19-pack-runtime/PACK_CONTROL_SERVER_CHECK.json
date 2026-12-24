@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "required_tests": 1,
+  "scope": "Isolated native dedicated GameTest fixture, Forge47.4.10/Iron3.15.6; not full387-mod multiplayer or native Tempo gameplay acceptance",
+  "checks": [
+    "operator permission2",
+    "operator status",
+    "exact per-mob selection and removal",
+    "global replacement disable/enable",
+    "native Iron pre-cast cancellation and restore",
+    "already-canceled event remains canceled",
+    "native Forge live player is not skipped",
+    "removed Forge player is skipped and remains removed",
+    "new CLIENT config registers safely on native dedicated fixture; client commands remain side-isolated"
+  ],
+  "output": [
+    "[13:08:31] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)",
+    "BUILD SUCCESSFUL in 1m 17s"
+  ],
+  "log_sha256": "ca468978be29f8c752f0e2d06788ca40d883be3eb793ee3db84d9cbff62a4f09"
+}

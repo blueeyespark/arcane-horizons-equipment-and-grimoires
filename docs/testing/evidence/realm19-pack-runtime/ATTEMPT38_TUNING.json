@@ -1,0 +1,23 @@
+{
+  "scope": "Disposable client only; actual profile and all foreign jars unchanged.",
+  "heap_gib": 9,
+  "dynamic_resources": true,
+  "video_changes": {
+    "renderDistance": {
+      "before": "12",
+      "after": "8"
+    },
+    "simulationDistance": {
+      "before": "12",
+      "after": "6"
+    },
+    "mipmapLevels": {
+      "before": "4",
+      "after": "0"
+    }
+  },
+  "before_options_sha256": "deb843c566af6d894da4aa0b1337a54e3f7a4a93256d6cde72a56eda2ebba690",
+  "after_options_sha256": "bff49f2b006da16b374675ffec3d5a750e863dc0888a3994092d0f7fe0ac6c52",
+  "backup_relative": "tuning-backups/attempt38/options.txt",
+  "acceptance": "Pending timed index completion, correct models/textures, visual FPS/combat and save/reload"
+}

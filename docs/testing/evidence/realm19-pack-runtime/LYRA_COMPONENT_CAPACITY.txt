@@ -1,0 +1,5 @@
+2026-12-18 09:25:21,608 main WARN Advanced terminal features are not available in this environment
+AH_LYRA_COMPACT_COMPONENT_MAPS two native identity maps start small and grow normally; component data unchanged
+PASS transientPatch: native identity table 64 -> 8 slots when empty; 1,000-key growth, equal-distinct keys, null, remove and clear retain native behavior.
+PASS persistentCache: native identity table 64 -> 8 slots when empty; 1,000-key growth, equal-distinct keys, null, remove and clear retain native behavior.
+PASS: exact-original Lyra constructor, frames, idempotence, checksum-disabled identity and original serialization/component policy preserved; only two initial map capacities change. Gameplay/memory retention remain separate checks.

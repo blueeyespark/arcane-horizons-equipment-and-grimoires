@@ -1,0 +1,19 @@
+{
+  "scope": "Owner explicitly froze further additions after these two health mods",
+  "actual_archives": 385,
+  "candidate_archives": 387,
+  "added": [
+    {
+      "filename": "baubley-heart-canisters-1.20.1-1.2.0.jar",
+      "size": 131759,
+      "sha256": "0bc56a648bb4f5d61a1eb6ddf4539736a64da250c58385d543c0ebbb1ee0cc2f"
+    },
+    {
+      "filename": "colorfulhearts-forge-1.20.1-4.3.16.jar",
+      "size": 122868,
+      "sha256": "cff4fe41c167b6bdf15d41ab6778994434daddad833b938602b998890c86b696"
+    }
+  ],
+  "retained_archives_byte_identical": true,
+  "attempt48": "Controlled disposable termination during initial indexing to incorporate the final additions; no gameplay acceptance/OOM claim"
+}

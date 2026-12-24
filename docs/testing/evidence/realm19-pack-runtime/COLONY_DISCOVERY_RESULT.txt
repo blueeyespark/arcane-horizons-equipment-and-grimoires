@@ -1,0 +1,4 @@
+2026-12-17 23:38:15,417 main WARN Advanced terminal features are not available in this environment
+AH_COLONY_DISCOVERY_INDEX temporary seen set indexed; native discovery limits and matching retained
+AH_COLONY_DISCOVERY_INDEX temporary seen set indexed; native discovery limits and matching retained
+PASS: only temporary discovery seen-set constructor changes; native item policies, limits and other containers retained, frames/idempotence/unknown-layout controls verified.

@@ -2,7 +2,11 @@ package com.blueeyespark.schoolequipment.gateway;
 
 import com.blueeyespark.schoolequipment.gateway.ArcaneGlyphBlock;
 import com.blueeyespark.schoolequipment.gateway.GatewayManaRitual;
+import com.blueeyespark.schoolequipment.school.SchoolFeatureRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -29,8 +33,45 @@ import net.minecraftforge.registries.RegistryObject;
 public final class GatewayRunestones {
     public static final String MODID = "school_equipment_complements";
     public static final IntegerProperty CHARGE = IntegerProperty.create((String)"charge", (int)0, (int)2);
+    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES, MODID);
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_RUIN = FEATURES.register("forgotten_ruin", () -> new ForgottenRuinFeature(NoneFeatureConfiguration.CODEC));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_CRYSTAL_CLUSTER = FEATURES.register("forgotten_crystal_cluster", () -> new ForgottenCrystalClusterFeature(NoneFeatureConfiguration.CODEC));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_TREE = FEATURES.register("forgotten_tree", () -> new ForgottenTreeFeature(NoneFeatureConfiguration.CODEC));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_CHAPEL = FEATURES.register("forgotten_chapel", () -> new ForgottenChapelFeature(NoneFeatureConfiguration.CODEC));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_ACADEMY_SETTLEMENT = FEATURES.register("forgotten_academy_settlement", () -> new ForgottenAcademySettlementFeature(NoneFeatureConfiguration.CODEC));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_SCHOOL_SANCTUARY = FEATURES.register("forgotten_school_sanctuary", () -> new ForgottenSchoolSanctuaryFeature(NoneFeatureConfiguration.CODEC));
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create((IForgeRegistry)ForgeRegistries.BLOCKS, (String)"school_equipment_complements");
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create((IForgeRegistry)ForgeRegistries.ITEMS, (String)"school_equipment_complements");
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MODID);
+    /** One stable block ID for addon schools discovered from the loaded pack.
+     * Never eagerly register N blocks for optional mods that may be absent.
+     */
+    public static final RegistryObject<Block> ADDON_RUNESTONE =
+            BLOCKS.register("addon_runestone", AddonRunestoneBlock::new);
+    public static final RegistryObject<Item> ADDON_RUNESTONE_ITEM =
+            ITEMS.register("addon_runestone", () -> new AddonRunestoneItem(
+                    ADDON_RUNESTONE.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<AddonRunestoneBlockEntity>> ADDON_RUNESTONE_ENTITY =
+            BLOCK_ENTITIES.register("addon_runestone", () ->
+                    BlockEntityType.Builder.of(AddonRunestoneBlockEntity::new,
+                            ADDON_RUNESTONE.get()).build(null));
+    /** Wind is explicitly verified against the owner's original
+     * wind_spellbooks-1.20.1-1.0.3.jar, not inferred from a pack filename.
+     * This OPTIONAL school is never a tenth mandatory Realm Gateway altar.
+     */
+    public static final RegistryObject<Block> WIND_RUNESTONE =
+            BLOCKS.register("wind_runestone", () -> new Stone("wind"));
+    public static final RegistryObject<Item> WIND_RUNESTONE_ITEM =
+            ITEMS.register("wind_runestone", () -> new BlockItem(
+                    WIND_RUNESTONE.get(), new Item.Properties()));
+    public static final RegistryObject<Block> CHALK_MARK = BLOCKS.register("chalk_mark", ChalkMarkBlock::new);
+    public static final RegistryObject<Block> SCHOOL_CHALK_INSCRIPTION = BLOCKS.register("school_chalk_inscription", SchoolChalkInscriptionBlock::new);
+    public static final RegistryObject<BlockEntityType<SchoolChalkInscriptionBlockEntity>> SCHOOL_CHALK_ENTITY = BLOCK_ENTITIES.register("school_chalk_inscription", () -> BlockEntityType.Builder.of(SchoolChalkInscriptionBlockEntity::new, SCHOOL_CHALK_INSCRIPTION.get()).build(null));
+    public static final RegistryObject<Item> ACADEMY_RECALL_SIGIL = ITEMS.register("academy_recall_sigil", () -> new AcademyRecallSigilItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> ARCANE_CHALK = ITEMS.register("arcane_chalk", () -> new ArcaneChalkItem(0));
+    public static final RegistryObject<Item> ARCANE_BRUSH = ITEMS.register("arcane_brush", ArcaneBrushItem::new);
+    public static final RegistryObject<Item> INFUSED_CHALK = ITEMS.register("infused_chalk", () -> new ArcaneChalkItem(1));
+    public static final RegistryObject<Item> ANCIENT_CHALK = ITEMS.register("ancient_chalk", () -> new ArcaneChalkItem(2));
     public static final RegistryObject<Block> ARCANE_GLYPH = BLOCKS.register("arcane_glyph", ArcaneGlyphBlock::new);
     public static final RegistryObject<Item> ARCANE_GLYPH_ITEM = ITEMS.register("arcane_glyph", () -> new BlockItem((Block)ARCANE_GLYPH.get(), new Item.Properties()));
     public static final RegistryObject<Block> GATEWAY_VEIL = BLOCKS.register("gateway_veil", GatewayManaRitual.VeilBlock::new);
@@ -39,15 +80,18 @@ public final class GatewayRunestones {
     public static final RegistryObject<Item> ELDRITCH_RUNE = ITEMS.register("eldritch_rune", () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
 
     public static void register(IEventBus bus) {
+        FEATURES.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
+        BLOCK_ENTITIES.register(bus);
     }
 
     private GatewayRunestones() {
     }
 
     static {
-        for (String school : new String[]{"fire", "ice", "lightning", "holy", "evocation", "ender", "blood", "nature", "eldritch"}) {
+        for (ResourceLocation schoolId : SchoolFeatureRegistry.legacySchools()) {
+            String school = schoolId.getPath();
             RegistryObject block = BLOCKS.register(school + "_runestone", () -> new Stone(school));
             ITEMS.register(school + "_runestone", () -> new BlockItem((Block)block.get(), new Item.Properties()));
         }
@@ -67,30 +111,95 @@ public final class GatewayRunestones {
             this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue((Property)CHARGE, (Comparable)Integer.valueOf(0)));
         }
 
+        /**
+         * Full-powered stones have a restrained school-specific shimmer.
+         * Client-side only: no extra entities, server ticks or network sync.
+         * The original approved nine runestone textures are not changed.
+         */
+        @Override
+        public void animateTick(BlockState state, Level level, BlockPos pos,
+                                net.minecraft.util.RandomSource random) {
+            int charge = state.getValue(CHARGE);
+            if (charge == 0 || random.nextInt(charge == 2 ? 13 : 25) != 0)
+                return;
+            int schoolId = switch (school) {
+                case "fire" -> 0;
+                case "ice" -> 1;
+                case "lightning" -> 2;
+                case "holy" -> 3;
+                case "blood" -> 6;
+                case "evocation" -> 4;
+                case "ender" -> 5;
+                case "nature" -> 7;
+                case "eldritch" -> 8;
+                case "wind" -> 9;
+                default -> -1;
+            };
+            if (schoolId < 0) return;
+            level.addParticle(GatewayManaRitual.schoolParticle(schoolId),
+                    pos.getX() + .25 + random.nextDouble() * .5,
+                    pos.getY() + 1.05,
+                    pos.getZ() + .25 + random.nextDouble() * .5,
+                    0, .018, 0);
+        }
+
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
             b.add(new Property[]{CHARGE});
         }
 
+        /** Bounded server-owned attunement: never changes other altars. */
+        static void attuneOnlyClicked(Level level, BlockPos pos, BlockState state) {
+            if (!state.hasProperty(CHARGE) || state.getValue(CHARGE) >= 2) return;
+            level.setBlock(pos, state.setValue(CHARGE, 2), 3);
+        }
+
         public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
             ItemStack held = player.getItemInHand(hand);
-            ResourceLocation expected = new ResourceLocation(this.school.equals("eldritch") ? GatewayRunestones.MODID : "irons_spellbooks", this.school + "_rune");
+            if (held.isEmpty() && player.isShiftKeyDown()
+                    && player instanceof net.minecraft.server.level.ServerPlayer caster
+                    && level instanceof net.minecraft.server.level.ServerLevel server
+                    && ForgottenSanctuaryTrial.attempt(server, pos, state, caster, school))
+                return InteractionResult.CONSUME;
+            ResourceLocation expected = new ResourceLocation(
+                    this.school.equals("eldritch") ? GatewayRunestones.MODID
+                    : this.school.equals("wind") ? "wind_spellbooks" : "irons_spellbooks",
+                    this.school + "_rune");
             if (!expected.equals((Object)ForgeRegistries.ITEMS.getKey(held.getItem()))) {
                 return InteractionResult.PASS;
             }
             if ((Integer)state.getValue((Property)CHARGE) >= 2) {
                 return InteractionResult.sidedSuccess((boolean)level.isClientSide);
             }
+            // Charging a block is a real world mutation. Checking this before
+            // the offering is consumed protects other players' runestones and
+            // avoids charging forbidden altar locations on servers.
+            if (!player.mayInteract(level, pos)
+                    || !player.mayUseItemAt(pos, hit.getDirection(), held)) {
+                if (!level.isClientSide) player.displayClientMessage(
+                        net.minecraft.network.chat.Component.literal(
+                            "You cannot attune a runestone in this protected location."), true);
+                return InteractionResult.FAIL;
+            }
             if (!level.isClientSide) {
-                level.setBlock(pos, (BlockState)state.setValue((Property)CHARGE, (Comparable)Integer.valueOf(2)), 3);
-                for (int dx = -24; dx <= 24; ++dx) {
-                    for (int dz = -24; dz <= 24; ++dz) {
-                        for (int dy = -12; dy <= 12; ++dy) {
-                            BlockState existing;
-                            BlockPos other = pos.offset(dx, dy, dz);
-                            if (!level.hasChunkAt(other) || (existing = level.getBlockState(other)).getBlock() != this || !existing.hasProperty((Property)CHARGE) || (Integer)existing.getValue((Property)CHARGE) == 2) continue;
-                            level.setBlock(other, (BlockState)existing.setValue((Property)CHARGE, (Comparable)Integer.valueOf(2)), 3);
-                        }
-                    }
+                // Each offering empowers only the stone actually clicked.
+                // The old 49x49x25 area scan could charge other players'
+                // runestones for free, mutate unrelated rituals, and stall
+                // servers with tens of thousands of block reads per click.
+                attuneOnlyClicked(level, pos, state);
+                if (level instanceof net.minecraft.server.level.ServerLevel server) {
+                    server.sendParticles(GatewayManaRitual.schoolParticle(switch (school) {
+                        case "fire" -> 0;
+                        case "ice" -> 1;
+                        case "lightning" -> 2;
+                        case "holy" -> 3;
+                        case "evocation" -> 4;
+                        case "ender" -> 5;
+                        case "blood" -> 6;
+                        case "nature" -> 7;
+                        case "wind" -> 9;
+                        default -> 8;
+                    }), pos.getX() + .5, pos.getY() + 1.05, pos.getZ() + .5,
+                        12, .25, .12, .25, .03);
                 }
                 if (!player.getAbilities().instabuild) {
                     held.shrink(1);

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "school_equipment_complements:block/school_chalk_inscription"
+    }
+  }
+}
