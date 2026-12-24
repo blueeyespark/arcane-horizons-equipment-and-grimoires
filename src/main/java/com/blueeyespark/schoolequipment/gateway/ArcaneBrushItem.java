@@ -43,7 +43,8 @@ public final class ArcaneBrushItem extends Item {
 
         // Never erases an underlying vanilla/player floor, bookshelves,
         // blocks from other mods, or drops a reusable free chalk mark.
-        level.removeBlock(pos, false);
+        // Failed erasure must never charge brush durability or play success FX.
+        if (!level.removeBlock(pos, false)) return InteractionResult.FAIL;
         if (level instanceof ServerLevel server)
             server.sendParticles(ParticleTypes.POOF,
                     pos.getX() + .5, pos.getY() + .14, pos.getZ() + .5,

@@ -99,6 +99,13 @@ def check():
         assert f"item.{NS}.{item}" in lang
     chalk_source = (ROOT / "src/main/java/com/blueeyespark/schoolequipment/gateway/ArcaneChalkItem.java").read_text()
     assert 'MODE_SCHEMA_KEY' in chalk_source and 'stored == 2) return 4' in chalk_source
+    # Transaction safety: unsuccessful or identical writes never spend tools.
+    # Static invariant only; Forge/claims/gameplay tests must also confirm.
+    assert 'selected.equals(existing.schoolId())' in chalk_source
+    assert 'if (!level.setBlock(target,' in chalk_source
+    assert 'if (!level.setBlock(target, mark, 3)) return InteractionResult.FAIL;' in chalk_source
+    assert 'if (!level.removeBlock(target, false)) return InteractionResult.FAIL;' in chalk_source
+    assert 'if (!level.removeBlock(pos, false)) return InteractionResult.FAIL;' in brush_source
     print("Arcane Chalk original thin tinted glyph/line/arc/circle and V1 eraser migration checks passed; client tests still required.")
 
 if __name__ == "__main__":
