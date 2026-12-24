@@ -1,3 +1,7 @@
+# Unified Arcane Horizons + 387-JAR New Magic development — December 23
+
+**Start with [the live unified tracker](docs/UNIFIED_DEVELOPMENT_STATUS_2026-12-23.md).** It preserves BOTH the latest VS Code Realm19 compatibility fixes and our Chapel/Chalk/Gateway/Wind runestone work. The frozen original-JAR research branch is `archive/new-magic-jar-reference-2026-12-23`; do not merge it into live pack metadata. **Build CI and the earlier user-tested Realm19 JAR are separate milestones**; no latest-commit 387-JAR gameplay acceptance is claimed. Outstanding work, verified defects, acceptance order, and preservation rules are tracked together there.
+
 # December23: New Magic playtest handoff
 
 Owner-authorized checkpoint:387 active jars, Realm19 artifact5603dc2e, completed candidate54 initialization/user play/save/exit0. Current priority is crash-free playtesting and conservative performance settings; further control features are paused. Read [the current handoff](docs/testing/NEW_MAGIC_PLAYTEST_HANDOFF_2026-12-23.md) for exact evidence, settings, files and remaining controlled tests. Older dated checkpoints below remain historical.
