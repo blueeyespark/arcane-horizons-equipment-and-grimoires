@@ -1,3 +1,5 @@
+> **January 1 scope update:** [OVERWORLD_CONSOLIDATED_DIRECTION_2027-01-01.md](OVERWORLD_CONSOLIDATED_DIRECTION_2027-01-01.md) supersedes proposed new-play teleportation, destination links, and the mandatory replacement Grand Convergence. Old suggestions below are preserved only as migration/design history; chalk is the principal repurposed ritual system.
+
 # Overworld structures and main Convergence ritual — feature inventory and redesign
 **Status:** design proposal; no worldgen/gameplay edits or release claimed. January 1, 2027. Target: `experimental`. This extends the Overworld-first retirement plan, without deleting legacy dimension resources or player saves.
 
