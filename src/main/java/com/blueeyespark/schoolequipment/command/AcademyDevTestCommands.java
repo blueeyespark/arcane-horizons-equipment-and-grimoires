@@ -29,7 +29,8 @@ public final class AcademyDevTestCommands {
                 .then(Commands.literal("convergence")
                     .executes(ctx -> buildConvergence(ctx.getSource(), false))
                     .then(Commands.literal("original").executes(ctx -> buildConvergence(ctx.getSource(), false)))
-                    .then(Commands.literal("redesigned").executes(ctx -> buildConvergence(ctx.getSource(), true))))
+                    .then(Commands.literal("redesigned").executes(ctx -> buildConvergence(ctx.getSource(), true)))
+                    .then(Commands.literal("redesigned_unmarked").executes(ctx -> buildConvergence(ctx.getSource(), true, false))))
                 .then(Commands.literal("schools").executes(ctx -> {
                     // Read actual loaded school IDs, not the 234-archive
                     // manifest's display names, which aren't registry proof.
@@ -207,7 +208,7 @@ public final class AcademyDevTestCommands {
                 }))
                 .then(Commands.literal("help").executes(ctx -> {
                     ctx.getSource().sendSuccess(() -> Component.literal(
-                        "Testing commands: /arcane_horizons test tools | chalk | chapel | gateway | ritual | convergence original | convergence redesigned | enter | leave | academy | status. "
+                        "Testing commands: /arcane_horizons test tools | chalk | chapel | gateway | ritual | convergence original | convergence redesigned | convergence redesigned_unmarked | enter | leave | academy | status. "
                         + "These are operator-only and do not simulate the nine-school ritual."), false);
                     return 1;
                 }))));
@@ -215,6 +216,10 @@ public final class AcademyDevTestCommands {
     /** Uses the real ritual coordinates and recipe. Operator-only; no replacement
      * of existing blocks or block entities, no changes to provider mods. */
     private static int buildConvergence(net.minecraft.commands.CommandSourceStack source, boolean raised)
+            throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        return buildConvergence(source, raised, raised);
+    }
+    private static int buildConvergence(net.minecraft.commands.CommandSourceStack source, boolean raised, boolean chalk)
             throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         var player=source.getPlayerOrException();
         var level=player.serverLevel();
@@ -241,16 +246,8 @@ public final class AcademyDevTestCommands {
             var stack=candidates[0].copy();stack.setCount(1);
             offerings.put(inner.get(slot),stack);
         }
-        var runes=new java.util.ArrayList<>(com.blueeyespark.schoolequipment.recipe.GrimoireConvergenceRitual.CORE_RUNES);
-        if(raised) {
-            // The three aligned pedestals across the straight row are the
-            // Arcane, Recovery and Protective utility runes, not school runes.
-            var utility=java.util.List.of("arcane_rune","cooldown_rune","protection_rune");
-            runes.sort(java.util.Comparator.comparingInt(id -> {
-                int order=utility.indexOf(id.getPath());
-                return order<0?3:order;
-            }));
-        }
+        var runes=raised?com.blueeyespark.schoolequipment.recipe.GrimoireConvergenceRitual.designedCoreRunes()
+            :com.blueeyespark.schoolequipment.recipe.GrimoireConvergenceRitual.CORE_RUNES;
         for(int slot=9;slot<inner.size();slot++) {
             var pos=inner.get(slot);var id=runes.get(slot-9);var item=items.getValue(id);
             if(item==null||item==net.minecraft.world.item.Items.AIR) {
@@ -284,6 +281,13 @@ public final class AcademyDevTestCommands {
         }
         for(var pos:inner)plan.put(pos,pedestal.defaultBlockState());
         for(int slot=1;slot<outer.size();slot++)plan.put(outer.get(slot),pedestal.defaultBlockState());
+        if(raised&&chalk)for(var mark:com.blueeyespark.schoolequipment.gateway.ConvergenceChalkLayout.marks(base,0)) {
+            if(plan.containsKey(mark.pos())||!level.hasChunkAt(mark.pos())||!mark.state().canSurvive(level,mark.pos())) {
+                source.sendFailure(Component.literal("Chalk circuit requires clear, solid flooring at "+mark.pos().toShortString()
+                        +". Use redesigned_unmarked for a scaffold without the circuit."));return 0;
+            }
+            plan.put(mark.pos(),mark.state());
+        }
         for(var pos:plan.keySet()) {
             if(pos.getY()<level.getMinBuildHeight()||pos.getY()>=level.getMaxBuildHeight()
                 ||!level.hasChunkAt(pos)||!level.getWorldBorder().isWithinBounds(pos)
@@ -301,7 +305,9 @@ public final class AcademyDevTestCommands {
         source.sendSuccess(()->Component.literal((raised?"Redesigned":"Original")
             +" convergence: 40 pedestals (9 + 11 + 20), center at "+center.toShortString()
             +". Four valid test books and the original core recipe are provided. "
-            +(raised?"Sneak-right-click the Mana Focus with a staff.":"Sneak-right-click the center pedestal with a staff.")),false);
+            +(raised?"Sneak-right-click the Mana Focus four times with a staff (150 mana each). "
+                +(chalk?"The optional nine-school chalk circuit is drawn.":"Sneak-right-click the focus with chalk to guide drawing.")
+                :"Sneak-right-click the center pedestal with a staff.")),false);
         return 1;
     }
 

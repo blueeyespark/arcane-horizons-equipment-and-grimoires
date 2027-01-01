@@ -93,15 +93,15 @@ public final class GatewayVisualClient {
 
     private static int chalkSchoolColor(int school) {
         return switch (school) {
-            case 0 -> 0xEA805D;
-            case 1 -> 0xA1DEF0;
-            case 2 -> 0xE5D56C;
-            case 3 -> 0xF1E9B6;
-            case 4 -> 0xBE4C62;
-            case 5 -> 0xB994DB;
-            case 6 -> 0xA18BCF;
-            case 7 -> 0x83C487;
-            case 8 -> 0x8A6CAA;
+            case 0 -> 0xFF9F5E;
+            case 1 -> 0x9CE8FF;
+            case 2 -> 0xCDC4FF;
+            case 3 -> 0xFFF6D3;
+            case 4 -> 0xE66375;
+            case 5 -> 0xFFC87B;
+            case 6 -> 0xE17DFF;
+            case 7 -> 0x90E373;
+            case 8 -> 0x79FFF8;
             default -> 0xFFFFFF;
         };
     }

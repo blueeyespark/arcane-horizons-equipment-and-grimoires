@@ -151,9 +151,14 @@ public final class ArcaneChalkItem extends Item {
     @Override public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         Player player = context.getPlayer();
-        if (player == null || context.getClickedFace() != Direction.UP) return InteractionResult.PASS;
+        if (player == null) return InteractionResult.PASS;
         ItemStack stack = context.getItemInHand();
         BlockPos clicked = context.getClickedPos();
+        // A paper-thin mark is often hit on an edge when viewed from an
+        // ordinary standing angle. Accept that hit, not an arbitrary wall.
+        boolean existingMark = level.getBlockState(clicked).is(GatewayRunestones.CHALK_MARK.get())
+                || level.getBlockState(clicked).is(GatewayRunestones.SCHOOL_CHALK_INSCRIPTION.get());
+        if (!existingMark && context.getClickedFace() != Direction.UP) return InteractionResult.PASS;
         // Inspection shortcut: sneak + click existing chalk to examine a ritual
         // without replacing or erasing a marking, and without consuming durability.
         if (player.isShiftKeyDown() &&
@@ -225,14 +230,21 @@ public final class ArcaneChalkItem extends Item {
         }
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (mode == 4) {
-            level.removeBlock(target, false);
+            if (!level.removeBlock(target, false)) return InteractionResult.FAIL;
         } else {
             ResourceLocation selected = selectedSchoolId(stack);
             var legacyIndex = SchoolFeatureRegistry.legacyIndex(selected);
             if (mode == 0 && legacyIndex.isEmpty()) {
-                level.setBlock(target, GatewayRunestones.SCHOOL_CHALK_INSCRIPTION.get().defaultBlockState(), 3);
+                // An identical addon glyph is a no-op, just like a native
+                // mark. Recoloring the same block updates its retained identity.
+                if (level.getBlockEntity(target) instanceof SchoolChalkInscriptionBlockEntity existing
+                        && selected.equals(existing.schoolId())) return InteractionResult.CONSUME;
+                if (!prior.is(GatewayRunestones.SCHOOL_CHALK_INSCRIPTION.get())
+                        && !level.setBlock(target, GatewayRunestones.SCHOOL_CHALK_INSCRIPTION.get().defaultBlockState(), 3))
+                    return InteractionResult.FAIL;
                 if (level.getBlockEntity(target) instanceof SchoolChalkInscriptionBlockEntity mark)
                     mark.setSchoolId(selected);
+                else return InteractionResult.FAIL;
             } else {
                 BlockState mark = GatewayRunestones.CHALK_MARK.get().defaultBlockState()
                         .setValue(ChalkMarkBlock.SCHOOL, legacyIndex.orElse(0))
@@ -250,15 +262,14 @@ public final class ArcaneChalkItem extends Item {
                 // Clicking an identical existing drawing must not damage
                 // the held chalk, play a writing sound, or send effects.
                 if (prior.equals(mark)) return InteractionResult.CONSUME;
-                level.setBlock(target, mark, 3);
+                if (!level.setBlock(target, mark, 3)) return InteractionResult.FAIL;
             }
         }
         // Lightweight, server-synchronized writing feedback. Erasure gets a
         // small neutral puff, while each school writes its own magical ink.
         if (level instanceof net.minecraft.server.level.ServerLevel server) {
             var ink = mode == 4 ? ParticleTypes.POOF
-                    : GatewayManaRitual.schoolParticle(
-                        SchoolFeatureRegistry.legacyIndex(selectedSchoolId(stack)).orElse(4));
+                    : GatewayManaRitual.particleForSchool(selectedSchoolId(stack));
             server.sendParticles(ink, target.getX() + .5, target.getY() + .14,
                 target.getZ() + .5, 5, .22, .015, .22, .005);
         }

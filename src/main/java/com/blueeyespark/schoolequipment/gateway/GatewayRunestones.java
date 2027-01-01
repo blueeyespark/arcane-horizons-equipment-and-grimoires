@@ -91,6 +91,12 @@ public final class GatewayRunestones {
     }
 
     static {
+        // Utility stones are not schools. Their stable IDs correspond to the
+        // three real Iron rune items, and they require a matching pedestal.
+        for (String utility : java.util.List.of("arcane", "cooldown", "protection")) {
+            RegistryObject<Block> block = BLOCKS.register(utility + "_runestone", () -> new Stone(utility));
+            ITEMS.register(utility + "_runestone", () -> new BlockItem(block.get(), new Item.Properties()));
+        }
         for (ResourceLocation schoolId : SchoolFeatureRegistry.legacySchools()) {
             String school = schoolId.getPath();
             RegistryObject block = BLOCKS.register(school + "_runestone", () -> new Stone(school));
@@ -134,6 +140,9 @@ public final class GatewayRunestones {
                 case "nature" -> 7;
                 case "eldritch" -> 8;
                 case "wind" -> 9;
+                case "arcane" -> 10;
+                case "cooldown" -> 11;
+                case "protection" -> 12;
                 default -> -1;
             };
             if (schoolId < 0) return;
@@ -174,6 +183,9 @@ public final class GatewayRunestones {
         }
 
         /** Exact native item identity, shared by the glow and ritual validation. */
+        public String runePath() { return school + "_rune"; }
+        private boolean utility() { return school.equals("arcane") || school.equals("cooldown") || school.equals("protection"); }
+
         public boolean matchesRune(ItemStack held) {
             if (held.isEmpty()) return false;
             ResourceLocation expected = new ResourceLocation(
@@ -190,6 +202,14 @@ public final class GatewayRunestones {
 
         public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
             if (level.getBlockEntity(pos.above()) instanceof io.redspace.ironsspellbooks.block.pedestal.PedestalTile)
+                return InteractionResult.PASS;
+            // The three utility supports are reactive only, never consumed as
+            // one-shot legacy Gateway offerings.
+            if (utility()) return InteractionResult.PASS;
+            // Outside the archived Realm, new direct one-shot offerings are
+            // disabled. All normal Overworld stones react to their pedestal.
+            if (!com.blueeyespark.schoolequipment.config.ArcaneHorizonsConfig.legacyRealmEnabled()
+                    && !level.dimension().equals(GatewayDimensionTravel.FORGOTTEN_REALM))
                 return InteractionResult.PASS;
             ItemStack held = player.getItemInHand(hand);
             if (held.isEmpty() && player.isShiftKeyDown()
@@ -230,6 +250,9 @@ public final class GatewayRunestones {
                         case "blood" -> 6;
                         case "nature" -> 7;
                         case "wind" -> 9;
+                case "arcane" -> 10;
+                case "cooldown" -> 11;
+                case "protection" -> 12;
                         default -> 8;
                     }), pos.getX() + .5, pos.getY() + 1.05, pos.getZ() + .5,
                         12, .25, .12, .25, .03);

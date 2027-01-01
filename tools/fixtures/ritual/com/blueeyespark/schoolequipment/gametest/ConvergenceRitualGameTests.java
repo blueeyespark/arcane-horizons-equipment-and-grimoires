@@ -196,7 +196,12 @@ public final class ConvergenceRitualGameTests {
   var utility=positions.get(16);
   level.setBlockAndUpdate(utility.below(),com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ADDON_RUNESTONE.get().defaultBlockState());
   h.assertTrue(GrimoireConvergenceRitual.diagnostics(level,raised).isEmpty(),"Matching runestone support was rejected");
-  h.assertTrue(GrimoireConvergenceRitual.start(p,raised)==Start.STARTED,"Raised Mana Focus ritual rejected");
+  for(int deposit=1;deposit<=4;deposit++){
+   h.assertTrue(GrimoireConvergenceRitual.start(p,raised)==(deposit==4?Start.STARTED:Start.CHARGING),"Incorrect Mana Focus deposit result "+deposit);
+   h.assertTrue(MagicData.getPlayerMagicData(p).getMana()==1000-150*deposit,"Incorrect mana account after deposit "+deposit);
+   h.assertTrue(!((PedestalTile)level.getBlockEntity(raised)).getHeldItem().is(ModItems.MASTER_GRIMOIRE.get()),"Mana charging finished the ritual prematurely");
+  }
+  h.assertTrue(GrimoireConvergenceRitual.start(p,raised)==Start.BUSY,"Fully charged focus accepted another deposit");
   h.runAfterDelay(920,()->{
    h.assertTrue(((PedestalTile)level.getBlockEntity(raised)).getHeldItem().is(ModItems.MASTER_GRIMOIRE.get()),"Raised ritual failed to create the grimoire");
    h.assertTrue(level.getBlockState(base).is(com.blueeyespark.schoolequipment.gateway.GatewayRunestones.MANA_FOCUS.get()),"Ritual destroyed the Mana Focus");

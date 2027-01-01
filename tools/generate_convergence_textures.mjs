@@ -61,3 +61,27 @@ for(let charge=0;charge<=4;charge++){
   }
   write('convergence_focus_side_'+charge,raw);
 }
+// Dedicated support faces. Original geometric inlays (wind streams, arcane
+// hook, recovery cross and shield). Their colors follow their native offering;
+// no provider texture or pixel data is copied into our resources.
+const utilityDesigns={
+  wind:{glyph:["......##..",".....###..","....##....","..........","..######..",".......#..","..........",".######...","..##......",".........."],dark:[57,66,91],mid:[134,156,215],bright:[209,225,255]},
+  arcane:{glyph:["...####...","..#....#..","..#....#..",".......#..","......#...",".....#....","....#.....","....#.....","..###.....",".........."],dark:[39,67,89],mid:[99,163,213],bright:[190,233,255]},
+  cooldown:{glyph:["....##....","...####...","....##....","....##....","##..##..##","##########","##..##..##","....##....","...####...","....##...."],dark:[77,56,70],mid:[184,139,166],bright:[255,222,239]},
+  protection:{glyph:["..######..","..#....#..","..#....#..","..#.#..#..","..#.#..#..","..#.#..#..","...#..#...","...####...","....##....",".........."],dark:[67,70,37],mid:[171,183,82],bright:[238,248,157]}
+};
+for(const [id,d] of Object.entries(utilityDesigns)){
+  for(let charge=0;charge<=2;charge++){
+    const raw=execFileSync('magick',[dir+'/blank_convergence_0.png','-depth','8','rgb:-']);
+    const has=(x,y)=>x>=0&&x<10&&y>=0&&y<10&&d.glyph[y][x]==='#';
+    for(let y=1;y<15;y++)for(let x=1;x<15;x++){
+      const i=(y*16+x)*3, sx=x-3, sy=y-3;
+      if(has(sx,sy))raw.set([d.dark,d.mid,d.bright][charge],i);
+      else if(charge>0&&(has(sx-1,sy)||has(sx+1,sy)||has(sx,sy-1)||has(sx,sy+1))){
+        const [r,g,b]=raw.subarray(i,i+3), c=d.mid, t=charge===1?.12:.27;
+        raw.set([r,g,b].map((v,k)=>Math.round(v*(1-t)+c[k]*t)),i);
+      }
+    }
+    write(id+'_convergence_'+charge,raw);
+  }
+}

@@ -74,6 +74,8 @@ minecraft {
             // Allow isolated repeat runs without filling prior fixture-world owner limits.
             workingDirectory project.file(findProperty('gameTestWorkDir') ?: 'run-game-tests')
             property 'forge.logging.console.level', 'info'
+            // Retired Realm remains an explicitly opt-in compatibility fixture.
+            property 'arcane.horizons.testLegacyRealmGateways', 'true'
             property 'forge.enabledGameTestNamespaces', providers.gradleProperty('gameTestNamespaces').getOrElse(mod_id)
             // Local production dependencies ship SRG-named mixin refmaps. Remap those
             // refmaps when they are loaded in ForgeGradle's official-mappings runtime.

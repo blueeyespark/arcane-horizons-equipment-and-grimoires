@@ -127,7 +127,9 @@ public final class GatewayManaRitual {
         if (level.getBlockEntity(center.above()) instanceof io.redspace.ironsspellbooks.block.pedestal.PedestalTile) {
             var ritualCenter = center.above();
             if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
-            if (player2.isShiftKeyDown() && com.blueeyespark.schoolequipment.recipe.GrimoireConvergenceRitual.holdsStaff(player2)) {
+            if (player2.getMainHandItem().getItem() instanceof ArcaneChalkItem) {
+                ConvergenceChalkLayout.inspectFocus(player2, center, player2.isShiftKeyDown());
+            } else if (player2.isShiftKeyDown() && com.blueeyespark.schoolequipment.recipe.GrimoireConvergenceRitual.holdsStaff(player2)) {
                 if (!player2.mayInteract(level, center)) {
                     event.setCancellationResult(InteractionResult.FAIL);
                     event.setCanceled(true);
@@ -141,8 +143,16 @@ public final class GatewayManaRitual {
                         player2.sendSystemMessage(issue);
             } else {
                 player2.displayClientMessage(Component.literal(
-                    "Convergence Mana Focus: sneak-right-click with a staff to channel 600 mana into the grimoire ritual."), true);
+                    "Convergence Mana Focus: four sneak-right-clicks with a staff, 150 mana each. Sneak-right-click with chalk to preview the optional floor circuit."), true);
             }
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            event.setCanceled(true);
+            return;
+        }
+        if (!com.blueeyespark.schoolequipment.config.ArcaneHorizonsConfig.legacyRealmEnabled()
+                && !state.getValue(CHARGED)) {
+            player2.displayClientMessage(Component.literal(
+                "Realm gates are retired. Place the ritual's center pedestal directly above this Mana Focus."), true);
             event.setCancellationResult(InteractionResult.SUCCESS);
             event.setCanceled(true);
             return;
@@ -191,6 +201,10 @@ public final class GatewayManaRitual {
             return;
         }
         if (level.getBlockEntity(center.above()) instanceof io.redspace.ironsspellbooks.block.pedestal.PedestalTile) return;
+        if (!com.blueeyespark.schoolequipment.config.ArcaneHorizonsConfig.legacyRealmEnabled()) {
+            player2.displayClientMessage(Component.literal("Realm gateway activation is archived. Use the Convergence Mana Focus beneath a ritual pedestal."),true);
+            return;
+        }
         if (((Boolean)focus.getValue((Property)CHARGED)).booleanValue()) {
             player2.displayClientMessage((Component)Component.literal((String)"The gateway is already open. Sneak and right-click the focus to reset."), true);
             return;
@@ -291,8 +305,23 @@ public final class GatewayManaRitual {
             case 7 -> ParticleTypes.HAPPY_VILLAGER;
             case 8 -> ParticleTypes.SOUL_FIRE_FLAME;
             case 9 -> ParticleTypes.CLOUD; // Verified optional Wind school
+            case 10 -> new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.51F,.81F,1F),.75F);
+            case 11 -> new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1F,.76F,.88F),.75F);
+            case 12 -> new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.83F,.91F,.48F),.75F);
             default -> ParticleTypes.ENCHANT;
         };
+    }
+
+    /** Chalk ordinals differ from the historic Gateway ordering. Map by ID. */
+    public static ParticleOptions particleForSchool(ResourceLocation school) {
+        if (school == null) return ParticleTypes.ENCHANT;
+        if (school.getNamespace().equals("wind_spellbooks") && school.getPath().equals("wind")) return schoolParticle(9);
+        if (!school.getNamespace().equals("irons_spellbooks")) return ParticleTypes.ENCHANT;
+        return schoolParticle(switch(school.getPath()) {
+            case "fire" -> 0; case "ice" -> 1; case "lightning" -> 2; case "holy" -> 3;
+            case "evocation" -> 4; case "ender" -> 5; case "blood" -> 6;
+            case "nature" -> 7; case "eldritch" -> 8; default -> -1;
+        });
     }
 
     private static void showSchoolConvergence(ServerLevel level, BlockPos focus, int ticks) {
@@ -319,6 +348,10 @@ public final class GatewayManaRitual {
             return;
         }
         ServerLevel level2 = (ServerLevel)level;
+        if (!com.blueeyespark.schoolequipment.config.ArcaneHorizonsConfig.legacyRealmEnabled()) {
+            ACTIVE.remove(level2);
+            return;
+        }
         Map<BlockPos, Pending> pending = ACTIVE.get(level2);
         if (pending == null || pending.isEmpty()) {
             return;

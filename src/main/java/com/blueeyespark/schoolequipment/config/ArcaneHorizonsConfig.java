@@ -10,6 +10,7 @@ import net.minecraftforge.common.ForgeConfigSpec;
 public final class ArcaneHorizonsConfig {
    private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
    public static final ForgeConfigSpec.BooleanValue INCLUDE_NON_CRAFTABLE;
+   public static final ForgeConfigSpec.BooleanValue LEGACY_REALM_GATEWAYS;
    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> EXCLUDED_NAMESPACES;
    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> EXCLUDED_SCHOOLS;
    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> EXCLUDED_SPELLS;
@@ -171,10 +172,23 @@ public final class ArcaneHorizonsConfig {
             .defineInRange("rank" + (i + 1), defaults[i], 1, 1_000_000);
       }
       BUILDER.pop(2);
+      BUILDER.push("legacyRealm");
+      LEGACY_REALM_GATEWAYS = BUILDER.comment(
+          "Archive mode is the default: no new Forgotten Realm gateways or entries.",
+          "Existing dimension IDs, saved links and player return paths remain readable.",
+          "Enable only to revisit the archived dimension features in an existing world.")
+         .define("enableGateways", false);
+      BUILDER.pop();
       SPEC = BUILDER.build();
    }
 
    private ArcaneHorizonsConfig() {}
+
+   public static boolean legacyRealmEnabled() {
+      // The Gradle GameTest runner explicitly opts in to keep exercising
+      // archived save/portal compatibility; retail runs use the config only.
+      return Boolean.getBoolean("arcane.horizons.testLegacyRealmGateways") || LEGACY_REALM_GATEWAYS.get();
+   }
 
    public static int[] masteryThresholds() {
       return Arrays.stream(MASTERY).mapToInt(ForgeConfigSpec.IntValue::get).sorted().distinct().toArray();

@@ -38,7 +38,10 @@ assert len(blocks["variants"]) == 3
 for charge in range(3):
     assert f"charge={charge}" in blocks["variants"]
     model = json.loads((resource/f"assets/{ns}/models/block/wind_runestone_{charge}.json").read_text())
-    assert len(model["elements"]) >= 4
+    assert model["parent"] == "minecraft:block/cube_all", "Wind must match the full-cube runestone family"
+    assert model["textures"]["all"] == f"{ns}:block/wind_convergence_{charge}"
+    texture = resource / f"assets/{ns}/textures/block/wind_convergence_{charge}.png"
+    assert texture.is_file() and texture.read_bytes()[16:24] == bytes.fromhex("0000001000000010")
 recipe = json.loads((resource/f"data/{ns}/recipes/wind_runestone.json").read_text())
 assert recipe["conditions"] == [{"type":"forge:mod_loaded","modid":"wind_spellbooks"}]
 assert recipe["result"]["item"] == f"{ns}:wind_runestone"

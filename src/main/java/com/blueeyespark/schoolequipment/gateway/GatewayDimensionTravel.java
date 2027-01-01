@@ -72,6 +72,12 @@ public final class GatewayDimensionTravel {
         AcademyPortalLinks.GateId gate = AcademyPortalLinks.identify(player.serverLevel(), touchedVeil);
         if (gate == null) return;
         if (player.serverLevel().dimension().equals(FORGOTTEN_REALM)) {
+            // Archive mode must never strand a player or invent new exit links.
+            // An old valid portal returns them through the retained ticket.
+            if (!com.blueeyespark.schoolequipment.config.ArcaneHorizonsConfig.legacyRealmEnabled()) {
+                returnHome(player,data,now);
+                return;
+            }
             BlockPos origin = GatewayArrival.existingAcademyOrigin(player.serverLevel());
             if (origin != null && (Math.abs(touchedVeil.getX()-origin.getX()) > 22
                     || Math.abs(touchedVeil.getZ()-origin.getZ()) > 22)) {
@@ -79,6 +85,11 @@ public final class GatewayDimensionTravel {
             } else {
                 returnHome(player, data, now);
             }
+            return;
+        }
+        if (!com.blueeyespark.schoolequipment.config.ArcaneHorizonsConfig.legacyRealmEnabled()) {
+            data.putLong("cooldown",now+COOLDOWN_TICKS);
+            player.displayClientMessage(Component.literal("The Forgotten Realm is archived. This saved gateway is preserved but does not admit new travelers."),true);
             return;
         }
         ServerLevel realm = player.server.getLevel(FORGOTTEN_REALM);
@@ -134,6 +145,7 @@ public final class GatewayDimensionTravel {
      * source portal or a public permanent Gateway link.
      */
     public static boolean testingEnterAcademy(ServerPlayer player) {
+        if (!com.blueeyespark.schoolequipment.config.ArcaneHorizonsConfig.legacyRealmEnabled()) return false;
         if (player.serverLevel().dimension().equals(FORGOTTEN_REALM)) return false;
         ServerLevel realm = player.server.getLevel(FORGOTTEN_REALM);
         if (realm == null) return false;
