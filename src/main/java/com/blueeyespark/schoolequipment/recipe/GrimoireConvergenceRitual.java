@@ -91,7 +91,9 @@ public final class GrimoireConvergenceRitual {
       int first=positions.size()==21?1:9;
       for(int slot=first;slot<positions.size();slot++) {
          if(!level.getBlockState(positions.get(slot).below()).is(shelf))return false;
-         if((first==1||slot>=20)&&!level.getBlockState(positions.get(slot).below(2)).is(shelf))return false;
+         // For a 40-position combined ritual, index 20 is still the last core-rune pedestal.
+         // Only the addon third ring (indices 21..39) needs two stacked shelves.
+         if((first==1||slot>=21)&&!level.getBlockState(positions.get(slot).below(2)).is(shelf))return false;
       }
       return true;
    }
