@@ -104,6 +104,20 @@ public final class GrimoireConvergenceRitual {
       result.set(0,center.immutable());
       return List.copyOf(result);
    }
+   public static boolean focusChanneling(ServerLevel level,BlockPos center) {
+      var pending=PENDING.get(level);
+      var active=pending==null?null:pending.get(center);
+      return active!=null&&active.raised;
+   }
+   private static void focusProgress(ServerLevel level,BlockPos center,int stage) {
+      var pos=center.below();var state=level.getBlockState(pos);
+      if(!state.is(GatewayRunestones.MANA_FOCUS.get()))return;
+      var property=com.blueeyespark.schoolequipment.gateway.GatewayManaRitual.CHANNEL;
+      if(state.getValue(property)!=stage) {
+         level.setBlock(pos,state.setValue(property,stage),3);
+         if(stage>0)level.scheduleTick(pos,state.getBlock(),10);
+      }
+   }
    private static boolean supportMatches(ServerLevel level,BlockPos pedestal,boolean outer) {
       var shelf=ForgeRegistries.BLOCKS.getValue(new ResourceLocation("irons_spellbooks","wisewood_bookshelf"));
       var support=pedestal.below();
@@ -190,6 +204,7 @@ public final class GrimoireConvergenceRitual {
             if(!permitted(owner,level,positions))return Start.DENIED;
             if(!spendMana(owner))return Start.MANA_REQUIRED;
             pending.put(center.immutable(),new Pending(owner,positions,inputs,null,level.getGameTime()+DURATION_TICKS,schools,raised));
+            if(raised)focusProgress(level,center,1);
             level.playSound(null,center,SoundEvents.BEACON_ACTIVATE,SoundSource.BLOCKS,.6F,1.2F);return Start.STARTED;
          }
          return Start.INVALID;
@@ -219,6 +234,7 @@ public final class GrimoireConvergenceRitual {
          if(!permitted(owner,level,positions))return Start.DENIED;
          if(!spendMana(owner))return Start.MANA_REQUIRED;
          pending.put(center.immutable(),new Pending(owner,positions,inputs,recipe.get().getId(),level.getGameTime()+DURATION_TICKS,schools,raised));
+            if(raised)focusProgress(level,center,1);
          level.playSound(null,center,SoundEvents.BEACON_ACTIVATE,SoundSource.BLOCKS,.6F,1.2F);
          return Start.STARTED;
       }
@@ -302,11 +318,12 @@ public final class GrimoireConvergenceRitual {
             var entry=it.next();var p=entry.getValue();var current=read(level,p.positions);
             boolean unchanged=current.size()==p.inputs.size();
             for(int slot=0;unchanged&&slot<current.size();slot++)unchanged=ItemStack.matches(current.get(slot),p.inputs.get(slot));
-            if(!unchanged||p.raised!=raisedCenter(level,entry.getKey())||(p.raised&&!p.owner.mayInteract(level,entry.getKey().below()))||!supportsMatch(level,p.positions)||!holdsStaff(p.owner)||!permitted(p.owner,level,p.positions)) {it.remove();p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.interrupted"),true);continue;}
+            if(!unchanged||p.raised!=raisedCenter(level,entry.getKey())||(p.raised&&!p.owner.mayInteract(level,entry.getKey().below()))||!supportsMatch(level,p.positions)||!holdsStaff(p.owner)||!permitted(p.owner,level,p.positions)) {it.remove();if(p.raised)focusProgress(level,entry.getKey(),0);p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.interrupted"),true);continue;}
             long elapsed=level.getGameTime()-(p.finishes-DURATION_TICKS);
             if(elapsed>0&&elapsed<DURATION_TICKS&&elapsed%(DURATION_TICKS/4)==0&&!spendMana(p.owner)) {
-               it.remove();p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.mana_required"),true);continue;
+               it.remove();if(p.raised)focusProgress(level,entry.getKey(),0);p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.mana_required"),true);continue;
             }
+            if(p.raised)focusProgress(level,entry.getKey(),Math.min(4,1+(int)(elapsed/(DURATION_TICKS/4))));
             if(level.getGameTime()<p.finishes) {
                if(elapsed%20==0)p.owner.displayClientMessage(Component.literal("Convergence: "+Math.min(99,elapsed*100/DURATION_TICKS)+"% | "+((DURATION_TICKS-elapsed+19)/20)+"s remaining"),true);
                if(elapsed%10==0)for(var pos:p.positions)
@@ -316,6 +333,7 @@ public final class GrimoireConvergenceRitual {
             // Remove the reservation before committing, so replayed clicks or
             // subsequent ticks cannot complete this transaction twice.
             it.remove();
+            if(p.raised)focusProgress(level,entry.getKey(),0);
             if(p.recipe==null) {
                var result=current.get(0).copy();
                GrimoireData.root(result).putInt("ConvergenceRitualVersion",Math.max(1,GrimoireData.root(result).getInt("ConvergenceRitualVersion")));

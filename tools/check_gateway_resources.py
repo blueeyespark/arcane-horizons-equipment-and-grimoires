@@ -1,4 +1,4 @@
-"""Verify original Gateway resources and explicitly reviewed biome-only extensions.
+"""Verify original Gateway resources and explicitly reviewed biome and Convergence visual extensions.
 
 The Gateway 12.8.1 recovered assets remain SHA-pinned. For the nine biomes
 that intentionally acquire the new native marker and ground patch, validate
@@ -32,12 +32,21 @@ def main():
     if set(originals) != set(BIOME_FEATURES):
         raise ValueError("Original Gateway biome set changed")
     provenance = json.loads((ROOT / "docs/gateway/recovered-assets-12.8.1.json").read_text("utf8"))
+    visual_review = json.loads((ROOT / "docs/gateway/convergence-visuals-2027-01-01.json").read_text("utf8"))
+    for name, expected_hash in visual_review["generated"].items():
+        if hashlib.sha256((resources / name).read_bytes()).hexdigest() != expected_hash:
+            raise ValueError("Unreviewed Convergence texture change: " + name)
     for name, expected_hash in provenance["files"].items():
         actual_path = resources / name
         if not actual_path.is_file():
             raise ValueError("Recovered Gateway resource missing: " + name)
         actual_hash = hashlib.sha256(actual_path.read_bytes()).hexdigest()
         if actual_hash == expected_hash:
+            continue
+        reviewed = visual_review["overrides"].get(name)
+        if reviewed is not None:
+            if reviewed["original_sha256"] != expected_hash or reviewed["updated_sha256"] != actual_hash:
+                raise ValueError("Convergence model provenance mismatch: " + name)
             continue
         prefix = "data/school_equipment_complements/worldgen/biome/"
         if not name.startswith(prefix) or actual_path.stem not in BIOME_FEATURES:

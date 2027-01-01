@@ -38,6 +38,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 @Mod.EventBusSubscriber(modid="school_equipment_complements")
 public final class GatewayManaRitual {
     public static final BooleanProperty CHARGED = BooleanProperty.create((String)"charged");
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty CHANNEL =
+        net.minecraft.world.level.block.state.properties.IntegerProperty.create("channel",0,4);
     private static final Map<ServerLevel, Map<BlockPos, Pending>> ACTIVE = new HashMap<ServerLevel, Map<BlockPos, Pending>>();
     private static final int COST = 300;
     private static final int WIDTH_RADIUS = 2;
@@ -421,12 +423,19 @@ public final class GatewayManaRitual {
     public static final class FocusBlock
     extends Block {
         public FocusBlock() {
-            super(BlockBehaviour.Properties.copy((BlockBehaviour)Blocks.SEA_LANTERN).strength(3.0f).lightLevel(s -> (Boolean)s.getValue((Property)CHARGED) != false ? 15 : 12));
-            this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue((Property)CHARGED, (Comparable)Boolean.valueOf(false)));
+            super(BlockBehaviour.Properties.copy((BlockBehaviour)Blocks.SEA_LANTERN).strength(3.0f).lightLevel(s -> s.getValue(CHARGED) ? 15 : Math.min(15,2+4*s.getValue(CHANNEL))));
+            this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue((Property)CHARGED, (Comparable)Boolean.valueOf(false)).setValue(CHANNEL,0));
         }
 
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-            b.add(new Property[]{CHARGED});
+            b.add(new Property[]{CHARGED, CHANNEL});
+        }
+
+        @Override public void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
+            if(state.getValue(CHANNEL)==0)return;
+            if(!com.blueeyespark.schoolequipment.recipe.GrimoireConvergenceRitual.focusChanneling(level,pos.above()))
+                level.setBlock(pos,state.setValue(CHANNEL,0),3);
+            else level.scheduleTick(pos,this,10);
         }
     }
 

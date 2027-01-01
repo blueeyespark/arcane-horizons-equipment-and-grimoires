@@ -177,8 +177,8 @@ public final class GatewayRunestones {
         public boolean matchesRune(ItemStack held) {
             if (held.isEmpty()) return false;
             ResourceLocation expected = new ResourceLocation(
-                school.equals("eldritch") ? MODID : school.equals("wind") ? "wind_spellbooks" : "irons_spellbooks",
-                school + "_rune");
+                this.school.equals("eldritch") ? MODID : this.school.equals("wind") ? "wind_spellbooks" : "irons_spellbooks",
+                this.school + "_rune");
             return expected.equals(ForgeRegistries.ITEMS.getKey(held.getItem()));
         }
 
