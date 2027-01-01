@@ -32,7 +32,35 @@ import net.minecraftforge.registries.ForgeRegistries;
 public final class AddonRunestoneBlock extends BaseEntityBlock {
     public AddonRunestoneBlock() {
         super(BlockBehaviour.Properties.copy(Blocks.POLISHED_DEEPSLATE)
-                .strength(4.5F).lightLevel(s -> 6));
+                .strength(4.5F).lightLevel(s -> s.getValue(GatewayRunestones.CHARGE) == 2 ? 15 : 0));
+        registerDefaultState(stateDefinition.any().setValue(GatewayRunestones.CHARGE, 0));
+    }
+
+    @Override protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
+        builder.add(GatewayRunestones.CHARGE);
+    }
+
+    @Override public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moving) {
+        super.onPlace(state, level, pos, oldState, moving);
+        if (!level.isClientSide && !oldState.is(this)) level.scheduleTick(pos, this, 1);
+    }
+
+    @Override public void neighborChanged(BlockState state, Level level, BlockPos pos, net.minecraft.world.level.block.Block neighbor, BlockPos from, boolean moving) {
+        super.neighborChanged(state, level, pos, neighbor, from, moving);
+        if (!level.isClientSide && from.equals(pos.above())) level.scheduleTick(pos, this, 1);
+    }
+
+    @Override public void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        int charge = 0;
+        if (level.getBlockEntity(pos.above()) instanceof io.redspace.ironsspellbooks.block.pedestal.PedestalTile pedestal) {
+            ResourceLocation rune = ForgeRegistries.ITEMS.getKey(pedestal.getHeldItem().getItem());
+            if (rune != null && rune.getPath().endsWith("_rune") && level.getBlockEntity(pos) instanceof AddonRunestoneBlockEntity stone) {
+                ResourceLocation school = new ResourceLocation(rune.getNamespace(), rune.getPath().substring(0, rune.getPath().length() - 5));
+                if (mayBind(school) && (stone.schoolId() == null || school.equals(stone.schoolId()))) charge = 2;
+            }
+            level.scheduleTick(pos, this, 10);
+        }
+        if (state.getValue(GatewayRunestones.CHARGE) != charge) level.setBlock(pos, state.setValue(GatewayRunestones.CHARGE, charge), 3);
     }
 
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
@@ -48,9 +76,9 @@ public final class AddonRunestoneBlock extends BaseEntityBlock {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos,
                             net.minecraft.util.RandomSource random) {
-        if (random.nextInt(32) != 0
+        if (state.getValue(GatewayRunestones.CHARGE) != 2 || random.nextInt(32) != 0
                 || !(level.getBlockEntity(pos) instanceof AddonRunestoneBlockEntity stone)
-                || stone.schoolId() == null) return;
+                ) return;
         level.addParticle(net.minecraft.core.particles.ParticleTypes.ENCHANT,
                 pos.getX() + 0.25 + random.nextDouble() * 0.5,
                 pos.getY() + 1.08,
