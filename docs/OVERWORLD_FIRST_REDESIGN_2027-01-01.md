@@ -1,3 +1,5 @@
+> **January 1 scope update:** [OVERWORLD_CONSOLIDATED_DIRECTION_2027-01-01.md](OVERWORLD_CONSOLIDATED_DIRECTION_2027-01-01.md) supersedes proposed new-play teleportation, destination links, and the mandatory replacement Grand Convergence. Old suggestions below are preserved only as migration/design history; chalk is the principal repurposed ritual system.
+
 # Arcane Horizons — Overworld-first redesign / retire the Forgotten Realm
 
 **Direction accepted January 1, 2027.** This is a *design and save-migration plan*, not a declaration that the dimension has already been removed. Target development base is `experimental`. No third-party mod JARs or worlds are changed by this document.
