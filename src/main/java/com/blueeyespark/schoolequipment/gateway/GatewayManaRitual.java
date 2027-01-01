@@ -255,7 +255,7 @@ public final class GatewayManaRitual {
         return switch (school) {
             case 0 -> ParticleTypes.FLAME;
             case 1 -> ParticleTypes.SNOWFLAKE;
-            case 2 -> ParticleTypes.ELECTRIC_SPARK;
+            case 2 -> new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.48F, 0.55F, 1.0F), 0.8F);
             case 3 -> ParticleTypes.END_ROD;
             case 4 -> ParticleTypes.ENCHANT;
             case 5 -> ParticleTypes.PORTAL;
