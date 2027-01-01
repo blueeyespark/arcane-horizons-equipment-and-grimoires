@@ -1,6 +1,8 @@
 package com.blueeyespark.schoolequipment.recipe;
 
 import com.blueeyespark.schoolequipment.ArcaneHorizons;
+import com.blueeyespark.schoolequipment.gateway.GatewayRunestones;
+import com.blueeyespark.schoolequipment.gateway.AddonRunestoneBlock;
 import com.blueeyespark.schoolequipment.registry.ModRecipes;
 import com.blueeyespark.schoolequipment.grimoire.GrimoireData;
 import com.blueeyespark.schoolequipment.grimoire.SchoolAttunement;
@@ -49,7 +51,7 @@ public final class GrimoireConvergenceRitual {
    private static final TagKey<Item> STAFF=TagKey.create(ForgeRegistries.ITEMS.getRegistryKey(),new ResourceLocation("irons_spellbooks","staff"));
    private static final ResourceLocation CODEX=new ResourceLocation("irons_spellbooks","netherite_spell_book");
    private static final Map<ServerLevel,Map<BlockPos,Pending>> PENDING=new IdentityHashMap<>();
-   private record Pending(ServerPlayer owner,List<BlockPos> positions,List<ItemStack> inputs,ResourceLocation recipe,long finishes,Set<ResourceLocation> attunements) {}
+   private record Pending(ServerPlayer owner,List<BlockPos> positions,List<ItemStack> inputs,ResourceLocation recipe,long finishes,Set<ResourceLocation> attunements,boolean raised) {}
    public enum Start { STARTED, BUSY, INVALID, DENIED, STAFF_REQUIRED, MANA_REQUIRED }
    private GrimoireConvergenceRitual() {}
    public static boolean holdsStaff(Player player) {
@@ -85,14 +87,42 @@ public final class GrimoireConvergenceRitual {
       for(var offset:ring){int x=offset[0],z=offset[1];for(int r=0;r<Math.floorMod(rotation,4);r++){int old=x;x=-z;z=old;}result.add(center.offset(x,1,z));}
       return List.copyOf(result);
    }
-   private static boolean supportsMatch(ServerLevel level,List<BlockPos> positions) {
+   /** A focus directly below the codex raises only the central pedestal.
+    * Legacy floor-level builds keep their original geometry and recipe. */
+   public static boolean raisedCenter(ServerLevel level,BlockPos center) {
+      return level.getBlockState(center.below()).is(GatewayRunestones.MANA_FOCUS.get());
+   }
+   public static List<BlockPos> layoutPositions(BlockPos center,int rotation,boolean expanded,boolean raised) {
+      if(!raised)return positions(center,rotation,expanded);
+      var result=new ArrayList<>(positions(center.below(),rotation,expanded));
+      result.set(4,center.immutable());
+      return List.copyOf(result);
+   }
+   public static List<BlockPos> layoutAddonPositions(BlockPos center,int rotation,boolean raised) {
+      if(!raised)return addonPositions(center,rotation);
+      var result=new ArrayList<>(addonPositions(center.below(),rotation));
+      result.set(0,center.immutable());
+      return List.copyOf(result);
+   }
+   private static boolean supportMatches(ServerLevel level,BlockPos pedestal,boolean outer) {
       var shelf=ForgeRegistries.BLOCKS.getValue(new ResourceLocation("irons_spellbooks","wisewood_bookshelf"));
-      if(shelf==null)return false;
+      var support=pedestal.below();
+      if(!level.hasChunkAt(support)||shelf==null)return false;
+      if(outer&&!level.getBlockState(pedestal.below(2)).is(shelf))return false;
+      var block=level.getBlockState(support).getBlock();
+      if(block==shelf)return true;
+      if(!(level.getBlockEntity(pedestal) instanceof PedestalTile tile))return false;
+      var held=tile.getHeldItem();
+      if(block instanceof GatewayRunestones.Stone stone)return held.isEmpty()||stone.matchesRune(held);
+      if(block instanceof AddonRunestoneBlock)return held.isEmpty()||AddonRunestoneBlock.matchesRune(level,support,held);
+      return false;
+   }
+   private static boolean supportsMatch(ServerLevel level,List<BlockPos> positions) {
+      // In the 40-slot combination, indices 9..19 are the middle row;
+      // indices 20..39 are the third row. The standalone third row is 1..20.
       int first=positions.size()==21?1:9;
-      for(int slot=first;slot<positions.size();slot++) {
-         if(!level.getBlockState(positions.get(slot).below()).is(shelf))return false;
-         if((first==1||slot>=20)&&!level.getBlockState(positions.get(slot).below(2)).is(shelf))return false;
-      }
+      for(int slot=first;slot<positions.size();slot++)
+         if(!supportMatches(level,positions.get(slot),first==1||slot>=20))return false;
       return true;
    }
    /** The twenty third-row pedestals from the saved Clockwork structure. */
@@ -104,11 +134,17 @@ public final class GrimoireConvergenceRitual {
       for(var o:offsets){int x=o[0],z=o[1];for(int r=0;r<Math.floorMod(rotation,4);r++){int old=x;x=-z;z=old;}result.add(center.offset(x,2,z));}
       return List.copyOf(result);
    }
+   private static Optional<ResourceLocation> offeringSchool(ItemStack held) {
+      if(held.is(GatewayRunestones.ELDRITCH_RUNE.get())
+            && SchoolRegistry.REGISTRY.get().containsKey(new ResourceLocation("irons_spellbooks","eldritch")))
+         return Optional.of(new ResourceLocation("irons_spellbooks","eldritch"));
+      return SchoolAttunement.schoolForRune(held);
+   }
    private static Set<ResourceLocation> addonSchools(List<ItemStack> inputs) {
       if(inputs.size()!=21||!inputs.get(0).is(ModItems.MASTER_GRIMOIRE.get())||inputs.get(0).getCount()!=1)return Set.of();
       Set<ResourceLocation> schools=new LinkedHashSet<>();
       for(int i=1;i<inputs.size();i++)if(!inputs.get(i).isEmpty()) {
-         var school=SchoolAttunement.schoolForRune(inputs.get(i));
+         var school=offeringSchool(inputs.get(i));
          if(school.isEmpty()||!schools.add(school.get())||GrimoireData.page(inputs.get(0).copy(),school.get()).getBoolean("ConvergenceAttuned"))return Set.of();
       }
       return Set.copyOf(schools);
@@ -142,23 +178,24 @@ public final class GrimoireConvergenceRitual {
       return true;
    }
    public static Start start(ServerPlayer owner,BlockPos center) {
-      var level=owner.serverLevel();var pending=PENDING.computeIfAbsent(level,ignored->new HashMap<>());
+      var level=owner.serverLevel();boolean raised=raisedCenter(level,center);var pending=PENDING.computeIfAbsent(level,ignored->new HashMap<>());
       if(pending.containsKey(center)||pending.size()>=64||pending.values().stream().anyMatch(p->p.owner.getUUID().equals(owner.getUUID())))return Start.BUSY;
       if(!holdsStaff(owner))return Start.STAFF_REQUIRED;
+      if(raised&&!owner.mayInteract(level,center.below()))return Start.DENIED;
       if(level.getBlockEntity(center) instanceof PedestalTile pedestal&&pedestal.getHeldItem().is(ModItems.MASTER_GRIMOIRE.get())) {
          for(int rotation=0;rotation<4;rotation++) {
-            var positions=addonPositions(center,rotation);var inputs=read(level,positions);var schools=addonSchools(inputs);
+            var positions=layoutAddonPositions(center,rotation,raised);var inputs=read(level,positions);var schools=addonSchools(inputs);
             if(schools.isEmpty()||!supportsMatch(level,positions))continue;
             if(pending.values().stream().anyMatch(p->p.positions.stream().anyMatch(positions::contains)))return Start.BUSY;
             if(!permitted(owner,level,positions))return Start.DENIED;
             if(!spendMana(owner))return Start.MANA_REQUIRED;
-            pending.put(center.immutable(),new Pending(owner,positions,inputs,null,level.getGameTime()+DURATION_TICKS,schools));
+            pending.put(center.immutable(),new Pending(owner,positions,inputs,null,level.getGameTime()+DURATION_TICKS,schools,raised));
             level.playSound(null,center,SoundEvents.BEACON_ACTIVATE,SoundSource.BLOCKS,.6F,1.2F);return Start.STARTED;
          }
          return Start.INVALID;
       }
       for(boolean expanded:new boolean[]{true,false})for(int rotation=0;rotation<4;rotation++) {
-         var positions=positions(center,rotation,expanded);var inputs=read(level,positions);
+         var positions=layoutPositions(center,rotation,expanded,raised);var inputs=read(level,positions);
          if(!runesMatch(inputs)||!supportsMatch(level,positions)||inputs.get(4).getCount()!=1)continue;
          var grid=grid(inputs);
          var recipe=level.getRecipeManager().getAllRecipesFor(ModRecipes.MASTER_GRIMOIRE_RITUAL.get()).stream()
@@ -166,7 +203,7 @@ public final class GrimoireConvergenceRitual {
          if(recipe.isEmpty())continue;
          // An outer row is optional during creation, but an offered rune must validate
          // against the complete row and remain reserved until the same atomic commit.
-         var outer=addonPositions(center,rotation);
+         var outer=layoutAddonPositions(center,rotation,raised);
          Set<ResourceLocation> schools=Set.of();
          boolean offered=outer.subList(1,21).stream().anyMatch(pos->level.getBlockEntity(pos) instanceof PedestalTile t&&!t.getHeldItem().isEmpty());
          if(offered) {
@@ -181,7 +218,7 @@ public final class GrimoireConvergenceRitual {
          if(pending.values().stream().anyMatch(p->p.positions.stream().anyMatch(reserved::contains)))return Start.BUSY;
          if(!permitted(owner,level,positions))return Start.DENIED;
          if(!spendMana(owner))return Start.MANA_REQUIRED;
-         pending.put(center.immutable(),new Pending(owner,positions,inputs,recipe.get().getId(),level.getGameTime()+DURATION_TICKS,schools));
+         pending.put(center.immutable(),new Pending(owner,positions,inputs,recipe.get().getId(),level.getGameTime()+DURATION_TICKS,schools,raised));
          level.playSound(null,center,SoundEvents.BEACON_ACTIVATE,SoundSource.BLOCKS,.6F,1.2F);
          return Start.STARTED;
       }
@@ -190,11 +227,12 @@ public final class GrimoireConvergenceRitual {
    /** Read-only diagnostics for the closest supported orientation. Never spends mana or items. */
    public static List<Component> diagnostics(ServerLevel level,BlockPos center) {
       if(level.getBlockEntity(center) instanceof PedestalTile pedestal&&pedestal.getHeldItem().is(ModItems.MASTER_GRIMOIRE.get()))return addonDiagnostics(level,center);
+      boolean raised=raisedCenter(level,center);
       List<Component> best=null;
       var recipes=level.getRecipeManager().getAllRecipesFor(ModRecipes.MASTER_GRIMOIRE_RITUAL.get());
       if(recipes.isEmpty())return List.of(Component.literal("The Master Grimoire ritual recipe is missing. Check server datapacks."));
       for(boolean expanded:new boolean[]{true,false})for(int rotation=0;rotation<4;rotation++)for(var recipe:recipes) {
-         List<Component> issues=new ArrayList<>();var positions=positions(center,rotation,expanded);
+         List<Component> issues=new ArrayList<>();var positions=layoutPositions(center,rotation,expanded,raised);
          var remaining=new HashSet<>(CORE_RUNES);var ingredients=recipe.getIngredients();
          for(int slot=0;slot<positions.size();slot++) {
             var pos=positions.get(slot);String at="["+pos.getX()+", "+pos.getY()+", "+pos.getZ()+"] ";
@@ -209,27 +247,27 @@ public final class GrimoireConvergenceRitual {
             } else {
                if(!remaining.remove(ForgeRegistries.ITEMS.getKey(held.getItem())))
                   issues.add(Component.literal(at+"Wrong or repeated core rune. Found: ").append(held.isEmpty()?Component.literal("empty"):held.getHoverName()));
-               var below=pos.below();var shelf=ForgeRegistries.BLOCKS.getValue(new ResourceLocation("irons_spellbooks","wisewood_bookshelf"));
-               if(shelf==null||!level.getBlockState(below).is(shelf))issues.add(Component.literal("["+below.getX()+", "+below.getY()+", "+below.getZ()+"] Needs a Wisewood Bookshelf."));
+               if(!supportMatches(level,pos,false))
+                  issues.add(Component.literal("["+pos.below().getX()+", "+pos.below().getY()+", "+pos.below().getZ()+"] Needs a Wisewood Bookshelf or a runestone matching the offered rune."));
             }
          }
-         if(issues.isEmpty()&&addonPositions(center,rotation).subList(1,21).stream().anyMatch(pos->level.getBlockEntity(pos) instanceof PedestalTile t&&!t.getHeldItem().isEmpty()))
+         if(issues.isEmpty()&&layoutAddonPositions(center,rotation,raised).subList(1,21).stream().anyMatch(pos->level.getBlockEntity(pos) instanceof PedestalTile t&&!t.getHeldItem().isEmpty()))
             issues.addAll(addonDiagnostics(level,center));
          if(best==null||issues.size()<best.size())best=issues;
       }
       return best==null?List.of():List.copyOf(best);
    }
    private static List<Component> addonDiagnostics(ServerLevel level,BlockPos center) {
+      boolean raised=raisedCenter(level,center);
       List<Component> best=null;
       for(int rotation=0;rotation<4;rotation++) {
          List<Component> issues=new ArrayList<>();Set<ResourceLocation> seen=new HashSet<>();int runes=0;
-         for(var pos:addonPositions(center,rotation).subList(1,21)) {
+         for(var pos:layoutAddonPositions(center,rotation,raised).subList(1,21)) {
             String at="["+pos.getX()+", "+pos.getY()+", "+pos.getZ()+"] ";
             if(!level.hasChunkAt(pos)||!(level.getBlockEntity(pos) instanceof PedestalTile tile)){issues.add(Component.literal(at+"Missing third-ring pedestal."));continue;}
-            var shelf=ForgeRegistries.BLOCKS.getValue(new ResourceLocation("irons_spellbooks","wisewood_bookshelf"));
-            if(shelf==null||!level.getBlockState(pos.below()).is(shelf)||!level.getBlockState(pos.below(2)).is(shelf))issues.add(Component.literal(at+"Needs two Wisewood Bookshelves beneath it."));
+            if(!supportMatches(level,pos,true))issues.add(Component.literal(at+"Needs a lower Wisewood Bookshelf and a matching rune support or upper bookshelf."));
             var held=tile.getHeldItem();if(held.isEmpty())continue;runes++;
-            var school=SchoolAttunement.schoolForRune(held);
+            var school=offeringSchool(held);
             if(school.isEmpty())issues.add(Component.literal(at+"No unique addon school matches this focus. Use a supported addon rune."));
             else if(!seen.add(school.get()))issues.add(Component.literal(at+"Repeated addon school: "+school.get()));
             else if(GrimoireData.page(((PedestalTile)level.getBlockEntity(center)).getHeldItem().copy(),school.get()).getBoolean("ConvergenceAttuned"))issues.add(Component.literal(at+"School already attuned: "+school.get()));
@@ -264,7 +302,7 @@ public final class GrimoireConvergenceRitual {
             var entry=it.next();var p=entry.getValue();var current=read(level,p.positions);
             boolean unchanged=current.size()==p.inputs.size();
             for(int slot=0;unchanged&&slot<current.size();slot++)unchanged=ItemStack.matches(current.get(slot),p.inputs.get(slot));
-            if(!unchanged||!supportsMatch(level,p.positions)||!holdsStaff(p.owner)||!permitted(p.owner,level,p.positions)) {it.remove();p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.interrupted"),true);continue;}
+            if(!unchanged||p.raised!=raisedCenter(level,entry.getKey())||(p.raised&&!p.owner.mayInteract(level,entry.getKey().below()))||!supportsMatch(level,p.positions)||!holdsStaff(p.owner)||!permitted(p.owner,level,p.positions)) {it.remove();p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.interrupted"),true);continue;}
             long elapsed=level.getGameTime()-(p.finishes-DURATION_TICKS);
             if(elapsed>0&&elapsed<DURATION_TICKS&&elapsed%(DURATION_TICKS/4)==0&&!spendMana(p.owner)) {
                it.remove();p.owner.displayClientMessage(Component.translatable("ritual.school_equipment_complements.mana_required"),true);continue;

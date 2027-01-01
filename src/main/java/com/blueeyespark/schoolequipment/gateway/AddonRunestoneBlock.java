@@ -26,7 +26,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  * chalk selected to a LIVE addon school and a real blank rune in the offhand.
  * The bound identity is immutable; no school impersonation or free cycling.
  *
- * Decorative school memorial / future addon ritual input; it deliberately
+ * Reactive pedestal support; it deliberately
  * DOES NOT change the fixed Nine-School Gateway validation or grant spells.
  */
 public final class AddonRunestoneBlock extends BaseEntityBlock {
@@ -53,14 +53,26 @@ public final class AddonRunestoneBlock extends BaseEntityBlock {
     @Override public void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
         int charge = 0;
         if (level.getBlockEntity(pos.above()) instanceof io.redspace.ironsspellbooks.block.pedestal.PedestalTile pedestal) {
-            ResourceLocation rune = ForgeRegistries.ITEMS.getKey(pedestal.getHeldItem().getItem());
-            if (rune != null && rune.getPath().endsWith("_rune") && level.getBlockEntity(pos) instanceof AddonRunestoneBlockEntity stone) {
-                ResourceLocation school = new ResourceLocation(rune.getNamespace(), rune.getPath().substring(0, rune.getPath().length() - 5));
-                if (mayBind(school) && (stone.schoolId() == null || school.equals(stone.schoolId()))) charge = 2;
-            }
+            if (matchesRune(level, pos, pedestal.getHeldItem())) charge = 2;
             level.scheduleTick(pos, this, 10);
         }
         if (state.getValue(GatewayRunestones.CHARGE) != charge) level.setBlock(pos, state.setValue(GatewayRunestones.CHARGE, charge), 3);
+    }
+
+    /** Unbound stones adapt to an actual registered school focus or a utility rune.
+     * Bound stones preserve their exact provider identity. No name guessing.
+     */
+    public static boolean matchesRune(Level level, BlockPos pos, ItemStack held) {
+        if (held.isEmpty() || !(level.getBlockEntity(pos) instanceof AddonRunestoneBlockEntity stone)) return false;
+        ResourceLocation item = ForgeRegistries.ITEMS.getKey(held.getItem());
+        if (stone.schoolId() == null && item != null) {
+            if (new ResourceLocation(GatewayRunestones.MODID, "eldritch_rune").equals(item)) return true;
+            if (com.blueeyespark.schoolequipment.recipe.GrimoireConvergenceRitual.CORE_RUNES.contains(item)) return true;
+        }
+        return com.blueeyespark.schoolequipment.grimoire.SchoolAttunement.schoolForRune(held)
+                .filter(AddonRunestoneBlock::mayBind)
+                .filter(school -> stone.schoolId() == null || school.equals(stone.schoolId()))
+                .isPresent();
     }
 
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {

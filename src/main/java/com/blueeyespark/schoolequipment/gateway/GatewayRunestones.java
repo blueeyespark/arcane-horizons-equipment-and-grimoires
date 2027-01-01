@@ -164,17 +164,22 @@ public final class GatewayRunestones {
         public void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
                          net.minecraft.util.RandomSource random) {
             if (level.getBlockEntity(pos.above()) instanceof io.redspace.ironsspellbooks.block.pedestal.PedestalTile pedestal) {
-                ResourceLocation expected = new ResourceLocation(
-                    school.equals("eldritch") ? MODID : school.equals("wind") ? "wind_spellbooks" : "irons_spellbooks",
-                    school + "_rune");
-                ItemStack held = pedestal.getHeldItem();
-                int charge = !held.isEmpty() && expected.equals(ForgeRegistries.ITEMS.getKey(held.getItem())) ? 2 : 0;
+                int charge = matchesRune(pedestal.getHeldItem()) ? 2 : 0;
                 if (state.getValue(CHARGE) != charge || !state.getValue(PEDESTAL_LINKED))
                     level.setBlock(pos, state.setValue(CHARGE, charge).setValue(PEDESTAL_LINKED, true), 3);
                 level.scheduleTick(pos, this, 10);
             } else if (state.getValue(PEDESTAL_LINKED)) {
                 level.setBlock(pos, state.setValue(CHARGE, 0).setValue(PEDESTAL_LINKED, false), 3);
             }
+        }
+
+        /** Exact native item identity, shared by the glow and ritual validation. */
+        public boolean matchesRune(ItemStack held) {
+            if (held.isEmpty()) return false;
+            ResourceLocation expected = new ResourceLocation(
+                school.equals("eldritch") ? MODID : school.equals("wind") ? "wind_spellbooks" : "irons_spellbooks",
+                school + "_rune");
+            return expected.equals(ForgeRegistries.ITEMS.getKey(held.getItem()));
         }
 
         /** Bounded server-owned attunement: never changes other altars. */
@@ -192,11 +197,7 @@ public final class GatewayRunestones {
                     && level instanceof net.minecraft.server.level.ServerLevel server
                     && ForgottenSanctuaryTrial.attempt(server, pos, state, caster, school))
                 return InteractionResult.CONSUME;
-            ResourceLocation expected = new ResourceLocation(
-                    this.school.equals("eldritch") ? GatewayRunestones.MODID
-                    : this.school.equals("wind") ? "wind_spellbooks" : "irons_spellbooks",
-                    this.school + "_rune");
-            if (!expected.equals((Object)ForgeRegistries.ITEMS.getKey(held.getItem()))) {
+            if (!matchesRune(held)) {
                 return InteractionResult.PASS;
             }
             if ((Integer)state.getValue((Property)CHARGE) >= 2) {

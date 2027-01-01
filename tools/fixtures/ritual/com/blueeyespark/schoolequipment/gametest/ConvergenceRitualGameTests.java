@@ -176,4 +176,32 @@ public final class ConvergenceRitualGameTests {
   });
  }
 
+
+ @GameTest(template="ritual_arena",timeoutTicks=1000) public static void raisedFocusSupportsExactRunesAndCompletes(GameTestHelper h){
+  var level=h.getLevel();
+  var base=center(h);var raised=base.above();
+  var positions=GrimoireConvergenceRitual.layoutPositions(raised,0,true,true);
+  var outer=GrimoireConvergenceRitual.layoutAddonPositions(raised,0,true);
+  h.assertTrue(positions.size()==20&&outer.size()==21&&positions.get(4).equals(raised),"Raised center changed the ritual count");
+  h.assertTrue(positions.get(0).equals(savedWorldLayout(h,0).get(0)),"A noncentral pedestal was accidentally raised");
+  placeSavedWorld(h,positions);
+  level.setBlockAndUpdate(base,com.blueeyespark.schoolequipment.gateway.GatewayRunestones.MANA_FOCUS.get().defaultBlockState());
+  var runePos=positions.get(9);var stonePos=runePos.below();
+  var wrong=ForgeRegistries.BLOCKS.getValue(new ResourceLocation("school_equipment_complements","ice_runestone"));
+  var correct=ForgeRegistries.BLOCKS.getValue(new ResourceLocation("school_equipment_complements","fire_runestone"));
+  level.setBlockAndUpdate(stonePos,wrong.defaultBlockState());
+  var p=player(h);
+  h.assertTrue(GrimoireConvergenceRitual.start(p,raised)==Start.INVALID&&MagicData.getPlayerMagicData(p).getMana()==1000,"Wrong stone funded the ritual");
+  level.setBlockAndUpdate(stonePos,correct.defaultBlockState());
+  var utility=positions.get(16);
+  level.setBlockAndUpdate(utility.below(),com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ADDON_RUNESTONE.get().defaultBlockState());
+  h.assertTrue(GrimoireConvergenceRitual.diagnostics(level,raised).isEmpty(),"Matching runestone support was rejected");
+  h.assertTrue(GrimoireConvergenceRitual.start(p,raised)==Start.STARTED,"Raised Mana Focus ritual rejected");
+  h.runAfterDelay(920,()->{
+   h.assertTrue(((PedestalTile)level.getBlockEntity(raised)).getHeldItem().is(ModItems.MASTER_GRIMOIRE.get()),"Raised ritual failed to create the grimoire");
+   h.assertTrue(level.getBlockState(base).is(com.blueeyespark.schoolequipment.gateway.GatewayRunestones.MANA_FOCUS.get()),"Ritual destroyed the Mana Focus");
+   h.assertTrue(MagicData.getPlayerMagicData(p).getMana()==400,"Raised ritual spent a different mana cost");
+   h.succeed();
+  });
+ }
 }

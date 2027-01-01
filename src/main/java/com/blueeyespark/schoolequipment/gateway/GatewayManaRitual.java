@@ -120,6 +120,31 @@ public final class GatewayManaRitual {
         if (!state.is((Block)GatewayRunestones.MANA_FOCUS.get())) {
             return;
         }
+        // A pedestal above the repurposed focus belongs to the Grimoire ritual.
+        // Never interpret its clicks as a legacy dimension gateway reset.
+        if (level.getBlockEntity(center.above()) instanceof io.redspace.ironsspellbooks.block.pedestal.PedestalTile) {
+            var ritualCenter = center.above();
+            if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
+            if (player2.isShiftKeyDown() && com.blueeyespark.schoolequipment.recipe.GrimoireConvergenceRitual.holdsStaff(player2)) {
+                if (!player2.mayInteract(level, center)) {
+                    event.setCancellationResult(InteractionResult.FAIL);
+                    event.setCanceled(true);
+                    return;
+                }
+                var result = com.blueeyespark.schoolequipment.recipe.GrimoireConvergenceRitual.start(player2, ritualCenter);
+                player2.displayClientMessage(Component.translatable("ritual.school_equipment_complements."
+                    + result.name().toLowerCase(java.util.Locale.ROOT)), true);
+                if (result == com.blueeyespark.schoolequipment.recipe.GrimoireConvergenceRitual.Start.INVALID)
+                    for (var issue : com.blueeyespark.schoolequipment.recipe.GrimoireConvergenceRitual.diagnostics(level, ritualCenter))
+                        player2.sendSystemMessage(issue);
+            } else {
+                player2.displayClientMessage(Component.literal(
+                    "Convergence Mana Focus: sneak-right-click with a staff to channel 600 mana into the grimoire ritual."), true);
+            }
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            event.setCanceled(true);
+            return;
+        }
         // Inspecting an altar is read-only, but resetting an active portal
         // mutates a 5x6 block area. Honor server spawn protection and
         // per-player building permissions before touching any veil block.
@@ -163,6 +188,7 @@ public final class GatewayManaRitual {
         if (!focus.is((Block)GatewayRunestones.MANA_FOCUS.get())) {
             return;
         }
+        if (level.getBlockEntity(center.above()) instanceof io.redspace.ironsspellbooks.block.pedestal.PedestalTile) return;
         if (((Boolean)focus.getValue((Property)CHARGED)).booleanValue()) {
             player2.displayClientMessage((Component)Component.literal((String)"The gateway is already open. Sneak and right-click the focus to reset."), true);
             return;
