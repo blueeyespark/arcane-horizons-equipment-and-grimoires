@@ -32,6 +32,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 public final class GatewayRunestones {
     public static final String MODID = "school_equipment_complements";
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty PEDESTAL_LINKED = net.minecraft.world.level.block.state.properties.BooleanProperty.create("pedestal_linked");
     public static final IntegerProperty CHARGE = IntegerProperty.create((String)"charge", (int)0, (int)2);
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES, MODID);
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> FORGOTTEN_RUIN = FEATURES.register("forgotten_ruin", () -> new ForgottenRuinFeature(NoneFeatureConfiguration.CODEC));
@@ -108,7 +109,7 @@ public final class GatewayRunestones {
                 default -> 0;
             }));
             this.school = school;
-            this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue((Property)CHARGE, (Comparable)Integer.valueOf(0)));
+            this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue((Property)CHARGE, (Comparable)Integer.valueOf(0)).setValue(PEDESTAL_LINKED, false));
         }
 
         /**
@@ -144,7 +145,7 @@ public final class GatewayRunestones {
         }
 
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-            b.add(new Property[]{CHARGE});
+            b.add(new Property[]{CHARGE, PEDESTAL_LINKED});
         }
 
         @Override
@@ -168,9 +169,12 @@ public final class GatewayRunestones {
                     school + "_rune");
                 ItemStack held = pedestal.getHeldItem();
                 int charge = !held.isEmpty() && expected.equals(ForgeRegistries.ITEMS.getKey(held.getItem())) ? 2 : 0;
-                if (state.getValue(CHARGE) != charge) level.setBlock(pos, state.setValue(CHARGE, charge), 3);
+                if (state.getValue(CHARGE) != charge || !state.getValue(PEDESTAL_LINKED))
+                    level.setBlock(pos, state.setValue(CHARGE, charge).setValue(PEDESTAL_LINKED, true), 3);
+                level.scheduleTick(pos, this, 10);
+            } else if (state.getValue(PEDESTAL_LINKED)) {
+                level.setBlock(pos, state.setValue(CHARGE, 0).setValue(PEDESTAL_LINKED, false), 3);
             }
-            level.scheduleTick(pos, this, 10);
         }
 
         /** Bounded server-owned attunement: never changes other altars. */
@@ -180,6 +184,8 @@ public final class GatewayRunestones {
         }
 
         public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+            if (level.getBlockEntity(pos.above()) instanceof io.redspace.ironsspellbooks.block.pedestal.PedestalTile)
+                return InteractionResult.PASS;
             ItemStack held = player.getItemInHand(hand);
             if (held.isEmpty() && player.isShiftKeyDown()
                     && player instanceof net.minecraft.server.level.ServerPlayer caster
