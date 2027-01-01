@@ -4,7 +4,7 @@
     "particle": "minecraft:block/polished_deepslate",
     "core": "minecraft:block/polished_deepslate",
     "frame": "minecraft:block/gilded_blackstone",
-    "inlay": "minecraft:block/amethyst_block"
+    "inlay": "minecraft:block/polished_deepslate"
   },
   "elements": [
     {
