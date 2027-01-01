@@ -147,6 +147,32 @@ public final class GatewayRunestones {
             b.add(new Property[]{CHARGE});
         }
 
+        @Override
+        public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moving) {
+            super.onPlace(state, level, pos, oldState, moving);
+            if (!level.isClientSide && !oldState.is(this)) level.scheduleTick(pos, this, 5);
+        }
+
+        @Override
+        public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos from, boolean moving) {
+            super.neighborChanged(state, level, pos, neighbor, from, moving);
+            if (!level.isClientSide && from.equals(pos.above())) level.scheduleTick(pos, this, 1);
+        }
+
+        @Override
+        public void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
+                         net.minecraft.util.RandomSource random) {
+            if (level.getBlockEntity(pos.above()) instanceof io.redspace.ironsspellbooks.block.pedestal.PedestalTile pedestal) {
+                ResourceLocation expected = new ResourceLocation(
+                    school.equals("eldritch") ? MODID : school.equals("wind") ? "wind_spellbooks" : "irons_spellbooks",
+                    school + "_rune");
+                ItemStack held = pedestal.getHeldItem();
+                int charge = !held.isEmpty() && expected.equals(ForgeRegistries.ITEMS.getKey(held.getItem())) ? 2 : 0;
+                if (state.getValue(CHARGE) != charge) level.setBlock(pos, state.setValue(CHARGE, charge), 3);
+            }
+            level.scheduleTick(pos, this, 10);
+        }
+
         /** Bounded server-owned attunement: never changes other altars. */
         static void attuneOnlyClicked(Level level, BlockPos pos, BlockState state) {
             if (!state.hasProperty(CHARGE) || state.getValue(CHARGE) >= 2) return;
