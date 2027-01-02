@@ -269,7 +269,7 @@ public final class AcademyDevTestCommands {
             var pos=outer.get(slot);
             plan.put(pos.below(2),shelf.defaultBlockState());
             var upper=raised?com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ADDON_RUNESTONE.get():shelf;
-            if(raised&&slot==4) {
+            if(raised&&slot==com.blueeyespark.schoolequipment.recipe.GrimoireConvergenceRitual.ELDRITCH_OUTER_SLOT) {
                 upper=blocks.getValue(new net.minecraft.resources.ResourceLocation(
                     com.blueeyespark.schoolequipment.gateway.GatewayRunestones.MODID,"eldritch_runestone"));
                 if(!(upper instanceof com.blueeyespark.schoolequipment.gateway.GatewayRunestones.Stone)) {
@@ -306,7 +306,7 @@ public final class AcademyDevTestCommands {
             +" convergence: 40 pedestals (9 + 11 + 20), center at "+center.toShortString()
             +". Four valid test books and the original core recipe are provided. "
             +(raised?"Sneak-right-click the Mana Focus four times with a staff (150 mana each). "
-                +(chalk?"The optional nine-school chalk circuit is drawn.":"Sneak-right-click the focus with chalk to guide drawing.")
+                +(chalk?"The optional nine-school chalk circuit is drawn; its Eldritch mark aligns with the front pedestal.":"Sneak-right-click the focus with chalk to guide drawing.")
                 :"Sneak-right-click the center pedestal with a staff.")),false);
         return 1;
     }

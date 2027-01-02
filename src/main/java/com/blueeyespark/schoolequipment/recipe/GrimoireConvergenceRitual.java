@@ -107,11 +107,35 @@ public final class GrimoireConvergenceRitual {
       result.set(4,center.immutable());
       return List.copyOf(result);
    }
+   /** The updated raised layout moves the Eldritch position from the rear to
+    * exactly one tile outside its front chalk glyph. All other slots remain. */
+   public static final int ELDRITCH_OUTER_SLOT=4;
    public static List<BlockPos> layoutAddonPositions(BlockPos center,int rotation,boolean raised) {
+      return layoutAddonPositions(center,rotation,raised,true);
+   }
+   public static List<BlockPos> layoutAddonPositions(BlockPos center,int rotation,boolean raised,boolean aligned) {
       if(!raised)return addonPositions(center,rotation);
       var result=new ArrayList<>(addonPositions(center.below(),rotation));
       result.set(0,center.immutable());
+      if(aligned){
+         int x=0,z=6;
+         for(int r=0;r<Math.floorMod(rotation,4);r++){int old=x;x=-z;z=old;}
+         result.set(ELDRITCH_OUTER_SLOT,center.offset(x,1,z));
+      }
       return List.copyOf(result);
+   }
+   /** Recognize both the revised scaffold and existing raised-world layouts.
+    * Prefer the front offering if present, otherwise preserve the old rear slot. */
+   private static List<BlockPos> outerLayout(ServerLevel level,BlockPos center,int rotation,boolean raised) {
+      var aligned=layoutAddonPositions(center,rotation,raised);
+      if(!raised)return aligned;
+      var previous=layoutAddonPositions(center,rotation,true,false);
+      var front=level.getBlockEntity(aligned.get(ELDRITCH_OUTER_SLOT));
+      var rear=level.getBlockEntity(previous.get(ELDRITCH_OUTER_SLOT));
+      if(front instanceof PedestalTile f&&!f.getHeldItem().isEmpty())return aligned;
+      if(rear instanceof PedestalTile r&&!r.getHeldItem().isEmpty())return previous;
+      if(front instanceof PedestalTile)return aligned;
+      return rear instanceof PedestalTile?previous:aligned;
    }
    public static boolean focusChanneling(ServerLevel level,BlockPos center) {
       var pending=PENDING.get(level);
@@ -249,7 +273,7 @@ public final class GrimoireConvergenceRitual {
       if(pending.size()>=64||pending.values().stream().anyMatch(p->p.owner.getUUID().equals(owner.getUUID())))return Start.BUSY;
       if(level.getBlockEntity(center) instanceof PedestalTile pedestal&&pedestal.getHeldItem().is(ModItems.MASTER_GRIMOIRE.get())) {
          for(int rotation=0;rotation<4;rotation++) {
-            var positions=layoutAddonPositions(center,rotation,raised);var inputs=read(level,positions);var schools=addonSchools(inputs);
+            var positions=outerLayout(level,center,rotation,raised);var inputs=read(level,positions);var schools=addonSchools(inputs);
             if(schools.isEmpty()||!supportsMatch(level,positions))continue;
             if(pending.values().stream().anyMatch(p->p.positions.stream().anyMatch(positions::contains)))return Start.BUSY;
             if(!permitted(owner,level,positions))return Start.DENIED;
@@ -266,7 +290,7 @@ public final class GrimoireConvergenceRitual {
          if(recipe.isEmpty())continue;
          // An outer row is optional during creation, but an offered rune must validate
          // against the complete row and remain reserved until the same atomic commit.
-         var outer=layoutAddonPositions(center,rotation,raised);
+         var outer=outerLayout(level,center,rotation,raised);
          Set<ResourceLocation> schools=Set.of();
          boolean offered=outer.subList(1,21).stream().anyMatch(pos->level.getBlockEntity(pos) instanceof PedestalTile t&&!t.getHeldItem().isEmpty());
          if(offered) {
@@ -311,7 +335,7 @@ public final class GrimoireConvergenceRitual {
                   issues.add(Component.literal("["+pos.below().getX()+", "+pos.below().getY()+", "+pos.below().getZ()+"] Needs a Wisewood Bookshelf or a runestone matching the offered rune."));
             }
          }
-         if(issues.isEmpty()&&layoutAddonPositions(center,rotation,raised).subList(1,21).stream().anyMatch(pos->level.getBlockEntity(pos) instanceof PedestalTile t&&!t.getHeldItem().isEmpty()))
+         if(issues.isEmpty()&&outerLayout(level,center,rotation,raised).subList(1,21).stream().anyMatch(pos->level.getBlockEntity(pos) instanceof PedestalTile t&&!t.getHeldItem().isEmpty()))
             issues.addAll(addonDiagnostics(level,center));
          if(best==null||issues.size()<best.size())best=issues;
       }
@@ -322,7 +346,7 @@ public final class GrimoireConvergenceRitual {
       List<Component> best=null;
       for(int rotation=0;rotation<4;rotation++) {
          List<Component> issues=new ArrayList<>();Set<ResourceLocation> seen=new HashSet<>();int runes=0;
-         for(var pos:layoutAddonPositions(center,rotation,raised).subList(1,21)) {
+         for(var pos:outerLayout(level,center,rotation,raised).subList(1,21)) {
             String at="["+pos.getX()+", "+pos.getY()+", "+pos.getZ()+"] ";
             if(!level.hasChunkAt(pos)||!(level.getBlockEntity(pos) instanceof PedestalTile tile)){issues.add(Component.literal(at+"Missing third-ring pedestal."));continue;}
             if(!supportMatches(level,pos,true))issues.add(Component.literal(at+"Needs a lower Wisewood Bookshelf and a matching rune support or upper bookshelf."));

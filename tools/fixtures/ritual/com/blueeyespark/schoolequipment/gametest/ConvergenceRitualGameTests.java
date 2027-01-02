@@ -209,4 +209,24 @@ public final class ConvergenceRitualGameTests {
    h.succeed();
   });
  }
+ @GameTest(template="ritual_arena") public static void eldritchPedestalAlignsWithChalkInAllRotations(GameTestHelper h){
+  var base=center(h);var raised=base.above();
+  for(int r=0;r<4;r++){
+   var previous=GrimoireConvergenceRitual.layoutAddonPositions(raised,r,true,false);
+   var aligned=GrimoireConvergenceRitual.layoutAddonPositions(raised,r,true);
+   int slot=GrimoireConvergenceRitual.ELDRITCH_OUTER_SLOT;
+   h.assertTrue(aligned.size()==21&&new HashSet<>(aligned).size()==21,"Addon pedestal count changed");
+   var glyph=com.blueeyespark.schoolequipment.gateway.ConvergenceChalkLayout.marks(base,r).stream()
+     .filter(m->m.school()==8&&m.stroke()==com.blueeyespark.schoolequipment.gateway.ChalkStroke.GLYPH).findFirst().orElseThrow().pos();
+   var floor=aligned.get(slot).below(2);
+   h.assertTrue(floor.getY()==glyph.getY()&&Math.abs(floor.getX()-glyph.getX())+Math.abs(floor.getZ()-glyph.getZ())==1,"Eldritch pedestal does not touch its chalk glyph");
+   h.assertTrue(floor.distManhattan(base)==glyph.distManhattan(base)+1,"Eldritch pedestal is not outside its chalk glyph");
+   for(int i=0;i<21;i++)if(i!=slot)h.assertTrue(aligned.get(i).equals(previous.get(i)),"An unrelated pedestal moved");
+   var all=new HashSet<>(GrimoireConvergenceRitual.layoutPositions(raised,r,true,true));
+   all.addAll(aligned.subList(1,aligned.size()));
+   h.assertTrue(all.size()==40,"Ritual no longer has forty distinct pedestals");
+  }
+  h.succeed();
+ }
+
 }
