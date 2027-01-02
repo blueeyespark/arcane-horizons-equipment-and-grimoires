@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "native_glyph=false": {
       "model": "school_equipment_complements:block/school_chalk_inscription"
+    },
+    "native_glyph=true": {
+      "model": "school_equipment_complements:block/addon_chalk_stencil"
     }
   }
 }

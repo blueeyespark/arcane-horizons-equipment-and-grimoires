@@ -27,8 +27,24 @@ public final class SchoolChalkInscriptionBlockEntity extends BlockEntity {
         if (id == null) return;
         schoolId = id;
         setChanged();
+        refreshGlyph();
         if (level != null && !level.isClientSide)
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+    }
+
+    public void refreshGlyph() {
+        if (level == null || level.isClientSide) return;
+        var state = level.getBlockState(worldPosition);
+        if (!(state.getBlock() instanceof SchoolChalkInscriptionBlock)) return;
+        boolean nativeGlyph = com.blueeyespark.schoolequipment.school.AddonRuneCatalog.supports(schoolId);
+        if (state.getValue(SchoolChalkInscriptionBlock.NATIVE_GLYPH) != nativeGlyph)
+            level.setBlock(worldPosition,state.setValue(SchoolChalkInscriptionBlock.NATIVE_GLYPH,nativeGlyph),3);
+    }
+
+    @Override public void onLoad() {
+        super.onLoad();
+        if (level != null && !level.isClientSide)
+            level.scheduleTick(worldPosition,getBlockState().getBlock(),1);
     }
 
     @Override protected void saveAdditional(CompoundTag tag) {

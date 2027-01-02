@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Verify the optional Wind school stone without editing or bundling the addon.
 
-Wind is the only dedicated NEW rune-stone school currently verified from
-an actual original provider JAR in the owner's accessible file library.
-Other addon schools remain data-driven until independently verified.
+Wind retains its dedicated full-cube model. Other independently audited addon
+schools now use native-item adaptive inlays.
 """
 import json
 from pathlib import Path
@@ -25,8 +24,9 @@ school_catalog = (root/"src/main/java/com/blueeyespark/schoolequipment/school/Sc
 assert "VERIFIED_ADDON_IMPLEMENTED" in school_catalog
 assert "GENERIC_ADDON_IMPLEMENTED" in school_catalog
 assert 'hasChalkGlyph() { return chalk != Coverage.DISCOVERED_NOT_IMPLEMENTED;' in school_catalog
-assert 'new ResourceLocation("wind_spellbooks", "wind")' in school_catalog
-assert 'ModList.get().isLoaded("wind_spellbooks")' in school_catalog
+catalog = (root/"src/main/java/com/blueeyespark/schoolequipment/school/AddonRuneCatalog.java").read_text()
+assert 'pair("wind_spellbooks:wind", "wind_spellbooks:wind_rune")' in catalog
+assert 'AddonRuneCatalog.supports(id)' in school_catalog
 assert 'hasRunestone() { return runestone != Coverage.DISCOVERED_NOT_IMPLEMENTED;' in school_catalog
 
 assert "case 9 -> ParticleTypes.CLOUD" in ritual
@@ -49,3 +49,7 @@ loot = json.loads((resource/f"data/{ns}/loot_tables/blocks/wind_runestone.json")
 assert f"{ns}:wind_runestone" in json.dumps(loot)
 print("PASS: Wind dedicated runestone verified against locked original provider identity.")
 print("NOTE: real casting/JEI/pack client and server tests still required.")
+
+# CI already executes this check; include the new locked-pack identity check.
+import runpy
+runpy.run_path(str(root / "tools/check_addon_rune_catalog.py"), run_name="__main__")

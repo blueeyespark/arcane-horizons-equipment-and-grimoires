@@ -74,6 +74,11 @@ public final class GatewayVisualClient {
      */
     private static int addonRunestoneColor(net.minecraft.resources.ResourceLocation id) {
         if (id == null) return 0xD7B9EF;
+        var school = io.redspace.ironsspellbooks.api.registry.SchoolRegistry.REGISTRY.get().getValue(id);
+        if (school != null) {
+            var color = school.getDisplayName().getStyle().getColor();
+            if (color != null) return color.getValue();
+        }
         int hue = (id.toString().hashCode() & Integer.MAX_VALUE) % 360;
         return net.minecraft.util.Mth.hsvToRgb(hue / 360.0F, .55F, .96F);
     }
@@ -113,6 +118,7 @@ public final class GatewayVisualClient {
     @SubscribeEvent
     public static void registerAdaptiveRuneRenderer(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(GatewayRunestones.ADDON_RUNESTONE_ENTITY.get(),AdaptiveRuneFaceRenderer::new);
+        event.registerBlockEntityRenderer(GatewayRunestones.SCHOOL_CHALK_ENTITY.get(),AddonChalkRuneRenderer::new);
     }
 
     private GatewayVisualClient() {

@@ -91,18 +91,11 @@ public final class SchoolFeatureRegistry {
 
     private static SchoolFeature describe(ResourceLocation id) {
         Integer index = LEGACY_INDEX.get(id);
-        // A loaded addon can draw our save-stable generic thin rune glyph,
-        // but doesn't yet have a hand-authored, school-specific glyph texture.
-        Coverage chalk = index == null
-            ? Coverage.GENERIC_ADDON_IMPLEMENTED : Coverage.LEGACY_IMPLEMENTED;
-        // The Wind provider's exact 1.0.3 JAR registers wind_spellbooks:wind,
-        // and we now ship a dedicated rune block for it. Other addon schools
-        // must not be falsely reported supported just because they're present.
+        boolean verified = AddonRuneCatalog.supports(id);
+        Coverage chalk = index != null ? Coverage.LEGACY_IMPLEMENTED
+            : verified ? Coverage.VERIFIED_ADDON_IMPLEMENTED : Coverage.GENERIC_ADDON_IMPLEMENTED;
         Coverage rune = index != null ? Coverage.LEGACY_IMPLEMENTED
-            : id.equals(new ResourceLocation("wind_spellbooks", "wind"))
-              && net.minecraftforge.fml.ModList.get().isLoaded("wind_spellbooks")
-                ? Coverage.VERIFIED_ADDON_IMPLEMENTED
-                : Coverage.DISCOVERED_NOT_IMPLEMENTED;
+            : verified ? Coverage.VERIFIED_ADDON_IMPLEMENTED : Coverage.GENERIC_ADDON_IMPLEMENTED;
         String raw = id.getPath().replace('-', ' ').replace('_', ' ');
         StringBuilder readable = new StringBuilder();
         for (String word : raw.split(" ")) {

@@ -31,6 +31,9 @@ public final class AcademyDevTestCommands {
                     .then(Commands.literal("original").executes(ctx -> buildConvergence(ctx.getSource(), false)))
                     .then(Commands.literal("redesigned").executes(ctx -> buildConvergence(ctx.getSource(), true)))
                     .then(Commands.literal("redesigned_unmarked").executes(ctx -> buildConvergence(ctx.getSource(), true, false))))
+                .then(Commands.literal("addon_runes")
+                    .executes(ctx -> reportAddonRunes(ctx.getSource()))
+                    .then(Commands.literal("gallery").executes(ctx -> buildAddonRuneGallery(ctx.getSource()))))
                 .then(Commands.literal("schools").executes(ctx -> {
                     // Read actual loaded school IDs, not the 234-archive
                     // manifest's display names, which aren't registry proof.
@@ -44,14 +47,13 @@ public final class AcademyDevTestCommands {
                         + "Addon runestones accept only installed IDs."), false);
                     for (var school : found) {
                         if (school.legacyChalkIndex().isPresent()) continue;
-                        var runeId = new net.minecraft.resources.ResourceLocation(
-                            school.id().getNamespace(), school.id().getPath() + "_rune");
-                        boolean hasNativeRune = net.minecraftforge.registries.ForgeRegistries.ITEMS
-                            .containsKey(runeId);
+                        var profile = com.blueeyespark.schoolequipment.school.AddonRuneCatalog.bySchool(school.id());
                         ctx.getSource().sendSuccess(() -> Component.literal(
-                            school.id() + " | native rune item=" + hasNativeRune
-                            + " | dedicated rune block=" + school.hasRunestone()
-                            + " | generic Addon Runestone=available"), false);
+                            school.id() + " | native rune=" + profile.filter(
+                                com.blueeyespark.schoolequipment.school.AddonRuneCatalog.Profile::loaded)
+                                .map(p -> p.rune().toString()).orElse("unverified")
+                            + " | runestone=" + school.runestone()
+                            + " | chalk=" + school.chalk()), false);
                     }
                     return (int) addons;
                 }))
@@ -208,13 +210,79 @@ public final class AcademyDevTestCommands {
                 }))
                 .then(Commands.literal("help").executes(ctx -> {
                     ctx.getSource().sendSuccess(() -> Component.literal(
-                        "Testing commands: /arcane_horizons test tools | chalk | chapel | gateway | ritual | convergence original | convergence redesigned | convergence redesigned_unmarked | enter | leave | academy | status. "
+                        "Testing commands: /arcane_horizons test tools | chalk | chapel | gateway | ritual | convergence original | convergence redesigned | convergence redesigned_unmarked | addon_runes | addon_runes gallery | enter | leave | academy | status. "
                         + "These are operator-only and do not simulate the nine-school ritual."), false);
                     return 1;
                 }))));
     }
     /** Uses the real ritual coordinates and recipe. Operator-only; no replacement
      * of existing blocks or block entities, no changes to provider mods. */
+    private static int reportAddonRunes(net.minecraft.commands.CommandSourceStack source) {
+        var catalog = com.blueeyespark.schoolequipment.school.AddonRuneCatalog.profiles();
+        int active=0;
+        for(var profile:catalog) {
+            boolean installed=profile.loaded();
+            if(installed)active++;
+            source.sendSuccess(()->Component.literal(profile.school()+" -> "+profile.rune()
+                +(installed?" [active]":" [optional provider or item absent]")),false);
+        }
+        final int count=active;
+        source.sendSuccess(()->Component.literal("Verified addon rune profiles: "+count+"/"+catalog.size()
+            +" active. Other registered schools keep generic focus support; see /arcane_horizons test schools."),false);
+        return active;
+    }
+
+    private static int buildAddonRuneGallery(net.minecraft.commands.CommandSourceStack source)
+            throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var player=source.getPlayerOrException();
+        var level=player.serverLevel();
+        var profiles=com.blueeyespark.schoolequipment.school.AddonRuneCatalog.loaded();
+        if(profiles.isEmpty()) {source.sendFailure(Component.literal("No verified addon school/rune pairs are loaded."));return 0;}
+        var pedestal=net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(
+            new net.minecraft.resources.ResourceLocation("irons_spellbooks","pedestal"));
+        if(pedestal==null||pedestal==net.minecraft.world.level.block.Blocks.AIR) {
+            source.sendFailure(Component.literal("Iron's Spells pedestal is absent."));return 0;
+        }
+        var stone=com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ADDON_RUNESTONE.get();
+        var chalk=com.blueeyespark.schoolequipment.gateway.GatewayRunestones.SCHOOL_CHALK_INSCRIPTION.get();
+        var origin=player.blockPosition().south(4);
+        var plan=new java.util.LinkedHashMap<net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState>();
+        var offerings=new java.util.LinkedHashMap<net.minecraft.core.BlockPos,net.minecraft.world.item.ItemStack>();
+        var inscriptions=new java.util.LinkedHashMap<net.minecraft.core.BlockPos,net.minecraft.resources.ResourceLocation>();
+        for(int i=0;i<profiles.size();i++) {
+            var profile=profiles.get(i);
+            var base=origin.offset((i%5)*3-6,0,(i/5)*4);
+            var mark=base.north();
+            if(!net.minecraft.world.level.block.Block.canSupportRigidBlock(level,base.below())
+                ||!chalk.defaultBlockState().canSurvive(level,mark)) {
+                source.sendFailure(Component.literal("Gallery requires solid flat ground at "+base.toShortString()));return 0;
+            }
+            plan.put(base,stone.defaultBlockState());
+            plan.put(base.above(),pedestal.defaultBlockState());
+            plan.put(mark,chalk.defaultBlockState());
+            offerings.put(base.above(),profile.stack());
+            inscriptions.put(mark,profile.school());
+        }
+        for(var pos:plan.keySet()) {
+            if(pos.getY()<level.getMinBuildHeight()||pos.getY()>=level.getMaxBuildHeight()
+                ||!level.hasChunkAt(pos)||!level.getWorldBorder().isWithinBounds(pos)||!player.mayInteract(level,pos)
+                ||!level.getBlockState(pos).isAir()||level.getBlockEntity(pos)!=null) {
+                source.sendFailure(Component.literal("Gallery blocked or protected at "+pos.toShortString()+". Use a clear flat plot."));return 0;
+            }
+        }
+        for(var entry:plan.entrySet())level.setBlockAndUpdate(entry.getKey(),entry.getValue());
+        for(var entry:offerings.entrySet())
+            if(level.getBlockEntity(entry.getKey()) instanceof io.redspace.ironsspellbooks.block.pedestal.PedestalTile tile)
+                tile.setHeldItem(entry.getValue());
+        for(var entry:inscriptions.entrySet())
+            if(level.getBlockEntity(entry.getKey()) instanceof com.blueeyespark.schoolequipment.gateway.SchoolChalkInscriptionBlockEntity mark)
+                mark.setSchoolId(entry.getValue());
+        source.sendSuccess(()->Component.literal("Generated "+profiles.size()
+            +" addon rune stations. Compare the real item, charged stone and flat stencil. Remove/reinsert runes to test."
+            +" Existing convergence layout and recipe are unchanged."),false);
+        return profiles.size();
+    }
+
     private static int buildConvergence(net.minecraft.commands.CommandSourceStack source, boolean raised)
             throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         return buildConvergence(source, raised, raised);

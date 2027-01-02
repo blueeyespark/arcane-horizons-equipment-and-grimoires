@@ -27,9 +27,22 @@ public final class SchoolChalkInscriptionBlock extends BaseEntityBlock {
     // adding collisions or thickening its rendered magical ink.
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 1, 16);
 
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty NATIVE_GLYPH =
+        net.minecraft.world.level.block.state.properties.BooleanProperty.create("native_glyph");
+
     public SchoolChalkInscriptionBlock() {
         super(BlockBehaviour.Properties.copy(Blocks.WHITE_CARPET)
                 .noCollission().noOcclusion().instabreak());
+        registerDefaultState(stateDefinition.any().setValue(NATIVE_GLYPH,false));
+    }
+
+    @Override protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block,BlockState> builder) {
+        builder.add(NATIVE_GLYPH);
+    }
+
+    @Override public void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        if (level.getBlockEntity(pos) instanceof SchoolChalkInscriptionBlockEntity mark)
+            mark.refreshGlyph();
     }
 
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
@@ -59,7 +72,7 @@ public final class SchoolChalkInscriptionBlock extends BaseEntityBlock {
         if (!player.getItemInHand(hand).isEmpty()) return InteractionResult.PASS;
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof SchoolChalkInscriptionBlockEntity mark) {
             player.displayClientMessage(Component.literal("Inscribed school: " + mark.schoolId()
-                + ". Full addon-school ritual support and unique glyph art are still under development."), false);
+                + (com.blueeyespark.schoolequipment.school.AddonRuneCatalog.supports(mark.schoolId()) ? " (native rune stencil)." : " (generic inscription; no verified native rune).")), false);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
