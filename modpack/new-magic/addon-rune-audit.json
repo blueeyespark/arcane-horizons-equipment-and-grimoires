@@ -1,8 +1,16 @@
 {
   "schema": 1,
-  "audited_archive_count": 76,
+  "audited_archive_count": 104,
   "method": "Locked SHA-256 matched for every inspected published archive; inspect Java class identities and registered item or blank-rune recipe evidence. No addons executed or bundled. A profile is active only if BOTH IDs register at runtime.",
   "profiles": [
+    {
+      "school": "aether_chronicles:aether",
+      "rune": "aether_chronicles:aether_rune",
+      "archive": "aether_chronicles-1.0.1.jar",
+      "sha256": "a99cea502f285430ccd81f97e7d197ea6d09259816546cbfb3b13759787b0c05",
+      "school_registration": "com/aspell/aether_chronicles/registries/ASSchoolRegistry.class",
+      "rune_evidence": "data/aether_chronicles/recipes/aether_rune.json"
+    },
     {
       "school": "ashen_grimoire:occult",
       "rune": "ashen_grimoire:occult_rune",
@@ -68,6 +76,38 @@
       "rune_evidence": "data/esoteric_spell/recipes/esoteric_rune.json"
     },
     {
+      "school": "gtbcs_geomancy_plus:geo",
+      "rune": "gtbcs_geomancy_plus:geo_rune",
+      "archive": "gtbcs_geomancy_plus-2.0.0-1.20.1.jar",
+      "sha256": "ffefab18ae5480ab13a1c1e98126d467040de1742ce9ae726c30dedf1dd1b721",
+      "school_registration": "com/gametechbc/gtbcs_geomancy_plus/api/init/GGSchools.class",
+      "rune_evidence": "data/gtbcs_geomancy_plus/recipes/geo_rune.json"
+    },
+    {
+      "school": "hydromancy:hydro",
+      "rune": "hydromancy:hydro_rune",
+      "archive": "hydromancy-forge-mc1.20.1-0.2.0.jar",
+      "sha256": "65c19f24c54a897ffe624a251fa75fc8334feca2dd1f621974daa051d8fb15d5",
+      "school_registration": "dev/vitral/hydromancy/HydroRegistries.class",
+      "rune_evidence": "data/hydromancy/recipes/hydro_rune.json"
+    },
+    {
+      "school": "irons_chronomancy:time",
+      "rune": "irons_chronomancy:time_rune",
+      "archive": "Chronomancy-forge-1.20.1-1.5.jar",
+      "sha256": "90895e5320491123f636e4e8e90359b04559ca2df0b208c497459537ebebe8ca",
+      "school_registration": "net/norevy/irons_chronomancy/registry/ModSchools.class",
+      "rune_evidence": "data/irons_chronomancy/recipes/time_rune.json"
+    },
+    {
+      "school": "iss_elden_ring:glintstone",
+      "rune": "iss_elden_ring:glintstone_rune",
+      "archive": "iss_elden_ring-1.2.3.jar",
+      "sha256": "748597db4a91765fda81d807af2d555e965349b58e9d08f0a3c302d5be1816b4",
+      "school_registration": "com/eldenring/spells/registry/ModSchools.class",
+      "rune_evidence": "data/iss_elden_ring/recipes/glintstone_rune.json"
+    },
+    {
       "school": "iss_magicfromtheeast:spirit",
       "rune": "iss_magicfromtheeast:spirit_rune",
       "archive": "iss_magicfromtheeast-1.20.1-1.1.3.jar",
@@ -92,6 +132,14 @@
       "rune_evidence": "data/order_quarter_spell/recipes/order_quarter_rune.json"
     },
     {
+      "school": "origin_and_finality:finality",
+      "rune": "origin_and_finality:finality_rune",
+      "archive": "origin_and_finality-0.0.7-fix.jar",
+      "sha256": "8a871b37b58f82d2e667baabf8bd07d71824344d80a91bf55e829098c9736a74",
+      "school_registration": "cn/blockforge/generated/mod246e6364/FinalitySchool.class",
+      "rune_evidence": "data/origin_and_finality/recipes/finality_rune.json"
+    },
+    {
       "school": "pure_spellbook_and_things:pure",
       "rune": "pure_spellbook_and_things:pure_rune",
       "archive": "pure_spellbook_and_things-1.2.2-beta.jar",
@@ -108,6 +156,54 @@
       "rune_evidence": "com/somakespells/registries/ModItems.class; registered item aqua_rune; crafting recipe references traveloptics:aqua_rune instead"
     },
     {
+      "school": "tickinghours:bloombinding",
+      "rune": "tickinghours:bloombinding_rune",
+      "archive": "fivecelestialpillars-1.27.2-forge-1.20.1.jar",
+      "sha256": "04586905f8917d50f8bc45c009207b972337bfe07a78e24e36d71196dd93e181",
+      "school_registration": "com/tickinghours/registry/ModSchools.class",
+      "rune_evidence": "data/tickinghours/recipes/bloombinding_rune.json"
+    },
+    {
+      "school": "tickinghours:chronomancy",
+      "rune": "tickinghours:chronomancy_rune",
+      "archive": "fivecelestialpillars-1.27.2-forge-1.20.1.jar",
+      "sha256": "04586905f8917d50f8bc45c009207b972337bfe07a78e24e36d71196dd93e181",
+      "school_registration": "com/tickinghours/registry/ModSchools.class",
+      "rune_evidence": "data/tickinghours/recipes/chronomancy_rune.json"
+    },
+    {
+      "school": "tickinghours:oneiromancy",
+      "rune": "tickinghours:oneiromancy_rune",
+      "archive": "fivecelestialpillars-1.27.2-forge-1.20.1.jar",
+      "sha256": "04586905f8917d50f8bc45c009207b972337bfe07a78e24e36d71196dd93e181",
+      "school_registration": "com/tickinghours/registry/ModSchools.class",
+      "rune_evidence": "data/tickinghours/recipes/oneiromancy_rune.json"
+    },
+    {
+      "school": "tickinghours:resonancy",
+      "rune": "tickinghours:resonancy_rune",
+      "archive": "fivecelestialpillars-1.27.2-forge-1.20.1.jar",
+      "sha256": "04586905f8917d50f8bc45c009207b972337bfe07a78e24e36d71196dd93e181",
+      "school_registration": "com/tickinghours/registry/ModSchools.class",
+      "rune_evidence": "data/tickinghours/recipes/resonancy_rune.json"
+    },
+    {
+      "school": "tickinghours:unraveling",
+      "rune": "tickinghours:unraveling_rune",
+      "archive": "fivecelestialpillars-1.27.2-forge-1.20.1.jar",
+      "sha256": "04586905f8917d50f8bc45c009207b972337bfe07a78e24e36d71196dd93e181",
+      "school_registration": "com/tickinghours/registry/ModSchools.class",
+      "rune_evidence": "data/tickinghours/recipes/unraveling_rune.json"
+    },
+    {
+      "school": "traveloptics:aqua",
+      "rune": "traveloptics:aqua_rune",
+      "archive": "traveloptics-7.2.0-1.20.1.jar",
+      "sha256": "10d88807fbe2228c7d96c2b5f65fe19de627404911e9ea0feb4d1dc878179768",
+      "school_registration": "com/gametechbc/traveloptics/init/TravelopticsSchools.class",
+      "rune_evidence": "data/traveloptics/recipes/aqua_rune.json"
+    },
+    {
       "school": "wind_spellbooks:wind",
       "rune": "wind_spellbooks:wind_rune",
       "archive": "wind_spellbooks-1.20.1-1.0.3.jar",
@@ -122,7 +218,13 @@
     "dragonic_spells:icedragon",
     "osmiumsmagic:curse",
     "penumbra:penumbra",
-    "tempest_almanac:astral"
+    "tempest_almanac:astral",
+    "draconicimpulse:primitive",
+    "iss_csw:fusion",
+    "origin_and_finality:origin",
+    "umbral_echoes:mirror",
+    "zoltraak_cinematic:black_hole",
+    "zoltraak_cinematic:ordinary_magic"
   ],
   "notes": [
     "Owner-provided/local-only archives not accessible from the lockfile URLs are not verified.",
