@@ -116,3 +116,5 @@ These are **historical records**; status may have changed. Verify individual pro
   no public pack publication or blanket addon acceptance is implied.
 
 - **2027-01-01–02:** Current owner decision supersedes prior live dimension travel as new development. See [Convergence and addon rune handoff](CONVERGENCE_HANDOFF_2027-01-01.md) and [recovered pinnacle/gear backlog](../equipment/PINNACLE_AND_EQUIPMENT_BACKLOG.md). Older entries remain history.
+
+- **2027-01-01–02: Master knowledge index.** See [SEC / Arcane Horizons magic development master idea index](../MAGIC_IDEA_INDEX.md), including recovered historical armor, spells, trials, living library and book recall ideas, current ritual and rune audit, Overworld direction, and archived dimension concepts. This index supersedes older active-travel instructions while preserving their history.

@@ -6,6 +6,8 @@ decisions or acceptance records. Consult the current status documents under
 
 ## Latest owner direction — January 1–2, 2027
 
+- [SEC / Arcane Horizons magic development master idea index](docs/MAGIC_IDEA_INDEX.md) consolidates recoverable ideas, their statuses and source/archival references. Update it with each new design decision.
+
 - [Grand Convergence and addon rune handoff](docs/gateway/CONVERGENCE_HANDOFF_2027-01-01.md) is the current experimental design/acceptance record. The Forgotten Realm is deferred to scrap; prioritize Overworld magical structures, retaining save compatibility and chalk/runestones.
 - Finish Phase 1 rune audit/visual validation before Phase 2 structures. The [recovered pinnacle spell and equipment backlog](docs/equipment/PINNACLE_AND_EQUIPMENT_BACKLOG.md) preserves the earlier spell names and gear intentions without claiming they are implemented or approved to merge.
 
