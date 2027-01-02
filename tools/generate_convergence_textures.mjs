@@ -87,3 +87,14 @@ for(const [id,d] of Object.entries(utilityDesigns)){
     write(id+'_convergence_'+charge,raw);
   }
 }
+
+// Native Evocation uses a mint-green glyph. Preserve our signed stone
+// silhouette and masonry; replace just the old amber pigment, not its shape.
+for(let charge=0;charge<=2;charge++){
+  const raw=execFileSync('magick',[source+'/evocation_runestone_'+charge+'.png','-depth','8','rgb:-']);
+  for(let i=0;i<raw.length;i+=3){
+    const [r,g,b]=raw.subarray(i,i+3);
+    if(r>g&&g>b)raw.set([Math.round(r*.48),Math.min(255,Math.round(r*.96)),Math.round(r*.65)],i);
+  }
+  write('evocation_convergence_'+charge,raw);
+}

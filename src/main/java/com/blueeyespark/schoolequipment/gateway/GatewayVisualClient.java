@@ -27,7 +27,11 @@ public final class GatewayVisualClient {
     public static void registerChalkColors(RegisterColorHandlersEvent.Block event) {
         event.register((state, level, pos, tintIndex) -> {
             if (tintIndex != 0) return 0xFFFFFF;
-            return chalkSchoolColor(state.getValue(ChalkMarkBlock.SCHOOL));
+            int school=state.getValue(ChalkMarkBlock.SCHOOL);
+            // Keep the original warm circuit connector ink; Evocation's
+            // actual rune-shaped glyph now follows its native green item.
+            if(school==5&&state.getValue(ChalkMarkBlock.STROKE)!=ChalkStroke.GLYPH)return 0xFFC87B;
+            return chalkSchoolColor(school);
         }, GatewayRunestones.CHALK_MARK.get());
     }
 
@@ -98,7 +102,7 @@ public final class GatewayVisualClient {
             case 2 -> 0xCDC4FF;
             case 3 -> 0xFFF6D3;
             case 4 -> 0xE66375;
-            case 5 -> 0xFFC87B;
+            case 5 -> 0x7AF5A6;
             case 6 -> 0xE17DFF;
             case 7 -> 0x90E373;
             case 8 -> 0x79FFF8;
