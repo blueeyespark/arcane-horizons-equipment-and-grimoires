@@ -24,6 +24,8 @@ public final class ClientMedievalEquipmentPolicy {
     public static Runnable ingredientRefresh;
     private static MedievalEquipmentPolicy.Snapshot last;
     private static boolean reportedTitle;
+    private static boolean tooltipProbed;
+    private static int performanceTicks;
     private static final boolean STARTUP_PROBE = Boolean.getBoolean("arcane.clientStartupProbe");
     private static net.minecraft.client.gui.screens.Screen probeScreen;
     private ClientMedievalEquipmentPolicy() {}
@@ -31,12 +33,38 @@ public final class ClientMedievalEquipmentPolicy {
         if (!reportedTitle && event.getNewScreen() instanceof net.minecraft.client.gui.screens.TitleScreen) {
             reportedTitle = true;
             org.slf4j.LoggerFactory.getLogger("Arcane Horizons").info("AH_CLIENT_TITLE_READY");
+            if (STARTUP_PROBE) {
+                try {
+                    // Transform this otherwise-lazy target before a long diagnostic JEI run.
+                    Class.forName("io.redspace.ironsspellbooks.util.TooltipsUtils", false,
+                        ClientMedievalEquipmentPolicy.class.getClassLoader());
+                    org.slf4j.LoggerFactory.getLogger("Arcane Horizons").info("AH_CLIENT_TOOLTIP_CLASS_READY");
+                } catch (ClassNotFoundException exception) {
+                    throw new IllegalStateException("Diagnostic tooltip target is unavailable", exception);
+                }
+            }
         }
     }
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         if (STARTUP_PROBE) {
             var screen = Minecraft.getInstance().screen;
+            if (!tooltipProbed && (screen instanceof net.minecraft.client.gui.screens.TitleScreen
+                    || screen instanceof net.minecraft.client.gui.screens.worldselection.SelectWorldScreen
+                    || screen instanceof net.minecraft.client.gui.screens.worldselection.CreateWorldScreen)) {
+                tooltipProbed = true;
+                try {
+                    Class.forName("io.redspace.ironsspellbooks.util.TooltipsUtils", false, ClientMedievalEquipmentPolicy.class.getClassLoader());
+                    org.slf4j.LoggerFactory.getLogger("Arcane Horizons").info("AH_CLIENT_TOOLTIP_CLASS_READY");
+                } catch (ClassNotFoundException exception) {
+                    throw new IllegalStateException("Diagnostic tooltip target is unavailable", exception);
+                }
+            }
+            if (Minecraft.getInstance().player != null && ++performanceTicks % 100 == 0) {
+                org.slf4j.LoggerFactory.getLogger("Arcane Horizons").info("AH_CLIENT_PERFORMANCE fps={} heap_used_mib={} screen={}",
+                    Minecraft.getInstance().getFps(), (Runtime.getRuntime().totalMemory()-Runtime.getRuntime().freeMemory())/1048576,
+                    screen == null ? "world" : screen.getClass().getSimpleName());
+            }
             if (screen != null && screen != probeScreen) {
                 probeScreen = screen;
                 var buttons = screen.children().stream().filter(child -> child instanceof net.minecraft.client.gui.components.AbstractButton)
@@ -56,6 +84,7 @@ public final class ClientMedievalEquipmentPolicy {
         }
     }
     @SubscribeEvent public static void loggedOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        com.blueeyespark.schoolequipment.compat.JeiSnapshotTags.clearSourceCopies();
         MedievalEquipmentPolicy.clearClientSnapshot(); last = null;
     }
     @SubscribeEvent public static void tooltip(ItemTooltipEvent event) {

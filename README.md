@@ -4,6 +4,8 @@ A Minecraft 1.20.1 Forge mod that expands Iron's Spells with the Master
 Grimoire, Arcane Horizons Index, spell research, equipment upgrades, storage,
 and optional addon integrations.
 
+Formerly **School Equipment Complements (SEC)**, this is the same product after its full rebrand; the legacy mod ID remains `school_equipment_complements`. See the [pre-rebrand project history and archived original development records](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/tree/5c7334d586d46a04b672509f18dabf864a64be08/docs/history/sec-pre-rebrand).
+
 **Single source branch: [`main`](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/tree/main).**
 Read the [consolidation register](docs/CONSOLIDATION_STATUS.md) first for which
 branches and features have actually been integrated, which prototypes remain

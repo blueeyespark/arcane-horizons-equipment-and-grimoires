@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "school_equipment_complements:addon_runestone",
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "source": "SchoolId",
+                  "target": "BlockEntityTag.SchoolId",
+                  "op": "replace"
+                },
+                {
+                  "source": "Schema",
+                  "target": "BlockEntityTag.Schema",
+                  "op": "replace"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

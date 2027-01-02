@@ -1,0 +1,69 @@
+{
+  "scope": "Persisted disposable profile bindings only. Shared keys are review candidates; context-specific actions may coexist correctly. This is not a full live-keymap scan or proof every overlap is broken.",
+  "candidate_archives": 387,
+  "primary_magic": "Iron Spells",
+  "bindings": {
+    "key.keyboard.r": [
+      "key_key.dragon_fireAttack",
+      "key_key.projecte.fire_projectile",
+      "key_key.structure_gel.open_building_tool_gui",
+      "key_key.jei.showRecipe",
+      "key_key.epicfight.switch_mode",
+      "key_keys.vampirism.action",
+      "key_key.smallships.ship_sail",
+      "key_key.actionbar.action_1",
+      "key_key.irons_spellbooks.spell_wheel",
+      "key_key.testmod.negation",
+      "key_key.sevendeadlysins.radial_menu",
+      "key_key.breathtaking_magic.flight.dash",
+      "key_key.specs_irons_spellbooks.cast_imbued",
+      "key_key.iron_spell_soul.arcane_overclock",
+      "key_key.l2mods.swap",
+      "key_key.goety.lich.magnet",
+      "key_key.goety.mount.roar"
+    ],
+    "key.keyboard.v": [
+      "key_key.projecte.charge",
+      "key_supplementaries.keybind.quiver",
+      "key_keys.vampirism.suck",
+      "key_key.aether.invisibility_toggle.desc",
+      "key_key.cataclysm.boots_ability",
+      "key_key.deeperdarker.transmit",
+      "key_key.elegant_spells.vlib",
+      "key_key.actionbar.action_3",
+      "key_key.irons_spellbooks.spellbook_cast",
+      "key_key.possession_addon.soul_hop",
+      "key_key.testmod.spell_rupture",
+      "key_key.frierenvoid.skip_cutscene",
+      "key_key.sevendeadlysins.cast_sin",
+      "key_key.zoltraak_cinematic.flight",
+      "key_key.draconicimpulse.barrel_roll",
+      "key_key.soulmysticism.activate_curio",
+      "key_key.iron_spell_soul.blood_frenzy",
+      "key_key.goety.witch.robe"
+    ],
+    "key.keyboard.h": [
+      "key_key.familiarslib.screen_key",
+      "key_key.simplytooltips.capture_gif",
+      "key_key.nemesis.chronicle",
+      "key_key.school_equipment_complements.open_grimoire",
+      "key_key.goety.witch.brewBag",
+      "key_key.goety.mount.freeRoam"
+    ]
+  },
+  "preserve": [
+    "Master Grimoire next page Mouse5 and previous page Mouse4",
+    "Player-chosen bindings must not be silently overwritten"
+  ],
+  "observed_onboarding": [
+    "Origins Human selection",
+    "Runic Classes selection",
+    "Class Enhancement selection",
+    "Simple Voice Chat guide"
+  ],
+  "next_work": [
+    "Review which class/progression systems are mandatory versus optional while preserving their content",
+    "Choose context-aware ownership for magic/combat inputs",
+    "Add reversible client layout and onboarding controls after current playability gate"
+  ]
+}

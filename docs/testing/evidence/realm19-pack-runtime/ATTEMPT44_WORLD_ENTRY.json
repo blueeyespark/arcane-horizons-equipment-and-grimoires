@@ -1,0 +1,16 @@
+{
+  "owner_sha256": "3383da5ac4ffe994db99a68a5ee0e01404ee9178e1cf73c95bd4954773da41c6",
+  "test_attempt": 44,
+  "active_archives": 380,
+  "world": "AH44 Play Check",
+  "seed": 4086049570040626393,
+  "creation_clicked": "2026-12-21T11:27:21-07:00",
+  "server_started": "11:27:25",
+  "player_joined": "11:30:11",
+  "quest_bytes": 1226958,
+  "quest_parts": 2,
+  "discovered_items": 32213,
+  "enchantments": 727,
+  "status": "Fresh-world player/server entry confirmed; initial JEI index still building. Interactive gameplay acceptance remains pending.",
+  "actual_profile_modified": false
+}

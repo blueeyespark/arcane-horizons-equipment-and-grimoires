@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-22",
+  "actual_jar_count": 383,
+  "previous_actual_jar_count": 378,
+  "added": [
+    {
+      "filename": "BiomesOPlenty-1.20.1-18.0.0.592.jar",
+      "size": 21800460,
+      "sha256": "c587b49931e62f89c2673936a5e7269c6daabb713dbcc30813cb0f76da37e01d"
+    },
+    {
+      "filename": "Corgilib-Forge-1.20.1-4.0.3.6.jar",
+      "size": 318788,
+      "sha256": "6f337ceae789bd31f39c0c4e1bfa1bc094dbfcc2d8e4eee3c8b6f50750891298"
+    },
+    {
+      "filename": "Oh-The-Biomes-Weve-Gone-Forge-1.8.3.jar",
+      "size": 19072021,
+      "sha256": "5bab546a8a2e541823f4e39eea1618adc80832c4493a9f691fe2639daa738c17"
+    },
+    {
+      "filename": "Oh-The-Trees-Youll-Grow-forge-1.20.1-1.7.4.jar",
+      "size": 181357,
+      "sha256": "f44112ed556dcde6fd01cb7f4ae8fa518e4ff167ba3554465410198dbcd27188"
+    },
+    {
+      "filename": "sparsestructures-forge-1.20.1-3.0.jar",
+      "size": 121055,
+      "sha256": "7cdd38cf72aa764cccc98c8626b434f05a488a23a1339c2b0a0de6a7edec5435"
+    }
+  ],
+  "retained_archives_byte_identical": true,
+  "candidate_target_jar_count": 385
+}

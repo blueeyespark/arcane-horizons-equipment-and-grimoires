@@ -1,0 +1,5 @@
+2026-12-18 10:02:53,186 main WARN Advanced terminal features are not available in this environment
+AH_AUTOCONFIG_PARALLEL_MAPS native registration/lookup/serialization policies retained; shared map operations synchronized
+PASS holders: original native initializer with wrapper; 80,000 concurrent publications/readbacks retained, single compute factory, null and clear semantics preserved.
+PASS guiRegistries: original native initializer with wrapper; 80,000 concurrent publications/readbacks retained, single compute factory, null and clear semantics preserved.
+PASS: exact-original AutoConfig class, frame/idempotence/disabled/unsupported controls; only two private map wrappers added. Native config and serializer methods are byte-identical; full-pack repeated startup remains separate.

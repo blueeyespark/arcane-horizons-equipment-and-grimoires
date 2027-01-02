@@ -1,0 +1,1280 @@
+{
+  "label": "attempt26-registration",
+  "utc": "2026-12-19T01:24:03.912611+00:00",
+  "pid": 2300,
+  "counts": {
+    "java.nio.DirectByteBuffer": {
+      "instances": 859,
+      "shallow_bytes": 54976
+    },
+    "java.nio.HeapByteBuffer": {
+      "instances": 552,
+      "shallow_bytes": 30912
+    },
+    "java.nio.DirectByteBuffer$Deallocator": {
+      "instances": 660,
+      "shallow_bytes": 21120
+    },
+    "net.minecraft.server.level.ServerLevel": {
+      "instances": 39,
+      "shallow_bytes": 11856
+    },
+    "[Ljava.nio.ByteBuffer;": {
+      "instances": 58,
+      "shallow_bytes": 4176
+    },
+    "net.minecraft.client.player.LocalPlayer": {
+      "instances": 1,
+      "shallow_bytes": 1328
+    },
+    "net.minecraft.server.level.ServerPlayer": {
+      "instances": 1,
+      "shallow_bytes": 1296
+    },
+    "io.netty.buffer.UnpooledByteBufAllocator$InstrumentedUnpooledUnsafeHeapByteBuf": {
+      "instances": 16,
+      "shallow_bytes": 768
+    },
+    "net.minecraft.server.level.ServerLevel$$Lambda$102735/0x000001ddf93dda28": {
+      "instances": 40,
+      "shallow_bytes": 640
+    },
+    "net.minecraft.server.level.ServerLevel$$Lambda$102739/0x000001ddf93dfb98": {
+      "instances": 40,
+      "shallow_bytes": 640
+    },
+    "net.minecraft.server.level.ServerLevel$$Lambda$102744/0x000001ddf93dadf8": {
+      "instances": 40,
+      "shallow_bytes": 640
+    },
+    "net.minecraft.server.level.ServerLevel$$Lambda$102746/0x000001ddf93d9ab0": {
+      "instances": 40,
+      "shallow_bytes": 640
+    },
+    "net.minecraft.server.level.ServerLevel$$Lambda$102747/0x000001ddf93d9cd0": {
+      "instances": 40,
+      "shallow_bytes": 640
+    },
+    "net.minecraft.server.level.ServerLevel$EntityCallbacks": {
+      "instances": 40,
+      "shallow_bytes": 640
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41140/0x000001ddf2b97518": {
+      "instances": 24,
+      "shallow_bytes": 576
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41135/0x000001ddf2b956d8": {
+      "instances": 24,
+      "shallow_bytes": 384
+    },
+    "yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch": {
+      "instances": 2,
+      "shallow_bytes": 336
+    },
+    "net.minecraft.client.multiplayer.ClientLevel": {
+      "instances": 1,
+      "shallow_bytes": 280
+    },
+    "net.minecraft.network.FriendlyByteBuf": {
+      "instances": 16,
+      "shallow_bytes": 256
+    },
+    "yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch": {
+      "instances": 1,
+      "shallow_bytes": 248
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41258/0x000001ddf2bcfdd8": {
+      "instances": 10,
+      "shallow_bytes": 240
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41267/0x000001ddf2bd6d08": {
+      "instances": 10,
+      "shallow_bytes": 240
+    },
+    "java.nio.DirectByteBufferR": {
+      "instances": 3,
+      "shallow_bytes": 192
+    },
+    "[Lnet.minecraft.server.level.ServerLevel;": {
+      "instances": 1,
+      "shallow_bytes": 176
+    },
+    "java.nio.HeapByteBufferR": {
+      "instances": 3,
+      "shallow_bytes": 168
+    },
+    "io.netty.channel.AdaptiveRecvByteBufAllocator$HandleImpl": {
+      "instances": 2,
+      "shallow_bytes": 144
+    },
+    "net.blay09.mods.balm.common.codec.ByteBufCodecs$1": {
+      "instances": 6,
+      "shallow_bytes": 144
+    },
+    "net.minecraft.client.multiplayer.ClientLevel$ClientLevelData": {
+      "instances": 2,
+      "shallow_bytes": 128
+    },
+    "net.minecraft.server.level.ServerPlayerGameMode": {
+      "instances": 2,
+      "shallow_bytes": 128
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40252/0x000001ddf2a16a58": {
+      "instances": 7,
+      "shallow_bytes": 112
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40253/0x000001ddf2a16c78": {
+      "instances": 7,
+      "shallow_bytes": 112
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$41060/0x000001ddf2b62e00": {
+      "instances": 4,
+      "shallow_bytes": 96
+    },
+    "io.netty.channel.AdaptiveRecvByteBufAllocator": {
+      "instances": 3,
+      "shallow_bytes": 96
+    },
+    "net.minecraft.network.FriendlyByteBuf$Reader$$Lambda$2453/0x000001ddedc949c0": {
+      "instances": 6,
+      "shallow_bytes": 96
+    },
+    "net.minecraft.network.FriendlyByteBuf$Writer$$Lambda$2452/0x000001ddedaa7bd0": {
+      "instances": 6,
+      "shallow_bytes": 96
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30563/0x000001ddf164f8f0": {
+      "instances": 3,
+      "shallow_bytes": 72
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30584/0x000001ddf16554e0": {
+      "instances": 3,
+      "shallow_bytes": 72
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30594/0x000001ddf165c5b0": {
+      "instances": 3,
+      "shallow_bytes": 72
+    },
+    "net.mehvahdjukaar.moonlight.core.misc.FakeServerLevel$DummyServerChunkCache": {
+      "instances": 1,
+      "shallow_bytes": 72
+    },
+    "xaero.lib.common.player.config.ServerPlayerConfigChannelData": {
+      "instances": 3,
+      "shallow_bytes": 72
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$41052/0x000001ddf2b60eb0": {
+      "instances": 4,
+      "shallow_bytes": 64
+    },
+    "io.netty.buffer.EmptyByteBuf": {
+      "instances": 2,
+      "shallow_bytes": 64
+    },
+    "io.netty.buffer.PooledByteBufAllocator": {
+      "instances": 1,
+      "shallow_bytes": 64
+    },
+    "net.createmod.catnip.render.SuperByteBufferCache$Compartment": {
+      "instances": 4,
+      "shallow_bytes": 64
+    },
+    "io.netty.channel.ServerChannelRecvByteBufAllocator$1": {
+      "instances": 1,
+      "shallow_bytes": 56
+    },
+    "net.mehvahdjukaar.moonlight.core.misc.FakeServerLevel$DummyEntityManager": {
+      "instances": 1,
+      "shallow_bytes": 56
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30556/0x000001ddf164b658": {
+      "instances": 3,
+      "shallow_bytes": 48
+    },
+    "first.lyra.compat.network.ByteBufCodecs$4": {
+      "instances": 2,
+      "shallow_bytes": 48
+    },
+    "io.netty.channel.DefaultMaxMessagesRecvByteBufAllocator$MaxMessageHandle$1": {
+      "instances": 3,
+      "shallow_bytes": 48
+    },
+    "io.netty.channel.PreferHeapByteBufAllocator": {
+      "instances": 3,
+      "shallow_bytes": 48
+    },
+    "net.blay09.mods.balm.common.codec.ByteBufCodecs$$Lambda$28528/0x000001ddf118b740": {
+      "instances": 3,
+      "shallow_bytes": 48
+    },
+    "net.blay09.mods.balm.common.codec.ByteBufCodecs$$Lambda$28532/0x000001ddf118f950": {
+      "instances": 3,
+      "shallow_bytes": 48
+    },
+    "yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch$FirstPersonLayer": {
+      "instances": 1,
+      "shallow_bytes": 48
+    },
+    "xaero.map.deallocator.ByteBufferDeallocator": {
+      "instances": 1,
+      "shallow_bytes": 40
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$43675/0x000001ddf3515d18": {
+      "instances": 2,
+      "shallow_bytes": 32
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$43679/0x000001ddf3516c20": {
+      "instances": 2,
+      "shallow_bytes": 32
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31843/0x000001ddf1844da0": {
+      "instances": 2,
+      "shallow_bytes": 32
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31849/0x000001ddf184e510": {
+      "instances": 2,
+      "shallow_bytes": 32
+    },
+    "first.lyra.compat.network.ByteBufCodecs$8": {
+      "instances": 2,
+      "shallow_bytes": 32
+    },
+    "net.minecraft.client.multiplayer.ClientLevel$$Lambda$109456/0x000001ddf9b1a638": {
+      "instances": 2,
+      "shallow_bytes": 32
+    },
+    "net.minecraft.client.multiplayer.ClientLevel$$Lambda$109463/0x000001ddf9b19a60": {
+      "instances": 2,
+      "shallow_bytes": 32
+    },
+    "net.minecraft.client.multiplayer.ClientLevel$$Lambda$109465/0x000001ddf9b20000": {
+      "instances": 2,
+      "shallow_bytes": 32
+    },
+    "net.minecraft.client.multiplayer.ClientLevel$$Lambda$109467/0x000001ddf9b20440": {
+      "instances": 2,
+      "shallow_bytes": 32
+    },
+    "net.minecraft.client.multiplayer.ClientLevel$EntityCallbacks": {
+      "instances": 2,
+      "shallow_bytes": 32
+    },
+    "net.minecraft.server.level.ServerPlayer$1": {
+      "instances": 2,
+      "shallow_bytes": 32
+    },
+    "net.minecraft.server.level.ServerPlayer$2": {
+      "instances": 2,
+      "shallow_bytes": 32
+    },
+    "xaero.common.server.MinecraftServerData": {
+      "instances": 1,
+      "shallow_bytes": 32
+    },
+    "xaero.lib.common.player.ServerPlayerData": {
+      "instances": 1,
+      "shallow_bytes": 32
+    },
+    "xaero.map.server.MinecraftServerData": {
+      "instances": 1,
+      "shallow_bytes": 32
+    },
+    "com.tickinghours.compat.ByteBufCodecs$2": {
+      "instances": 1,
+      "shallow_bytes": 24
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31897/0x000001ddf1879758": {
+      "instances": 1,
+      "shallow_bytes": 24
+    },
+    "io.netty.buffer.PooledByteBufAllocator$PoolThreadLocalCache": {
+      "instances": 1,
+      "shallow_bytes": 24
+    },
+    "io.netty.buffer.UnpooledByteBufAllocator": {
+      "instances": 1,
+      "shallow_bytes": 24
+    },
+    "io.netty.buffer.UnpooledByteBufAllocator$UnpooledByteBufAllocatorMetric": {
+      "instances": 1,
+      "shallow_bytes": 24
+    },
+    "io.netty.channel.ServerChannelRecvByteBufAllocator": {
+      "instances": 1,
+      "shallow_bytes": 24
+    },
+    "net.mehvahdjukaar.moonlight.core.misc.FakeServerLevel$ReadOlyServerLevelData": {
+      "instances": 1,
+      "shallow_bytes": 24
+    },
+    "net.minecraft.server.MinecraftServer$ReloadableResources": {
+      "instances": 1,
+      "shallow_bytes": 24
+    },
+    "xaero.lib.common.config.server.sync.ServerPlayerConfigSynchronizer": {
+      "instances": 1,
+      "shallow_bytes": 24
+    },
+    "com.aspell.aether_chronicles.player.__ASServerPlayerEvents_onGravititeFistHit_LivingHurtEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "com.aspell.aether_chronicles.player.__ASServerPlayerEvents_onGravititeRingExperience_LivingExperienceDropEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "com.mojang.util.ByteBufferTypeAdapter": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "com.tickinghours.compat.ByteBufCodecs$1": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "de.maxhenkel.voicechat.voice.server.ServerPlayerManager": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$109491/0x000001ddf9b28f00": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$109500/0x000001ddf9b2aea8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40108/0x000001ddf29bfc78": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40112/0x000001ddf29afb70": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40185/0x000001ddf29eef20": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40187/0x000001ddf29ef5a0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40189/0x000001ddf29f47f8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40194/0x000001ddf29f6698": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40197/0x000001ddf29f73b8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40203/0x000001ddf29ff970": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40211/0x000001ddf2a05858": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40217/0x000001ddf2a06b30": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40222/0x000001ddf2a0ca98": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40225/0x000001ddf2a0ddd8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40231/0x000001ddf2a0f350": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40233/0x000001ddf2a0f780": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40235/0x000001ddf2a0fbc0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40237/0x000001ddf2a14a90": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40239/0x000001ddf2a14ed0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40240/0x000001ddf2a150e8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40241/0x000001ddf2a15300": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40242/0x000001ddf2a15538": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40245/0x000001ddf2a15bb0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40246/0x000001ddf2a15dc8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40248/0x000001ddf2a161f8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40249/0x000001ddf2a16410": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40250/0x000001ddf2a16628": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.artificersalmanac.port.ByteBufCodecs$$Lambda$40251/0x000001ddf2a16840": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$40987/0x000001ddf2b3acb8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41006/0x000001ddf2b4e498": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41023/0x000001ddf2b3e228": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41028/0x000001ddf2b3f158": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41034/0x000001ddf2b5d9a0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41039/0x000001ddf2b5eaa0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41046/0x000001ddf2b3d610": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41057/0x000001ddf2b61940": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41062/0x000001ddf2b63020": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41068/0x000001ddf2b66418": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41073/0x000001ddf2b678a0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41078/0x000001ddf2b750b0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41086/0x000001ddf2b77c48": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41093/0x000001ddf2b7e090": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41101/0x000001ddf2b65a50": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41107/0x000001ddf2b866a0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41114/0x000001ddf2b8bb80": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41120/0x000001ddf2b8f808": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41150/0x000001ddf2ba0218": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellatlas.port.ByteBufCodecs$$Lambda$41158/0x000001ddf2ba6188": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30398/0x000001ddf15fe9d0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30405/0x000001ddf1608000": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30445/0x000001ddf1626ad0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30451/0x000001ddf16297e0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30457/0x000001ddf162a6b0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30463/0x000001ddf162c958": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30469/0x000001ddf162d810": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30477/0x000001ddf1630238": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30483/0x000001ddf1632980": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30488/0x000001ddf16356f8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30496/0x000001ddf1637ce8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30503/0x000001ddf1639e20": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30511/0x000001ddf163b1b8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30517/0x000001ddf163d940": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30522/0x000001ddf163e3f8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30529/0x000001ddf16439c0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30535/0x000001ddf1644930": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.spellfarersjournal.port.ByteBufCodecs$$Lambda$30546/0x000001ddf1647390": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31368/0x000001ddf177eda8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31382/0x000001ddf1784728": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31434/0x000001ddf179fac0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31444/0x000001ddf17a1e90": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31451/0x000001ddf17a5aa8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31465/0x000001ddf17a7a78": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31472/0x000001ddf17a9090": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31482/0x000001ddf17ad2a8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31488/0x000001ddf17b1820": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31497/0x000001ddf17b5c38": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31502/0x000001ddf17b6ad8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31508/0x000001ddf17b7c30": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31514/0x000001ddf17bf6f8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31520/0x000001ddf17c3308": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31526/0x000001ddf17c52d8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31534/0x000001ddf17ca2b8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31541/0x000001ddf17cfb50": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31547/0x000001ddf17d37d0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31555/0x000001ddf17d4ad8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31561/0x000001ddf17d5bc0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.kubas.tempestalmanac.port.ByteBufCodecs$$Lambda$31892/0x000001ddf18720e8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.xkmc.l2library.init.events.__BaseCapabilityEvents_onServerPlayerJoin_PlayerLoggedInEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.xkmc.l2library.init.events.__EffectSyncEvents_onServerPlayerJoin_PlayerLoggedInEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "dev.xkmc.l2library.init.events.__EffectSyncEvents_onServerPlayerLeave_PlayerLoggedOutEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19718/0x000001ddefe5d738": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19727/0x000001ddefe5fdc8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19743/0x000001ddefe66548": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19747/0x000001ddefe673b0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19755/0x000001ddefe68ae0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19758/0x000001ddefe69368": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19764/0x000001ddefe6b8d0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19769/0x000001ddefe6dcd8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19773/0x000001ddefe6ec10": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19783/0x000001ddefe70ac0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19788/0x000001ddefe71c50": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19793/0x000001ddefe72b00": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19803/0x000001ddefe78ed8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19814/0x000001ddefe7aa90": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19829/0x000001ddefe7ed10": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19837/0x000001ddefe7d218": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19845/0x000001ddefe80218": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19852/0x000001ddefe81640": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19860/0x000001ddefe82930": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19866/0x000001ddefe83e98": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19904/0x000001ddefe8ab60": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19912/0x000001ddefe8c5c0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19920/0x000001ddefe8e0e8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19925/0x000001ddefe8f1c8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19957/0x000001ddefe98f80": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19962/0x000001ddefe99ca0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19966/0x000001ddefe9afd8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19971/0x000001ddefe9ba90": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19973/0x000001ddefe9ca40": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$19976/0x000001ddefe9d8c0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$86669/0x000001ddf82e8278": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$$Lambda$86670/0x000001ddf82e8490": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$1": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "first.lyra.compat.network.ByteBufCodecs$2": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.netty.buffer.AbstractReferenceCountedByteBuf$1": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.netty.buffer.ByteBufUtil$1": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.netty.buffer.ByteBufUtil$2": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.netty.buffer.PooledByteBufAllocator$1": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.netty.buffer.PooledByteBufAllocatorMetric": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_changeBreedOutcome_BabyEntitySpawnEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_fixDragonCrits_CriticalHitEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_handleCurioUpgradeModifiers_CurioAttributeModifierEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_handleOminousEntities_EntityJoinLevelEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_handleResistanceAttributesOnSpawn_FinalizeSpawn": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_handleUpgradeModifiers_ItemAttributeModifierEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onAnvilRecipe_AnvilUpdateEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onBeforeDamageTaken_LivingDamageEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onBlockBreak_BreakEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onChangeDimensions_EntityTravelToDimensionEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onCurioChangeEvent_CurioChangeEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onDataLoaded_OnDatapackSyncEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onExperienceDroppedEvent_LivingExperienceDropEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onLevelLoaded_Load": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onLivingChangeTarget_LivingChangeTargetEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onLivingDeathEvent_LivingDeathEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onLivingEquipmentChangeEvent_LivingEquipmentChangeEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onLivingIncomingDamage_LivingAttackEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onLivingTick_LivingTickEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onPlayerChangedDimension_PlayerChangedDimensionEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onPlayerCloned_Clone": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onPlayerDropItem_ItemTossEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onPlayerLogOut_PlayerLoggedOutEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onPlayerLoggedIn_PlayerLoggedInEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onPlayerOpenContainer_Open": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onPlayerRespawn_PlayerRespawnEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onPlayerStartTrackingEntity_StartTracking": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onProjectileImpact_ProjectileImpactEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onServerStarted_ServerStartedEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onServerStoppedEvent_ServerStoppedEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onSpellTeleport_SpellTeleportEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onStartTracking_StartTracking": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_onUseItem_RightClickItem": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_preventBlockPlacement_RightClickBlock": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_preventDismount_EntityMountEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_preventPocketDimensionTeleportation_EntityTeleportEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "io.redspace.ironsspellbooks.player.__ServerPlayerEvents_useOnEntityEvent_EntityInteractSpecific": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.blay09.mods.balm.common.codec.ByteBufCodecs$$Lambda$28397/0x000001ddf1140e28": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.blay09.mods.balm.common.codec.ByteBufCodecs$$Lambda$28400/0x000001ddf114cff0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.blay09.mods.balm.common.codec.ByteBufCodecs$$Lambda$28407/0x000001ddf1144db8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.blay09.mods.balm.common.codec.ByteBufCodecs$$Lambda$28411/0x000001ddf1147098": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.blay09.mods.balm.common.codec.ByteBufCodecs$$Lambda$28415/0x000001ddf1150000": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.blay09.mods.balm.common.codec.ByteBufCodecs$$Lambda$28419/0x000001ddf1156db8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.blay09.mods.balm.common.codec.ByteBufCodecs$$Lambda$28423/0x000001ddf115d1c0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.blay09.mods.balm.common.codec.ByteBufCodecs$$Lambda$28428/0x000001ddf115ee48": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.blay09.mods.balm.common.codec.ByteBufCodecs$$Lambda$28431/0x000001ddf1161a50": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.blay09.mods.balm.common.codec.ByteBufCodecs$$Lambda$28437/0x000001ddf1162d38": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.blay09.mods.balm.common.codec.ByteBufCodecs$$Lambda$28444/0x000001ddf11645e8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.blay09.mods.balm.common.codec.ByteBufCodecs$$Lambda$28448/0x000001ddf1165e78": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.blay09.mods.balm.common.codec.ByteBufCodecs$$Lambda$28454/0x000001ddf1166d58": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.blay09.mods.balm.common.codec.ByteBufCodecs$$Lambda$28461/0x000001ddf1168218": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.createmod.catnip.render.SuperByteBufferCache": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.createmod.catnip.render.SuperByteBufferCache$$Lambda$88295/0x000001ddf8453d18": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.createmod.catnip.render.SuperByteBufferCache$$Lambda$93613/0x000001ddf8c1b190": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.mehvahdjukaar.moonlight.core.misc.FakeServerLevel$DummyProgressListener": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.client.multiplayer.ClientLevel$$Lambda$109473/0x000001ddf9b23368": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.network.FriendlyByteBuf$$Lambda$108861/0x000001ddf9a7fbb8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.network.FriendlyByteBuf$$Lambda$109380/0x000001ddf9afe7e0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.network.FriendlyByteBuf$$Lambda$109418/0x000001ddf9b0bbf0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.MinecraftServer$$Lambda$102361/0x000001ddf9368d48": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.MinecraftServer$$Lambda$102362/0x000001ddf9368f68": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.MinecraftServer$$Lambda$102364/0x000001ddf9369980": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.MinecraftServer$$Lambda$102365/0x000001ddf9369bb0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.MinecraftServer$$Lambda$103337/0x000001ddf94a5f48": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.MinecraftServer$$Lambda$103338/0x000001ddf94a6168": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.MinecraftServer$$Lambda$104102/0x000001ddf959ca78": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.MinecraftServer$$Lambda$108057/0x000001ddf9966678": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.MinecraftServer$$Lambda$108059/0x000001ddf9966ae0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.MinecraftServer$$Lambda$108060/0x000001ddf9966d28": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.MinecraftServer$$Lambda$108174/0x000001ddf997e8b0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.MinecraftServer$$Lambda$108406/0x000001ddf99ca9d0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.MinecraftServer$$Lambda$95553/0x000001ddf8e08ce0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.level.ServerLevel$$Lambda$102745/0x000001ddf93d9000": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.level.ServerLevel$$Lambda$102748/0x000001ddf93e4000": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.level.ServerLevel$$Lambda$102788/0x000001ddf93fa1c8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.level.ServerLevel$$Lambda$102789/0x000001ddf93fa400": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.level.ServerLevel$$Lambda$103252/0x000001ddf9483470": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.level.ServerLevel$$Lambda$103253/0x000001ddf94836a8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.level.ServerLevel$$Lambda$103334/0x000001ddf94a4d88": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.level.ServerLevel$$Lambda$108197/0x000001ddf9989e50": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.level.ServerLevel$$Lambda$108199/0x000001ddf998a298": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.level.ServerLevel$$Lambda$108203/0x000001ddf998b858": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.level.ServerLevel$$Lambda$108216/0x000001ddf9996098": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.level.ServerLevel$$Lambda$108218/0x000001ddf9996700": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.level.ServerLevel$EntityCallbacks$$Lambda$103592/0x000001ddf9500430": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.level.ServerLevel$EntityCallbacks$$Lambda$108826/0x000001ddf9a77cd0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.level.ServerLevel$EntityCallbacks$$Lambda$109073/0x000001ddf9ab3538": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.minecraft.server.level.ServerPlayer$$Lambda$109603/0x000001ddf9b5b0e0": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.sarpreg.sarpsspells.player.__SarpServerPlayerEvents_onBeforeDamageTaken_LivingDamageEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.sarpreg.sarpsspells.player.__SarpServerPlayerEvents_onLivingIncomingDamage_LivingAttackEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.sarpreg.sarpsspells.player.__SarpServerPlayerEvents_onProjectileImpact_ProjectileImpactEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "net.sarpreg.sarpsspells.player.__SarpServerPlayerEvents_onSpellCast_SpellOnCastEvent": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "xaero.common.server.player.ServerPlayerTickHandler": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "xaero.lib.common.player.ServerPlayerData$$Lambda$110260/0x000001ddf9c00ef8": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "xaero.lib.common.player.ServerPlayerTickHandler": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "xaero.map.server.player.ServerPlayerTickHandler": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch$$Lambda$110095/0x000001ddf9bd4b58": {
+      "instances": 1,
+      "shallow_bytes": 16
+    },
+    "yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch$$Lambda$109913/0x000001ddf9b9c600": {
+      "instances": 1,
+      "shallow_bytes": 16
+    }
+  },
+  "post_gc_heap": "2300:\n garbage-first heap   total 10485760K, used 10474562K [0x0000000580000000, 0x0000000800000000)\n  region size 8192K, 1 young (8192K), 0 survivors (0K)\n Metaspace       used 929276K, committed 936576K, reserved 1835008K\n  class space    used 207835K, committed 210688K, reserved 1048576K\n",
+  "native_memory": "2300:\n\nNative Memory Tracking:\n\n(Omitting categories weighting less than 1MB)\n\nTotal: reserved=13443MB, committed=12300MB\n       malloc: 544MB #5323290\n       mmap:   reserved=12899MB, committed=11756MB\n\n-                 Java Heap (reserved=10240MB, committed=10240MB)\n                            (mmap: reserved=10240MB, committed=10240MB) \n \n-                     Class (reserved=1039MB, committed=221MB)\n                            (classes #225988)\n                            (  instance classes #220914, array classes #5074)\n                            (malloc=15MB #420843) (peak=16MB #426296) \n                            (mmap: reserved=1024MB, committed=206MB) \n                            (  Metadata:   )\n                            (    reserved=768MB, committed=709MB)\n                            (    used=705MB)\n                            (    waste=4MB =0.61%)\n                            (  Class space:)\n                            (    reserved=1024MB, committed=206MB)\n                            (    used=203MB)\n                            (    waste=3MB =1.35%)\n \n-                    Thread (reserved=196MB, committed=12MB)\n                            (thread #197)\n                            (stack: reserved=196MB, committed=12MB)\n \n-                      Code (reserved=255MB, committed=179MB)\n                            (malloc=13MB #56767) (peak=13MB #56768) \n                            (mmap: reserved=242MB, committed=166MB) \n \n-                        GC (reserved=498MB, committed=498MB)\n                            (malloc=85MB #133754) (peak=209MB #155524) \n                            (mmap: reserved=413MB, committed=413MB) \n \n-                  Compiler (reserved=2MB, committed=2MB)\n                            (malloc=1MB #5345) (peak=2MB #5434) \n \n-                  Internal (reserved=3MB, committed=3MB)\n                            (malloc=3MB #73883) (peak=44MB #234555) \n \n-                     Other (reserved=119MB, committed=119MB)\n                            (malloc=119MB #1138) (peak=191MB #5845) \n \n-                    Symbol (reserved=140MB, committed=140MB)\n                            (malloc=138MB #3787201) (peak=139MB #3788167) \n                            (arena=2MB #1) (at peak)\n \n-    Native Memory Tracking (reserved=82MB, committed=82MB)\n                            (malloc=1MB #16252) (peak=1MB #16289) \n                            (tracking overhead=81MB)\n \n-        Shared class space (reserved=16MB, committed=12MB)\n                            (mmap: reserved=16MB, committed=12MB) \n \n-                   Tracing (reserved=16MB, committed=16MB)\n                            (malloc=16MB #3459) (peak=17MB #4936) \n \n-                    Module (reserved=5MB, committed=5MB)\n                            (malloc=5MB #18312) (peak=5MB #18736) \n \n-                 Metaspace (reserved=771MB, committed=712MB)\n                            (malloc=3MB #1224) (peak=3MB #1548) \n                            (mmap: reserved=768MB, committed=709MB) \n \n-      String Deduplication (reserved=59MB, committed=59MB)\n                            (malloc=59MB #798808) (peak=76MB #1053563) \n \n",
+  "scope": "Disposable offline client; live class histogram requests full GC. Shallow bytes are not retained sizes and this is not a long-duration leak certification.",
+  "histogram_top_classes": [
+    "   1:      45438569     1454034208  java.util.HashMap$Node (java.base@17.0.19)",
+    "   2:      23524122     1129157856  java.util.HashMap (java.base@17.0.19)",
+    "   3:      13349132      830341072  [Ljava.lang.Object; (java.base@17.0.19)",
+    "   4:      15436566      724725408  [Ljava.util.HashMap$Node; (java.base@17.0.19)",
+    "   5:       3172150      533226360  [B (java.base@17.0.19)",
+    "   6:       2485004      325100904  [I (java.base@17.0.19)",
+    "   7:      13228166      317475984  java.util.ArrayList (java.base@17.0.19)",
+    "   8:      17358343      277733488  net.minecraft.nbt.CompoundTag (minecraft@1.20.1)",
+    "   9:      10666479      255995496  java.lang.String (java.base@17.0.19)",
+    "  10:       2854874      251228912  net.minecraft.world.item.ItemStack (minecraft@1.20.1)",
+    "  11:      14912422      238598752  java.util.HashMap$EntrySet (java.base@17.0.19)",
+    "  12:       4745776      227797248  net.minecraft.client.renderer.block.model.BakedQuad (minecraft@1.20.1)",
+    "  13:       8291009      198984216  net.minecraft.nbt.ListTag (minecraft@1.20.1)",
+    "  14:       5202995      166495840  net.minecraftforge.common.util.LazyOptional (forge@47.4.28)",
+    "  15:       5423018      130152432  org.joml.Vector3f (org.joml@1.10.5)",
+    "  16:       2655540      106221600  java.util.IdentityHashMap (java.base@17.0.19)",
+    "  17:       4137040       99288960  net.minecraft.client.model.geom.ModelPart$Vertex (minecraft@1.20.1)",
+    "  18:       5427949       86847184  java.util.HashSet (java.base@17.0.19)",
+    "  19:       5336707       85387312  java.lang.Object (java.base@17.0.19)",
+    "  20:       2663382       85228224  net.minecraftforge.common.capabilities.CapabilityDispatcher (forge@47.4.28)",
+    "  21:       3520548       84493152  mezz.jei.common.ingredients.itemStacks.NormalizedTypedItemStack (jei@15.75.0.244)",
+    "  22:       3391763       81402312  java.util.Collections$UnmodifiableRandomAccessList (java.base@17.0.19)",
+    "  23:        158021       69030304  [J (java.base@17.0.19)",
+    "  24:       2663382       64176648  [Lnet.minecraftforge.common.capabilities.ICapabilityProvider; (forge@47.4.28)",
+    "  25:       2660323       63847752  io.github.edwinmindcraft.apoli.common.component.EntityLinkedItemStackImpl (apoli@1.20.1-2.9.0.8)",
+    "  26:       1476420       59056800  java.util.LinkedHashMap$Entry (java.base@17.0.19)"
+  ],
+  "candidate_sha256": "521e99d5bbf5b82bfd95145bf14d81bb786b440290458f6604cbca597450aa0c",
+  "outcome": "Grindstone generation finished; later JEI display registration retained a full heap and run was stopped without acceptance"
+}

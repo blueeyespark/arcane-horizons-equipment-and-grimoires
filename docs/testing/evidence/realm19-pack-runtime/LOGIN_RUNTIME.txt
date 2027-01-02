@@ -1,0 +1,5 @@
+2026-12-17 23:59:44,051 main WARN Advanced terminal features are not available in this environment
+AH_FTB_QUEST_SPLITTER native quest codec uses Architectury fragmentation
+AH_FTB_QUEST_BUNDLE only FTB quest sync collects native parts into a vanilla bundle
+AH_YSM_EPIC_RENDER_PASS custom YSM player pass retained; native Epic renderers and combat unchanged
+PASS: original FTB registration adds native splitter; only Architectury's collector call changes; YSM-only player-pass guard retains original Epic event body. All three native classes pass frame/idempotence/policy-preservation checks. Native network/render gameplay acceptance is separate.

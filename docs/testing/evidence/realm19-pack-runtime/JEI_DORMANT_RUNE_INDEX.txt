@@ -1,0 +1,4 @@
+2026-12-18 09:38:20,272 main WARN Advanced terminal features are not available in this environment
+AH_JEI_DORMANT_RUNE_GUARD native active rune policy retained; dormant reservations do not expand anvil recipes
+AH_JEI_DORMANT_RUNE_SKIP native Stones isAwake=false; active runes and other enchantments retain native matching
+PASS: exact original JEI matching/exception bodies preserved; frames/idempotence/disabled and unsupported layout controls pass. Native Stones isAwake getter projection verifies dormant=false, active=true, dynamic reactivation and unknown-class retention. No native Stones gameplay constructor or full JEI gameplay acceptance is claimed by this fixture.

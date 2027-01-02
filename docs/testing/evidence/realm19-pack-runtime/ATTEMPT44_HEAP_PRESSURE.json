@@ -1,0 +1,13 @@
+{
+  "owner_sha256": "3383da5ac4ffe994db99a68a5ee0e01404ee9178e1cf73c95bd4954773da41c6",
+  "test_attempt": 44,
+  "heap_gib": 9,
+  "active_archives": 380,
+  "full_collections": 31,
+  "full_gc_seconds": 66.182,
+  "old_generation_percent": 98.76,
+  "free_physical_mib": 5449,
+  "free_commit_mib": 6305,
+  "outcome": "Controlled stop of verified disposable PID8980 because repeated full-GC pressure threatened playable completion; no Java OOM claimed",
+  "next_test": "Same artifact/380jars at11GiB; speed work remains deferred"
+}

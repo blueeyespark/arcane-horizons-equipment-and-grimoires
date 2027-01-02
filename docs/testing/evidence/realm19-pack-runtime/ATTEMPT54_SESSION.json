@@ -1,0 +1,27 @@
+{
+  "attempt": 54,
+  "accepted": false,
+  "active_jars": 387,
+  "owner_sha256": "5603dc2e370ef60f196145ded009db762b6765fe6c6b2d134b9ad057ff38b008",
+  "source_commit": "0038786",
+  "initial_index_completed": true,
+  "initial_index_minutes": 21.18,
+  "exit_code": 0,
+  "exit_utc": "2026-12-22T22:03:21.333925+00:00",
+  "invalid_key_reports": 0,
+  "observation": "Native screenshot shows ordinary player arm; user-driven play followed death recovery, opened inventories/recipes, and saved and exited cleanly.",
+  "observed_play_interval": "2026-12-22 14:34:46 to 15:03:09 America/Denver",
+  "controlled_acceptance": false,
+  "limitations": [
+    "The next controlled respawn input was blocked by a temporary tool usage allowance; later play was user-driven.",
+    "This is supporting evidence, not a controlled combat, spellcasting, fresh-world or save/reload pass.",
+    "No multiplayer, all-mod functionality, smoothness or memory-leak certification."
+  ],
+  "evidence": {
+    "2026-12-22_14.35.51.png": "5aba41847d9be77217e73ab1302220c2ea152c86c750910a884bc219211203c3",
+    "client-exit-25576.json": "453b9974d626f7baff5155a83df24258b8ceeaaa7b322e308e0e0ff9d0b91520",
+    "latest.log": "6567959ed97866828d250ee877e1cb328f91d123f463d0e8599e7169cc66d85e",
+    "offline-client-console.log": "ff9be311181ae39074bd63df752299ba93ed38986f2d8b42d67b3af7c7c51882",
+    "OFFLINE_CLIENT_PROCESS.json": "3fc8ca283bf1910e8d2839b17b31470db1115ee01bb7cdb9c3ccc226653b4acb"
+  }
+}

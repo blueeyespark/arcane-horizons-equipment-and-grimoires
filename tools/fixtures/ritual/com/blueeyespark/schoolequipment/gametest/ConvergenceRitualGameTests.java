@@ -176,4 +176,79 @@ public final class ConvergenceRitualGameTests {
   });
  }
 
+
+ @GameTest(template="ritual_arena",timeoutTicks=1000) public static void raisedFocusSupportsExactRunesAndCompletes(GameTestHelper h){
+  var level=h.getLevel();
+  var base=center(h);var raised=base.above();
+  var positions=GrimoireConvergenceRitual.layoutPositions(raised,0,true,true);
+  var outer=GrimoireConvergenceRitual.layoutAddonPositions(raised,0,true);
+  h.assertTrue(positions.size()==20&&outer.size()==22&&positions.get(4).equals(raised),"Raised center changed the ritual count");
+  h.assertTrue(positions.get(0).equals(savedWorldLayout(h,0).get(0)),"A noncentral pedestal was accidentally raised");
+  placeSavedWorld(h,positions);
+  level.setBlockAndUpdate(base,com.blueeyespark.schoolequipment.gateway.GatewayRunestones.MANA_FOCUS.get().defaultBlockState());
+  var runePos=positions.get(9);var stonePos=runePos.below();
+  var wrong=ForgeRegistries.BLOCKS.getValue(new ResourceLocation("school_equipment_complements","ice_runestone"));
+  var correct=ForgeRegistries.BLOCKS.getValue(new ResourceLocation("school_equipment_complements","fire_runestone"));
+  level.setBlockAndUpdate(stonePos,wrong.defaultBlockState());
+  var p=player(h);
+  h.assertTrue(GrimoireConvergenceRitual.start(p,raised)==Start.INVALID&&MagicData.getPlayerMagicData(p).getMana()==1000,"Wrong stone funded the ritual");
+  level.setBlockAndUpdate(stonePos,correct.defaultBlockState());
+  var utility=positions.get(16);
+  level.setBlockAndUpdate(utility.below(),com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ADDON_RUNESTONE.get().defaultBlockState());
+  h.assertTrue(GrimoireConvergenceRitual.diagnostics(level,raised).isEmpty(),"Matching runestone support was rejected");
+  for(int deposit=1;deposit<=4;deposit++){
+   h.assertTrue(GrimoireConvergenceRitual.start(p,raised)==(deposit==4?Start.STARTED:Start.CHARGING),"Incorrect Mana Focus deposit result "+deposit);
+   h.assertTrue(MagicData.getPlayerMagicData(p).getMana()==1000-150*deposit,"Incorrect mana account after deposit "+deposit);
+   h.assertTrue(!((PedestalTile)level.getBlockEntity(raised)).getHeldItem().is(ModItems.MASTER_GRIMOIRE.get()),"Mana charging finished the ritual prematurely");
+  }
+  h.assertTrue(GrimoireConvergenceRitual.start(p,raised)==Start.BUSY,"Fully charged focus accepted another deposit");
+  h.runAfterDelay(920,()->{
+   h.assertTrue(((PedestalTile)level.getBlockEntity(raised)).getHeldItem().is(ModItems.MASTER_GRIMOIRE.get()),"Raised ritual failed to create the grimoire");
+   h.assertTrue(level.getBlockState(base).is(com.blueeyespark.schoolequipment.gateway.GatewayRunestones.MANA_FOCUS.get()),"Ritual destroyed the Mana Focus");
+   h.assertTrue(MagicData.getPlayerMagicData(p).getMana()==400,"Raised ritual spent a different mana cost");
+   h.succeed();
+  });
+ }
+ @GameTest(template="ritual_arena") public static void eldritchPedestalAlignsWithChalkInAllRotations(GameTestHelper h){
+  var base=center(h);var raised=base.above();
+  for(int r=0;r<4;r++){
+   var previous=GrimoireConvergenceRitual.layoutAddonPositions(raised,r,true,false);
+   var aligned=GrimoireConvergenceRitual.layoutAddonPositions(raised,r,true);
+   int slot=GrimoireConvergenceRitual.FRONT_ELDRITCH_SLOT;
+   h.assertTrue(aligned.size()==22&&new HashSet<>(aligned).size()==22,"Expected twenty original outer pedestals plus front seal");
+   var glyph=com.blueeyespark.schoolequipment.gateway.ConvergenceChalkLayout.marks(base,r).stream()
+     .filter(m->m.school()==8&&m.stroke()==com.blueeyespark.schoolequipment.gateway.ChalkStroke.GLYPH).findFirst().orElseThrow().pos();
+   var floor=aligned.get(slot).below();
+   h.assertTrue(floor.getY()==glyph.getY()&&Math.abs(floor.getX()-glyph.getX())+Math.abs(floor.getZ()-glyph.getZ())==1,"Front pedestal must sit one stone above floor beside its glyph");
+   h.assertTrue(floor.distManhattan(base)==glyph.distManhattan(base)+1,"Eldritch pedestal is not outside its chalk glyph");
+   for(int i=0;i<previous.size();i++)h.assertTrue(aligned.get(i).equals(previous.get(i)),"An original pedestal moved");
+   var all=new HashSet<>(GrimoireConvergenceRitual.layoutPositions(raised,r,true,true));
+   all.addAll(aligned.subList(1,aligned.size()));
+   h.assertTrue(all.size()==41,"Ritual must have forty-one distinct pedestals");
+  }
+  h.succeed();
+ }
+ @GameTest(template="ritual_arena",timeoutTicks=80) public static void blankStoneReversiblyMirrorsActualRune(GameTestHelper h){
+  var level=h.getLevel();var pos=center(h);
+  var stone=com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ADDON_RUNESTONE.get();
+  var block=ForgeRegistries.BLOCKS.getValue(new ResourceLocation("irons_spellbooks","pedestal"));
+  level.setBlockAndUpdate(pos,stone.defaultBlockState());level.setBlockAndUpdate(pos.above(),block.defaultBlockState());
+  var pedestal=(PedestalTile)level.getBlockEntity(pos.above());
+  var fire=new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("irons_spellbooks","fire_rune")));
+  var arcane=new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("irons_spellbooks","arcane_rune")));
+  pedestal.setHeldItem(fire.copy());
+  h.runAfterDelay(15,()->{
+   h.assertTrue(level.getBlockState(pos).getValue(com.blueeyespark.schoolequipment.gateway.AddonRunestoneBlock.FACE)==com.blueeyespark.schoolequipment.gateway.AddonRunestoneBlock.RuneFace.FIRE,"Blank stone did not mirror Fire");
+   h.assertTrue(ItemStack.matches(pedestal.getHeldItem(),fire),"Mirroring consumed the rune");pedestal.setHeldItem(arcane.copy());
+  });
+  h.runAfterDelay(30,()->{
+   h.assertTrue(level.getBlockState(pos).getValue(com.blueeyespark.schoolequipment.gateway.AddonRunestoneBlock.FACE)==com.blueeyespark.schoolequipment.gateway.AddonRunestoneBlock.RuneFace.ARCANE,"Same-charge swap did not update glyph");
+   pedestal.setHeldItem(ItemStack.EMPTY);
+  });
+  h.runAfterDelay(45,()->{
+   var state=level.getBlockState(pos);
+   h.assertTrue(state.is(stone)&&state.getValue(com.blueeyespark.schoolequipment.gateway.AddonRunestoneBlock.FACE)==com.blueeyespark.schoolequipment.gateway.AddonRunestoneBlock.RuneFace.NONE&&state.getValue(com.blueeyespark.schoolequipment.gateway.GatewayRunestones.CHARGE)==0,"Removed offering did not restore the original blank stone");
+   h.succeed();
+  });
+ }
 }

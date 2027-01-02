@@ -5,7 +5,8 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class ArcaneHorizonsNetwork {
-   private static final String VERSION = "102";
+   // Native FTB quest fragmentation requires matching shared-mod builds on both ends.
+   private static final String VERSION = "103";
    private static boolean registered;
    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation("school_equipment_complements", "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 

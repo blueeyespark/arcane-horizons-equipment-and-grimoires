@@ -6,6 +6,18 @@
 
 **Approved product direction:** [Focused Forgotten Realm](gateway/FORGOTTEN_REALM_FOCUSED_DIRECTION_2026-12-14.md). The realm is one permanent Grand Academy/Chapel and walkable grounds in a genuinely explorable nine-biome world. The Great Eight are the public curriculum and Eldritch is the sealed ninth; optional addons are Emerging Arts. **Reject** the endless, auto-growing academy sector grid as a shipping world design.
 
+## Current development milestone — unfinished content, not ready for owner playtest
+
+Newly authored after the original audit:
+- A finite **Academy Study Quadrangle** with four physically accessible paired-school classrooms and distinct clue manuscripts (all eight public schools), within the first-visit preflighted Gateway Ward. Existing saved worlds are never expanded or rewritten.
+- Actual **school spell training** near charged, authentic sanctuary structures using native Iron SpellOnCastEvent; spell provider remains authoritative, addon spells are accepted only when in the original school's registered ID. Proof expires in five minutes, is altar-bound and consumed on the first valid offhand offering and saved attunement. Research Ledger records evidence without unlocking other mods' progression.
+- Dedicated Gateway GameTests now exercise classroom layout, chest preservation, proof expiration, wrong school/altar, one-time attunement safety, and shared portals. Build checks are developer regression tools, not the owner's final integrated modpack test.
+- The Grimoire's extended rarity economy now uses **named, owner-configurable Ancient/Divine/Mythic rules and exact optional ink registry IDs**, rather than treating higher rarities as Legendary or silently substituting Common Ink. Absent provider items fail closed. All foreign JARs/configs remain unchanged.
+
+**Still unfinished and blocking the owner's content-complete test:** flagship multi-building Grand Academy larger than the Gateway Ward; substantive unique school trials, arena/boss encounters and rewards beyond the first magic-and-offering rite; lore/puzzles for sealed Eldritch ninth; distinctive custom Realm noise/terrain; enough naturally generated school discovery content and balanced rewards; complete optional addon glyph/ritual capabilities; full New Magic 234-archive runtime check. No new JAR is accepted or installed. `main` and `release/stable` are not affected.
+
+For current source: [Academy Study Quadrangle](gateway/ACADEMY_STUDY_QUADRANGLE.md), [First sanctuary attunement](gateway/SANCTUARY_ATTUNEMENT_V1.md) and [Grimoire addon compatibility](GRIMOIRE_EMERGENT_ADDON_COMPATIBILITY.md).
+
 ## Inventory: what exists and what still blocks the main branch
 
 | Candidate | Source PRs / concrete implementation | What it really does | Must finish before gameplay merge |

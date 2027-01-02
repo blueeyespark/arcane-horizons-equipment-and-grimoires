@@ -1,0 +1,15 @@
+{
+  "heap_mib": 11264,
+  "render_distance": 8,
+  "simulation_distance": 6,
+  "mipmap_levels": 0,
+  "additional_jvm_arguments": [
+    "-XX:+UseStringDeduplication",
+    "-Dmodernfix.config.mixin.perf.dynamic_resources=true"
+  ],
+  "preserve_existing_jvm_arguments": true,
+  "modify_provider_config": false,
+  "diagnostic_native_memory_tracking": false,
+  "measured_fps_improvement": false,
+  "basis": "Completed387-jar candidate54 effective configuration; native ModernFix JVM property contract verified"
+}

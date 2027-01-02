@@ -1,0 +1,6 @@
+2026-12-17 15:52:04,707 main WARN Advanced terminal features are not available in this environment
+AH_INK_LEGACY_CONSTRUCTOR_BRIDGE native modern constructor retained
+AH_INK_CONSTRUCTOR_UNSUPPORTED field layout
+AH_INK_LEGACY_CONSTRUCTOR_BRIDGE native modern constructor retained
+AH_INK_CONSTRUCTOR_UNSUPPORTED field layout
+PASS: 2 native Ink API inputs; original methods retained, constructor frames verified, idempotence and unsupported-layout controls.

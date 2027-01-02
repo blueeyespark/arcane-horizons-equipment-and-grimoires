@@ -1,0 +1,1 @@
+PASS: 50,000 distinct tagged variants retained and deduplicated with 50000 comparisons; strict add/remove/contains parity, checked-NBT fallback, wildcard modes, iterator removal and clear verified. Generic algorithm fixture; native runtime acceptance is separate.

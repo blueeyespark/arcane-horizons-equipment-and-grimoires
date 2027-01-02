@@ -1,0 +1,35 @@
+{
+  "attempt": 50,
+  "active_jars": 387,
+  "owner_sha256": "4520d538cff41c277969ea1c3b4dc474be9384feb12c5f309f6f3a6c7622cabc",
+  "accepted": false,
+  "startup_and_recipe_index_completed": true,
+  "fresh_world": "AH50 Play Check",
+  "survival": true,
+  "sole_driver_authorized": true,
+  "setups_confirmed": [
+    "Origins Human",
+    "Runic Classes Classless",
+    "Class Enhancement Civilian (no stat changes)"
+  ],
+  "native_key_guard_active": true,
+  "invalid_key_minus_one": 0,
+  "heart_rendering_observed": true,
+  "operator_status_confirmed": true,
+  "native_death_message": "ArcanePackCheck was slain by Vorekek the Patient",
+  "failure": "Tempo cooldown capability is missing for player",
+  "failure_phase": "Server player tick after death; crash report marks the player removed=KILLED",
+  "root_native_class": "com/cappleapple/temponottime/casting/CooldownManager",
+  "root_native_class_sha256": "58aef6d600e0e140f8ff0d24dbad696b00b2f2ac0c22baaa871c56f071f945c2",
+  "repairs_under_test": "Skip Tempo onPlayerTick only for removed players; do not create cooldown data or revive capabilities",
+  "combat_damage_passed": false,
+  "scroll_absorption_passed": false,
+  "save_reload_passed": false,
+  "caveats": [
+    "Injected commands during PauseScreen were not counted as tests",
+    "A sealed hostile target and neutral cow retained their health; no combat success claimed",
+    "Both newly added health mods remain installed",
+    "No multiplayer or leak-freedom certification"
+  ],
+  "crash_report_sha256": "a4f49abebcb8e58eb854723d00e8ed1dfb7a09aba25a313dec64c7943a361caa"
+}

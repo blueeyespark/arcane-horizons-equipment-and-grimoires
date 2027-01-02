@@ -1,0 +1,714 @@
+[
+  {
+    "filename": "jei-1.20.1-forge-15.75.0.244.jar",
+    "size": 6629966,
+    "sha256": "55bcbee33cae77741b98f5a62a9e2085bf12a76565f0b4d035cab635fd01445c",
+    "sha512": "dcb04b804b8bda623708f7740714ddec55d5e6bc5a657f79268c2880216f4cf2911141f61d998bb78ca5d121646a9fb5c122c686f64f2a1084ed751c3bf33910",
+    "mods": [
+      {
+        "id": "jei",
+        "version": "15.75.0.244"
+      }
+    ],
+    "dependencies": {
+      "jei": [
+        {
+          "modId": "mezz_config",
+          "mandatory": true,
+          "versionRange": "[0.6.10,1.0.0)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "mezz_config_gui",
+          "mandatory": false,
+          "versionRange": "[0.7.2,0.8)",
+          "ordering": "AFTER",
+          "side": "CLIENT"
+        },
+        {
+          "modId": "forge",
+          "mandatory": true,
+          "versionRange": "[47.0,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "minecraft",
+          "mandatory": true,
+          "versionRange": "[1.20.1, 1.20.2)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        }
+      ]
+    },
+    "source": "modrinth",
+    "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/8v3RFqan/jei-1.20.1-forge-15.75.0.244.jar",
+    "version_id": "8v3RFqan",
+    "official_hash_verified": true
+  },
+  {
+    "filename": "azurelib-neo-1.20.1-3.2.14.jar",
+    "size": 1631323,
+    "sha256": "ae202ecc10f5ad199f53e7f645921fb2cdc9b6ccd248c7ca5a8f32398ec108b1",
+    "sha512": "3aa3c194abf4db6a81ddd76ff013158dbfb713bb5f5f55bf255163fb70d18e878f2ee72a6db9dcfc0380b288f7b1115777d1a3ae7caae0c19600611a3dac822f",
+    "mods": [
+      {
+        "id": "azurelib",
+        "version": "3.2.14"
+      }
+    ],
+    "dependencies": {
+      "azurelib": [
+        {
+          "modId": "forge",
+          "mandatory": true,
+          "versionRange": "[47.1,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "minecraft",
+          "mandatory": true,
+          "versionRange": "[1.20.1, 1.20.2)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        }
+      ]
+    },
+    "source": "modrinth",
+    "url": "https://cdn.modrinth.com/data/7zlUOZvb/versions/e1F7spZk/azurelib-neo-1.20.1-3.2.14.jar",
+    "version_id": "e1F7spZk",
+    "official_hash_verified": true
+  },
+  {
+    "filename": "ysm-2.6.5-forge+mc1.20.1-release.jar",
+    "size": 63269843,
+    "sha256": "25b5e902b96f4c298690208f8b433cbc31737c23f87590354dbd86f00207bc8f",
+    "sha512": "f3b2c5e7a6928582c7af58c1011a7347558af221389d32d3727af93cdf21f8971de634be3ce62a03859f60f6272f767e037b5ae22918d6dcec37548f56664aa7",
+    "mods": [
+      {
+        "id": "yes_steve_model",
+        "version": "2.6.5-forge+mc1.20.1"
+      }
+    ],
+    "dependencies": {
+      "yes_steve_model": [
+        {
+          "modId": "forge",
+          "mandatory": true,
+          "versionRange": "[46,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "minecraft",
+          "mandatory": true,
+          "versionRange": "[1.20,1.20.2)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "tacz",
+          "mandatory": false,
+          "versionRange": "[1.0.2,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        }
+      ]
+    },
+    "source": "modrinth",
+    "url": "https://cdn.modrinth.com/data/86xjpqqS/versions/Zqooxsd2/ysm-2.6.5-forge%2Bmc1.20.1-release.jar",
+    "version_id": "Zqooxsd2",
+    "official_hash_verified": true
+  },
+  {
+    "filename": "Pehkui-3.8.2+1.20.1-forge.jar",
+    "size": 671605,
+    "sha256": "54210f454c166f65a1bcbbfe4ea52e6f73e07844a793c7132f1af4076a0f42fc",
+    "sha512": "e4660f0b5af6bfe2902ab39a6fbfa911856e0567bffc47842b482731da373afa4424b9e7cf47c61a0c2107445520475053709a6671d9eb4b7f4b55597729af3f",
+    "mods": [
+      {
+        "id": "pehkui",
+        "version": "3.8.2+1.20.1-forge"
+      }
+    ],
+    "dependencies": {},
+    "source": "modrinth",
+    "url": "https://cdn.modrinth.com/data/t5W7Jfwy/versions/SQpqSgAE/Pehkui-3.8.2%2B1.20.1-forge.jar",
+    "version_id": "SQpqSgAE",
+    "official_hash_verified": true
+  },
+  {
+    "filename": "blatium-1.20.1+0.9.jar",
+    "size": 205861,
+    "sha256": "fc7b1b9196be88f13b6e6656d4763697881e75c8f68bc658b966caf6df595e59",
+    "sha512": "d8569ac578c551f97a077cdedf384193ad050a97fe08eb6628581216b917ad6df042beb318f60c022ffc6a9c82d1546382508b50cc60a02d06bf54a5b9ae6b31",
+    "mods": [
+      {
+        "id": "blatium",
+        "version": "1.20.1+0.9"
+      }
+    ],
+    "dependencies": {
+      "blatium": [
+        {
+          "modId": "forge",
+          "mandatory": true,
+          "versionRange": "[47,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "minecraft",
+          "mandatory": true,
+          "versionRange": "1.20.1",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "mekanism",
+          "mandatory": false,
+          "versionRange": "[10.4.7, )",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "create",
+          "mandatory": false,
+          "versionRange": "[6.0.1, )",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        }
+      ]
+    },
+    "source": "modrinth",
+    "url": "https://cdn.modrinth.com/data/ToWlReoc/versions/ZZo7a53a/blatium-1.20.1%2B0.9.jar",
+    "version_id": "ZZo7a53a",
+    "official_hash_verified": true
+  },
+  {
+    "filename": "chilib-1.4.0-1.20.1.jar",
+    "size": 104319,
+    "sha256": "c589987aebd0d3410b28473f0cf3fb1eb07e5aa53d0ef93be8a44071bfc13701",
+    "sha512": "1249d024573c81ce94b29bc6829fc36c1e74b76cc960aad63508a61b580ef2e62734a18b69e6f7eaba03963b18a608aedc2c5a158edfb3b3f74c4d32dd1d9690",
+    "mods": [
+      {
+        "id": "chilib",
+        "version": "1.4.0-1.20.1"
+      }
+    ],
+    "dependencies": {
+      "chilib": [
+        {
+          "modId": "forge",
+          "mandatory": true,
+          "versionRange": "[47,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "minecraft",
+          "mandatory": true,
+          "versionRange": "[1.20.1,1.21)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        }
+      ]
+    },
+    "source": "modrinth",
+    "url": "https://cdn.modrinth.com/data/gcx8kcUA/versions/pWss6ZQO/chilib-1.4.0-1.20.1.jar",
+    "version_id": "pWss6ZQO",
+    "official_hash_verified": true
+  },
+  {
+    "filename": "aaa_particles-forge-1.20.1-2.2.3.jar",
+    "size": 5253752,
+    "sha256": "2d9e540e61feb5b7795c77014662f1556c73aee063391f1b0297ad60e62424fc",
+    "sha512": "ff772c0745b0c939825104462c7d95d3ad3617deccdb158d487b78223e2744b0ca239f413bd125a00c04ac62b087f9c952070105a95106817ce00f0d916595b6",
+    "mods": [
+      {
+        "id": "aaa_particles",
+        "version": "2.2.3"
+      }
+    ],
+    "dependencies": {
+      "aaa_particles": [
+        {
+          "modId": "forge",
+          "mandatory": true,
+          "versionRange": "[47.2.30,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "minecraft",
+          "mandatory": true,
+          "versionRange": "[1.20.1, 1.21)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        }
+      ]
+    },
+    "source": "modrinth",
+    "url": "https://cdn.modrinth.com/data/En8uHTOK/versions/9cBh3Vh8/aaa_particles-forge-1.20.1-2.2.3.jar",
+    "version_id": "9cBh3Vh8",
+    "official_hash_verified": true
+  },
+  {
+    "filename": "cosmeticarmorreworked-1.20.1-v1a.jar",
+    "size": 88752,
+    "sha256": "c790e8671625b05ec0aa19272e0ea74ea95619f953e3c6f39a6736af0d386804",
+    "sha512": "85bd5946cbbed8fa4cf2d98b3001ea578a2c312a5844553b01c78365de50f31961cb1f21be187fccec36bdb4947cea3b0b131836df0ee0cbdb0a5ac30d4155f6",
+    "mods": [
+      {
+        "id": "cosmeticarmorreworked",
+        "version": "1.20.1-v1a"
+      }
+    ],
+    "dependencies": {
+      "cosmeticarmorreworked": [
+        {
+          "modId": "forge",
+          "mandatory": true,
+          "versionRange": "[47,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        }
+      ]
+    },
+    "source": "curseforge",
+    "project_id": 237307,
+    "file_id": 4600191,
+    "url": "https://edge.forgecdn.net/files/4600/191/cosmeticarmorreworked-1.20.1-v1a.jar",
+    "official_size_and_download_origin_verified": true,
+    "official_hash_verified": false
+  },
+  {
+    "filename": "forgotten-gods-1.20.1-forge-1.5.1.jar",
+    "size": 403990,
+    "sha256": "8f7246d4418801a607cef841198e2ff775c59fd4669e59dd3e4800ac9c73aba3",
+    "sha512": "4a8a92af4e6f5775784d114f532b6248b9f4402d416c017827bd6d25006a2fcfb690e85b75e9ccd44676f521d9e2f76cd0b0b634689862dd04a10a39bbf4b6f7",
+    "mods": [
+      {
+        "id": "forgottengods",
+        "version": "1.5.1"
+      }
+    ],
+    "dependencies": {
+      "forgottengods": [
+        {
+          "modId": "forge",
+          "mandatory": true,
+          "versionRange": "[47.4.10,48)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "minecraft",
+          "mandatory": true,
+          "versionRange": "[1.20.1,1.20.2)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        }
+      ]
+    },
+    "source": "curseforge",
+    "project_id": 1813522,
+    "file_id": 9675686,
+    "url": "https://edge.forgecdn.net/files/9675/686/forgotten-gods-1.20.1-forge-1.5.1.jar",
+    "official_size_and_download_origin_verified": true,
+    "official_hash_verified": false
+  },
+  {
+    "filename": "HealthLimitFix-1.0.0-forge-1.20.1.jar",
+    "size": 4689,
+    "sha256": "0df504cb2c0c540e712097320d8ca7863910336704c778a64ba6a79d65c4ccc5",
+    "sha512": "f28b8e8a33435974f37cb46c33153564326acbd749699d6addd406eb71e06f1fb47808f8599d2e9d3daf19753891ac47eb8a394688a802feb1b24b592bab3c55",
+    "mods": [
+      {
+        "id": "healthlimitfix",
+        "version": "1.0.0"
+      }
+    ],
+    "dependencies": {
+      "healthlimitfix": [
+        {
+          "modId": "forge",
+          "mandatory": true,
+          "versionRange": "[47,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "minecraft",
+          "mandatory": true,
+          "versionRange": "[1.20.1,1.21)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "attributefix",
+          "mandatory": true,
+          "versionRange": "[21.0.1,22)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        }
+      ]
+    },
+    "source": "curseforge",
+    "project_id": 1760881,
+    "file_id": 9295893,
+    "url": "https://edge.forgecdn.net/files/9295/893/HealthLimitFix-1.0.0-forge-1.20.1.jar",
+    "official_size_and_download_origin_verified": true,
+    "official_hash_verified": false
+  },
+  {
+    "filename": "runicskills-2.4.8.jar",
+    "size": 3633112,
+    "sha256": "ec102a14f4796e23293f232cd8eda373dbe82a47c7cc83435ed9a24d5c282cd6",
+    "sha512": "4fcae8e48b637c093a647bf4a40183e0d93465d859134334a3d59e8ea158733915139fc543415f1b973921e18428fe29eb2b0bc9a1c0b3f10bc1a0c332ba27bb",
+    "mods": [
+      {
+        "id": "runicskills",
+        "version": "2.4.8"
+      }
+    ],
+    "dependencies": {
+      "runicskills": [
+        {
+          "modId": "forge",
+          "mandatory": true,
+          "versionRange": "[47,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "minecraft",
+          "mandatory": true,
+          "versionRange": "[1.20.1,1.21)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "yet_another_config_lib_v3",
+          "mandatory": false,
+          "versionRange": "[3.4.2,)",
+          "ordering": "AFTER",
+          "side": "CLIENT"
+        },
+        {
+          "modId": "kubejs",
+          "mandatory": false,
+          "versionRange": "[2001,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "rhino",
+          "mandatory": false,
+          "versionRange": "[2001,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "ars_nouveau",
+          "mandatory": false,
+          "versionRange": "[4.0,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "attributeslib",
+          "mandatory": false,
+          "versionRange": "[1.3.0,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "apotheosis",
+          "mandatory": false,
+          "versionRange": "[7.0.0,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "ftbquests",
+          "mandatory": false,
+          "versionRange": "[2001.4,2002.0)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "irons_spellbooks",
+          "mandatory": false,
+          "versionRange": "[1.20.1-3.16.3,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "placebo",
+          "mandatory": false,
+          "versionRange": "[8.6.3,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "curios",
+          "mandatory": false,
+          "versionRange": "[5.9.1,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "bettercombat",
+          "mandatory": false,
+          "versionRange": "[1.8.5,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "spartanweaponry",
+          "mandatory": false,
+          "versionRange": "[3.2.1,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "l2tabs",
+          "mandatory": false,
+          "versionRange": "[0.3.3,)",
+          "ordering": "AFTER",
+          "side": "CLIENT"
+        },
+        {
+          "modId": "pointblank",
+          "mandatory": false,
+          "versionRange": "[1.5.12,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "tacz",
+          "mandatory": false,
+          "versionRange": "[1.0.2,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "cgm",
+          "mandatory": false,
+          "versionRange": "[1.4.17,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "scguns",
+          "mandatory": false,
+          "versionRange": "[0.1.5,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "legendarytabs",
+          "mandatory": false,
+          "versionRange": "[1.20.1-2.0,)",
+          "ordering": "AFTER",
+          "side": "CLIENT"
+        },
+        {
+          "modId": "minecolonies",
+          "mandatory": false,
+          "versionRange": "[1.1,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "mcareputation",
+          "mandatory": false,
+          "versionRange": "[0,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "parcool",
+          "mandatory": false,
+          "versionRange": "[0,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        }
+      ]
+    },
+    "source": "curseforge",
+    "project_id": 1516283,
+    "file_id": 10319106,
+    "url": "https://edge.forgecdn.net/files/10319/106/runicskills-2.4.8.jar",
+    "official_size_and_download_origin_verified": true,
+    "official_hash_verified": false
+  },
+  {
+    "filename": "youkaishomecoming-2.7.3.jar",
+    "size": 6312736,
+    "sha256": "7741dae22858966f60b8da96e89c51fa683d6d2d11de70f0f1ed57b616735db2",
+    "sha512": "054a55ca6a173b848114042eeb7bf060f31295e13217bde246eeca5090f6a1dd2aaedb30c40e18e7ddbb710883240300adf323b9a815ec811881e56e956b820a",
+    "mods": [
+      {
+        "id": "youkaishomecoming",
+        "version": "2.7.3"
+      }
+    ],
+    "dependencies": {
+      "youkaishomecoming": [
+        {
+          "modId": "forge",
+          "mandatory": true,
+          "versionRange": "[47.1,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "minecraft",
+          "mandatory": true,
+          "versionRange": "[1.20,1.21)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "farmersdelight",
+          "mandatory": true,
+          "versionRange": "[1.20.1-1.3,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "touhou_little_maid",
+          "mandatory": false,
+          "versionRange": "[1.1.9,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "l2harvester",
+          "mandatory": true,
+          "versionRange": "[0.1.1,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        }
+      ]
+    },
+    "source": "curseforge",
+    "project_id": 957437,
+    "file_id": 9865056,
+    "url": "https://edge.forgecdn.net/files/9865/56/youkaishomecoming-2.7.3.jar",
+    "official_size_and_download_origin_verified": true,
+    "official_hash_verified": false
+  },
+  {
+    "filename": "meetyourfight-1.20.1-1.6.0.jar",
+    "source": "modrinth",
+    "url": "https://cdn.modrinth.com/data/D9r5EYDa/versions/t2HPINVy/meetyourfight-1.20.1-1.6.0.jar",
+    "version_id": "t2HPINVy",
+    "official_hash_verified": true,
+    "size": 23674627,
+    "sha256": "c4c2bc30f7bd05dc097b1dc93611349788d3bce358a9278ba750c5eb8991d8ac",
+    "sha512": "0c2abcb9a756803b924f8be21b64222fa5cdf1f54a6827a3fd122acc5ed505d8428b7fd3e153c18a2526b252c14ad1cf759685d30bd6ecb1c89a5ec05074becf",
+    "mods": [
+      {
+        "modId": "meetyourfight",
+        "version": "${file.jarVersion}",
+        "displayName": "Meet Your Fight",
+        "displayURL": "https://modrinth.com/mod/meet-your-fight",
+        "credits": "JTK22 for the Haunted Bell texture, Monkey Warhol, Guifrog, Kain Vinosec, PinpinNeon for their respective songs (resp. CC BY, CC BY, used under licence, commissionned for this mod)",
+        "authors": "Lykrast",
+        "description": "Adds several bosses to fight, each giving you access to unique goodies, such as weapons, armors or curios. Theses bosses won't come to you on their own though, to call them you need to craft the appropriate summoning item.\n"
+      }
+    ],
+    "dependencies": {
+      "meetyourfight": [
+        {
+          "modId": "forge",
+          "mandatory": true,
+          "versionRange": "[42,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "minecraft",
+          "mandatory": true,
+          "versionRange": "[1.19.1,]",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "curios",
+          "mandatory": true,
+          "versionRange": "[1.19-5.1.0.1,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        }
+      ]
+    }
+  },
+  {
+    "filename": "mezz_config-1.20.1-forge-0.7.4.jar",
+    "size": 386919,
+    "sha256": "53946363c89c0bc6cb164f73617a8b32e1796ed46b051abec8230ad29780d249",
+    "sha512": "e7aeee5da78a1d571c89cafb907f60acf33527cf99fd18b44209bbad1bc907eba9a9a920687786dfd1abf00944e7a1400c764c36089aabe307110c526b884bac",
+    "source": "modrinth",
+    "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/MoVMSmoS/mezz_config-1.20.1-forge-0.7.4.jar",
+    "version_id": "MoVMSmoS",
+    "release_channel": "beta",
+    "official_hash_verified": true,
+    "mods": [
+      {
+        "modId": "mezz_config",
+        "version": "0.7.4",
+        "displayName": "MezzConfig",
+        "displayURL": "https://github.com/mezz/MezzConfig",
+        "logoFile": "mezz_config-icon.png",
+        "authors": "mezz",
+        "displayTest": "IGNORE_SERVER_VERSION",
+        "description": "Lightweight client and server-authoritative config support for Minecraft mods.\n"
+      }
+    ],
+    "dependencies": {
+      "mezz_config": [
+        {
+          "modId": "forge",
+          "mandatory": true,
+          "versionRange": "[47.0,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "minecraft",
+          "mandatory": true,
+          "versionRange": "[1.20.1]",
+          "ordering": "NONE",
+          "side": "BOTH"
+        }
+      ]
+    }
+  },
+  {
+    "filename": "starguardian-1.0.8.jar",
+    "size": 34170482,
+    "sha256": "a4f2dac39667e4cf023d5ff4e358dfaa5c10974c21de940dd8e088e21f5f985a",
+    "sha512": "3a8c95c2133b0dc724c72a62564ce7c72deddd9f9b9dad76ebf9b61f1ea55c523dea8f6596bba6a2cf315061913196c0460b7054432a966bf3a7b6ea45c4ad4b",
+    "source": "curseforge",
+    "url": "https://edge.forgecdn.net/files/10339/906/starguardian-1.0.8.jar",
+    "project_id": 1871416,
+    "file_id": 10339906,
+    "official_hash_verified": false
+  },
+  {
+    "filename": "smallships-2.0.2-forge-1.20.1.jar",
+    "size": 2964478,
+    "sha256": "9296279c692e424bbd358bc37170708828ddb4c4f683a2074b5e9dfa867d13c8",
+    "source": "curseforge",
+    "url": "https://edge.forgecdn.net/files/9206/1/smallships-2.0.2-forge-1.20.1.jar",
+    "project_id": 450659,
+    "file_id": 9206001,
+    "official_hash_verified": false
+  }
+]

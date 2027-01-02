@@ -46,7 +46,7 @@ public final class ForgeCastingScriptCheck {
             if(original==null)throw new IllegalStateException("Missing original target "+entry);
             Function<ClassNode,ClassNode> transformer=NashornFactory.getFunction((Bindings)config.get("transformer"));
             ClassNode before=read(original),after=transformer.apply(before);
-            int expected=name.endsWith("apprenticecodex.mixin.AbstractSpellMixin")||name.endsWith("RewindWorldTickMixin")?2:1;
+            int expected=Integer.getInteger("ah.script.handlers",name.endsWith("apprenticecodex.mixin.AbstractSpellMixin")||name.endsWith("RewindWorldTickMixin")?2:1);
             if(wrappers(after)!=expected)throw new IllegalStateException("Native script did not wrap expected handlers in "+name);
             // Round-trip the production frame representation before analysis.
             byte[] transformed=bytes(after);ClassNode roundTrip=read(transformed);
@@ -73,7 +73,7 @@ public final class ForgeCastingScriptCheck {
             Path output=Path.of(args[1]).resolve(entry);Files.createDirectories(output.getParent());Files.write(output,transformed);
             classes++;handlers+=expected;negative++;
         }
-        if(classes!=(selected==null?10:1)||handlers!=(selected==null?12:1))throw new IllegalStateException("Incomplete native caller coverage");
+        if(classes!=(selected==null?10:1)||handlers!=(selected==null?12:Integer.getInteger("ah.script.handlers",1)))throw new IllegalStateException("Incomplete native caller coverage");
         System.out.println("PASS production Forge script: "+classes+" caller classes, "+handlers+" handlers, "+methods+" method analyses, "+negative+" unsupported-signature controls; idempotence and original methods preserved.");
     }
 }

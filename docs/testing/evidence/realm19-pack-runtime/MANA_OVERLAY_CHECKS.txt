@@ -1,0 +1,3 @@
+2026-12-17 16:05:01,765 main WARN Advanced terminal features are not available in this environment
+AH_RECOLOR_MANA_OPERATION_COMPOSITION original texture/text/color policies retained
+PASS: four receiver-aware mana wrappers; original policies preserved, ASM/frame verification, idempotence and unsupported-signature controls.

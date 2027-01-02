@@ -1,0 +1,9 @@
+{
+  "mezz/jei/library/recipes/collect/RecipeMap.class": "18852a3846bde95b1ed1ec902b80a469a22b608ef7f5defb70e46a7cfe6c6b00",
+  "mezz/jei/library/plugins/vanilla/ingredients/ItemStackHelper.class": "1f3903585e5d29ea1cef7b69207999dc57267c8dc9ffc539a718bbe3bfbdfbf6",
+  "mezz/jei/library/ingredients/subtypes/SubtypeManager.class": "d853693d598a8ea22b86620b9b0986517f459f0aa868725fa542dfd2b9f2723d",
+  "mezz/jei/library/ingredients/subtypes/SubtypeInterpreters.class": "b2d3ca8770af79a6d2383f49c911890dc99fad95322436d6f3736501c45861e9",
+  "mezz/jei/library/ingredients/subtypes/LegacyInterpreterAdapter.class": "9ac7b3eff1f4325adc0435cd8de4a166a7061a41089dbfe2c3bfb7412d9fe04d",
+  "mezz/jei/common/util/StackHelper.class": "acb4e6054538d0493f2a4815e6a8c174b5bdd9465d075b2df36ecc93e3e8381f",
+  "io/redspace/ironsspellbooks/jei/ScrollJeiInterpreter.class": "a647d1c6a2a2c0b944f9ce17b668b2683adf48d37a5b4890b89f3e15f1ec08dc"
+}

@@ -1,0 +1,49 @@
+{
+  "utc": "2026-12-19T08:36:18.559375+00:00",
+  "scope": "Only duplicate generated upload ZIPs removed; existing remote assets and receipts retained; all individual original mod jars unchanged.",
+  "removed": [
+    {
+      "filename": "new-magic-365-actual-jars-part-01.zip",
+      "bytes": 886487171,
+      "sha256": "92d98290a1fb8d993d6550654ec9a6baaec953e4e59bac5df9f11d21e9864893",
+      "release_id": 487081663
+    },
+    {
+      "filename": "new-magic-365-actual-jars-part-02.zip",
+      "bytes": 857399741,
+      "sha256": "8a10d6c2decea52bc8a3107854566d5ca308b5fd87caf5625f95c2b6539e2c52",
+      "release_id": 487081663
+    },
+    {
+      "filename": "new-magic-365-actual-jars-part-03.zip",
+      "bytes": 415265749,
+      "sha256": "eae51e9dc73950644354b164e71afb5a87d92bd0ac41d6a325e537203e4d0604",
+      "release_id": 487081663
+    },
+    {
+      "filename": "github-realm19-handoff/new-magic-realm19-365-jars-part-01.zip",
+      "bytes": 886581112,
+      "sha256": "855dbd919db408dee95c88ca8a58c6855af44f9f0a4ea6964d402fd20ec4d97d",
+      "release_id": 487453839
+    },
+    {
+      "filename": "github-handoff-2026-12-15\\New-Magic-0.8.0-ALL-227-ACTUAL-JARS.zip",
+      "bytes": 1169751119,
+      "sha256": "9b288b1806e6e662b6bb4c439803172a7413937f9c8a29fe594e7c272e91b4a0",
+      "release_id": 483752841
+    },
+    {
+      "filename": "github-handoff-2026-12-15-gateway16\\New-Magic-0.9.0-march-stability-ALL-234-ACTUAL-JARS.zip",
+      "bytes": 1205065229,
+      "sha256": "b731f3e1471c8f0280f2052129e1e0ac55b5d99778e157b047c6e60a88dbef63",
+      "release_id": 484142236
+    },
+    {
+      "filename": "github-handoff-2026-12-15-gateway17\\New-Magic-0.10.0-latest-gpt-book-ALL-234-ACTUAL-JARS.zip",
+      "bytes": 1205092059,
+      "sha256": "a757ef00face26bb89507b0a54439bffcbaab9dfce9a1a6bcee384bee2611045",
+      "release_id": 484187693
+    }
+  ],
+  "free_bytes": 3531694080
+}

@@ -17,35 +17,44 @@ public final class GrimoireLocator {
       return !stack.isEmpty() && stack.is((Item) ModItems.MASTER_GRIMOIRE.get());
    }
 
+   /** Server actions must not resolve someone else's bound Master Grimoire,
+    * even when a packet names its BookId directly.
+    */
+   public static boolean accessible(Player player, ItemStack stack) {
+      if (!isMaster(stack)) return false;
+      UUID soulbound = GrimoireSoulbind.boundOwner(stack);
+      return soulbound == null || soulbound.equals(player.getUUID());
+   }
+
    public static Optional<ItemStack> findMaster(Player player) {
       // A book visibly held by the player is the least surprising target.  Older builds
       // preferred Curios, which made the catalog operate on a second equipped copy while
       // the player was looking at the copy in their hand.
-      if (isMaster(player.getMainHandItem())) {
+      if (accessible(player, player.getMainHandItem())) {
          return Optional.of(player.getMainHandItem());
       }
-      if (isMaster(player.getOffhandItem())) {
+      if (accessible(player, player.getOffhandItem())) {
          return Optional.of(player.getOffhandItem());
       }
       Optional<ItemStack> equipped = CuriosApi.getCuriosInventory(player).resolve()
-         .flatMap(handler -> handler.findFirstCurio((Item) ModItems.MASTER_GRIMOIRE.get()))
+         .flatMap(handler -> handler.findCurios(stack -> accessible(player, stack)).stream().findFirst())
          .map(result -> result.stack());
       if (equipped.isPresent()) return equipped;
       for (ItemStack stack : player.getInventory().items) {
-         if (isMaster(stack)) return Optional.of(stack);
+         if (accessible(player, stack)) return Optional.of(stack);
       }
       return Optional.empty();
    }
 
    public static Optional<ItemStack> findMaster(Player player, UUID id) {
-      if (matches(player.getMainHandItem(), id)) return Optional.of(player.getMainHandItem());
-      if (matches(player.getOffhandItem(), id)) return Optional.of(player.getOffhandItem());
+      if (matches(player, player.getMainHandItem(), id)) return Optional.of(player.getMainHandItem());
+      if (matches(player, player.getOffhandItem(), id)) return Optional.of(player.getOffhandItem());
       Optional<ItemStack> equipped = CuriosApi.getCuriosInventory(player).resolve()
-         .flatMap(handler -> handler.findCurios(stack -> matches(stack, id)).stream().findFirst())
+         .flatMap(handler -> handler.findCurios(stack -> matches(player, stack, id)).stream().findFirst())
          .map(result -> result.stack());
       if (equipped.isPresent()) return equipped;
       for (ItemStack stack : player.getInventory().items) {
-         if (matches(stack, id)) return Optional.of(stack);
+         if (matches(player, stack, id)) return Optional.of(stack);
       }
       // Old books had no permanent id. Client and server can derive different temporary ids while
       // inventory NBT is being synchronized, so safely adopt the requested id when there is only
@@ -64,8 +73,8 @@ public final class GrimoireLocator {
       return legacy.size() == 1 ? Optional.of(legacy.get(0)) : Optional.empty();
    }
 
-   private static boolean matches(ItemStack stack, UUID id) {
-      return isMaster(stack) && GrimoireData.bookId(stack).equals(id);
+   private static boolean matches(Player player, ItemStack stack, UUID id) {
+      return accessible(player, stack) && GrimoireData.bookId(stack).equals(id);
    }
 
    public static Optional<ItemStack> findSource(Player player) {

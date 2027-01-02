@@ -1,0 +1,28 @@
+{
+  "owner_sha256": "3383da5ac4ffe994db99a68a5ee0e01404ee9178e1cf73c95bd4954773da41c6",
+  "failure": "World setup: native model registry cannot deserialize legacy static model kind",
+  "repair": "Private JSON migration: static to tetra:grid_texture; old draw/item/loaded labels to tetra:filtered_grid_texture with original label preserved as filter",
+  "preservation": "All22 original legacy model entries retain every other field and resolve original PNG assets. No foreign archive/resource edits; native parser, validation and unknown-type errors retained.",
+  "fixtures": [
+    {
+      "fixture": "ForgeTetraModelScriptCheck",
+      "category": "native_forge_script",
+      "options": [],
+      "passed": true,
+      "script": "arcane_horizons_tetra_models.js",
+      "script_sha256": "679f79368e591563b8d2512954c14a9faa9405ec4d06612005f6dba197ec9fae",
+      "output": "2026-12-21 11:20:03,019 main WARN Advanced terminal features are not available in this environment\nAH_TETRA_MODEL_SCHEMA legacy texture/state discriminators migrated in private JSON copies; all native model parsing and unknown-type errors retained\nPASS: exact native JSON ingress only; original model registry/field parsing/unknown-type error bodies byte-identical after undoing3 instructions; frames/idempotence/disabled/unsupported controls pass.\n"
+    },
+    {
+      "fixture": "TetraLegacyModelSchemaCheck",
+      "category": "algorithm_fixture",
+      "options": [],
+      "passed": true,
+      "script": "arcane_horizons_tetra_models.js",
+      "script_sha256": "679f79368e591563b8d2512954c14a9faa9405ec4d06612005f6dba197ec9fae",
+      "output": "PASS: all22 original addon legacy model entries migrated losslessly; original PNG assets resolve; texture paths, transforms, colors, state labels and other fields retained; private-copy isolation/idempotence/native/unknown/malformed/mixed-schema fallbacks pass. Optional Ars item classes are absent from this pack and not gameplay-certified.\n"
+    }
+  ],
+  "optional_ars": "Ars Nouveau is absent. Its legacy ModuleModel item API remains future work; parsing resources does not certify absent optional item classes.",
+  "gameplay": "Pending actual380-jar play check"
+}

@@ -1,0 +1,12 @@
+package net.minecraftforge.coremod;
+import java.nio.file.*;import java.util.*;import java.util.function.Function;import java.util.jar.*;import javax.script.*;import org.objectweb.asm.*;import org.objectweb.asm.tree.*;import org.objectweb.asm.tree.analysis.*;
+public class ForgeColonyDiscoveryScriptCheck {
+ static ClassNode read(byte[] b){var n=new ClassNode();new ClassReader(b).accept(n,0);return n;}static byte[] bytes(ClassNode n){var w=new ClassWriter(0);n.accept(w);return w.toByteArray();}static void require(boolean b,String m){if(!b)throw new IllegalStateException(m);}
+ public static void main(String[] args)throws Exception{
+  var engine=NashornFactory.createEngine();engine.eval(Files.readString(Path.of(args[0])));var defs=(Bindings)((Invocable)engine).invokeFunction("initializeCoreMod");var d=(Bindings)defs.values().iterator().next();Function<ClassNode,ClassNode> transform=NashornFactory.getFunction((Bindings)d.get("transformer"));byte[] original;
+  try(var z=new JarFile(args[1])){original=z.getInputStream(z.getJarEntry("com/minecolonies/api/compatibility/CompatibilityManager.class")).readAllBytes();}
+  var before=read(original);var after=transform.apply(read(original));int changes=0;for(var m:after.methods){new Analyzer<BasicValue>(new BasicVerifier()).analyze(after.name,m);for(var x:m.instructions){if(x instanceof TypeInsnNode t&&t.desc.equals("com/blueeyespark/schoolequipment/compat/MinecoloniesDiscoverySet")){require(m.name.equals("discoverAllItems"),"Wrong method changed");t.desc="java/util/HashSet";changes++;}if(x instanceof MethodInsnNode c&&c.owner.equals("com/blueeyespark/schoolequipment/compat/MinecoloniesDiscoverySet")){c.owner="java/util/HashSet";changes++;}}}
+  require(changes==2&&Arrays.equals(bytes(before),bytes(after)),"Native discovery policies or other collections changed");var once=transform.apply(read(original));require(Arrays.equals(bytes(once),bytes(transform.apply(once))),"Not idempotent");
+  var negative=read(original);for(var m:negative.methods)if(m.name.equals("discoverAllItems")){m.name="differentLayout";break;}byte[] untouched=bytes(negative);require(Arrays.equals(untouched,bytes(transform.apply(negative))),"Unknown layout changed");System.out.println("PASS: only temporary discovery seen-set constructor changes; native item policies, limits and other containers retained, frames/idempotence/unknown-layout controls verified.");
+ }
+}

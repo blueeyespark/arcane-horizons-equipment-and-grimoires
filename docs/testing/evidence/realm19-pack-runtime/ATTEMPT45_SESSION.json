@@ -1,0 +1,43 @@
+{
+  "attempt": 45,
+  "artifact_sha256": "3383da5ac4ffe994db99a68a5ee0e01404ee9178e1cf73c95bd4954773da41c6",
+  "active_jars": 380,
+  "session_driver": "owner-driven world session; controlled feature acceptance pending",
+  "invalid_key_reports": 78724,
+  "events": {
+    "Finished discovering items": [
+      "[11:48:55] [Server thread/INFO] [minecolonies/]: Finished discovering items 32213"
+    ],
+    "Starting integrated": [
+      "[11:47:55] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1"
+    ],
+    "joined the game": [
+      "[11:49:37] [Server thread/INFO] [minecraft/MinecraftServer]: ArcanePackCheck joined the game"
+    ],
+    "JEI started": [
+      "[11:49:45] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI..."
+    ],
+    "JEI finished": [
+      "[12:15:54] [Render thread/INFO] [me.je.co.ut.LoggedTimer/]: Starting JEI took 26.16 minutes"
+    ],
+    "Stopping server": [
+      "[13:28:52] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+    ],
+    "Saving players": [
+      "[13:28:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players"
+    ],
+    "Stopping!": [
+      "[13:29:23] [Render thread/INFO] [minecraft/Minecraft]: Stopping!"
+    ]
+  },
+  "exit_record": {
+    "pid": 24772,
+    "scope": "Exit status only; no command line, account data or game-state changes.",
+    "opened": true,
+    "wait_status": 0,
+    "exit_code": 0,
+    "exit_code_hex": "0x00000000",
+    "utc": "2026-12-21T20:29:25.878527+00:00"
+  },
+  "accepted_for_install": false
+}

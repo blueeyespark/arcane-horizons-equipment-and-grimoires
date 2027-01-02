@@ -1,0 +1,9 @@
+{
+  "center": "irons_spellbooks:nature",
+  "cardinal": {
+    "north": "irons_spellbooks:holy",
+    "east": "irons_spellbooks:nature",
+    "south": "irons_spellbooks:ice",
+    "west": "irons_spellbooks:evocation"
+  }
+}

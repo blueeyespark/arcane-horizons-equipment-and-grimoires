@@ -1,0 +1,7 @@
+2026-12-17 15:46:40,315 main WARN Advanced terminal features are not available in this environment
+AH_GAIA_CORAL_API_COMPOSITION four native colors retained
+AH_GAIA_CORAL_API_COMPOSITION four native colors retained
+AH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/entity/SummonedSiren
+AH_PACK_API_NAMESPACE_COMPOSITION com/rinko1231/gogspells/compat/traveloptics/entity/SummonedSiren
+AH_GAIA_CORAL_API_COMPOSITION four native colors retained
+PASS: original Gaia siren; four colors and native constructor arguments, no obsolete references, frame verification, idempotence, disabled-companion and unsupported-signature controls.

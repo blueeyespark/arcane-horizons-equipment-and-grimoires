@@ -1,0 +1,26 @@
+{
+  "attempt": 53,
+  "accepted": false,
+  "active_jars": 387,
+  "owner_sha256": "526149b94aeab93daf6ebb739c4840eb756fa8f0e07408a9a3b55a0cdd16a87a",
+  "initial_index_completed": true,
+  "initial_index_minutes": 21.4,
+  "windows_commit_failure": false,
+  "invalid_key_reports": 0,
+  "failed_path": [
+    "Starguardian StellarEquipment.tick/apply",
+    "Iron MagicData.getMana",
+    "Tempo MagicDataMixin reportAvailableCastingReserve",
+    "CooldownManager.manaCompatibility/usedCastingReserve",
+    "missing removed-player capability"
+  ],
+  "previous_tick_guard_active": true,
+  "root": "A separate mana-read hook queries invalidated capabilities after death; do not patch every consumer",
+  "next_repair": "Return from the reviewed Tempo mana injector for removed players so Iron native mana getter remains uncanceled; preserve all live reserve rules",
+  "caveats": [
+    "No normal-model visual/combat/book/respawn success claimed",
+    "Native timing/index completion is not gameplay acceptance",
+    "All387 archives retained"
+  ],
+  "crash_report_sha256": "cd07fab9f21cce9014d469573ffa175a27ba633ee2fa48f857dc379f9e488004"
+}

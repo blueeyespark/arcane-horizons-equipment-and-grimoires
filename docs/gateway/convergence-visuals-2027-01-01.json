@@ -1,0 +1,64 @@
+{
+  "reason": "User-approved Convergence redesign: native lightning glyph retains its silhouette but uses violet-blue, blank support is a consistent cube, Mana Focus shows four paid mana installments. Original recovered texture files retained unchanged.; original Wind and utility rune motifs, matched to their native meanings, plus refreshed ritual art.; user playtest refinement: corrected four rune silhouettes and inactive contrast.; Evocation retains the reviewed glyph but uses native mint green and preserves amber connectors.",
+  "overrides": {
+    "assets/school_equipment_complements/models/block/lightning_runestone_0.json": {
+      "original_sha256": "a3d43870a2448ca7974da67916019f41fed4abc6cb589447df742c560ba32ced",
+      "updated_sha256": "ea56b47398296ec6c75ccd9ddf6b937b09dcd8c99595ecd0b3c7fd4d1ffb67f2"
+    },
+    "assets/school_equipment_complements/models/block/lightning_runestone_1.json": {
+      "original_sha256": "aed1e55feb33dddbefa46781050538f08469398da87df68da58d84a9b6daef3c",
+      "updated_sha256": "0cb01e8ad2817f316f591656d48e27aa3c932935790ab29a189cdd9af312e485"
+    },
+    "assets/school_equipment_complements/models/block/lightning_runestone_2.json": {
+      "original_sha256": "2f2b31e3d642eac73abaa1cc9f406cbcd623ec6ef6a2ce5f210d466b36044450",
+      "updated_sha256": "47dade9a78c168a01ceb662e62b14b1a88eac63a3a4ec9b4cbb6389f3003e916"
+    },
+    "assets/school_equipment_complements/blockstates/gateway_mana_focus.json": {
+      "original_sha256": "3542ddf8c1b8aa03536a6f2fb7f784e8da8f3aec1a44b42940c04cdfaffa6095",
+      "updated_sha256": "8f7562e029bae44f59216386568df1e74f153f4230316726e17a3fc083f6cbd3"
+    },
+    "assets/school_equipment_complements/models/item/gateway_mana_focus.json": {
+      "original_sha256": "43691e796e62b734ee7e30e6c84bdc7a80ec6c48533b6a40b27d8e563d406cca",
+      "updated_sha256": "03e4ccb0a1d1ccc295a318f8a0e8b13c7b42402e006bc317d85103eb4a421c85"
+    },
+    "assets/school_equipment_complements/models/block/evocation_runestone_0.json": {
+      "original_sha256": "a7e43c8dba3cd19cb0c8e49a55d0700a021d98aee760585586dcfba559eab8cc",
+      "updated_sha256": "b2d2193ca11fecb96f9d70292d41f455bd59992213b8635c466337c7230921e6"
+    },
+    "assets/school_equipment_complements/models/block/evocation_runestone_1.json": {
+      "original_sha256": "b327c6db97d20e2e41fcf76da4f0aad93b350b98f0f28c874f5bd9113ea8fb7f",
+      "updated_sha256": "439eb189f566cc9d19144fcbfd39269c88870e19eab0f8e86c108643edc43257"
+    },
+    "assets/school_equipment_complements/models/block/evocation_runestone_2.json": {
+      "original_sha256": "2c3dcb636e107c55debdd930c65377ceed0b0df6ff101740f08e9fba24811e57",
+      "updated_sha256": "ae9deda92423a30f59649da56ed8090c6fc80bb6898feff7251a8d4bfc2123e4"
+    }
+  },
+  "generated": {
+    "assets/school_equipment_complements/textures/block/lightning_convergence_0.png": "2c155ff06f9549888c46a2c25b0c7952b3222a008dc77966d66ca5246ed4e706",
+    "assets/school_equipment_complements/textures/block/lightning_convergence_1.png": "25ce2e1b3aa79c0635adeb3003804cd36a5e04b388543c465134d766d7c60c6f",
+    "assets/school_equipment_complements/textures/block/lightning_convergence_2.png": "e39221939a9d27bf56551920acff4baa3c87a7a704fac6ea170c65fd112aae33",
+    "assets/school_equipment_complements/textures/block/blank_convergence_0.png": "74565f250ec8cd3db49e7edda3579aca9eab57877ff0bf8458d062dc07e8bfac",
+    "assets/school_equipment_complements/textures/block/blank_convergence_2.png": "762fb44899abb24cdf82cc3ec1065bc5cd38cd7bd9319780d9b121829207f196",
+    "assets/school_equipment_complements/textures/block/convergence_focus_side_0.png": "5d15aa84e006f0ca173bc1dca5a22c0622ffa50dd04f2970bbce2622aec9405b",
+    "assets/school_equipment_complements/textures/block/convergence_focus_side_1.png": "c4d2d9d1fd6ab463aec2191e2f65d3c16b601ce248cc72ca222ec977a6213507",
+    "assets/school_equipment_complements/textures/block/convergence_focus_side_2.png": "a96a5b41c49d276a9218ec0aa89c467acf77a5c8ad63353e9b361adb9864d61f",
+    "assets/school_equipment_complements/textures/block/convergence_focus_side_3.png": "769b5258ae703f0c02c0a014467d1aeb1817b71e984fbcf73c551db79ec22609",
+    "assets/school_equipment_complements/textures/block/convergence_focus_side_4.png": "43352ba004100672f90e6de99186902756724fa94b5a721818c4a02ef8e4b28c",
+    "assets/school_equipment_complements/textures/block/wind_convergence_0.png": "62e195166d1fb1b0063a7bfd0b66b7146378a47e795dec075783edac493dcc9e",
+    "assets/school_equipment_complements/textures/block/wind_convergence_1.png": "caf378c2ab88b92e0ceed35d11737221c92ba1a9461db48c39362d12180eda36",
+    "assets/school_equipment_complements/textures/block/wind_convergence_2.png": "98770f6ea74967a611fbdf3c5d5aa97aec65aa7d58da312f152c5368a423bc22",
+    "assets/school_equipment_complements/textures/block/arcane_convergence_0.png": "af8777a321c6dd10ba09609f1113a34538b19ff2a9d0bc370863147f1ec88c59",
+    "assets/school_equipment_complements/textures/block/arcane_convergence_1.png": "15f81911c212203ad848990f2a32a769ff204968439c755d689a5dbe9f82e462",
+    "assets/school_equipment_complements/textures/block/arcane_convergence_2.png": "b92ff9aba4ebceca2f03925de40fd9ed4efe63e769dc2970a7cba9a3b324a9ee",
+    "assets/school_equipment_complements/textures/block/cooldown_convergence_0.png": "5eb37e94194eea5e322fa35407e946653e9f4c317755db8f0e77e8d22e1459cd",
+    "assets/school_equipment_complements/textures/block/cooldown_convergence_1.png": "da0290242937766f45010742c4bd4c75816fcf85f234c6b2d0aa7d94f1ae6bed",
+    "assets/school_equipment_complements/textures/block/cooldown_convergence_2.png": "30a0b42ed341ec91cc0ab9a599a90e6d6553ffa42e261a8b2120582f9b0d7ebf",
+    "assets/school_equipment_complements/textures/block/protection_convergence_0.png": "447343e4f184eab28f479049807f81407d6981b02fb60d13b91830a1388177af",
+    "assets/school_equipment_complements/textures/block/protection_convergence_1.png": "3aab36444646e2d073c600cc2c22a06f444ff9c3884b49e8844075ff3a07418e",
+    "assets/school_equipment_complements/textures/block/protection_convergence_2.png": "d6f877a769bc6b9efc565bf349dad064d957b7b4fdfd77a58bdd588bfb4c9fc2",
+    "assets/school_equipment_complements/textures/block/evocation_convergence_0.png": "fd28c70150775eb48abf0155953641e70d5b8e10615a14b2021caa3e55e3f8ff",
+    "assets/school_equipment_complements/textures/block/evocation_convergence_1.png": "f0cee8e2491f4f41c9e195634235ae3340d545a964cd3acd618dd8e746842c43",
+    "assets/school_equipment_complements/textures/block/evocation_convergence_2.png": "948f1d9fe4aa4922ecb9ef51466a71b11eb9a99af6f56e6ecd267666d01d8779"
+  }
+}

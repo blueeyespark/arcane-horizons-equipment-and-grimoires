@@ -60,6 +60,11 @@ public class MasterGrimoireItem extends NativeSpellBook {
     * optional and a broken item is ignored rather than breaking this book. */
    @Override
    public Multimap<Attribute, AttributeModifier> getAttributeModifiers(SlotContext context, UUID uuid, ItemStack stack) {
+      UUID soulbound = GrimoireSoulbind.boundOwner(stack);
+      // Do not provide passive Curios combat bonuses to a thief carrying
+      // another scholar's soulbound book. No external equipment is modified.
+      if (soulbound != null && (context.entity() == null || !soulbound.equals(context.entity().getUUID())))
+         return ImmutableMultimap.of();
       Multimap<Attribute, AttributeModifier> base = super.getAttributeModifiers(context, uuid, stack);
       AdaptiveBalanceProfile.MasterStats stats = AdaptiveBalanceProfile.masterStats(context, uuid, this);
       ImmutableMultimap.Builder<Attribute, AttributeModifier> result = ImmutableMultimap.builder();
@@ -119,6 +124,13 @@ public class MasterGrimoireItem extends NativeSpellBook {
    @Override
    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
       ItemStack stack = player.getItemInHand(hand);
+      UUID soulbound = GrimoireSoulbind.boundOwner(stack);
+      if (soulbound != null && !soulbound.equals(player.getUUID())) {
+         if (!level.isClientSide) player.displayClientMessage(Component.literal(
+             "This Master Grimoire is soulbound to another scholar. You cannot open or cast through it.")
+             .withStyle(ChatFormatting.RED), true);
+         return InteractionResultHolder.fail(stack);
+      }
       if (!level.isClientSide && !GrimoireData.hasPersistentBookId(stack)) {
          GrimoireData.persistBookId(stack, java.util.UUID.randomUUID());
       }
@@ -249,6 +261,15 @@ public class MasterGrimoireItem extends NativeSpellBook {
       lines.add(Component.translatable("tooltip.school_equipment_complements.master_grimoire.pages", new Object[]{pages}).withStyle(ChatFormatting.AQUA));
       lines.add(Component.translatable("tooltip.school_equipment_complements.master_grimoire.spells", new Object[]{spells}).withStyle(ChatFormatting.LIGHT_PURPLE));
       lines.add(Component.literal("Arcane Insight: " + GrimoireData.insight(stack)).withStyle(ChatFormatting.LIGHT_PURPLE));
+      if (GrimoireSoulbind.boundOwner(stack) != null) {
+         lines.add(Component.literal("Soulbound Master Grimoire - protected against unauthorized use.")
+               .withStyle(ChatFormatting.GOLD));
+         lines.add(Component.literal("Its scholar may recall or release the bond.")
+               .withStyle(ChatFormatting.GRAY));
+      } else {
+         lines.add(Component.literal("Not soulbound - hold and use /arcane_horizons grimoire bind.")
+               .withStyle(ChatFormatting.DARK_GRAY));
+      }
       lines.add(Component.literal("Addon schools: attune their runes in the third ritual ring.").withStyle(ChatFormatting.GRAY));
       ResourceLocation active = GrimoireData.activeSchool(stack);
       if (active != null) {

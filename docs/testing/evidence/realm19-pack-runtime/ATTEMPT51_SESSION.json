@@ -1,0 +1,15 @@
+{
+  "attempt": 51,
+  "accepted": false,
+  "active_jars": 387,
+  "owner_sha256": "d97ad4ebdb8ed830d5ce9bfadad3dcabe98952dd1504de8dcfc8d168b370c12f",
+  "exit_code": 0,
+  "exit_utc": "2026-12-22T16:33:26.647706+00:00",
+  "recipe_index_completed": false,
+  "tempo_guard_active": true,
+  "invalid_key_minus_one": 0,
+  "observed": "Client ended with exit0 during final JEI runtime setup; completion marker absent. No gameplay, respawn or model-control acceptance claimed.",
+  "unknown": "Why the process ended is not established by its exit code.",
+  "safety": "Old PID was later reused by a non-Java process. The test helper rejects mismatched process/game-directory identities.",
+  "next": "52 combines retained Tempo/input repairs with reversible normal-player rendering preference; all387 jars remain active"
+}

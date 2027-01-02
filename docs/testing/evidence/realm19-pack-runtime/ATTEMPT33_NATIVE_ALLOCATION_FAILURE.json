@@ -1,0 +1,23 @@
+{
+  "attempt": 33,
+  "owner_sha256": "813d341be8c219fd27a540e8f10789a0e13ec785e5e2f78ffec1e18a9f8622e4",
+  "active_archives": 365,
+  "pid": 30832,
+  "exit_code": 1,
+  "failure": "Windows native G1 allocation failure before world/JEI acceptance",
+  "requested_allocation_bytes": 1073741824,
+  "fatal_report_physical_total_mib": 32634,
+  "fatal_report_physical_free_mib": 883,
+  "elapsed_seconds": 278.964068,
+  "test_heap_gib": 10,
+  "string_deduplication": true,
+  "native_memory_tracking": "summary",
+  "concurrent_game_private_mib_at_followup": 9022,
+  "interpretation": "Insufficient system memory headroom; this run does not establish a persistent mod memory leak or validate the new UID optimization.",
+  "owner_decision": "Keep Fortnite running; finish evidence and leave play testing pending.",
+  "startup_passed": false,
+  "fresh_world_passed": false,
+  "installed": false,
+  "published": false,
+  "privacy": "Filtered facts only; no JVM command lines, account data or player saves."
+}

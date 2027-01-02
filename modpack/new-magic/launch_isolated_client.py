@@ -3,7 +3,7 @@
 No account tokens, launcher sessions or player worlds are read. The supplied
 game directory must be an explicit workspace test directory with its own mods.
 """
-import argparse,json,os,re,subprocess,zipfile
+import argparse,json,os,re,subprocess,zipfile,sys,hashlib,uuid
 from pathlib import Path
 
 def allowed(rules):
@@ -17,7 +17,7 @@ def allowed(rules):
     return result
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--install',type=Path,required=True);p.add_argument('--game',type=Path,required=True);p.add_argument('--java',type=Path,required=True);p.add_argument('--forge',default='47.4.28');p.add_argument('--quick-world');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--install',type=Path,required=True);p.add_argument('--game',type=Path,required=True);p.add_argument('--java',type=Path,required=True);p.add_argument('--forge',default='47.4.28');p.add_argument('--quick-world');p.add_argument('--heap-gib',type=int,default=6,choices=range(2,17));p.add_argument('--native-memory-tracking',action='store_true');p.add_argument('--string-deduplication',action='store_true');a=p.parse_args()
     install=a.install.resolve();game=a.game.resolve();assert game.is_relative_to(Path('build').resolve())
     game.mkdir(parents=True,exist_ok=True);natives=game/'natives';natives.mkdir(exist_ok=True)
     vanilla=json.loads((install/'versions/1.20.1/1.20.1.json').read_text());version='forge-'+a.forge
@@ -34,12 +34,15 @@ def main():
                 with zipfile.ZipFile(path) as z:
                     for name in z.namelist():
                         if name.lower().endswith('.dll'):
-                            (natives/Path(name).name).write_bytes(z.read(name))
+                            target=natives/Path(name).name;data=z.read(name)
+                            if not target.exists() or target.read_bytes()!=data:target.write_bytes(data)
     classpath=os.pathsep.join(str(x) for x in libraries.values())+os.pathsep+str(install/'versions'/version/(version+'.jar'))
+    # Use vanilla's normal offline UUID format rather than a synthetic all-zero ID.
+    offline_uuid=uuid.UUID(bytes=hashlib.md5(b'OfflinePlayer:ArcanePackCheck').digest(),version=3).hex
     values=dict(natives_directory=str(natives),launcher_name='ArcaneHorizonsOfflineCheck',launcher_version='1',classpath=classpath,
                 library_directory=str(install/'libraries'),classpath_separator=os.pathsep,version_name=version,
                 auth_player_name='ArcanePackCheck',game_directory=str(game),assets_root=str(install/'assets'),
-                assets_index_name=vanilla['assetIndex']['id'],auth_uuid='00000000000000000000000000000000',
+                assets_index_name=vanilla['assetIndex']['id'],auth_uuid=offline_uuid,
                 auth_access_token='0',clientid='0',auth_xuid='0',user_type='legacy',version_type='release')
     def expand(arguments):
         out=[]
@@ -50,7 +53,7 @@ def main():
             for text in item if isinstance(item,list) else [item]:
                 text=re.sub(r'\$\{([^}]+)\}',lambda m:values[m[1]],text);out.append(text)
         return out
-    args=[str(a.java),'-Xmx6G','-Darcane.clientStartupProbe=true',*expand(vanilla['arguments']['jvm']),*expand(forge['arguments']['jvm']),forge['mainClass'],
+    args=[str(a.java),f'-Xmx{a.heap_gib}G',*(['-XX:NativeMemoryTracking=summary'] if a.native_memory_tracking else []),*(['-XX:+UseStringDeduplication'] if a.string_deduplication else []),'-Darcane.clientStartupProbe=true',*expand(vanilla['arguments']['jvm']),*expand(forge['arguments']['jvm']),forge['mainClass'],
           *expand(vanilla['arguments']['game']),*expand(forge['arguments']['game']),'--width','960','--height','540']
     if a.quick_world:
         world=(game/'saves'/a.quick_world).resolve()
@@ -61,8 +64,12 @@ def main():
     (game/'OFFLINE_CLIENT_ARGUMENTS.json').write_text(json.dumps(args,indent=2)+'\n')
     with (game/'offline-client-console.log').open('w',encoding='utf8') as log:
         process=subprocess.Popen(args,cwd=game,stdout=log,stderr=subprocess.STDOUT,startupinfo=startup)
-    (game/'OFFLINE_CLIENT_PROCESS.json').write_text(json.dumps(dict(pid=process.pid,game_directory=str(game),forge=a.forge,
+    (game/'OFFLINE_CLIENT_PROCESS.json').write_text(json.dumps(dict(pid=process.pid,game_directory=str(game),forge=a.forge,heap_gib=a.heap_gib,native_memory_tracking=a.native_memory_tracking,string_deduplication=a.string_deduplication,
         account='offline synthetic identity; no user token',scope='Disposable client and optional explicit disposable world only; no player-profile saves.'),indent=2)+'\n')
+    subprocess.Popen([sys.executable,str(Path(__file__).with_name('record_client_exit.py')),
+                      '--pid',str(process.pid),'--game',str(game)],
+                     stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
+                     startupinfo=startup,creationflags=subprocess.CREATE_NO_WINDOW)
     print('OFFLINE_CLIENT_PID',process.pid)
 
 if __name__=='__main__':main()

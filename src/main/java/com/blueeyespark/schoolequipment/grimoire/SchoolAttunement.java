@@ -19,13 +19,15 @@ public final class SchoolAttunement {
    }
    public static Optional<ResourceLocation> schoolForRune(ItemStack rune) {
       if(rune.isEmpty())return Optional.empty();
-      // Verified Wind Spellbooks 1.0.3 declares feather as focus, not its own rune.
-      var wind=new ResourceLocation("wind_spellbooks","wind");
-      if(new ResourceLocation("wind_spellbooks","wind_rune").equals(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(rune.getItem()))
-            &&SchoolRegistry.REGISTRY.get().containsKey(wind))return Optional.of(wind);
+      // Exact native rune identities win over broad or shared focus tags.
+      var exact=com.blueeyespark.schoolequipment.school.AddonRuneCatalog.byRune(
+            net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(rune.getItem()));
+      if(exact.isPresent())return exact.filter(
+            com.blueeyespark.schoolequipment.school.AddonRuneCatalog.Profile::loaded)
+            .map(com.blueeyespark.schoolequipment.school.AddonRuneCatalog.Profile::school);
       List<ResourceLocation> matches=new ArrayList<>();
       for(var school:SchoolRegistry.REGISTRY.get().getValues()) {
-         var id=school.getId();if(GrimoireConvergenceRitual.CORE_SCHOOLS.contains(id))continue;
+         var id=school.getId();if(GrimoireConvergenceRitual.CORE_SCHOOLS.contains(id)||com.blueeyespark.schoolequipment.school.AddonRuneCatalog.bySchool(id).isPresent())continue;
          try { if(school.isFocus(rune))matches.add(id); }
          catch(RuntimeException|LinkageError unsupportedProvider) { /* No fabricated mapping. */ }
       }

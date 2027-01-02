@@ -1,0 +1,30 @@
+{
+  "profile": "new magic mod pack",
+  "pack_version": "0.10.0-latest-gpt-book",
+  "minecraft": "1.20.1",
+  "forge": "47.4.28",
+  "iron": "1.20.1-3.16.4",
+  "previous_archives": 234,
+  "installed_mod_archives": 234,
+  "added_archives": 1,
+  "added_files": [
+    "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.17-dev.jar"
+  ],
+  "previous_archive_hashes_unchanged": false,
+  "retained_archive_hashes_unchanged": true,
+  "retired_archives": 1,
+  "retired_files": [
+    "arcane_horizons_equipment_and_grimoires-5.1.0-gateway.16-dev.jar"
+  ],
+  "all_installed_hashes_match_lock": true,
+  "player_saves_and_existing_world_configs_modified": false,
+  "custom_controls_modified": false,
+  "replaced_pack_authored_defaults": [],
+  "authored_defaults": {
+    "defaultconfigs/school_equipment_complements-medieval-server.toml": "b5eb88aabc7a35a616b6e7edfff230ae8de0c55b9a50d7ba3f867b978aa5af71e2755afb58d406199329bfabad70d942ef23c9f76a02485bd7c75f1304946490"
+  },
+  "existing_custom_configs_preserved": true,
+  "backup_directory": "pack-backups/evening-20261215-194546",
+  "live_client_acceptance": "pending",
+  "pack_lock_sha256": "66c635a64f4776b944a545fdbab270707c152005f41a6a057f2b9aceeacb3a3d"
+}

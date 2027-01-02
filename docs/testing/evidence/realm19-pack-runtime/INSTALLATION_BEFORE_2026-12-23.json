@@ -1,0 +1,1871 @@
+{
+  "status": "Current profile retains prior Realm 18 until candidate play acceptance; no Realm 19 installation yet",
+  "installed_receipt": {
+    "profile": "new magic mod pack",
+    "jar_count": 365,
+    "owner_jar_unchanged": true,
+    "backup_directory": "C:\\Users\\adahn\\curseforge\\minecraft\\Instances\\new magic mod pack\\arcane-pack-backups\\2026-12-17-startup-repair",
+    "retired": [
+      "artus_arcana-0.6.0.jar",
+      "azurelib-neo-1.20.1-3.1.20.jar",
+      "dmz_spellbooks-1.0.5.jar",
+      "dmz_spellbooks_regen_fix-1.1.0.jar",
+      "dragonminez-2.2.1.jar",
+      "jei-1.20.1-forge-15.20.0.129.jar",
+      "meetyourfight-1.20.1-1.6.2.jar",
+      "spell_recycling-1.0.0.jar",
+      "starguardian-1.0.6.jar",
+      "touhou_spell_danmaku-1.0.1.jar"
+    ],
+    "added": [
+      "HealthLimitFix-1.0.0-forge-1.20.1.jar",
+      "Pehkui-3.8.2+1.20.1-forge.jar",
+      "aaa_particles-forge-1.20.1-2.2.3.jar",
+      "azurelib-neo-1.20.1-3.2.14.jar",
+      "blatium-1.20.1+0.9.jar",
+      "chilib-1.4.0-1.20.1.jar",
+      "cosmeticarmorreworked-1.20.1-v1a.jar",
+      "forgotten-gods-1.20.1-forge-1.5.1.jar",
+      "jei-1.20.1-forge-15.75.0.244.jar",
+      "meetyourfight-1.20.1-1.6.0.jar",
+      "mezz_config-1.20.1-forge-0.7.4.jar",
+      "runicskills-2.4.8.jar",
+      "starguardian-1.0.8.jar",
+      "ysm-2.6.5-forge+mc1.20.1-release.jar"
+    ],
+    "archives": [
+      {
+        "filename": "150kb_reward_box_1.20.1_1.0.4.jar",
+        "size": 471036,
+        "sha256": "967467c0c6329e0de52c64557f3e343e245530e98b95a0cd567465425d6a7159"
+      },
+      {
+        "filename": "aaa_particles-forge-1.20.1-2.2.3.jar",
+        "size": 5253752,
+        "sha256": "2d9e540e61feb5b7795c77014662f1556c73aee063391f1b0297ad60e62424fc"
+      },
+      {
+        "filename": "aces_spell_utils-1.1.1-1.20.1.jar",
+        "size": 183311,
+        "sha256": "f275cc5ae81c39bdeead79b43f5ff8f4e747f7fe35d40fb69387d893a55107cc"
+      },
+      {
+        "filename": "acolyte-1.20.1-1.0.0.jar",
+        "size": 626816,
+        "sha256": "6fcfd8a47c5b00546821784b4ccc79281aac76cdccb95001e36f681ab3e5f1bf"
+      },
+      {
+        "filename": "actionbar_1.20.1_forge_1.0.5.jar",
+        "size": 318534,
+        "sha256": "82156be037248b11f1309d80bd8550f6bbeb2c16510160feb7dc776c3606450a"
+      },
+      {
+        "filename": "advanced-spell-slot-upgrade-forge-1.20.1-1.0.1.jar",
+        "size": 7533,
+        "sha256": "241dfebc0148bbdb58c4ab8be4382c67f484654ac5e4bbaee6a64a97912c2d4a"
+      },
+      {
+        "filename": "advs_spells_arts-1.0.0.a-forge-1.20.1.jar",
+        "size": 607985,
+        "sha256": "34fb2a30fb1118977082dbc33b0d7ceaf8221627acae087c316cad1d59e5a982"
+      },
+      {
+        "filename": "aether-1.20.1-1.5.2-neoforge.jar",
+        "size": 39746319,
+        "sha256": "5cb64ab1f27e78e8338fe67f9c766578904aad9bc1f8bcc90f306ea52aea3fc5"
+      },
+      {
+        "filename": "aether_chronicles-1.0.1.jar",
+        "size": 398556,
+        "sha256": "a99cea502f285430ccd81f97e7d197ea6d09259816546cbfb3b13759787b0c05"
+      },
+      {
+        "filename": "aether_spellbooks-1.20.1-1.2.3.jar",
+        "size": 625300,
+        "sha256": "792c5760f9f7a826cc7331cc7c6aea266797b5740dd0896ef9c95c453014ca3e"
+      },
+      {
+        "filename": "alexs_caves_spellbooks-1.2.0.jar",
+        "size": 90414,
+        "sha256": "323f681a654b7659b975b93c9a24ab3f88ff9d4db4f2d3f5790e02a86cf516d5"
+      },
+      {
+        "filename": "alexscaves-2.0.2.jar",
+        "size": 74871657,
+        "sha256": "131e205ce3eed384d701b336d8a0d4a671108ed56b6eff6014f0e407db2997f0"
+      },
+      {
+        "filename": "allthewizardgear-1.20.1-1.1.12.jar",
+        "size": 120299,
+        "sha256": "22be15b39b4861c2f7d17e7c1f8f67aa2018180139c5d1d7105332bba4df260d"
+      },
+      {
+        "filename": "alshanex_familiars-1.20.1_v4.1.2.jar",
+        "size": 23131769,
+        "sha256": "f064b070934492f83896471fc51128dedf5f8e1ea2034c12b1bfff5b4a099c24"
+      },
+      {
+        "filename": "amendments-1.20-2.2.6.jar",
+        "size": 1315525,
+        "sha256": "46c7e1276bc77a0843267a6aeee381af61f16bedc7949447fff49eeb7aeb7917"
+      },
+      {
+        "filename": "animewands-1.0.5.jar",
+        "size": 489411,
+        "sha256": "1332e2bbd7128c877ee3e029b5b7cf71a2404601edabd7506d3e777433cadc49"
+      },
+      {
+        "filename": "antimagic-1.0.0.jar",
+        "size": 638031,
+        "sha256": "e0e4c1062f10df5050c7468e8959edb6722270d0eeb0ec695e2874cb41f0ff39"
+      },
+      {
+        "filename": "ApothicAttributes-1.20.1-1.3.7.jar",
+        "size": 227511,
+        "sha256": "68487b11c0d4e2f67a85f2b04bf65e99ac15294f2923f4391f83e9542293187a"
+      },
+      {
+        "filename": "appleskin-forge-mc1.20.1-2.5.1.jar",
+        "size": 47428,
+        "sha256": "e12419e43e3babc810af289403c5cd96bd7f09809b389acc6bb2f122b4b2a426"
+      },
+      {
+        "filename": "apprentice_codex-1.0.1.1-mc1.20.1.jar",
+        "size": 12311942,
+        "sha256": "d68d13123a4a93d772e9dac15ac3d584c7c8fcc8f2ef974730546cb1eecc591f"
+      },
+      {
+        "filename": "arcane-horizons-5.1.0-realm.18-dev-EXPERIMENTAL.jar",
+        "size": 5832501,
+        "sha256": "2e3ca0ed8a9fd45ccab9183d87643d5445ff8ee13691c93a2986164063b7f454"
+      },
+      {
+        "filename": "arcane_additions-1.52.0.jar",
+        "size": 1792053,
+        "sha256": "e4968db29efe814f5a467f1d50259ad737875a0c085c84ef2010e04854c7fa3c"
+      },
+      {
+        "filename": "Arcane_EssencePlus.jar",
+        "size": 25930,
+        "sha256": "c703437e7e615e0761fcce15c5e91a8588109318184cbd261c9e03305ea96100"
+      },
+      {
+        "filename": "arcane_framework-1.20.1-0.0.5.jar",
+        "size": 260979,
+        "sha256": "8f6c82ad26152ccece5bcf67983949e971fba9cd7e1ba56d718fcf39020d5fbe"
+      },
+      {
+        "filename": "arcane_regalia-1.20.1-forge-1.1.4.jar",
+        "size": 288026,
+        "sha256": "f610a1a702e13cce81ab5da54cd562b80ffb0ea52a81a4943b07acb69f6e1ebf"
+      },
+      {
+        "filename": "arcane_spell_sword-1.0.6.jar",
+        "size": 492502,
+        "sha256": "4cfc6f8e727e9c10416dd2e2f35e3b544e3e68eedc84f5be37ca134845b61866"
+      },
+      {
+        "filename": "ArcaneManifestation-1.1.1-forge-1.20.1.jar",
+        "size": 253472,
+        "sha256": "b9a0bf167c3897676b391edc304f29e20dc8d4125d30913795ed680d1c30e5fc"
+      },
+      {
+        "filename": "arcanists_equipage-1.0.2-20.1.jar",
+        "size": 364101,
+        "sha256": "11cc1b343376dc8d7d21591ce358709ae502b846e3a50a91563be39a515a4841"
+      },
+      {
+        "filename": "architectury-9.2.14-forge.jar",
+        "size": 580602,
+        "sha256": "218b471d0b8a1f6cda14cfc1beb9eeb0df54304500acc6c5613d9b88ec65d9af"
+      },
+      {
+        "filename": "Armed_Mobs_Warfare-1.7.0-1.20.1-forge.jar",
+        "size": 3188087,
+        "sha256": "05bbba97eaa93b548cd6fd45c3e4ba00d156e23690659b3f5b326cfb43042e6e"
+      },
+      {
+        "filename": "artifacts-forge-9.5.19.jar",
+        "size": 850974,
+        "sha256": "f1e4dc786866b6e4f2a48142f2acf63bb9bee54ac2f31621ad5d8f18ab54c7b0"
+      },
+      {
+        "filename": "artificers_almanac-1.20.1-1.1.3.jar",
+        "size": 3232555,
+        "sha256": "65a43f055bc00f46ea9764d7593f67cc79b93523003cb3de54815de4a3f521b3"
+      },
+      {
+        "filename": "ashen_grimoire-0.4.2-forge-1.20.1.jar",
+        "size": 719842,
+        "sha256": "b81d01d6c87ef6193376e1a8260d3486ba4def1d4949198e26751c5c19b65bee"
+      },
+      {
+        "filename": "atlas_additions-1.3.jar",
+        "size": 124559,
+        "sha256": "72a9b8bc564a9e4d7a5ac7d8914d1cd853b6afa963aaa9c62b0eac44162ef769"
+      },
+      {
+        "filename": "AttributeFix-Forge-1.20.1-21.0.5.jar",
+        "size": 19499,
+        "sha256": "43ccfd91c1a24d1b3c9d3ccf2dd6a86e9f0c2ba442b111a2238fbff3cf88af11"
+      },
+      {
+        "filename": "azurelib-neo-1.20.1-3.2.14.jar",
+        "size": 1631323,
+        "sha256": "ae202ecc10f5ad199f53e7f645921fb2cdc9b6ccd248c7ca5a8f32398ec108b1"
+      },
+      {
+        "filename": "babel_core-2.0.0.jar",
+        "size": 17402448,
+        "sha256": "dce84babe354bc9364b6dee2310c1ed47efcffd169100ee5c2a86274e92981eb"
+      },
+      {
+        "filename": "balm-forge-1.20.1-7.3.44.jar",
+        "size": 561741,
+        "sha256": "c9dc421214fa3eccdcd5ad4d8974a422acef09396f5ee0f6250ae44cf5902810"
+      },
+      {
+        "filename": "better_spellcasting-1.20.1-1.2.0.jar",
+        "size": 207509,
+        "sha256": "eec749101de96850cfda5719737a4ea77be279edcf7d8c9e3b2d07188acadeb2"
+      },
+      {
+        "filename": "bettercombat-forge-1.9.0+1.20.1.jar",
+        "size": 1054339,
+        "sha256": "49c69dccf2c641246b4e3deca81ebac21f0ee119e81fc713b838b8e33569eea1"
+      },
+      {
+        "filename": "beyond-legendary-1.20.1-1.2.2.jar",
+        "size": 83397,
+        "sha256": "b75541916f0fbea014b4538a016881ba89aeb1ab1cc8a911591108fb8797a3ee"
+      },
+      {
+        "filename": "bielgg_spells-1.7-2-Hotfix2.jar",
+        "size": 139935781,
+        "sha256": "0e943f3e4d5cc9b0519d436ea02f79c0a8494338b09d24de9f6566e9dd09a515"
+      },
+      {
+        "filename": "BiomesOPlenty-forge-1.20.1-19.0.0.96.jar",
+        "size": 22381010,
+        "sha256": "84bbfe8fa25a453dae3a8e6c46e8e129f48f7d9df58e33bb7f3d28b90f591b3f"
+      },
+      {
+        "filename": "blatium-1.20.1+0.9.jar",
+        "size": 205861,
+        "sha256": "fc7b1b9196be88f13b6e6656d4763697881e75c8f68bc658b966caf6df595e59"
+      },
+      {
+        "filename": "blatium_spellbooks-1.20.1+0.3.jar",
+        "size": 58900,
+        "sha256": "f2fb8e3d2ec8356233738c2dba3a928d47b650afac9fb657fbdd331351ee1cd7"
+      },
+      {
+        "filename": "blockui-1.20.1-1.0.193.jar",
+        "size": 391010,
+        "sha256": "0658aea747cfaea37171ea0794e420c4ac40e638b1d7dec50d196086b80a4cb7"
+      },
+      {
+        "filename": "BloodMagic-1.18-1.20.1-3.3.8-50.jar",
+        "size": 15079434,
+        "sha256": "8bf5750c4ff10b13f1cfc57efeadb321e11d52a882c3905006dfe3287c3bedf0"
+      },
+      {
+        "filename": "blue_skies-1.20.1-1.3.31.jar",
+        "size": 83564111,
+        "sha256": "dda5351a7d75f8074e9878912140fd5ab2fe4e74d7678d4f9c52c0b86bce9748"
+      },
+      {
+        "filename": "blueprint-1.20.1-7.1.5.jar",
+        "size": 1160817,
+        "sha256": "ab6782901ffb7b08b86325897fb3a2194e0fb1a346af316d74707101c36afb9f"
+      },
+      {
+        "filename": "bookbinders-almanac-1.20.1-0.18.0.jar",
+        "size": 375579,
+        "sha256": "e30089dbb150612d94181561375c9716bb414eb97c50107b5703720c25e5b921"
+      },
+      {
+        "filename": "Bookshelf-Forge-1.20.1-20.2.15.jar",
+        "size": 343925,
+        "sha256": "7980d4a0beed1dcd2c283cf65f3c93f6b0085833f3ac490014979c95f1dfaf67"
+      },
+      {
+        "filename": "born_in_chaos_[Forge]1.20.1_1.7.5.jar",
+        "size": 11839865,
+        "sha256": "9f242f4f3330f3d0d985f5f3ce9a92fe09016ff9c6162252f201d17009b28d7d"
+      },
+      {
+        "filename": "Botania-1.20.1-456-FORGE.jar",
+        "size": 12226445,
+        "sha256": "3cf540357c9cb5e460266b17a02617656df6cc7090a565fca2a462b1c3aba4ae"
+      },
+      {
+        "filename": "breathtaking_magic-4.7.3-telekinesis-particle-lock.jar",
+        "size": 25914169,
+        "sha256": "af31408a425af01752fe45db1e62948001fea0a63a98011f15e603198f66b11e"
+      },
+      {
+        "filename": "BrewinAndChewin-1.20.1-3.2.1.jar",
+        "size": 1206255,
+        "sha256": "d06edc7a145e8808903b7bd06e0639458a817fbc4ee589be239c0af77a6367db"
+      },
+      {
+        "filename": "bsspellbooks-1.0.0-beta.jar",
+        "size": 36367,
+        "sha256": "b3e3da2c051dc0c2cfa4862ade02788f5818dc9ab358f94bd4067248f63bd7e8"
+      },
+      {
+        "filename": "caelus-forge-3.2.0+1.20.1.jar",
+        "size": 40125,
+        "sha256": "37495445e79df8b30a3a038a0051f3c8aa8447f91a9d0aa0d20baef69dda9368"
+      },
+      {
+        "filename": "calamity_spells-1.20.1-4.1.2.jar",
+        "size": 40067394,
+        "sha256": "ab371f657a4fa72b25d02f37bf96c5a4ffb2756895d9f5a9f02cf1dc2906407f"
+      },
+      {
+        "filename": "CasterCuriosBonus-1.20.1-1.1.5.jar",
+        "size": 131685,
+        "sha256": "8583646051953ad863fb18f18cf0d0c41968add2186e08877ab3c4d9471a4a13"
+      },
+      {
+        "filename": "Cataclysm-SpellBosses-Forge-1.20.1-1.20.jar",
+        "size": 224862,
+        "sha256": "3916623ec5211053aa9715899623a3be6293d1015d8846e40b979c43a4432287"
+      },
+      {
+        "filename": "cataclysm_spellbooks-1.2.9-1.20.1-all.jar",
+        "size": 1266452,
+        "sha256": "e177494251434c5f04ebc065e6e1c478a327dcd14dd2550bde38adc640ff4ae8"
+      },
+      {
+        "filename": "caverns_and_chasms-1.20.1-2.1.3.jar",
+        "size": 38734591,
+        "sha256": "27c08a8d0b146b8e20c1ff87b26d7264db20531e680bc1395978f267b6e3b69f"
+      },
+      {
+        "filename": "caverns_and_chasms_spellbooks-1.1.2.jar",
+        "size": 85265,
+        "sha256": "7b341e5ab9faa055b6c87a1c4400fb18088afa2cb6d4cb9d2f15208ff60843c7"
+      },
+      {
+        "filename": "chilib-1.4.0-1.20.1.jar",
+        "size": 104319,
+        "sha256": "c589987aebd0d3410b28473f0cf3fb1eb07e5aa53d0ef93be8a44071bfc13701"
+      },
+      {
+        "filename": "ChronicleMatrix-1.20.1-1.0.0.jar",
+        "size": 1823237,
+        "sha256": "73a32eca4d7fda8e51a563cb5d11c91ef30561c85cda557e4d9a1c755a32a6d4"
+      },
+      {
+        "filename": "Chronomancy-forge-1.20.1-1.5.jar",
+        "size": 918063,
+        "sha256": "90895e5320491123f636e4e8e90359b04559ca2df0b208c497459537ebebe8ca"
+      },
+      {
+        "filename": "citadel-2.6.3-1.20.1.jar",
+        "size": 3185275,
+        "sha256": "56c7ab87348a5292583aac787b6cf11b5193e77f02af1d17ea75a96f8640b3ce"
+      },
+      {
+        "filename": "class-enhancement-irons-spells-1.0.0.jar",
+        "size": 7317,
+        "sha256": "b115da62e56ff4f256f449f76769a867860c72cad273379d0198eef1be186fae"
+      },
+      {
+        "filename": "class_api-1.0.1.jar",
+        "size": 27383,
+        "sha256": "595f35f84f5b618a0a207b0de3efe4d5aae1d69bdadf865d647ec5673cf9b91e"
+      },
+      {
+        "filename": "class_enhancement-1.0.2.jar",
+        "size": 172081,
+        "sha256": "4fea0f7f9fc62f9d87a0b84a5f5113680fbeb645d65f76dc7424130e328ae5f4"
+      },
+      {
+        "filename": "cloth-config-11.1.136-forge.jar",
+        "size": 1181413,
+        "sha256": "1e895e85cf5b1e1905ef3178ec155c8badfe22a1577b92c09143a5aa1f4ce0f2"
+      },
+      {
+        "filename": "Clumps-forge-1.20.1-12.0.0.4.jar",
+        "size": 20300,
+        "sha256": "8af01712c0dc32cebaff31795ca6d223fddff2ea9b1f5efbd9c3a586a0dacbc0"
+      },
+      {
+        "filename": "codinglitchs_sorcery-1.20.1-1.0.0.jar",
+        "size": 9916,
+        "sha256": "24978b1c47a72a4142efd2fce8fef08fa2a76552a3b54d1f86d403491c9aa93c"
+      },
+      {
+        "filename": "CombatEvolution-2.3.8.1-Forge-1.20.1.jar",
+        "size": 3329894,
+        "sha256": "2200b19f3d95a46a70106be02fe3f16931d6040b7b407fafa88a1ced0e7f3c7d"
+      },
+      {
+        "filename": "combatroll-forge-1.3.3+1.20.1.jar",
+        "size": 217962,
+        "sha256": "e20a4693ff734e5c61dc3fcc32e77c6b850722f2e208728e8643e279d6085b30"
+      },
+      {
+        "filename": "constructs_casting-2.2.5.jar",
+        "size": 2001758,
+        "sha256": "b3ce1045c46083b097d5ba0219026458fb70759edfe1be0deee5c99628bf83b0"
+      },
+      {
+        "filename": "ContractMaid-1.0.4-1.20.1.jar",
+        "size": 1553568,
+        "sha256": "54eed3415d99373c9c1c05d085b373ed83c1b69fdf4dabdeb972788ed031d1d4"
+      },
+      {
+        "filename": "Controlling-forge-1.20.1-12.0.2.jar",
+        "size": 115280,
+        "sha256": "cff8c3426a77f9e7412262b6d79e423979eff3831e010b3b1ea9677e1ecd74cd"
+      },
+      {
+        "filename": "corpse-forge-1.20.1-1.0.23.jar",
+        "size": 245643,
+        "sha256": "9f639204588512abe767bb5c2ff97d41f50352af916de939ac8029c95d57ae7b"
+      },
+      {
+        "filename": "cosmeticarmorreworked-1.20.1-v1a.jar",
+        "size": 88752,
+        "sha256": "c790e8671625b05ec0aa19272e0ea74ea95619f953e3c6f39a6736af0d386804"
+      },
+      {
+        "filename": "covenant_of_the_seven-2.2.6-hotfix.jar",
+        "size": 753704,
+        "sha256": "07de8088ad8235226d4256d9137b3c0985597227b785c3434c650f7b866cd411"
+      },
+      {
+        "filename": "cristellib-1.1.6-forge.jar",
+        "size": 431318,
+        "sha256": "3856ad565ea45d6189452d813e2f021b365b686d3b1adae5f747c56a1e535d9f"
+      },
+      {
+        "filename": "curios-forge-5.14.1+1.20.1.jar",
+        "size": 398066,
+        "sha256": "1e817919a35b37cf30524aaec73f0ca5130452f23f168f844854df282eb8e51f"
+      },
+      {
+        "filename": "CurioSlot.jar",
+        "size": 489720,
+        "sha256": "99035d46500d104f0cd24f523de6bdb15c291b49aee45fb28d63fd17c91ec9c6"
+      },
+      {
+        "filename": "cursed_school-1.20.1-1.0.16.jar",
+        "size": 539179,
+        "sha256": "df07ba38542345cf118273fde764ba33e5337f374a000cd305864cd56cd6ed69"
+      },
+      {
+        "filename": "cursespells-1.20.1-1.0.0.jar",
+        "size": 25178778,
+        "sha256": "1ca5f8e84c912d6e99b2e8fad84b21c778cb7c4de49a39df080e71bbf483aa29"
+      },
+      {
+        "filename": "dac_epicfied-2.0.1.jar",
+        "size": 2570786,
+        "sha256": "b7118f19b9a2e08a4945fbcb46a447cca3639e702a201817301336cbb4018508"
+      },
+      {
+        "filename": "dacxirons-1.5.4.jar",
+        "size": 423500,
+        "sha256": "741ef4d14eaaee08c62d57bc504f5a7fe9f697d78be886556e8afe4367b21f33"
+      },
+      {
+        "filename": "darkdoppelganger-10.1.0-1.20.1.jar",
+        "size": 4793616,
+        "sha256": "7cf85c2fde4f04fc5597a78d91b78966b4e15a0a38229697c01e477b9bd8721b"
+      },
+      {
+        "filename": "darkermagic-1.4.0-1.20.1.jar",
+        "size": 143228,
+        "sha256": "86d7625ba859b7aaad3f72e4e2d7457dbf90850000996c70724535bfbd8d0665"
+      },
+      {
+        "filename": "decorative_blocks-forge-1.20.1-4.1.3.jar",
+        "size": 573928,
+        "sha256": "19bc47b32258dd703b808f76e7b89da1746ecddaec4ad2bd5eaa356c0d2b3d87"
+      },
+      {
+        "filename": "deeperdarker-forge-1.20.1-1.3.3.jar",
+        "size": 17844266,
+        "sha256": "d07dc6155e0b751c7d1ec26dabb7284a41798c85e48b0d809fd1254e489ed455"
+      },
+      {
+        "filename": "demonlordboss-1.0.0.jar",
+        "size": 191104,
+        "sha256": "3b108cc5ebaecb9eb62371e8364f467badee906b5f94de5d57cd981d59ef408a"
+      },
+      {
+        "filename": "diegesis-forge-1.20.1-1.0.0-beta.27.jar",
+        "size": 2091892,
+        "sha256": "a7ee7c3235a766a3a3edbf7a6c9fddc0b1ade3db35e3faaf85772a7a095a5e49"
+      },
+      {
+        "filename": "dnmmod-1.1.2-1.20.1-hotfix.jar",
+        "size": 7796477,
+        "sha256": "10412157fcfa258fee8a7087ef59669a6df1bd9007fab72b002b81bed8e63aa2"
+      },
+      {
+        "filename": "doggy_talents_magic-0.1-SNAPSHOT.jar",
+        "size": 23158,
+        "sha256": "8087520d03627ba9b03c412a8dad087e1b695a485b5636d72d8ee5c4ab9f42ef"
+      },
+      {
+        "filename": "DoggyTalentsNext-1.20.1-1.19.3.jar",
+        "size": 11267249,
+        "sha256": "c057397cb3d46172a08293f79ea40697bc808d2c2d4d9dfb00ee97dd04461003"
+      },
+      {
+        "filename": "domum_ornamentum-1.20.1-1.0.296-universal.jar",
+        "size": 1141555,
+        "sha256": "a5a46c0bcadbcaa36a69b8be32f6eeec0c655b2990f6f6c0c8c61ddb569e809f"
+      },
+      {
+        "filename": "draconic_spells-1.6.jar",
+        "size": 437126,
+        "sha256": "5bf6ef75ad0eeb47ce8eb792ecb63d62fb232324a0d2537fbe43da9b75442c4a"
+      },
+      {
+        "filename": "draconicimpulse-3.0.2.jar",
+        "size": 1448891,
+        "sha256": "2b3863057ee931ed3810edb730698ee82ee1a74893ccc69aed65731587ab003b"
+      },
+      {
+        "filename": "dungeons_and_combat-1.2.4-forge-1.20.1.jar",
+        "size": 12598772,
+        "sha256": "8c01a97da60dbbc9772147f14f0992e9da8d46868b715dbd95477a505229b255"
+      },
+      {
+        "filename": "ec_isasb_plugin-1.20.1-1.0.1-all.jar",
+        "size": 361240,
+        "sha256": "02765a8052e8f6f7b237502041df5d1f28a85bf0db2f75cb84abbc67f20ed32b"
+      },
+      {
+        "filename": "Echo-Spellbooks-1.20.1-1.5.0.jar",
+        "size": 1743712,
+        "sha256": "a95ab2429e00c126545742910884f3619b8c4670c5958baffbbe6d1c7804845f"
+      },
+      {
+        "filename": "eclipse_arcana-1.20.1-1.8.0.jar",
+        "size": 7469907,
+        "sha256": "fb7253ebe6c29da8eb3dc09710150c44f29812a3d07b4a08d2dcf36fcd3d49ab"
+      },
+      {
+        "filename": "efiscompat-2.6.0.jar",
+        "size": 247739,
+        "sha256": "c5eef935e534139209e5bf002685c885662bc809d1c4e05ad1309bda8eea07ab"
+      },
+      {
+        "filename": "eldersorcery-1.20.1-0.23.2.jar",
+        "size": 25478441,
+        "sha256": "e6066ca09e494b01a7874123eafd65936054d51bc18061b07b07a3067fce981e"
+      },
+      {
+        "filename": "eldritch_arcana-1.0.0.jar",
+        "size": 334908,
+        "sha256": "29b3fc5cb2cfc8b7c02e30b5d312bafa097108077978f11207e77e393ed5128b"
+      },
+      {
+        "filename": "elegant_spells-1.0.0-forge-1.20.1.jar",
+        "size": 4480041,
+        "sha256": "0f0e514ebd112c168e523500a8ad45ce55e0803ec5dabb872206910c8a75ee1d"
+      },
+      {
+        "filename": "elemental_mask-1.5.2.jar",
+        "size": 289394,
+        "sha256": "10232d4299f3fec6e6104edd09262da62a79aceefd1a0c415d5fa0da8614ff95"
+      },
+      {
+        "filename": "elemental_reactions-1.3.4.jar",
+        "size": 124790,
+        "sha256": "a76a27a1d45b4a18bd4735e1d54732a4118563e9dd60f21287379a5b5df93079"
+      },
+      {
+        "filename": "elemental_synergies-1.0.4-free-trial-edition-without-cs.jar",
+        "size": 447045,
+        "sha256": "ba4de3132add695c1ffb0e203dd25694ee3be07fbe6048a9e7ef60076cbae007"
+      },
+      {
+        "filename": "elven_realms_arcana-1.0.0.jar",
+        "size": 396040,
+        "sha256": "2604c74d9e69eed0adf95035f379f513a26931d1e5fa920be4b98093f92e9211"
+      },
+      {
+        "filename": "embeddium-0.3.31+mc1.20.1.jar",
+        "size": 1320675,
+        "sha256": "eed3d1325f2acc2fd4e69bb495e5ccb91d962126ac5330f0582ebc2a3daf47fb"
+      },
+      {
+        "filename": "EnchantmentDescriptions-Forge-1.20.1-17.1.21.jar",
+        "size": 66883,
+        "sha256": "909d1941d4ef6e4b7336738ee31380d6e1117c3c22feb70b64fed47f1cba2b07"
+      },
+      {
+        "filename": "EnigmaticLegacy-2.30.1.jar",
+        "size": 7276807,
+        "sha256": "cf8488350ccb03fdc5e1f3508a30137234b6dc85ea258b9ee37ceaa485f34024"
+      },
+      {
+        "filename": "entityculling-forge-1.12.3-mc1.20.1.jar",
+        "size": 1532642,
+        "sha256": "6e2e5bee12bca8295cfbe944dded983ce8f328125f28714b116c51ad309f428d"
+      },
+      {
+        "filename": "entomology_spell-1.6.3.jar",
+        "size": 1021913,
+        "sha256": "1b9a0e6a20316c0acec6b7c48cfc2ce3df4ba10a60f43bab1eebbff14d8f4c4c"
+      },
+      {
+        "filename": "epic-fight-20.14.17-mc1.20.1-forge.jar",
+        "size": 8071119,
+        "sha256": "69566cf70ae2d91d3f2564c608f014c87e290cef6215c2a27719851165485f73"
+      },
+      {
+        "filename": "epic-fight-invincible-lib-20.14.8.2-mc1.20.1-forge.jar",
+        "size": 268536,
+        "sha256": "0017db1a54bca5ac90ac7e4010e3a59a93ab287ad2a6b68b6781dd5beabf31ed"
+      },
+      {
+        "filename": "epic-knights-1.20.1-forge-10.15.jar",
+        "size": 2904252,
+        "sha256": "5923859b45f6f0f8236f09980f1ead9b48ae9824872a429153d928fd10d5835d"
+      },
+      {
+        "filename": "epic_fight_avalon-20.12.6.5.jar",
+        "size": 645350,
+        "sha256": "2520f6e9693ba81faf8ab6083f1bd98bef9658886578482a6896ec7e4029939e"
+      },
+      {
+        "filename": "EpicFight Nightfall-3.4.2-all.jar",
+        "size": 53821862,
+        "sha256": "44f8892e62824148e1484b3e5a250f2e0f8cf1ce9a88cd1bc7a8e2b8ceef7818"
+      },
+      {
+        "filename": "epicfight-extra-1.2.1-mc1.20.1-forge-all.jar",
+        "size": 23712049,
+        "sha256": "e0359c9fd9e687ab6435b8ad82781722de7aa794e9cd2883575b575718c81394"
+      },
+      {
+        "filename": "EpicFight-Resurrection-forge1.20.1-0.20.12.2.jar",
+        "size": 19348884,
+        "sha256": "707cf39eb71456f8a4d4b8192fb1c7b340748b06d861b747a8cc686fa6301d88"
+      },
+      {
+        "filename": "esoteric_spell-1.3.71-all.jar",
+        "size": 7090812,
+        "sha256": "24af57487fb23204591db1c6722746378602104c941adedbc4d50dc7dd618484"
+      },
+      {
+        "filename": "expandability-9.0.4.jar",
+        "size": 80765,
+        "sha256": "c1f7c3ba5873bb4797d2124c57bab3189acdb62d02f63217db1456d232dac20f"
+      },
+      {
+        "filename": "expanded_combat-1.20.1-3.2.7-all.jar",
+        "size": 5223775,
+        "sha256": "804db3c6937f5bc4d79ebe4f7c5b47896a97595ea2000a924caae1e31bb5c975"
+      },
+      {
+        "filename": "ExplorersCompass-1.20.1-1.4.0-forge.jar",
+        "size": 174387,
+        "sha256": "0d9a7705f39a9eac19c33e0fbe5422280048991a341dc0d9471bff32111c502c"
+      },
+      {
+        "filename": "familiarslib-1.20.1-1.11.jar",
+        "size": 341507,
+        "sha256": "c49a41f9eebe6272fa630a37d8a9b294a5011371544cf68eb65bee9c879275a7"
+      },
+      {
+        "filename": "fantasy-armor-1.3.1-1.20.1-forge.jar",
+        "size": 589202,
+        "sha256": "fb3414a098ff56c4dcc3d7e734183c3f064ef7e74c6e470d3a04ee435583bac8"
+      },
+      {
+        "filename": "fargo_soul-1.20.1.13.jar",
+        "size": 673675,
+        "sha256": "42822c3e3bece70071ec8a8efd532db31f9c4c3dff4c7be9bec6a9c009581261"
+      },
+      {
+        "filename": "farmers_spell-1.0.7-1.20.1.jar",
+        "size": 5614658,
+        "sha256": "a79535eea7e847a737bc3b9887208647047d9eb39bfef22b45f7ad0803fdb58e"
+      },
+      {
+        "filename": "FarmersDelight-1.20.1-1.3.4.jar",
+        "size": 3311051,
+        "sha256": "34f03eb671ea1ca579b00c98e4541404cb96d1a292014aed9cc5eb45ad8afbce"
+      },
+      {
+        "filename": "ferritecore-6.0.1-forge.jar",
+        "size": 123034,
+        "sha256": "9c2c9396a49e796d88497758caa4637d2bcbb433c318e2dd9cebcffbaf0f6c54"
+      },
+      {
+        "filename": "fivecelestialpillars-1.27.2-forge-1.20.1.jar",
+        "size": 31421555,
+        "sha256": "04586905f8917d50f8bc45c009207b972337bfe07a78e24e36d71196dd93e181"
+      },
+      {
+        "filename": "FlowerField-Forge-mc1.20.1-1.0.2.jar",
+        "size": 11990,
+        "sha256": "f7ada9ea3cf03ab53ca658eca483b6c3cde34d7daa91b96a2c3632db5c9a3495"
+      },
+      {
+        "filename": "forge-medievalend-1.0.1.jar",
+        "size": 169369,
+        "sha256": "f65d1a3defd3d9d56d498ee79b6eeda8ec91193e6c2f989581e23f8069f4499f"
+      },
+      {
+        "filename": "forgotten-gods-1.20.1-forge-1.5.1.jar",
+        "size": 403990,
+        "sha256": "8f7246d4418801a607cef841198e2ff775c59fd4669e59dd3e4800ac9c73aba3"
+      },
+      {
+        "filename": "forgotten-gods-irons-1.20.1-forge-1.0.0.jar",
+        "size": 645536,
+        "sha256": "51c2326164d4bc9db126729dcd1b5e565ac86b6aecdb7a6541f4596401b08538"
+      },
+      {
+        "filename": "forgotten_legends-1.9.14.jar",
+        "size": 90176782,
+        "sha256": "981246f66402de797368ccb8538678f381978e188c441d4b05597de6c33df425"
+      },
+      {
+        "filename": "fortune_spells-0.2.21-rc3.jar",
+        "size": 2336796,
+        "sha256": "9b76aeaaacdf116bde6baf58f6197e9bd9ef7a23b69b0d96d93a29cf25b630be"
+      },
+      {
+        "filename": "frierenvoid-1.20.1-forge-1.11.7.jar",
+        "size": 1700546,
+        "sha256": "809f70c90b954b3c8813527280468fa1dde4ad17528177f167e763b53a0479f9"
+      },
+      {
+        "filename": "Frozen_Dominion_Spells-1.0.7.jar",
+        "size": 1554940,
+        "sha256": "046ea0bfb2a08a6114f2ba1efc4c52427304066a1071cafd7c2a8ea118d9e88d"
+      },
+      {
+        "filename": "ftb-library-forge-2001.2.13.jar",
+        "size": 780558,
+        "sha256": "41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7"
+      },
+      {
+        "filename": "ftb-quests-forge-2001.4.22.jar",
+        "size": 1255469,
+        "sha256": "9ea9d159a78a2724cfe0457b024680fdb52a2126eff9cfa5280a30578f647a68"
+      },
+      {
+        "filename": "ftb-teams-forge-2001.3.2.jar",
+        "size": 252579,
+        "sha256": "b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07"
+      },
+      {
+        "filename": "fzzy_config-0.7.7+1.20.1+forge.jar",
+        "size": 2397175,
+        "sha256": "c4acf6fd3ce66ff28050dd9fdbff25c407f98a4911311ff3f59d651acccc9575"
+      },
+      {
+        "filename": "Galosphere-1.20.1-1.5.1-Forge.jar",
+        "size": 35562693,
+        "sha256": "38e23b9c90e5bd5b8945f0e275bde6c48bb48ac9d5836ca029da094765d3510b"
+      },
+      {
+        "filename": "galosphere_spellbooks-1.1.3.jar",
+        "size": 34813,
+        "sha256": "5c731bd11688b843e158de0dba778779e2f8814c90144a1fd4dceec8d487af21"
+      },
+      {
+        "filename": "geckolib-forge-1.20.1-4.8.4.jar",
+        "size": 1038209,
+        "sha256": "c04abba4fd354dd8c0e8a732f1f05f4dca893d2e1d962b2ab128bbd411478747"
+      },
+      {
+        "filename": "GlitchCore-forge-1.20.1-0.0.1.1.jar",
+        "size": 87551,
+        "sha256": "dedd857b1ee356f002471ec97a2174c7d193d6d1aede60782d0bbe2c241b2a7f"
+      },
+      {
+        "filename": "goety-2.5.61.1.jar",
+        "size": 102064744,
+        "sha256": "9702cabd1e7b9a8ab923d838ade4bc46f4efc3c327b45a843061343c7525c1af"
+      },
+      {
+        "filename": "goety_iron_twilight-1.0.0-r69.jar",
+        "size": 725475,
+        "sha256": "7ab17b45ee31e1457a5cb488c9d85b5e6d73bc84b5a533f6e8a6ccc9869fce45"
+      },
+      {
+        "filename": "GoetyIron-1.20.1-Forge-2.2.jar",
+        "size": 500929,
+        "sha256": "88f0139e673f44e314e526671f1b245f8dc8a5b9870b3d9c56a3fd88be0ce15b"
+      },
+      {
+        "filename": "golemmagicka-0.2.1.jar",
+        "size": 514294,
+        "sha256": "305f069c606afa9416c67d2898e9e2a88fea5d6604c2a5ebfc86cc6fb97d7978"
+      },
+      {
+        "filename": "grandsigil-1.20.1-forge-1.6.2.jar",
+        "size": 5744990,
+        "sha256": "e89b65e3ec013ddaf0bab00fbcbbfe336bcdfdf3aff0202eaa5ba7f4e7d20231"
+      },
+      {
+        "filename": "GrimoireOfGaia4-1.20.1-4.0.0-alpha.12.jar",
+        "size": 3464825,
+        "sha256": "cb3e635dfa8779f32c1fe7810e6c38b983d733988b0298001ef6332eb167b56b"
+      },
+      {
+        "filename": "GrimoireOfGaiaSpells-1.20.1-1.2.0.jar",
+        "size": 428334,
+        "sha256": "c564bbd31307f3991743523e59790d7cccbd0331b11eab6db9e73543cf04a5f6"
+      },
+      {
+        "filename": "gtbcs_geomancy_plus-2.0.0-1.20.1.jar",
+        "size": 671054,
+        "sha256": "ffefab18ae5480ab13a1c1e98126d467040de1742ce9ae726c30dedf1dd1b721"
+      },
+      {
+        "filename": "gtbcs_spell_lib-2.2.0-1.20.1.jar",
+        "size": 293807,
+        "sha256": "3eae2c21132d69d7d6e764f357671f3f01847d34dcd08649abb1e9fab2f3aaf3"
+      },
+      {
+        "filename": "guardvillagers-1.20.1-1.6.20.jar",
+        "size": 204837,
+        "sha256": "dc91cabda1c044a1479231bd181f55e00ad3eaaf9ae1e9dfdade17693792f787"
+      },
+      {
+        "filename": "handcrafted-forge-1.20.1-3.0.6.jar",
+        "size": 7111059,
+        "sha256": "1da3c7c524bfb656bb370757af55f08f1678e8e1cb934e1c4c04aa773ed64a79"
+      },
+      {
+        "filename": "hands-on-alchemy-forge-mc1.20.1-1.1.0.jar",
+        "size": 547803,
+        "sha256": "41f8e6c331096904619efc5adbb2e9ae51a8f2969c290c4001a071f0e5d3b52a"
+      },
+      {
+        "filename": "hazennstuff-watered-down-edition-1.1.2.jar",
+        "size": 1204816,
+        "sha256": "cce49aa74707634ac78e955442eb6a75e2122338db7f7b91da0286f375014f90"
+      },
+      {
+        "filename": "HealthLimitFix-1.0.0-forge-1.20.1.jar",
+        "size": 4689,
+        "sha256": "0df504cb2c0c540e712097320d8ca7863910336704c778a64ba6a79d65c4ccc5"
+      },
+      {
+        "filename": "hexcasting-forge-1.20.1-0.11.4.jar",
+        "size": 4131835,
+        "sha256": "038ede2a5db9206dc0ee82b1c2030992668010e32d569894635e387d6b059ca4"
+      },
+      {
+        "filename": "hmag-forge-mc1.20.1-9.0.39.jar",
+        "size": 1981340,
+        "sha256": "0f00a87deaef416a3190fd81fe96276d38edbd1b4671d306eb4a402cd78bd8b7"
+      },
+      {
+        "filename": "HMaGSpells-1.20.1-1.1.0.jar",
+        "size": 127349,
+        "sha256": "ff09e6433ccd677718a38b7f88573962fcb105f08217b1c4a6f88777454e248b"
+      },
+      {
+        "filename": "homosapiens-dormant-magic-1.0.13.jar",
+        "size": 236193,
+        "sha256": "9b128439ef2a075fc72dd1609c3df72509cb66648fd133a0f67ea293a7515d83"
+      },
+      {
+        "filename": "hydromancy-forge-mc1.20.1-0.2.0.jar",
+        "size": 516196,
+        "sha256": "65c19f24c54a897ffe624a251fa75fc8334feca2dd1f621974daa051d8fb15d5"
+      },
+      {
+        "filename": "hyper_n_hieis_shenanigans-forge-1.20.1-1.1.2.jar",
+        "size": 34140778,
+        "sha256": "c79f4ed2e0e7f60cc86a5fe490b9aa5a691d84d5fabf689410adf0e231fb12b6"
+      },
+      {
+        "filename": "ias_spellbooks-1.5.0-1.20.1.jar",
+        "size": 506141,
+        "sha256": "bbc8b2783be1af6eada6c7202b34711d0bb1b11f9f8ec02ee58ea8471c6aa53c"
+      },
+      {
+        "filename": "ice_and_fire_spellbooks-2.3.2-1.20.1.jar",
+        "size": 167367,
+        "sha256": "c15f6234274407976c791f2d1b3776d0aacc5138341aaf81367bd9e47a7f13a5"
+      },
+      {
+        "filename": "iceandfire-2.1.13-1.20.1-beta-5.jar",
+        "size": 21854126,
+        "sha256": "2b80245fc9b7d6fdc61d71f9892f4c6114eb7f303f65634845aaab25f84d1e82"
+      },
+      {
+        "filename": "icy_iron_spell-1.0.1.jar",
+        "size": 408801,
+        "sha256": "ec47c513b6ad567d787ade6ddfad97e37494bbdfdd3232d10ce6f8253912067f"
+      },
+      {
+        "filename": "illageandspillagerespillaged-1.2.8.jar",
+        "size": 33578108,
+        "sha256": "295bdc3948c4ac0cd2621d835324003441ad1ad61fe6e430e3a16419335cc133"
+      },
+      {
+        "filename": "inline-forge-1.20.1-1.2.2.jar",
+        "size": 375864,
+        "sha256": "fe34e79fa98d67cfd48e1fa8da1893a9e0be4165c792374ede3099642c8b0336"
+      },
+      {
+        "filename": "ioticspellbooks-1.1.0.jar",
+        "size": 108946,
+        "sha256": "97d0e5f000b025bd69a576b935a72fd781900222ca5d37b8fd1a4cb506ae4101"
+      },
+      {
+        "filename": "iron_rune_forging-1.D.jar",
+        "size": 1021850,
+        "sha256": "c846b32fa479610be5ae165546cced22306cf1249efe69034fc374cdcbc715f9"
+      },
+      {
+        "filename": "iron_spell_soul-1.20.1.2.jar",
+        "size": 425876,
+        "sha256": "52088cdb7237efb6e486350859f3351b5dad329058296868aabc1b1e5bb800ef"
+      },
+      {
+        "filename": "ironbookshelves-1.20.1-1.4.13-forge.jar",
+        "size": 181000,
+        "sha256": "4b99d42ffe82f4f1c8623f768f1383ebca24640acb0045a502b7198ea0081f91"
+      },
+      {
+        "filename": "Irons-Spells-Blood-Manipulation-Addon.jar",
+        "size": 358768,
+        "sha256": "aad4aaf24cbb38b2ef988d5810e4c31f4a6498029b9fa99660ce487dc65e2d55"
+      },
+      {
+        "filename": "irons_lib-1.20.1-2.4.0.jar",
+        "size": 1152936,
+        "sha256": "61cd9edddb7838365dcddb9bd0cfafd0d4361de89ea9abbfe6f5d54c6b69a70d"
+      },
+      {
+        "filename": "irons_restrictions-1.20.1-1.4.0.jar",
+        "size": 874344,
+        "sha256": "7187572861ab79e60037cdf0c5add37c6f76cf7b6de04098a43049d1f94a5d7d"
+      },
+      {
+        "filename": "irons_spellbooks-1.20.1-3.16.4.jar",
+        "size": 15553271,
+        "sha256": "fcb035bb4041d4d9b0288da31ee770535c51aa6fa1f79476428e50a116dba20c"
+      },
+      {
+        "filename": "irons_spellbooks_emc-0.2.0+forge-1.20.1.jar",
+        "size": 47687,
+        "sha256": "52e4cabf1a5d04817be413a919fe0e982ba6e63087643c455ae54e7ebef3592e"
+      },
+      {
+        "filename": "irons_spells_delight-1.1.41.jar",
+        "size": 794233,
+        "sha256": "7c1f8534087b3fbc2ca9c7dfe38b1e02d172035f9a85c0dcb4aa0032cb68a79c"
+      },
+      {
+        "filename": "irons_spells_enchantments-1.0.9.jar",
+        "size": 43653,
+        "sha256": "af66e00ca7fb28c0719aafa68409021c77313e5e46f4d6693e17b47da2b05b83"
+      },
+      {
+        "filename": "irons_spells_js-1.20.1-6.5-3.16-r3-release.jar",
+        "size": 345463,
+        "sha256": "85c01750e3b92d600696952ec2db300c1d669cd2356f84abcc095b60ed502b4e"
+      },
+      {
+        "filename": "ironsbotany-2.1.3.jar",
+        "size": 1121225,
+        "sha256": "855df37a6fe3a5099df1e273b453591586c039af9f444c9cb6a1b03a4616f4c4"
+      },
+      {
+        "filename": "ironspockets-1.20.1-0.0.3.jar",
+        "size": 38122,
+        "sha256": "e4ae0fc82f999b0083d4c7be12b09d154dee95554105a209b425a669a0431255"
+      },
+      {
+        "filename": "isa-1.20.1-1.2.jar",
+        "size": 93708,
+        "sha256": "6091395915db3bdda4df51a8358d607c2973b17bec661ae3810bcc3a1b0a4317"
+      },
+      {
+        "filename": "iss_csw-0.4.5.jar",
+        "size": 6375475,
+        "sha256": "f31d5f3d2bbc827d0ddf5f3bc16bdeb6fdc51d5464540ff6d5521b598aa4e582"
+      },
+      {
+        "filename": "iss_elden_ring-1.2.3.jar",
+        "size": 4676665,
+        "sha256": "748597db4a91765fda81d807af2d555e965349b58e9d08f0a3c302d5be1816b4"
+      },
+      {
+        "filename": "iss_fantasy_addon-1.0.4-1.20.1-forge.jar",
+        "size": 3221638,
+        "sha256": "3f7ef1c3157f290f31706dd226de309767a20275b5d112694718444d74cff46e"
+      },
+      {
+        "filename": "iss_magicfromtheeast-1.20.1-1.1.3.jar",
+        "size": 1688810,
+        "sha256": "38b3e52d3a9b6fa3d4ea61bad1aef6d7ae22ca8c16fb0518712d96ef54b553bb"
+      },
+      {
+        "filename": "iss_ponder-forge1.20.1-1.0.3-all.jar",
+        "size": 1600220,
+        "sha256": "1b931f00bba19093bc992910deda6a3f8563a221e26b98086c6f2d503b0a5e66"
+      },
+      {
+        "filename": "iss_scroll_description-1.0.0.jar",
+        "size": 5945,
+        "sha256": "2e120b4cf99f93c9cad500037025a4cddbb4d8b6f9511017040153ece2c5b5a3"
+      },
+      {
+        "filename": "ISS_VirtualWitchArrangement-Forge-1.20.1-1.0.0.jar",
+        "size": 26250,
+        "sha256": "6b72dc80dec9fd60f704732df8661c923717a7c09cad021b8f6baf33d573412d"
+      },
+      {
+        "filename": "issbotania-1.20.1-1.0.1.jar",
+        "size": 90603,
+        "sha256": "e4f369a4e60a23624601ac0919c584fbcf1303d32e1fb7f050672233acf65b2c"
+      },
+      {
+        "filename": "issspell_research-1.1.0.jar",
+        "size": 135607,
+        "sha256": "e84052389addbc8777aca099b45f36e5760adfdf2ea05ea0c89c819c51cee4f9"
+      },
+      {
+        "filename": "Jade-1.20.1-Forge-11.13.3.jar",
+        "size": 553487,
+        "sha256": "a632c77975e5aedff6322b0072f8b0db3f5d4bf914df6bdcc87d1aea4d5f55f4"
+      },
+      {
+        "filename": "jei-1.20.1-forge-15.75.0.244.jar",
+        "size": 6629966,
+        "sha256": "55bcbee33cae77741b98f5a62a9e2085bf12a76565f0b4d035cab635fd01445c"
+      },
+      {
+        "filename": "JinxedLib-forge-1.20.1-1.0.3.jar",
+        "size": 67431,
+        "sha256": "cb04464d9fafee0a4ea09fe45d78c7f3c36dca26bc0b10b670637f9a6673e576"
+      },
+      {
+        "filename": "kotlinforforge-4.13.0-all.jar",
+        "size": 8131545,
+        "sha256": "519df112f1341b6d715c53a86700ce9ae448b6ce48ca9f5b67c470344d9d3e5e"
+      },
+      {
+        "filename": "kubejs-forge-2001.6.5-build.26.jar",
+        "size": 1658792,
+        "sha256": "1769312192fbf9d72f45054ba61130523bfb471b5f480a4bff8c210ec09400bb"
+      },
+      {
+        "filename": "l2library-2.5.8.jar",
+        "size": 981484,
+        "sha256": "5e08f82034d69b09c9148de635dd1f264419a51d3ec280cb34b8d1a79b57dc03"
+      },
+      {
+        "filename": "L_Enders_Cataclysm-3.31.jar",
+        "size": 73916104,
+        "sha256": "c29dcf940168208517b72f2d9965828b106a6b94cbea55d5001558c69a27b362"
+      },
+      {
+        "filename": "ldlib-forge-1.20.1-1.0.52.a.jar",
+        "size": 3125867,
+        "sha256": "a9b0827d264e0d15f90482de0d4783a28fc2dad9dfb477f344dc5e959168838d"
+      },
+      {
+        "filename": "lionfishapi-3.0.jar",
+        "size": 101931,
+        "sha256": "d2fdaf7e9bc53fde7da4a86ab17018a3ed6c16fc2d46de5054e5a83e2bef7871"
+      },
+      {
+        "filename": "lla_rings-1.1.0-forge-1.20.1.jar",
+        "size": 164385,
+        "sha256": "83efa2225d7daeabe40866b1110b0cbd9281e18a6ed8d581966ec7f75ab94fcc"
+      },
+      {
+        "filename": "lodestone-1.20.1-1.6.4.1.jar",
+        "size": 670934,
+        "sha256": "e9f8b7bc70ba99d97005f2acee2061b149785fbae3c1e37db08c79197bcc7c2d"
+      },
+      {
+        "filename": "lootr-forge-1.20-0.7.35.94.jar",
+        "size": 463485,
+        "sha256": "01200ee5889e6bcc3c5fa8f32b7b49a4bd58e653699eeb655c6f2dd314e3ce51"
+      },
+      {
+        "filename": "lyra-1.20.1.43.jar",
+        "size": 1344063,
+        "sha256": "17d731e2ce6670ae94319c73578b12cb6c3e40206b71421146154375428ceca9"
+      },
+      {
+        "filename": "magic_food_mod-1.23.0-spicystorm.jar",
+        "size": 336253,
+        "sha256": "f2d297a949808ae7a47ac91ab23c6a9ca36e27e5fb0a67fe33c235c2b329744e"
+      },
+      {
+        "filename": "magic_team-2.3.1.jar",
+        "size": 41443,
+        "sha256": "72d841b82ff4f9851b90f4faa925061025f90823790bd6e2587a220a69ce1892"
+      },
+      {
+        "filename": "magiccircles-1.2.2-1.20.1.jar",
+        "size": 7658528,
+        "sha256": "e71dc38573de4cef3e30f855f7fd7ed43223458ea44da803d6e0737b6fda19e4"
+      },
+      {
+        "filename": "magicnpcs-0.9.1.jar",
+        "size": 607114,
+        "sha256": "aa97075e91a1e42f36f126e8401bea3ad807bdc7cf44e107826d4dc9466f84da"
+      },
+      {
+        "filename": "majobroom-forge-1.20.1-2.0.2.jar",
+        "size": 156717,
+        "sha256": "cc60d7abf5503ce11e87a357d3c014ec3fa4772c84447834e729ff87a35bc473"
+      },
+      {
+        "filename": "MajoSpellEnchantment-Forge-1.20.1-1.2.0.jar",
+        "size": 91026,
+        "sha256": "5c5440ea44bdf7717fd646017330ce89ee8ac2bb91d49a7a9415c3f534128e02"
+      },
+      {
+        "filename": "Mantle-1.20.1-1.11.128.jar",
+        "size": 1668148,
+        "sha256": "7006205556fef70b0d8c3dc96f6bc98707168e0b74f580d83a97857580d0c49d"
+      },
+      {
+        "filename": "mcw-bridges-3.1.2-mc1.20.1forge.jar",
+        "size": 693579,
+        "sha256": "95c5aae4e82758d5c0ca2ba61c4cf72e9240e53f68befe8104c68fa9f9b19eed"
+      },
+      {
+        "filename": "mcw-doors-1.1.5-mc1.20.1forge.jar",
+        "size": 1246753,
+        "sha256": "e975bdd5ed1d680e37fb2a6cda4f4eb5c42a837fa24b0cddabe7688df42c10af"
+      },
+      {
+        "filename": "mcw-mcwfences-1.2.1-mc1.20.1forge.jar",
+        "size": 708634,
+        "sha256": "10deb617769e9674a767a3991af4c46afd081b5de42cee326f71ef2700a14313"
+      },
+      {
+        "filename": "mcw-mcwwindows-2.4.2-mc1.20.1forge.jar",
+        "size": 1320692,
+        "sha256": "7674d829d5a38d91ca68061e087fded92e976e3e461edcf75117e37a257e8f10"
+      },
+      {
+        "filename": "mcw-roofs-2.3.2-mc1.20.1forge.jar",
+        "size": 1864023,
+        "sha256": "3554317ad8d082a3d9fb5d8b387f5206e545323b4387ed1b93b7b3bf889def3f"
+      },
+      {
+        "filename": "medieval_buildings-1.20.1-1.1.3-forge.jar",
+        "size": 313635,
+        "sha256": "1e45593b718dbdb04a4ab228cf165afc27840e605bc44a65e0b0730b1ec1c178"
+      },
+      {
+        "filename": "medieval_buildings_nether_edition-1.20.1-1.0.2-forge.jar",
+        "size": 722849,
+        "sha256": "e77e6c39641335f584f3310d701ac85491d54088ce9740643484c94b1d6550a4"
+      },
+      {
+        "filename": "medieval_paintings-forge-1.20-1.20.6-7.1.jar",
+        "size": 904574,
+        "sha256": "614b6ddd23f18a30b513a6d908b57e31d4b362e287736a6901bf809a86da9e0e"
+      },
+      {
+        "filename": "meetyourfight-1.20.1-1.6.0.jar",
+        "size": 23674627,
+        "sha256": "c4c2bc30f7bd05dc097b1dc93611349788d3bce358a9278ba750c5eb8991d8ac"
+      },
+      {
+        "filename": "mezz_config-1.20.1-forge-0.7.4.jar",
+        "size": 386919,
+        "sha256": "53946363c89c0bc6cb164f73617a8b32e1796ed46b051abec8230ad29780d249"
+      },
+      {
+        "filename": "mine_and_spells-0.60.jar",
+        "size": 43700,
+        "sha256": "d7463d3e246ffc81fff9ef85bf1b3d8353d791aaba2641fb8160f9013538445f"
+      },
+      {
+        "filename": "minecolonies-1.20.1-1.1.1318.jar",
+        "size": 78218351,
+        "sha256": "070d6a09973f516f59eb9adbe0f9fff2cd79e62ffc7fa77ab33c5bcc61766c7f"
+      },
+      {
+        "filename": "minecolonies-mages-v2.5.0-forge-1.20.1.jar",
+        "size": 1008918,
+        "sha256": "d822b91d2d4d9355a7444b1df3b518653e82ac7eb31c9d3e84a7577d2fee24e9"
+      },
+      {
+        "filename": "modernfix-forge-5.26.2+mc1.20.1.jar",
+        "size": 826829,
+        "sha256": "e9f00f787a78a976b8493eafeee63ff08fadb31bcb0a1e938d7b940d17ac70ae"
+      },
+      {
+        "filename": "modonomicon-1.20.1-forge-1.79.3.jar",
+        "size": 2239688,
+        "sha256": "6a95475102948bff7046b53bc3882ebfdfcf8f0d7a5d14fe612e63680cfe18a3"
+      },
+      {
+        "filename": "modulargolems-2.7.9.jar",
+        "size": 5860621,
+        "sha256": "6d1aa0c7998cbd84291c66ae4c8aafe9d19c7acf41d17600436fab0dd467121e"
+      },
+      {
+        "filename": "monsterspellbooks-1.20.1-0.0.14.jar",
+        "size": 3795288,
+        "sha256": "1d368a99ccbe39b5e52bdd69088d61767fe04e9ce06700363b1642de695578ce"
+      },
+      {
+        "filename": "moonlight-1.20-2.16.34-forge.jar",
+        "size": 1419416,
+        "sha256": "007c05ae799417ca7aa26669c5d97be9dface5b6fc27aca4ca8031cafe4ddd6e"
+      },
+      {
+        "filename": "MouseTweaks-forge-mc1.20.1-2.25.1.jar",
+        "size": 76237,
+        "sha256": "6c27d16aa715ac6613a55fc463739e2c7b78279e4e4c4cede299e4a2d4a70f08"
+      },
+      {
+        "filename": "mowziesmobs-1.8.2.jar",
+        "size": 36033850,
+        "sha256": "e8ce1768cda6f1e1fadd2321c92921b473bd0cee45ba4b8387fb30f8326cb31c"
+      },
+      {
+        "filename": "moyan_s_superior_sorcery-1.2.0.jar",
+        "size": 357116,
+        "sha256": "1906fc5deaa3fb711aa9b6bd6720b8b11117a26644ae8d6f2cb02c0def868ec0"
+      },
+      {
+        "filename": "multipiston-1.20-1.2.43-RELEASE.jar",
+        "size": 38718,
+        "sha256": "3102eb9915591296d14e22992d0a7baa526161b6e92058c017425c0bff19efb6"
+      },
+      {
+        "filename": "mysterious_spells-1.42.jar",
+        "size": 5194320,
+        "sha256": "511b88c69e01b0839e4a70779099e2eb5b82dd7e6efd5838dd562f48bbfb2000"
+      },
+      {
+        "filename": "MythicArts-Runic-1.0.6.jar",
+        "size": 7756105,
+        "sha256": "9cb8c0428037963fe48709c4a36adc69f869523a2c96572a5214203b18b02e28"
+      },
+      {
+        "filename": "NarutoJutsu-1.20.1-1.3.0.jar",
+        "size": 2628794,
+        "sha256": "6ecd37a576e06495117b28955b1d464f4b8f7a2fa2219ebbfbb56b38ccd34f59"
+      },
+      {
+        "filename": "NaturesAura-39.4.jar",
+        "size": 1435571,
+        "sha256": "df1c4dffce5d02695031c674e6fd7b34b8a67cece88400c48e942bb27b8fff6d"
+      },
+      {
+        "filename": "NaturesCompass-1.20.1-1.12.0-forge.jar",
+        "size": 227495,
+        "sha256": "bc3601e9e050802569647de843fe9d3160934c5f31412cba62ca2ea8c1485197"
+      },
+      {
+        "filename": "nemesis-0.6.0.jar",
+        "size": 2313858,
+        "sha256": "40a5e236ef8417ae6ccd6716aaae0f0cc1c8ba1c413be6b3f9c7a8c765c3929e"
+      },
+      {
+        "filename": "nemesis_arcana-1.20.1-1.0.1.jar",
+        "size": 243732,
+        "sha256": "43431a10b9598141a117c095bbcd5341b5f23e363411ad286fd6d5c94a3bcdcd"
+      },
+      {
+        "filename": "NEO_Armor_Layers_Compat-0.1.1-forge-1.20.1.jar",
+        "size": 5209,
+        "sha256": "910cb1c9cc997b023ea3bfce3ccb34bebe21844df2c67b589b22761dbe67a8b8"
+      },
+      {
+        "filename": "obsidian_arsenal-1.0.14.jar",
+        "size": 718841,
+        "sha256": "8ff57902478780282a4e364e6551479e07db1d5176c5bdc504ca720c8211fd17"
+      },
+      {
+        "filename": "occultism-1.20.1-1.158.0.jar",
+        "size": 3960907,
+        "sha256": "21449cefa0a64ab6a8750cdbf1e0f90408366f6e90497cf4d0367c98b2159754"
+      },
+      {
+        "filename": "order_quarter_spell-1.1.0.jar",
+        "size": 671138,
+        "sha256": "144ca370d127a077611f288cc2949814e011356a384bc5afbdb099511d806fa9"
+      },
+      {
+        "filename": "origin_and_finality-0.0.7-fix.jar",
+        "size": 4834228,
+        "sha256": "8a871b37b58f82d2e667baabf8bd07d71824344d80a91bf55e829098c9736a74"
+      },
+      {
+        "filename": "origins-forge-1.20.1-1.10.0.9-all.jar",
+        "size": 2307868,
+        "sha256": "5244b8b4434cd1bb6f4ebb71a36008218e700ed3245c14f867b8dc5487137c64"
+      },
+      {
+        "filename": "osmiumsmagic-1.0.5.jar",
+        "size": 229786,
+        "sha256": "81c2d149a1691001bbb0e5457783c075a616f9efacbdbe3987530e26cef70c6f"
+      },
+      {
+        "filename": "overlord_spells-1.20.1-1.5.0.jar",
+        "size": 3475564,
+        "sha256": "c59a83bb0cd33826cb92fbb1e9cc1f9e03c44bc1ee3cb876b323b48c43a7a5eb"
+      },
+      {
+        "filename": "pactmagic-1.20.1-forge-1.0.0.jar",
+        "size": 248940,
+        "sha256": "9339838a380c829e4a52c682ec1f5f9b63f398c69a3e32e64a2c72b0f25092d4"
+      },
+      {
+        "filename": "paladin_spells-1.20.1-1.1.4.jar",
+        "size": 1864979,
+        "sha256": "0958b5d0ff8ffb27cb60493644ecf7430108d0d949c6115fd87c55b7d9ae3700"
+      },
+      {
+        "filename": "Patchouli-1.20.1-85-FORGE.jar",
+        "size": 642732,
+        "sha256": "05f7b5d52f6b8f0fd7f8b4822fa07a192d1394d83a264309c9d221d6d4fd21c5"
+      },
+      {
+        "filename": "pathbound-0.1.0-alpha49.jar",
+        "size": 2065002,
+        "sha256": "202882ef1598236bbedc4884529060c13505233d9521b05fed29443e69a2807a"
+      },
+      {
+        "filename": "paucal-0.6.0+1.20.1-forge.jar",
+        "size": 283568,
+        "sha256": "3f403fc200e744cc85c348206da70e4fb34808f14fda3fc88b0bde1688b784ca"
+      },
+      {
+        "filename": "Pehkui-3.8.2+1.20.1-forge.jar",
+        "size": 671605,
+        "sha256": "54210f454c166f65a1bcbbfe4ea52e6f73e07844a793c7132f1af4076a0f42fc"
+      },
+      {
+        "filename": "photon-forge-1.20.1-1.1.17.jar",
+        "size": 5078005,
+        "sha256": "3bd09a759744e9e3b3e7315eaafa9dcd27945ef13331148e8b8169950560e5fb"
+      },
+      {
+        "filename": "Placebo-1.20.1-8.6.3.jar",
+        "size": 282474,
+        "sha256": "1cdf906cfbcbb5e5be2ef1bb721f79a24b01bd2ac559c8cdbfb7693f62421571"
+      },
+      {
+        "filename": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+        "size": 181437,
+        "sha256": "90d9965cb9efdbda29fdc5610be3914cf7008bf5c392ff34f7ab25f96a852691"
+      },
+      {
+        "filename": "possession_addon-2.0.0.jar",
+        "size": 156149,
+        "sha256": "632e7e352ceb3fab3988b158b47b9eaca633c0ae5bf59386499628ef0e3d3a74"
+      },
+      {
+        "filename": "Prism-Spellcraft-Forge-1.20.1-1.4.0.jar",
+        "size": 2272818,
+        "sha256": "96364c402cd8a640e431132ca79785d49b06dc4c72fd5b55c6401476c7762f30"
+      },
+      {
+        "filename": "ProjectE-1.20.1-PE1.0.1.jar",
+        "size": 2257347,
+        "sha256": "f51f387e56307e7cda26915ca0c789760d85e97a8b40b8bfa0988be66371d018"
+      },
+      {
+        "filename": "pure_spellbook_and_things-1.2.2-beta.jar",
+        "size": 178241,
+        "sha256": "bad1146af8cca5c98a4bfbd1ee281e8958a8fd06b6eea96fa5a2b190d182cca5"
+      },
+      {
+        "filename": "Rats-1.20.1-8.1.3.jar",
+        "size": 8437611,
+        "sha256": "9a73aa327f8d48a06208bb6f47f03799e061eac8714f09301df0ef5d34ca5f3c"
+      },
+      {
+        "filename": "rats_and_magic-1.0.24.jar",
+        "size": 3898879,
+        "sha256": "ea5de3fdb190514e8457ba50d3b815b9f5b3c65483b69c10e7baf49b469f24ea"
+      },
+      {
+        "filename": "recolor_tablet-1.5.0-1.20.1.jar",
+        "size": 2366633,
+        "sha256": "f57ecbc50f32dd198e170e559994f92dcd2250a7508449acead3607eb5e14d40"
+      },
+      {
+        "filename": "resourcefullib-forge-1.20.1-2.1.29.jar",
+        "size": 432753,
+        "sha256": "b13afb95231d88e1caea5a045967e0fc291b29020b0d26ad39e6f9e9a551fee8"
+      },
+      {
+        "filename": "rhino-forge-2001.2.3-build.10.jar",
+        "size": 1798244,
+        "sha256": "fed2211429301bf043864183cab9ab8e92d4cc4dbb9e488ce6c75217c54584a6"
+      },
+      {
+        "filename": "roacw-1.2.4.jar",
+        "size": 24550480,
+        "sha256": "2b581c6f963fc2d790577429a636210ea4a3a51ecff16dd7bea446831ab42418"
+      },
+      {
+        "filename": "runicclasses-0.1.5.jar",
+        "size": 466693,
+        "sha256": "e057b7eeac2e933ca2aca9bfc1c3e089cb3982c9b129fdda713698f33cc329ea"
+      },
+      {
+        "filename": "runicskills-2.4.8.jar",
+        "size": 3633112,
+        "sha256": "ec102a14f4796e23293f232cd8eda373dbe82a47c7cc83435ed9a24d5c282cd6"
+      },
+      {
+        "filename": "safefall-1.20.1-0.0.1.jar",
+        "size": 5086,
+        "sha256": "aab726db14711fc07606daf5bbc7f717c23c6661f81dc17d01f8fc7fd5bbcf4d"
+      },
+      {
+        "filename": "sarps_spells-0.0.4-beta.jar",
+        "size": 1622269,
+        "sha256": "04865ca8bcf641a931d4c60bac854a7c3bbf270b29750abfc75f1378d8403c21"
+      },
+      {
+        "filename": "sbfc-1.20.1-1.0.1.jar",
+        "size": 123431,
+        "sha256": "36075a03c59c902307f816e37594353253d999f4e37df612619d9b3b26ea0318"
+      },
+      {
+        "filename": "scrollkeepers_satchel-1.20.1-0.0.3.jar",
+        "size": 94133,
+        "sha256": "0a7c406cbced481b2fad632737ce4db600fe123e2325e29983befd195400aa90"
+      },
+      {
+        "filename": "scrollshelf-1.20.1-1.0.5.jar",
+        "size": 373436,
+        "sha256": "24f14c39106eb5d519bb52d58db5d51d0a2d6cdc54fd23c315a5ba1c4da2e271"
+      },
+      {
+        "filename": "Searchables-forge-1.20.1-1.0.3.jar",
+        "size": 77732,
+        "sha256": "c1a76e93886210574d3f298c0461241fb711e52ac22c7a04d3236840f29e6576"
+      },
+      {
+        "filename": "sevendeadlysins-1.2.0-forge-1.20.1.jar",
+        "size": 104504,
+        "sha256": "1bfd71c49e7ef0c158768e59f8c5478ce513b4e0ef166917c2d5b013a447dae0"
+      },
+      {
+        "filename": "sigilcast-1.1.3-mc1.20.1-forge.jar",
+        "size": 850727,
+        "sha256": "6d10473d0232a90ef80d8c65075bbee320f4c34b17c9211bb95e1b1bd5392791"
+      },
+      {
+        "filename": "simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+        "size": 15765792,
+        "sha256": "642e385ffda914f1b9411f0a457fe5fb5e05aa160dc44392dec9a549c2bcec21"
+      },
+      {
+        "filename": "SimplyTooltips-forge-0.1.5-1.20.1.jar",
+        "size": 5418741,
+        "sha256": "a50357b4982132522f48afc6fa625c453359390f8180e4c72f6288ecd46dee3c"
+      },
+      {
+        "filename": "Skillbound-Origins-Forge-1.20.1-2.7.1.jar",
+        "size": 2039497,
+        "sha256": "c7f89ff89ae2fc81621ff6a69f75be9cb8d4e79f247fbf60f450f23320f0efad"
+      },
+      {
+        "filename": "smallships-forge-1.20.1-2.0.0-b1.4.jar",
+        "size": 1816687,
+        "sha256": "f79a4dcab3e1c8e4d14467cbfa655f4a16e0f0d0901e8f9bde9e3f5e36735eff"
+      },
+      {
+        "filename": "SmartBrainLib-forge-1.20.1-1.15.jar",
+        "size": 362339,
+        "sha256": "dc1f5497e1a175397fa10ea84170d8311c71b592976128700fb008139dde55d4"
+      },
+      {
+        "filename": "somakespells-1.1.0-1.20.1.jar",
+        "size": 3201799,
+        "sha256": "ab6fedcd45f56d7ebe6d78574c1d8ac6e9c1a53273ba4ee20805ab6ca67648ad"
+      },
+      {
+        "filename": "sophisticatedbackpacks-1.20.1-3.24.27.1580.jar",
+        "size": 1011654,
+        "sha256": "cb01ee5d5da6a3a6b5e5ae7f087e76abc76e0d6f0d51e73d6431c70626be8005"
+      },
+      {
+        "filename": "sophisticatedcore-1.20.1-1.3.8.1524.jar",
+        "size": 1419928,
+        "sha256": "a53145ed45ffe8d50f8b63fc209cb6930e43487c6c67014f89f4591f7dadd5a2"
+      },
+      {
+        "filename": "soulmysticism-1.0.0.jar",
+        "size": 14385689,
+        "sha256": "8a969f05586c0db8ab9c71c64d1e1b01f7786e613a1d9b2ccd2c1e63ac68ac4a"
+      },
+      {
+        "filename": "specs_irons_spellbooks-1.6.14-forge-1.20.1.jar",
+        "size": 712712,
+        "sha256": "8c3773c8af97d77e88d7da524ef9fa5360568a28a510938bab16fa3169b7f1b2"
+      },
+      {
+        "filename": "spell_actionbar-1.1.7-forge-1.20.1.jar",
+        "size": 141825,
+        "sha256": "7bb8146bb3339bebd02e35d292ae9729f43625ffbf9f986d454e44be1bb002c5"
+      },
+      {
+        "filename": "spell_atlas-1.20.1-2.1.0.jar",
+        "size": 2186431,
+        "sha256": "02d70997913444efd80c152ddb2dacd4bca1561cde55d14d1b09347cd8627e14"
+      },
+      {
+        "filename": "spellfarers_journal-1.20.1-0.1.0.jar",
+        "size": 401758,
+        "sha256": "11befc565cfe68f11758a5b4a43a689b326bca04c54f3e5641877e5bd4db7315"
+      },
+      {
+        "filename": "spellranks-1.5.4-1.20.1.jar",
+        "size": 716516,
+        "sha256": "94cfb9e60cc0a3570bfc35c092c16d75995c601e3a44cbe6cc79230daa213b29"
+      },
+      {
+        "filename": "SpellRanks-Vampirism-1.0-Forge-1.20.1.jar",
+        "size": 31797,
+        "sha256": "53b0159a79fae971f82910a52ac33953fde1d957ce0b882f5a8b1c9f0c057d11"
+      },
+      {
+        "filename": "spells_dwellings-forge-1.20.1-1.1.6.jar",
+        "size": 479551,
+        "sha256": "9e7034ef3942142a19a80613c80c38312209e7726eb7a2cc2eea2b6a6e3dddd7"
+      },
+      {
+        "filename": "spells_gone_wrong-1.20.1-2.0.2.jar",
+        "size": 90830,
+        "sha256": "ac7ed641c41198254cfbc70a20fa848ff1de3f5bd98e01a0a67a401935afbae2"
+      },
+      {
+        "filename": "spelltrails-forge-mc1.20.1-0.1.1.jar",
+        "size": 60041,
+        "sha256": "ffe1cdf85af7d25b77e4e265149e0744030fd35b165d3de60d4dae00838585f4"
+      },
+      {
+        "filename": "spirit_mediumship_spell-1.4.1-all.jar",
+        "size": 4637462,
+        "sha256": "1a5c3a123d26175f7ce52de712979c43e3c5cc1a3c7a59bd7a3b232e95019fd7"
+      },
+      {
+        "filename": "starguardian-1.0.8.jar",
+        "size": 34170482,
+        "sha256": "a4f2dac39667e4cf023d5ff4e358dfaa5c10974c21de940dd8e088e21f5f985a"
+      },
+      {
+        "filename": "statusmod-1.17.0.jar",
+        "size": 257527,
+        "sha256": "36f4d1c3fc4d982d967e275252cb6e2bcf77e3f04aaad6f1fe274f7ac179471e"
+      },
+      {
+        "filename": "stones-core_1.20.1_1.1.4.jar",
+        "size": 670523,
+        "sha256": "d64253843255dd820b1c509e66df27bb01e1e0b06b1a47e34cfb0922b7479a38"
+      },
+      {
+        "filename": "stones_irons_bridge_1.20.1_forge_1.0.2.1.jar",
+        "size": 2577764,
+        "sha256": "b57b1b48d1641e5ecf6fabea91c608a36bc0896eb9bfd3516da9db685e0e9e80"
+      },
+      {
+        "filename": "stormbringer-forge-1.20.1-1.10.60.jar",
+        "size": 2645089,
+        "sha256": "38151c242b3e9ed94bd53ed4d4b121346a2502c4e70f337898b2b646767a666c"
+      },
+      {
+        "filename": "structure_gel-1.20.1-2.16.2.jar",
+        "size": 966028,
+        "sha256": "1584a5aed31c0f63e53c29d53cf4e069cdabf358e785240cc500702dc5918e3e"
+      },
+      {
+        "filename": "structurize-1.20.1-1.0.826.jar",
+        "size": 1130256,
+        "sha256": "450f8dba5fe69eb49aa3c8cd01436de11dd4285d3522f8af27f57c6d72679320"
+      },
+      {
+        "filename": "summon_guard-1.20.1-forge-1.2.0.jar",
+        "size": 10407,
+        "sha256": "abb8ae931fd53ec9adb571f65e6fb02dc539e0d8ac77f18f9fe525fdd013a53c"
+      },
+      {
+        "filename": "supplementaries-1.20-3.1.43-forge.jar",
+        "size": 13667742,
+        "sha256": "6132fc23a2fe1da0ca57439b35526ee9a1a8d898397ff8e61b2d08fb951cdf6a"
+      },
+      {
+        "filename": "TConstruct-1.20.1-3.12.1.231.jar",
+        "size": 23870231,
+        "sha256": "474bb3e14646be1b4e343aa0d3a8482ff5db6350da19355fac6c5ddd2050ac19"
+      },
+      {
+        "filename": "tempest_almanac-1.20.1-0.27.1.jar",
+        "size": 2261077,
+        "sha256": "a2f52383c8aaf12ae36ebdb489723db8e7bcd88c73ef509e8acaa7ace12b33bb"
+      },
+      {
+        "filename": "temponottime-forge-1.20.1-1.4.1.jar",
+        "size": 1883232,
+        "sha256": "2db89bae6f55d0dc8a90645ade6fb162bdd5814c026871fa69cda6e2686d950d"
+      },
+      {
+        "filename": "Tensura-Magic-Forge-1.20.1-1.27.3.jar",
+        "size": 5249109,
+        "sha256": "545953a5d6fd5e8d9d9780c2d183597fe3f4dd1536708d714442f331163b172c"
+      },
+      {
+        "filename": "TerraBlender-forge-1.20.1-3.0.1.10.jar",
+        "size": 107532,
+        "sha256": "c109016f46ca9bdae69976bf080bbf2e8e5968cb66c0a78845f8ca6af5dbbeb1"
+      },
+      {
+        "filename": "thaumicstrike-forge-1.20.1-2.0.4.jar",
+        "size": 22221479,
+        "sha256": "e7cd662cc9ac69967c4053e86722fc790eb7fbc9030c8723c77d91ea65872572"
+      },
+      {
+        "filename": "thaumicstrike-irons-forge-1.20.1-2.0.3.jar",
+        "size": 9928,
+        "sha256": "e82eeb763e110e38f507fafd4b5f49afe3bb66f95f2050013ef9836755031180"
+      },
+      {
+        "filename": "tinkers_spellbooks-1.20.1-forge-1.0.0.jar",
+        "size": 241859,
+        "sha256": "fa50178c4b94c971ac788f45820770b261e48148c585b8c815d1c5a27c0d3b22"
+      },
+      {
+        "filename": "tlc_forge-1.0.3-R-1.20.X.jar",
+        "size": 713860,
+        "sha256": "bb7da52ed3f577b7b1d16bd97951d1cc15552195cc494a7efe35d109198d9878"
+      },
+      {
+        "filename": "touhou_little_maid_spell-1.9.4.2-forge-mc1.20.1-all.jar",
+        "size": 11462861,
+        "sha256": "fda0acfeb2068be5422c5f81558c23265860e6000efff3d877e85a34f17089de"
+      },
+      {
+        "filename": "touhoulittlemaid-1.5.3-forge+mc1.20.1.jar",
+        "size": 24413134,
+        "sha256": "8c341567e57aa3c006f9fa85c7a5e3bc36a53b1cca4e3538c3db705eeeea1bbc"
+      },
+      {
+        "filename": "Towns-and-Towers-1.12-Fabric+Forge.jar",
+        "size": 2864275,
+        "sha256": "9c8115af7109579da990249fdd67b38323a45be70f8a3a962b61da69c7021984"
+      },
+      {
+        "filename": "towntalk-1.20.1-1.1.0.jar",
+        "size": 49194778,
+        "sha256": "7ba6ab6ff1422b9175c3a7f232309db2c82d3ca3787547c79da7839cd78c262f"
+      },
+      {
+        "filename": "TravelersTitles-1.20-Forge-4.0.2.jar",
+        "size": 228191,
+        "sha256": "e72bcce5e31ab2d5f09eff53697969b32e56c35801b3014e03d558b442b9d38b"
+      },
+      {
+        "filename": "traveloptics-7.2.0-1.20.1.jar",
+        "size": 41663156,
+        "sha256": "10d88807fbe2228c7d96c2b5f65fe19de627404911e9ea0feb4d1dc878179768"
+      },
+      {
+        "filename": "twilight_spellbooks-1.2.0.jar",
+        "size": 139754,
+        "sha256": "965b4eac3b57a34900fc592d21416d68a3c5ffd8facf4ba838f5d09b27349dc6"
+      },
+      {
+        "filename": "twilightforest-1.20.1-4.3.2508-universal.jar",
+        "size": 23332091,
+        "sha256": "0bdc89263616d1b35c32ef82c5e9c14cbd20368e2fe8b468c72a28320be7a778"
+      },
+      {
+        "filename": "umbral_echoes-1.20.1-0.0.5.jar",
+        "size": 340238,
+        "sha256": "4edc5bf308c0fa6000214be809d32b3c275a015faaacdd0aa7cb65c4d6df140b"
+      },
+      {
+        "filename": "unholyhexcraft-forge-1.2.7.jar",
+        "size": 17041389,
+        "sha256": "0fb5dbe7234db947638802d6f8ad44140f5689d15d3b8aead785acc0810faa92"
+      },
+      {
+        "filename": "unified_combat-1.20.1-1.0.1.jar",
+        "size": 213213,
+        "sha256": "01774ba481592452a71a4b90be9d351d5ee692ca52252c0aeb86b2577d2dd95f"
+      },
+      {
+        "filename": "universal_spell-1.0.4-all.jar",
+        "size": 561098,
+        "sha256": "2702524d8b9e02ec2e75b2eb816e78bae65a7ca23e1121ececf029f81ad25ad7"
+      },
+      {
+        "filename": "unraveling_spells-1.20.1-1.3.0b.jar",
+        "size": 525156,
+        "sha256": "19da127c3b600680950552caea56c2f635774c5ad12ee4b321af64f003230a05"
+      },
+      {
+        "filename": "vampire_spells_addon-forge-1.20.1-0.0.10.jar",
+        "size": 102146,
+        "sha256": "f3713caada23397d7dfa8a1661b270160c583a9f29df880328eff99a9a422914"
+      },
+      {
+        "filename": "Vampirism-1.20.1-1.10.17.jar",
+        "size": 12406393,
+        "sha256": "a02309c8480f40ee3e77e85e9b200e9412be9b22b6adeb58d3043997b191b057"
+      },
+      {
+        "filename": "VIRA_Arcana-1.20.1-1.0.0-forge.jar",
+        "size": 1745414,
+        "sha256": "6bb65f03213e516082140e986f4eee669419ee03e3c7a2c497237c1d53e714f3"
+      },
+      {
+        "filename": "voicechat-forge-1.20.1-2.6.22.jar",
+        "size": 4923439,
+        "sha256": "f171e99fa99f007ef013af5306f6c490fe79a11be7e1b18940147d75ced045b9"
+      },
+      {
+        "filename": "waystones-forge-1.20.1-14.1.21.jar",
+        "size": 536782,
+        "sha256": "fd6fe3c645328ea7be5bc6723d02c881e34650e0cbd4527ba59e42fa4cbe3c80"
+      },
+      {
+        "filename": "WeaponsOfMiracles-2.0.171-mc1.20.1-forge.jar",
+        "size": 20945819,
+        "sha256": "9dc14661ab2604dfc68c233b928519ed111aa0eda26d2b45627a2a858cff4e4c"
+      },
+      {
+        "filename": "wildkin_mythic_realms-1.0.0.jar",
+        "size": 238768,
+        "sha256": "a502f2704cd0f68abac1bdef60bbcb6ade49f2c7776e40b6b373a411c2c28b72"
+      },
+      {
+        "filename": "wind_spellbooks-1.20.1-1.0.3.jar",
+        "size": 491179,
+        "sha256": "925189907f1f1a925751bf921685769e75c67d36d5ff46d12e2e774468865f61"
+      },
+      {
+        "filename": "witchbroomcompat-1.0.1.jar",
+        "size": 10526,
+        "sha256": "70560c3650a4c6d3e00cb7899f07b1a8acff31267919d916db2aead4407e6901"
+      },
+      {
+        "filename": "wizardshelp-1.2.2.jar",
+        "size": 307870,
+        "sha256": "010ff32f209fd081deef3837ab2b6d9b51f82595142a797dfd8be7fd73ccb6ec"
+      },
+      {
+        "filename": "womplus-20.14.1.3.7.jar",
+        "size": 9325656,
+        "sha256": "b4597f38516b075756282a03e71f8288e2c96f7698ed3e9b04bbe6e814c641fc"
+      },
+      {
+        "filename": "wre-1.0.0-forge-1.20.1.jar",
+        "size": 86901,
+        "sha256": "164ad8a8b4e180ec3c1e727247d279f9d5172e1a5393cd761a880c1d6ad0f0b3"
+      },
+      {
+        "filename": "ws_effect_lib-1.61.jar",
+        "size": 1016607,
+        "sha256": "1f3edc82f03d3952b3f14908964e9ae2b39b4c39ff3a3d47f728a1ebef734f0f"
+      },
+      {
+        "filename": "xaerominimap-forge-1.20.1-26.6.0.jar",
+        "size": 2196194,
+        "sha256": "9b39cd06094d7631c8614d172d0ba8399c71c981530af417f12a7909fcb855bd"
+      },
+      {
+        "filename": "xaeroworldmap-forge-1.20.1-1.47.0.jar",
+        "size": 1429424,
+        "sha256": "88c6d844163c95a94d92bc6d87d9011cc840bd6207c3099a81b113d4450a3f6b"
+      },
+      {
+        "filename": "ypfundamentals-1.20.1-1.1.7.2.jar",
+        "size": 802502,
+        "sha256": "eb6655135dcc7bf20f93214d48e201751c7ea5e93970d20873b5d5fd852ebca3"
+      },
+      {
+        "filename": "ysm-2.6.5-forge+mc1.20.1-release.jar",
+        "size": 63269843,
+        "sha256": "25b5e902b96f4c298690208f8b433cbc31737c23f87590354dbd86f00207bc8f"
+      },
+      {
+        "filename": "YungsApi-1.20-Forge-4.0.6.jar",
+        "size": 370524,
+        "sha256": "101c30d01d0cf9d86190f578eb1e43bd06b64092e95662a00ef52946f472c7b1"
+      },
+      {
+        "filename": "YungsBetterDesertTemples-1.20-Forge-3.0.3.jar",
+        "size": 918012,
+        "sha256": "5a74294725232c665b908af6e25224d111550cf69d74613e415b9f48ff150d16"
+      },
+      {
+        "filename": "YungsBetterDungeons-1.20-Forge-4.0.4.jar",
+        "size": 792381,
+        "sha256": "93c24e4075c51da0866f3fc92322bdb60e590ac2cd78dce275460839c54c36f5"
+      },
+      {
+        "filename": "YungsBetterJungleTemples-1.20-Forge-2.0.5.jar",
+        "size": 806652,
+        "sha256": "728c0a807742356887edf7d4f736b3870b7c84007ec9c495c27da1dc0b61078d"
+      },
+      {
+        "filename": "YungsBetterMineshafts-1.20-Forge-4.0.4.jar",
+        "size": 492998,
+        "sha256": "6632e7bcc58325098e85bcb755483de7cb3af92a5ea548f3b5c0162cbf0dc1dc"
+      },
+      {
+        "filename": "YungsBetterNetherFortresses-1.20-Forge-2.0.6.jar",
+        "size": 619255,
+        "sha256": "12cffc99dccca69d294ba5bc39c331367794b339061572a6f3773620303a2f51"
+      },
+      {
+        "filename": "YungsBetterOceanMonuments-1.20-Forge-3.0.4.jar",
+        "size": 1033262,
+        "sha256": "bea2640c4afeb5231362a756d886ca4f246c7951175c91348272b3ce5d483bae"
+      },
+      {
+        "filename": "YungsBetterStrongholds-1.20-Forge-4.0.3.jar",
+        "size": 473564,
+        "sha256": "054b0a1be86510ed6bd05de66a29200f13f5603c0c9eb7e62074ddc3d19cb0e4"
+      },
+      {
+        "filename": "YungsBetterWitchHuts-1.20-Forge-3.0.3.jar",
+        "size": 179190,
+        "sha256": "24b3bdc844755e8a39571b5000d8dd829543f7b150d154016ccd926e47d06a71"
+      },
+      {
+        "filename": "YungsBridges-1.20-Forge-4.0.3.jar",
+        "size": 136236,
+        "sha256": "728e49e81a088291c75835130f59357fe772d77c1f2de91c63872579d5485f6c"
+      },
+      {
+        "filename": "zoltraak_cinematic-forge-1.20.1-2.0.1.jar",
+        "size": 4955692,
+        "sha256": "f4d4c9dab7e5e4bf7a30edbeec341514fc88b159a1c6ae0a73e96402a288b078"
+      }
+    ],
+    "saves_and_configs_modified": false
+  },
+  "candidate_owner": {
+    "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar",
+    "sha256": "934809f2d8e0e99629ab7ac4fc29a3769e6ad198e62a0b11cd77f1445567adcd",
+    "source_base": "625c6e5",
+    "test_attempt": 23
+  }
+}

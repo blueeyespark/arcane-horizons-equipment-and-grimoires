@@ -1,0 +1,102 @@
+{
+  "repository": "blueeyespark/arcane-horizons-equipment-and-grimoires",
+  "tag": "dev-handoff-2026-12-17-realm19-pack365",
+  "remote_tag_name": "untagged-5c171c806d1345b145e6",
+  "release_id": 487453839,
+  "release_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/tag/untagged-5c171c806d1345b145e6",
+  "api_url": "https://api.github.com/repos/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/487453839",
+  "draft": true,
+  "prerelease": true,
+  "source_commit": "5101e33d7945917e7c088af82c118d9f1a44d83a",
+  "jar_count": 387,
+  "assets": [
+    {
+      "filename": "new-magic-realm19-387-jars-part-01.zip",
+      "id": 931683999,
+      "bytes": 874263066,
+      "sha256": "1a7703fa2b76c1c08c41f4d718e6385e3feb7765346603cd48038d5a5bcd1335",
+      "github_digest": "sha256:1a7703fa2b76c1c08c41f4d718e6385e3feb7765346603cd48038d5a5bcd1335",
+      "download_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/download/untagged-5c171c806d1345b145e6/new-magic-realm19-387-jars-part-01.zip",
+      "api_url": "https://api.github.com/repos/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/assets/931683999",
+      "state": "uploaded"
+    },
+    {
+      "filename": "new-magic-realm19-387-jars-part-02.zip",
+      "id": 931687673,
+      "bytes": 875590337,
+      "sha256": "cb8960eaf6a6a886e693820cecea1bcf101f932854808202ee40fe31d86e6064",
+      "github_digest": "sha256:cb8960eaf6a6a886e693820cecea1bcf101f932854808202ee40fe31d86e6064",
+      "download_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/download/untagged-5c171c806d1345b145e6/new-magic-realm19-387-jars-part-02.zip",
+      "api_url": "https://api.github.com/repos/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/assets/931687673",
+      "state": "uploaded"
+    },
+    {
+      "filename": "new-magic-realm19-387-jars-part-03.zip",
+      "id": 931691463,
+      "bytes": 476539297,
+      "sha256": "63cd2a8b22ff1bc983b40c9f37d87d26f33f565f8e108715be2965e786e0b932",
+      "github_digest": "sha256:63cd2a8b22ff1bc983b40c9f37d87d26f33f565f8e108715be2965e786e0b932",
+      "download_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/download/untagged-5c171c806d1345b145e6/new-magic-realm19-387-jars-part-03.zip",
+      "api_url": "https://api.github.com/repos/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/assets/931691463",
+      "state": "uploaded"
+    },
+    {
+      "filename": "current-roster-and-progress-2026-12-23.zip",
+      "id": 931693793,
+      "bytes": 337403,
+      "sha256": "efae4f66fd10becff18e40dc8ef615f58c927d4648a63bb4b02970ca220e5cd0",
+      "github_digest": "sha256:efae4f66fd10becff18e40dc8ef615f58c927d4648a63bb4b02970ca220e5cd0",
+      "download_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/download/untagged-5c171c806d1345b145e6/current-roster-and-progress-2026-12-23.zip",
+      "api_url": "https://api.github.com/repos/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/assets/931693793",
+      "state": "uploaded"
+    },
+    {
+      "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev-5603dc2e.jar",
+      "id": 931693900,
+      "bytes": 6024730,
+      "sha256": "5603dc2e370ef60f196145ded009db762b6765fe6c6b2d134b9ad057ff38b008",
+      "github_digest": "sha256:5603dc2e370ef60f196145ded009db762b6765fe6c6b2d134b9ad057ff38b008",
+      "download_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/download/untagged-5c171c806d1345b145e6/arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev-5603dc2e.jar",
+      "api_url": "https://api.github.com/repos/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/assets/931693900",
+      "state": "uploaded"
+    },
+    {
+      "filename": "SHA256SUMS-2026-12-23.txt",
+      "id": 931694002,
+      "bytes": 567,
+      "sha256": "522e3581f822787bed62d34f8e1fdbd862f66f1ef4c6fb1e7169e350731dfc10",
+      "github_digest": "sha256:522e3581f822787bed62d34f8e1fdbd862f66f1ef4c6fb1e7169e350731dfc10",
+      "download_url": "https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/download/untagged-5c171c806d1345b145e6/SHA256SUMS-2026-12-23.txt",
+      "api_url": "https://api.github.com/repos/blueeyespark/arcane-horizons-equipment-and-grimoires/releases/assets/931694002",
+      "state": "uploaded"
+    }
+  ],
+  "all_assets_uploaded_and_server_digests_verified": true,
+  "previous_assets_preserved": true,
+  "historical_assets": [
+    {
+      "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-realm.19-dev.jar",
+      "id": 899669565
+    },
+    {
+      "filename": "current-roster-and-progress.zip",
+      "id": 899669451
+    },
+    {
+      "filename": "new-magic-realm19-365-jars-part-01.zip",
+      "id": 899663686
+    },
+    {
+      "filename": "new-magic-realm19-365-jars-part-02.zip",
+      "id": 899665944
+    },
+    {
+      "filename": "new-magic-realm19-365-jars-part-03.zip",
+      "id": 899668128
+    },
+    {
+      "filename": "SHA256SUMS.txt",
+      "id": 899669682
+    }
+  ]
+}

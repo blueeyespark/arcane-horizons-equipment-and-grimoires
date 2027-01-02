@@ -1,0 +1,3 @@
+2026-12-17 16:29:26,690 main WARN Advanced terminal features are not available in this environment
+AH_MONSTER_RAID_COMPOSITION original mobs and wave data use Forge enum registration
+PASS: original Monster raid mixin uses owned Forge-registration hook; mutable shadow and manual invoker removed, frames/idempotence/layout rejection verified. Live enum registration is a separate runtime check.

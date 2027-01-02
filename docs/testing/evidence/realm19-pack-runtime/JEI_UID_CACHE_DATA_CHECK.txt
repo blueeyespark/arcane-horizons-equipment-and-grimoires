@@ -1,0 +1,4 @@
+2026-12-19 22:33:38,795 main WARN Advanced terminal features are not available in this environment
+AH_JEI_COLUMN_BRIDGE native snapshot constructors retained; complete immutable data gains value equality and detached reads
+AH_JEI_DETACHED_READ_GUARD canonical snapshots return independent native stacks; all other ingredient cache paths unchanged
+PASS: real native JEI helper/subtype metadata and private snapshot constructors, with synthetic holder payloads and resolver, verify cross-tag no-subtype reuse, full-tag scroll separation, interpreter replacement/removal, unsupported helper/interpreter/snapshot fallback, bounded eviction and cache release. Native ItemStack/getUid behavior and gameplay remain separate live-probe gates.

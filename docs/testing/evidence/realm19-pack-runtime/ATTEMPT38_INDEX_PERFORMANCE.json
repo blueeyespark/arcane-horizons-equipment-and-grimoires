@@ -1,0 +1,12 @@
+{
+  "owner_sha256": "0fede918646abd9949b2d6bbd850e8a6859ca4c184bb9b1ee5c880d4e4b63c88",
+  "outcome": "Controlled stop of disposable PID34276; indexing still too slow; not an acceptance pass",
+  "heap_gib": 9,
+  "observed_iron_index_minutes": 7.001,
+  "rows_observed": 81381739,
+  "full_collections": 1,
+  "full_gc_seconds": 2.825,
+  "total_gc_seconds": 38.036,
+  "old_generation_percent": 95.88,
+  "active_jars": 365
+}

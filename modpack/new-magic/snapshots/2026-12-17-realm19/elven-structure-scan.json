@@ -1,0 +1,14 @@
+[
+  [
+    "elven_realms_arcana-1.0.0.jar",
+    "data/elven_realms_arcana/worldgen/structure/dark_elf_citadel.json"
+  ],
+  [
+    "elven_realms_arcana-1.0.0.jar",
+    "data/elven_realms_arcana/worldgen/structure/high_elf_palace.json"
+  ],
+  [
+    "elven_realms_arcana-1.0.0.jar",
+    "data/elven_realms_arcana/worldgen/structure/wood_elf_village.json"
+  ]
+]

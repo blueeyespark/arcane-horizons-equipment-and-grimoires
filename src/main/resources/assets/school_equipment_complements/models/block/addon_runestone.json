@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "school_equipment_complements:block/blank_convergence_0",
+    "core": "school_equipment_complements:block/blank_convergence_0"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#core",
+          "cullface": "up",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#core",
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#core",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#core",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#core",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#core",
+          "cullface": "west"
+        }
+      }
+    }
+  ]
+}
