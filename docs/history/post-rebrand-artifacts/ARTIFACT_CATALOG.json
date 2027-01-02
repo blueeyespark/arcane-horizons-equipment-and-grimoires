@@ -1,0 +1,1416 @@
+{
+  "recorded": "2027-01-01/02",
+  "scope": "Targeted saved-file discovery for Arcane Horizons magic development; SEC 15 original archives are separately inventoried in sec-pre-rebrand. Excludes unrelated brands/projects. Metadata-only rows are not byte-verified and identical names/sizes do not establish duplicates.",
+  "counts": {
+    "Master Armor historical reference": 8,
+    "original gateway structure": 9,
+    "post-rebrand mod build": 64,
+    "post-rebrand source/resource archive": 7,
+    "related separate storage project; reference only": 24,
+    "visual reference": 85
+  },
+  "total_saved_file_records": 197,
+  "recovered_original_gateway_layout_and_prototype_archives": 12,
+  "locally_verified_recent_mod_builds": 8,
+  "records": [
+    {
+      "filename": "image(20270102-050325).webp",
+      "size_bytes": 764980,
+      "created_utc": "2027-01-02T05:03:25.431487Z",
+      "scope": "Master Armor historical reference",
+      "status": "visual archive, five unique images / three byte-identical duplicates already preserved"
+    },
+    {
+      "filename": "image(20270102-050347).webp",
+      "size_bytes": 262356,
+      "created_utc": "2027-01-02T05:03:47.190934Z",
+      "scope": "Master Armor historical reference",
+      "status": "visual archive, five unique images / three byte-identical duplicates already preserved"
+    },
+    {
+      "filename": "image(20270102-050357).webp",
+      "size_bytes": 262478,
+      "created_utc": "2027-01-02T05:03:57.845187Z",
+      "scope": "Master Armor historical reference",
+      "status": "visual archive, five unique images / three byte-identical duplicates already preserved"
+    },
+    {
+      "filename": "image(20270102-050408).webp",
+      "size_bytes": 764980,
+      "created_utc": "2027-01-02T05:04:08.367024Z",
+      "scope": "Master Armor historical reference",
+      "status": "visual archive, five unique images / three byte-identical duplicates already preserved"
+    },
+    {
+      "filename": "image(20270102-050416).webp",
+      "size_bytes": 262356,
+      "created_utc": "2027-01-02T05:04:16.265065Z",
+      "scope": "Master Armor historical reference",
+      "status": "visual archive, five unique images / three byte-identical duplicates already preserved"
+    },
+    {
+      "filename": "image(20270102-050427).webp",
+      "size_bytes": 293948,
+      "created_utc": "2027-01-02T05:04:27.627644Z",
+      "scope": "Master Armor historical reference",
+      "status": "visual archive, five unique images / three byte-identical duplicates already preserved"
+    },
+    {
+      "filename": "image(20270102-050433).webp",
+      "size_bytes": 262478,
+      "created_utc": "2027-01-02T05:04:33.699506Z",
+      "scope": "Master Armor historical reference",
+      "status": "visual archive, five unique images / three byte-identical duplicates already preserved"
+    },
+    {
+      "filename": "image(20270102-050442).webp",
+      "size_bytes": 290972,
+      "created_utc": "2027-01-02T05:04:42.433571Z",
+      "scope": "Master Armor historical reference",
+      "status": "visual archive, five unique images / three byte-identical duplicates already preserved"
+    },
+    {
+      "filename": "ancient_gateway_test2.nbt",
+      "size_bytes": 36060,
+      "created_utc": "2026-12-12T02:17:34.853056Z",
+      "scope": "original gateway structure",
+      "status": "byte-verified; exact archived copy on scrap",
+      "sha256": "b4d6efe5b9b1a57718d9d406bbc1fdfae63ef7885b7737f80a70c8d2cacdb6df"
+    },
+    {
+      "filename": "ancient_gateway_test3.nbt",
+      "size_bytes": 113376,
+      "created_utc": "2026-12-12T16:18:57.542040Z",
+      "scope": "original gateway structure",
+      "status": "byte-verified; exact archived copy on scrap",
+      "sha256": "9322abec656906a589299272dafce4a0fde3f64fd9e11f5eb8d9c65e0f46d555"
+    },
+    {
+      "filename": "ancient_gateway_test4.nbt",
+      "size_bytes": 118057,
+      "created_utc": "2026-12-12T16:33:53.653526Z",
+      "scope": "original gateway structure",
+      "status": "byte-verified; exact archived copy on scrap",
+      "sha256": "85579075b6e4e235f5d3c862dde6764c9e24b2a6b856626c06dbbf43cf9f459f"
+    },
+    {
+      "filename": "ancient_gateway_test5.nbt",
+      "size_bytes": 118374,
+      "created_utc": "2026-12-12T16:41:52.303798Z",
+      "scope": "original gateway structure",
+      "status": "byte-verified; exact archived copy on scrap",
+      "sha256": "6775d6f1531a094e09625519c0d326b5974245d9882f30b6126154a3da5a059b"
+    },
+    {
+      "filename": "ancient_gateway_test6.nbt",
+      "size_bytes": 192258,
+      "created_utc": "2026-12-12T17:41:47.880333Z",
+      "scope": "original gateway structure",
+      "status": "byte-verified; exact archived copy on scrap",
+      "sha256": "956e6470a3008ae2c98871576d2f22d5d169b6292f79184942267fdefe5bd811"
+    },
+    {
+      "filename": "ancient_gateway_test7.nbt",
+      "size_bytes": 190628,
+      "created_utc": "2026-12-12T17:48:42.265089Z",
+      "scope": "original gateway structure",
+      "status": "byte-verified; exact archived copy on scrap",
+      "sha256": "0dea31d4628849633fd1d50ce54aa3601064e7deeffd071974d11bd0833a82c6"
+    },
+    {
+      "filename": "ancient_gateway_test8.nbt",
+      "size_bytes": 197376,
+      "created_utc": "2026-12-12T17:58:12.272408Z",
+      "scope": "original gateway structure",
+      "status": "byte-verified; exact archived copy on scrap",
+      "sha256": "69ff7933a372ee9d6342512104e9b195e16e721f07c1275ea1fbe32496360ce6"
+    },
+    {
+      "filename": "ancient_gateway_test9.nbt",
+      "size_bytes": 198376,
+      "created_utc": "2026-12-12T18:08:04.251053Z",
+      "scope": "original gateway structure",
+      "status": "byte-verified; exact archived copy on scrap",
+      "sha256": "6ae59e718d47c6be6b2dfed745bd1499ea3c8b5ff7912b0259df41ffcacb4ce0"
+    },
+    {
+      "filename": "ancient_gateway.nbt",
+      "size_bytes": 27326,
+      "created_utc": "2026-12-11T22:43:07.578178Z",
+      "scope": "original gateway structure",
+      "status": "byte-verified; exact archived copy on scrap",
+      "sha256": "92e8b75a40785edda2234322d91eca04b31c04204642a0da6e85711e7ef10383"
+    },
+    {
+      "filename": "arcane_horizons_equipment_and_grimoires-5.0.0.jar",
+      "size_bytes": 4944936,
+      "created_utc": "2026-12-02T03:55:50.820631Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "arcane_horizons_equipment_and_grimoires-5.1.0-march.9-dev.jar",
+      "size_bytes": 4973151,
+      "created_utc": "2026-12-10T20:39:54.796099Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-5.1.0-march.9-Grimoire-Visual-Test-2.jar",
+      "size_bytes": 4955725,
+      "created_utc": "2026-12-11T01:01:19.683904Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-5.1.0-march.9-Grimoire-Visual-Test-3.jar",
+      "size_bytes": 4954983,
+      "created_utc": "2026-12-11T01:09:46.333681Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-5.1.0-march.9-Grimoire-Visual-Test-4.jar",
+      "size_bytes": 4957987,
+      "created_utc": "2026-12-11T01:12:33.536019Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-5.1.0-march.9-Grimoire-Visual-Test-5.jar",
+      "size_bytes": 4958767,
+      "created_utc": "2026-12-11T01:20:32.909861Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-5.1.0-march.9-Grimoire-Visual-Test-5(1).jar",
+      "size_bytes": 4958767,
+      "created_utc": "2026-12-11T01:45:29.735482Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-5.1.0-march.9-Grimoire-Visual-Test-7.jar",
+      "size_bytes": 4960072,
+      "created_utc": "2026-12-11T01:46:23.208064Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-5.1.0-march.9-Grimoire-Visual-Test-7(1).jar",
+      "size_bytes": 4960072,
+      "created_utc": "2026-12-11T02:27:35.806710Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-5.1.0-march.9-Grimoire-Visual-Test-7(2).jar",
+      "size_bytes": 4960072,
+      "created_utc": "2026-12-11T02:47:40.228951Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-5.1.0-march.9-Grimoire-Visual-Test-7(3).jar",
+      "size_bytes": 4960072,
+      "created_utc": "2026-12-11T08:22:19.229900Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-5.1.0-march.9-Grimoire-Visual-Test.jar",
+      "size_bytes": 4953912,
+      "created_utc": "2026-12-11T00:28:47.806341Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "arcane-horizons-5.1.0-realm.18-dev-EXPERIMENTAL.jar",
+      "size_bytes": 5832501,
+      "created_utc": "2026-12-17T02:02:51.866335Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "arcane-horizons-experimental-adaptive-runes-a34ec2e.jar",
+      "size_bytes": 6079026,
+      "created_utc": "2027-01-02T00:34:28.611757Z",
+      "scope": "post-rebrand mod build",
+      "status": "matching local artifact name and size; local bytes CRC and SHA-256 verified",
+      "local_sha256": "5ac4dc8e35c610e4442954492e22f206e6931df6366de2b972d2475daa4913a1"
+    },
+    {
+      "filename": "arcane-horizons-experimental-addon-runes-2a644b9.jar",
+      "size_bytes": 6088988,
+      "created_utc": "2027-01-02T01:05:40.984606Z",
+      "scope": "post-rebrand mod build",
+      "status": "matching local artifact name and size; local bytes CRC and SHA-256 verified",
+      "local_sha256": "dea2fe8b186298e26d4667c8d93806a86221b02c1ab241e492da5b59f627984a"
+    },
+    {
+      "filename": "arcane-horizons-experimental-convergence-8b29e1c.jar",
+      "size_bytes": 6071385,
+      "created_utc": "2027-01-01T23:50:00.899916Z",
+      "scope": "post-rebrand mod build",
+      "status": "matching local artifact name and size; local bytes CRC and SHA-256 verified",
+      "local_sha256": "9be1373fa4b8a0fc982ade7167c0b9fb985ff4dd1b37c07c5bf05f9780b7e4b1"
+    },
+    {
+      "filename": "arcane-horizons-experimental-convergence-f9db0b9.jar",
+      "size_bytes": 6041752,
+      "created_utc": "2027-01-01T21:59:22.275870Z",
+      "scope": "post-rebrand mod build",
+      "status": "matching local artifact name and size; local bytes CRC and SHA-256 verified",
+      "local_sha256": "7432bd6b2cc2814bf68490f07b2b91bb24b2955acdb56221d81d4e649bebf24b"
+    },
+    {
+      "filename": "arcane-horizons-experimental-full-rune-audit-253ce72.jar",
+      "size_bytes": 6094696,
+      "created_utc": "2027-01-02T01:17:09.513482Z",
+      "scope": "post-rebrand mod build",
+      "status": "matching local artifact name and size; local bytes CRC and SHA-256 verified",
+      "local_sha256": "47dd58b8add3cbbfc7cd34f73eaffbbd5c1aef5c64dfc1801cc2b7016dcd141a"
+    },
+    {
+      "filename": "arcane-horizons-experimental-glyph-only-2621dbb.jar",
+      "size_bytes": 6107739,
+      "created_utc": "2027-01-02T02:12:57.837982Z",
+      "scope": "post-rebrand mod build",
+      "status": "matching local artifact name and size; local bytes CRC and SHA-256 verified",
+      "local_sha256": "09f7fe68d057bc8849e2d9a5de1e65c6c7747a54c0441d62dabd8784ce8a6c80"
+    },
+    {
+      "filename": "arcane-horizons-experimental-recipe-audit-187a2b1.jar",
+      "size_bytes": 6109765,
+      "created_utc": "2027-01-02T04:54:54.261731Z",
+      "scope": "post-rebrand mod build",
+      "status": "matching local artifact name and size; local bytes CRC and SHA-256 verified",
+      "local_sha256": "a2c959ab2d1fae42dfc9bea3468b023646c4610a0fe8f77a180b674ae57e4cde"
+    },
+    {
+      "filename": "arcane-horizons-experimental-rune-alignment-1f97299.jar",
+      "size_bytes": 6073407,
+      "created_utc": "2027-01-02T00:16:56.184624Z",
+      "scope": "post-rebrand mod build",
+      "status": "matching local artifact name and size; local bytes CRC and SHA-256 verified",
+      "local_sha256": "7693a275d9a41f9f3a5343f9135dec9286a9168c64042c97d03c77b54490577a"
+    },
+    {
+      "filename": "arcane-horizons-experimental.jar",
+      "size_bytes": 6025267,
+      "created_utc": "2027-01-01T19:41:34.062961Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "arcane-horizons-experimental(1).jar",
+      "size_bytes": 6025267,
+      "created_utc": "2027-01-01T20:55:03.022078Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-10.2-Diagnostic.jar",
+      "size_bytes": 5076793,
+      "created_utc": "2026-12-12T21:05:52.859248Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-10.3-All-Sides-Runes.jar",
+      "size_bytes": 5075283,
+      "created_utc": "2026-12-12T21:19:15.877077Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-10.4-Rune-Glow-Center-Sigil.jar",
+      "size_bytes": 5076864,
+      "created_utc": "2026-12-12T21:36:13.552584Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-10.5-Rune-Revert-Circle-Polish.jar",
+      "size_bytes": 5076517,
+      "created_utc": "2026-12-12T21:49:32.242097Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-10.6-Nine-School-Star-Circle.jar",
+      "size_bytes": 5076663,
+      "created_utc": "2026-12-12T22:06:38.252601Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-10.7-Classic-Circle-Eldritch-Aura.jar",
+      "size_bytes": 5076748,
+      "created_utc": "2026-12-12T22:15:18.768826Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-10.8-Eldritch-Item-Polish.jar",
+      "size_bytes": 5076598,
+      "created_utc": "2026-12-12T22:21:45.453861Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-10.9-Eldritch-Rune-Arcane-Circle.jar",
+      "size_bytes": 5076338,
+      "created_utc": "2026-12-12T22:30:08.082230Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-11.0-Magical-Circle-Portal-Ritual.jar",
+      "size_bytes": 5091965,
+      "created_utc": "2026-12-12T22:48:47.633930Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-12.0-Compact-Arcane-Glyph-Sanctuary.jar",
+      "size_bytes": 5380534,
+      "created_utc": "2026-12-12T23:27:25.932414Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-12.1-Nine-Radial-Mini-Altars.jar",
+      "size_bytes": 5380904,
+      "created_utc": "2026-12-12T23:34:56.535555Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-12.2-Nine-Starpoint-Altars.jar",
+      "size_bytes": 5382237,
+      "created_utc": "2026-12-12T23:51:07.833104Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-12.3-Nine-Ornate-Ritual-Altars.jar",
+      "size_bytes": 5382894,
+      "created_utc": "2026-12-13T00:04:31.647814Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-12.4-Convergence-Heart.jar",
+      "size_bytes": 5384856,
+      "created_utc": "2026-12-13T02:24:36.993065Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-12.5-Portal-Ritual-Testing.jar",
+      "size_bytes": 5386676,
+      "created_utc": "2026-12-13T02:33:34.740825Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-12.6-Forgotten-Realm-Travel-Preview.jar",
+      "size_bytes": 5390307,
+      "created_utc": "2026-12-13T02:48:53.159476Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-12.7-Forgotten-Realm-Nine-Biomes-Glyph-Fix.jar",
+      "size_bytes": 5406583,
+      "created_utc": "2026-12-13T03:02:12.199151Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-12.8-Complete-Ritual-Circle-Forgotten-Realm.jar",
+      "size_bytes": 5549181,
+      "created_utc": "2026-12-13T03:07:25.884636Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-9-Rune-Visual-Preview.jar",
+      "size_bytes": 5047882,
+      "created_utc": "2026-12-12T19:16:25.941022Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Grand-Convergence-Test-1.jar",
+      "size_bytes": 5001419,
+      "created_utc": "2026-12-11T02:38:54.469234Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Grimoire-Visual-Test-6.jar",
+      "size_bytes": 4977289,
+      "created_utc": "2026-12-11T01:39:49.892923Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Gateway-Structure-Test-10.1-Fixed.jar",
+      "size_bytes": 5088852,
+      "created_utc": "2026-12-12T20:55:13.421743Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Gateway-Structure-Test-10.jar",
+      "size_bytes": 5088106,
+      "created_utc": "2026-12-12T20:39:46.404751Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Gateway-Structure-Test-2.jar",
+      "size_bytes": 4981172,
+      "created_utc": "2026-12-12T02:17:33.787319Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Gateway-Structure-Test-2(1).jar",
+      "size_bytes": 4981172,
+      "created_utc": "2026-12-12T16:17:49.267330Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Gateway-Structure-Test-3.jar",
+      "size_bytes": 5021650,
+      "created_utc": "2026-12-12T16:18:55.688841Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Gateway-Structure-Test-3(1).jar",
+      "size_bytes": 5021650,
+      "created_utc": "2026-12-12T16:28:07.676919Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Gateway-Structure-Test-3(2).jar",
+      "size_bytes": 5021650,
+      "created_utc": "2026-12-12T16:31:23.619320Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Gateway-Structure-Test-4.jar",
+      "size_bytes": 5025042,
+      "created_utc": "2026-12-12T16:33:52.706595Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Gateway-Structure-Test-5.jar",
+      "size_bytes": 5025760,
+      "created_utc": "2026-12-12T16:41:51.125744Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Gateway-Structure-Test-6.jar",
+      "size_bytes": 5043715,
+      "created_utc": "2026-12-12T17:41:46.197458Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Gateway-Structure-Test-7.jar",
+      "size_bytes": 5037639,
+      "created_utc": "2026-12-12T17:48:41.540864Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Gateway-Structure-Test-8.jar",
+      "size_bytes": 5046631,
+      "created_utc": "2026-12-12T17:58:11.022656Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Gateway-Structure-Test-9.jar",
+      "size_bytes": 5048370,
+      "created_utc": "2026-12-12T18:08:03.733649Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Gateway-Structure-Test-9(1).jar",
+      "size_bytes": 5048370,
+      "created_utc": "2026-12-12T19:03:40.839052Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Gateway-Structure-Test.jar",
+      "size_bytes": 4980086,
+      "created_utc": "2026-12-11T22:43:06.381653Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Gateway-Structure-Test(1).jar",
+      "size_bytes": 4980086,
+      "created_utc": "2026-12-12T02:16:38.411572Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Ritual-Test-2.jar",
+      "size_bytes": 4969065,
+      "created_utc": "2026-12-11T08:40:57.221679Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Ritual-Test-3.jar",
+      "size_bytes": 4969359,
+      "created_utc": "2026-12-11T08:55:28.346796Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Ritual-Test-4.jar",
+      "size_bytes": 4968087,
+      "created_utc": "2026-12-11T08:57:12.527813Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Visual-7-Ritual-Test-5.jar",
+      "size_bytes": 4969264,
+      "created_utc": "2026-12-11T09:04:09.136989Z",
+      "scope": "post-rebrand mod build",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "arcane-horizons-experimental-modern-reference.zip",
+      "size_bytes": 5303088,
+      "created_utc": "2026-12-17T02:02:52.374255Z",
+      "scope": "post-rebrand source/resource archive",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-10-authentic-runes-source.zip",
+      "size_bytes": 3259541,
+      "created_utc": "2026-12-12T18:51:18.450046Z",
+      "scope": "post-rebrand source/resource archive",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-10-authentic-runes-source(1).zip",
+      "size_bytes": 3259541,
+      "created_utc": "2026-12-12T19:03:40.590346Z",
+      "scope": "post-rebrand source/resource archive",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Gateway-Test-10-integrated-source.zip",
+      "size_bytes": 3261496,
+      "created_utc": "2026-12-12T18:33:40.250807Z",
+      "scope": "post-rebrand source/resource archive",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Gateway-Rune-Resource-Pack-V2.zip",
+      "size_bytes": 11831,
+      "created_utc": "2026-12-12T19:43:10.761165Z",
+      "scope": "post-rebrand source/resource archive",
+      "status": "byte-verified; exact archived copy on scrap",
+      "sha256": "1a6535c34013587ed8e97002da95594c9e546756ecd14ab84194580d1460a3b8"
+    },
+    {
+      "filename": "Gateway-Rune-Visual-Preview-Resource-Pack.zip",
+      "size_bytes": 11906,
+      "created_utc": "2026-12-12T19:16:23.419097Z",
+      "scope": "post-rebrand source/resource archive",
+      "status": "byte-verified; exact archived copy on scrap",
+      "sha256": "44748f38231cec1c2c9a5d49bc26f9be993a1f6d8d34cc9f5e3ef8de45615dad"
+    },
+    {
+      "filename": "Gateway-Test-10-source-patch.zip",
+      "size_bytes": 131108,
+      "created_utc": "2026-12-12T18:31:21.735070Z",
+      "scope": "post-rebrand source/resource archive",
+      "status": "byte-verified; exact archived copy on scrap",
+      "sha256": "04a57aa1d9318e2eca366a22cdc73995d870184405743d24612e8f6ea783bed4"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-AE2-RS-audit.zip",
+      "size_bytes": 182364,
+      "created_utc": "2026-09-18T13:39:05.381517Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-alpha1-source.zip",
+      "size_bytes": 132097,
+      "created_utc": "2026-09-18T04:24:21.512217Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-alpha2-storage-kernel.zip",
+      "size_bytes": 140287,
+      "created_utc": "2026-09-18T05:07:17.348931Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-alpha3-functional-kernel.zip",
+      "size_bytes": 147507,
+      "created_utc": "2026-09-18T05:11:12.405358Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-alpha4-playable-network.zip",
+      "size_bytes": 153127,
+      "created_utc": "2026-09-18T13:15:42.289277Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-alpha5-memory-storage.zip",
+      "size_bytes": 162343,
+      "created_utc": "2026-09-18T13:20:19.987362Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-alpha6-logistics-foundation.zip",
+      "size_bytes": 169249,
+      "created_utc": "2026-09-18T13:21:44.312254Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-alpha7-hardened-foundation.zip",
+      "size_bytes": 175967,
+      "created_utc": "2026-09-18T13:26:41.867886Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-hardening-pass01.zip",
+      "size_bytes": 182169,
+      "created_utc": "2026-09-18T13:41:15.056808Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-hardening-pass02.zip",
+      "size_bytes": 186964,
+      "created_utc": "2026-09-18T13:43:03.918585Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-hardening-pass03.zip",
+      "size_bytes": 203418,
+      "created_utc": "2026-09-18T13:47:26.409757Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-hardening-pass04.zip",
+      "size_bytes": 206132,
+      "created_utc": "2026-09-18T13:49:08.486578Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-hardening-pass05.zip",
+      "size_bytes": 208878,
+      "created_utc": "2026-09-18T13:51:34.848886Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-hardening-pass06.zip",
+      "size_bytes": 212476,
+      "created_utc": "2026-09-18T13:58:37.459463Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-hardening-pass07.zip",
+      "size_bytes": 215869,
+      "created_utc": "2026-09-18T14:01:02.789952Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-hardening-pass08.zip",
+      "size_bytes": 220507,
+      "created_utc": "2026-09-18T14:02:49.451633Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-hardening-pass09.zip",
+      "size_bytes": 224575,
+      "created_utc": "2026-09-18T14:04:14.435263Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-hardening-pass10.zip",
+      "size_bytes": 228875,
+      "created_utc": "2026-09-18T14:17:59.240945Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-hardening-pass11.zip",
+      "size_bytes": 234094,
+      "created_utc": "2026-09-18T14:21:52.062154Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-hardening-pass12.zip",
+      "size_bytes": 238914,
+      "created_utc": "2026-09-18T14:25:14.891435Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-hardening-pass13.zip",
+      "size_bytes": 242935,
+      "created_utc": "2026-09-18T14:52:09.142697Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-hardening-pass14.zip",
+      "size_bytes": 248423,
+      "created_utc": "2026-09-18T14:55:13.026198Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-0.1.0-hardening-pass15.zip",
+      "size_bytes": 252060,
+      "created_utc": "2026-09-18T15:55:35.107548Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane-Horizons-Arcane-Storage-VSCode-Handoff.zip",
+      "size_bytes": 283208,
+      "created_utc": "2026-09-18T15:59:06.873781Z",
+      "scope": "related separate storage project; reference only",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Ancient Gateway Nine Schools Shrine.png",
+      "size_bytes": 3192399,
+      "created_utc": "2026-12-11T23:46:01.951706Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Ancient Gateway: Nine Schools Shrine.png",
+      "size_bytes": 3266844,
+      "created_utc": "2026-12-11T22:39:31.103049Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Ancient Gateway: Nine Schools Shrine(1).png",
+      "size_bytes": 3207685,
+      "created_utc": "2026-12-11T22:41:14.770819Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Ancient Nine Schools Rune Shrine.png",
+      "size_bytes": 3417212,
+      "created_utc": "2026-12-12T16:15:40.588708Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane Horizons: Enchanted Grimoire Workshop.png",
+      "size_bytes": 2447353,
+      "created_utc": "2026-09-29T00:04:09.556227Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane Horizons: Equipment & Grimoires.png",
+      "size_bytes": 2462983,
+      "created_utc": "2026-09-29T00:05:10.523116Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane Horizons: Grand Convergence Ritual.png",
+      "size_bytes": 2363208,
+      "created_utc": "2027-01-01T19:19:46.706221Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane Nine-Point Ritual Altar.png",
+      "size_bytes": 2828473,
+      "created_utc": "2026-12-13T00:01:29.750049Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane Ritual Library in the Rain.png",
+      "size_bytes": 2562149,
+      "created_utc": "2027-01-01T19:31:18.472986Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane Rune Altar in Stone Minecraft Style.png",
+      "size_bytes": 2283251,
+      "created_utc": "2026-12-12T23:52:13.796634Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Arcane Runestone Mini-Altar.png",
+      "size_bytes": 2168441,
+      "created_utc": "2026-12-12T23:53:07.865337Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "download(20270101-192413).webp",
+      "size_bytes": 92388,
+      "created_utc": "2027-01-01T19:24:13.148569Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "download(20270101-192419).webp",
+      "size_bytes": 78474,
+      "created_utc": "2027-01-01T19:24:19.203682Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "download(20270101-192420).webp",
+      "size_bytes": 79260,
+      "created_utc": "2027-01-01T19:24:20.613222Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "download(20270101-192738).webp",
+      "size_bytes": 92388,
+      "created_utc": "2027-01-01T19:27:38.809008Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "download(20270101-192740).webp",
+      "size_bytes": 78474,
+      "created_utc": "2027-01-01T19:27:40.553270Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "download(20270101-192741).webp",
+      "size_bytes": 79260,
+      "created_utc": "2027-01-01T19:27:41.475646Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "download(20270101-192947).webp",
+      "size_bytes": 92388,
+      "created_utc": "2027-01-01T19:29:47.415101Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "download(20270101-192950).webp",
+      "size_bytes": 78474,
+      "created_utc": "2027-01-01T19:29:50.221974Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "download(20270101-192955).webp",
+      "size_bytes": 79260,
+      "created_utc": "2027-01-01T19:29:55.625905Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Eldritch Rune: Arcane Gateway Showcase.png",
+      "size_bytes": 1961864,
+      "created_utc": "2026-12-12T20:15:05.844131Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Eldritch-Rune-10.4-Inventory-Preview.png",
+      "size_bytes": 1565,
+      "created_utc": "2026-12-12T21:36:14.060160Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Eldritch-Runestone-10.3-Preview.png",
+      "size_bytes": 2258,
+      "created_utc": "2026-12-12T21:19:16.938213Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Enchanted Lakeside Ritual Library.png",
+      "size_bytes": 2556675,
+      "created_utc": "2027-01-01T19:26:35.731574Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Floating Grimoire Ritual Circle.png",
+      "size_bytes": 2643714,
+      "created_utc": "2027-01-01T19:24:04.935007Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "gateway_12_7_after_glyph_preview.png",
+      "size_bytes": 15778,
+      "created_utc": "2026-12-13T03:02:12.532061Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Gateway-Rune-V2-Comparison.png",
+      "size_bytes": 9469,
+      "created_utc": "2026-12-12T19:43:12.331657Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Gateway-Test-10.4-Center-Sigil-Plan.png",
+      "size_bytes": 4770,
+      "created_utc": "2026-12-12T21:36:15.142401Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Gateway-Test-10.5-Circle-Schematic-Preview.png",
+      "size_bytes": 3508,
+      "created_utc": "2026-12-12T21:49:33.394196Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Gateway-Test-10.6-Nine-School-Star-Preview.png",
+      "size_bytes": 4042,
+      "created_utc": "2026-12-12T22:06:39.863821Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Gateway-Test-10.6-Rune-Comparison.png",
+      "size_bytes": 5096,
+      "created_utc": "2026-12-12T22:06:39.201991Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Gateway-Test-10.7-Texture-Comparison.png",
+      "size_bytes": 6225,
+      "created_utc": "2026-12-12T22:15:19.684752Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Gateway-Test-10.8-Item-Comparison.png",
+      "size_bytes": 5345,
+      "created_utc": "2026-12-12T22:21:46.675248Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Gateway-Test-10.9-Arcane-Circle-Block-Layout.png",
+      "size_bytes": 6360,
+      "created_utc": "2026-12-12T22:30:09.338963Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Gateway-Test-10.9-Rune-Preview.png",
+      "size_bytes": 4506,
+      "created_utc": "2026-12-12T22:30:08.956362Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Gateway-Test-11.0-Magic-Circle-Structure-Preview.png",
+      "size_bytes": 4034,
+      "created_utc": "2026-12-12T22:48:48.248314Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Gateway-Test-12-Compact-Glyph-Preview.png",
+      "size_bytes": 96945,
+      "created_utc": "2026-12-12T23:27:27.502726Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Gateway-Test-12.2-Nine-Star-Point-Altars-Preview.png",
+      "size_bytes": 16432,
+      "created_utc": "2026-12-12T23:51:08.606343Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Gateway-Test-12.3-Altars-Layout-Preview.png",
+      "size_bytes": 20507,
+      "created_utc": "2026-12-13T00:04:32.503201Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Gateway-Test-12.4-Center-Medallion-Preview.png",
+      "size_bytes": 10915,
+      "created_utc": "2026-12-13T02:24:38.827390Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Gateway-Test-12.8-Complete-Ritual-Circle-Preview.png",
+      "size_bytes": 193401,
+      "created_utc": "2026-12-13T03:07:25.159907Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Glowing Arcane Ritual Library.png",
+      "size_bytes": 2536123,
+      "created_utc": "2027-01-01T19:29:02.718472Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Grand Convergence Ritual Chamber.png",
+      "size_bytes": 2683180,
+      "created_utc": "2027-01-01T19:36:22.626804Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Grand Convergence Ritual Library.png",
+      "size_bytes": 2701124,
+      "created_utc": "2027-01-01T19:34:26.045065Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Grimoire-Atlas-Test-5.png",
+      "size_bytes": 6315,
+      "created_utc": "2026-12-11T01:20:31.867284Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Grimoire-Inventory-Test-5.png",
+      "size_bytes": 2591,
+      "created_utc": "2026-12-11T01:20:32.310836Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Grimoire-Polished-Atlas.png",
+      "size_bytes": 5292,
+      "created_utc": "2026-12-11T01:12:32.549765Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-191406).webp",
+      "size_bytes": 218622,
+      "created_utc": "2027-01-01T19:14:06.304249Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-191413).webp",
+      "size_bytes": 123832,
+      "created_utc": "2027-01-01T19:14:12.922655Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-191418).webp",
+      "size_bytes": 82610,
+      "created_utc": "2027-01-01T19:14:18.359901Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-191425).webp",
+      "size_bytes": 218622,
+      "created_utc": "2027-01-01T19:14:25.753037Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-191431).webp",
+      "size_bytes": 123832,
+      "created_utc": "2027-01-01T19:14:31.280613Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-191439).webp",
+      "size_bytes": 79260,
+      "created_utc": "2027-01-01T19:14:39.602440Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-191447).webp",
+      "size_bytes": 78474,
+      "created_utc": "2027-01-01T19:14:47.796511Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-191454).webp",
+      "size_bytes": 92388,
+      "created_utc": "2027-01-01T19:14:54.491118Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-192114).webp",
+      "size_bytes": 92388,
+      "created_utc": "2027-01-01T19:21:14.397276Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-192124).webp",
+      "size_bytes": 78474,
+      "created_utc": "2027-01-01T19:21:24.472664Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-192131).webp",
+      "size_bytes": 79260,
+      "created_utc": "2027-01-01T19:21:31.548442Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-192719).webp",
+      "size_bytes": 249034,
+      "created_utc": "2027-01-01T19:27:19.568370Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-192934).webp",
+      "size_bytes": 239244,
+      "created_utc": "2027-01-01T19:29:34.705066Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-193146).webp",
+      "size_bytes": 245830,
+      "created_utc": "2027-01-01T19:31:46.665860Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-202147).webp",
+      "size_bytes": 161490,
+      "created_utc": "2027-01-01T20:21:47.671319Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-202212).webp",
+      "size_bytes": 167370,
+      "created_utc": "2027-01-01T20:22:12.178651Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-202257).webp",
+      "size_bytes": 151494,
+      "created_utc": "2027-01-01T20:22:56.991971Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-202411).webp",
+      "size_bytes": 107310,
+      "created_utc": "2027-01-01T20:24:11.732071Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-202612).webp",
+      "size_bytes": 59556,
+      "created_utc": "2027-01-01T20:26:12.587358Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-203014).webp",
+      "size_bytes": 99446,
+      "created_utc": "2027-01-01T20:30:14.246666Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-203145).webp",
+      "size_bytes": 52310,
+      "created_utc": "2027-01-01T20:31:45.146883Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-203559).webp",
+      "size_bytes": 130260,
+      "created_utc": "2027-01-01T20:35:59.474915Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-203656).webp",
+      "size_bytes": 81610,
+      "created_utc": "2027-01-01T20:36:56.795447Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-203711).webp",
+      "size_bytes": 57080,
+      "created_utc": "2027-01-01T20:37:11.238117Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-203719).webp",
+      "size_bytes": 56710,
+      "created_utc": "2027-01-01T20:37:19.235531Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-204409).webp",
+      "size_bytes": 46544,
+      "created_utc": "2027-01-01T20:44:09.110012Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-204739).webp",
+      "size_bytes": 65608,
+      "created_utc": "2027-01-01T20:47:39.342321Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-204914).webp",
+      "size_bytes": 73550,
+      "created_utc": "2027-01-01T20:49:14.436762Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-205011).webp",
+      "size_bytes": 124018,
+      "created_utc": "2027-01-01T20:50:11.442392Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-205119).webp",
+      "size_bytes": 117420,
+      "created_utc": "2027-01-01T20:51:19.353980Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "image(20270101-210002).webp",
+      "size_bytes": 114016,
+      "created_utc": "2027-01-01T21:00:02.687737Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Minecraft Arcane Library Ritual Arena.png",
+      "size_bytes": 2394146,
+      "created_utc": "2027-01-01T19:22:33.827559Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Minecraft Ritual Pedestals in Bloom.png",
+      "size_bytes": 2435961,
+      "created_utc": "2027-01-01T19:16:31.467391Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Nine Schools Rune Shrine Gateway.png",
+      "size_bytes": 3307068,
+      "created_utc": "2026-12-11T22:35:46.156280Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Nine Schools Rune Shrine Gateway.webp",
+      "size_bytes": 641746,
+      "created_utc": "2026-12-11T22:38:02.850467Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Nine-Point Star Ritual Platform.png",
+      "size_bytes": 2718485,
+      "created_utc": "2026-12-12T23:55:20.011173Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "rune_compare.png",
+      "size_bytes": 13401,
+      "created_utc": "2026-12-12T19:41:43.044588Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    },
+    {
+      "filename": "Twilight Portal Shrine of Nine Runes.png",
+      "size_bytes": 2661522,
+      "created_utc": "2026-12-11T22:34:27.858488Z",
+      "scope": "visual reference",
+      "status": "saved-file metadata only; original remains in saved files"
+    }
+  ]
+}
