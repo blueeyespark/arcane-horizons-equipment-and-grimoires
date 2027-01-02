@@ -1,0 +1,172 @@
+{
+  "scope": "15 historical source/binary archives, exact original files remain in Library; static audit only",
+  "archives": [
+    {
+      "archive": "SEC-1.1.0-Source.zip",
+      "distinct_label": "SEC-1.1.0-Source.zip",
+      "size_bytes": 89726,
+      "sha256": "47b1a6040a99a323f5b6a831a4a8d9940e3e5005d6af2ba0a77aae48448ea3b1",
+      "zip_crc_ok": true,
+      "entry_count_including_dirs": 70,
+      "files": 40,
+      "classes": 0,
+      "java": 5
+    },
+    {
+      "archive": "SEC-1.2.1-Mod-and-Source.zip",
+      "distinct_label": "SEC-1.2.1-Mod-and-Source.zip",
+      "size_bytes": 144371,
+      "sha256": "58ff984986371bd586a5fd27b41df0ad7575dc12fb10b646cc8d04e815bae4c6",
+      "zip_crc_ok": true,
+      "entry_count_including_dirs": 3,
+      "files": 2,
+      "classes": 0,
+      "java": 0
+    },
+    {
+      "archive": "SEC-1.2.2-Mod-and-Source.zip",
+      "distinct_label": "SEC-1.2.2-Mod-and-Source.zip",
+      "size_bytes": 143896,
+      "sha256": "9da02c511198ce3ce0116e6f2f688df877e85581551d8ee4f5554505654a78eb",
+      "zip_crc_ok": true,
+      "entry_count_including_dirs": 3,
+      "files": 2,
+      "classes": 0,
+      "java": 0
+    },
+    {
+      "archive": "SEC-3.2.0-Mod-and-Source.zip",
+      "distinct_label": "SEC-3.2.0-Mod-and-Source.zip",
+      "size_bytes": 233814,
+      "sha256": "9f045ce87deb581d2290a83fa711e1c99d59d293a571a318309c4d285786e3c4",
+      "zip_crc_ok": true,
+      "entry_count_including_dirs": 2,
+      "files": 2,
+      "classes": 0,
+      "java": 0
+    },
+    {
+      "archive": "SEC-3.2.0-Source.zip",
+      "distinct_label": "SEC-3.2.0-Source.zip",
+      "size_bytes": 156193,
+      "sha256": "2432d5e9dbdc6867ff4c639d9daa50aceaf3a91903b7efd47da286b28dbf5c7e",
+      "zip_crc_ok": true,
+      "entry_count_including_dirs": 148,
+      "files": 101,
+      "classes": 0,
+      "java": 20
+    },
+    {
+      "archive": "SEC-3.2.0.jar",
+      "distinct_label": "SEC-3.2.0-library-2026.jar",
+      "size_bytes": 101926,
+      "sha256": "e7e69b18e781b6282fd194a5e41e64bfdaaef618c2955331e2658e3578c032eb",
+      "zip_crc_ok": true,
+      "entry_count_including_dirs": 127,
+      "files": 95,
+      "classes": 23,
+      "java": 0
+    },
+    {
+      "archive": "SEC-3.5.17-seven-items.jar",
+      "distinct_label": "SEC-3.5.17-seven-items.jar",
+      "size_bytes": 3733451,
+      "sha256": "d09b8a837775e7c495b9c74c48776598ecc7013f3da3e2034ebe61a2b64c0fea",
+      "zip_crc_ok": true,
+      "entry_count_including_dirs": 1623,
+      "files": 1485,
+      "classes": 1447,
+      "java": 0
+    },
+    {
+      "archive": "SEC-3.5.7-seven-items.jar",
+      "distinct_label": "SEC-3.5.7-seven-items.jar",
+      "size_bytes": 56471,
+      "sha256": "9da6042d7dbcf89e1d55c634702901ecd439461c70692f82759ff1b8be257708",
+      "zip_crc_ok": true,
+      "entry_count_including_dirs": 98,
+      "files": 57,
+      "classes": 19,
+      "java": 0
+    },
+    {
+      "archive": "SEC-4.0.0-alpha1-source.zip",
+      "distinct_label": "SEC-4.0.0-alpha1-source.zip",
+      "size_bytes": 123327,
+      "sha256": "6859954e56b35165786b21b27e5d5b7036b739408f2dd924d544f3fac886cd20",
+      "zip_crc_ok": true,
+      "entry_count_including_dirs": 49,
+      "files": 25,
+      "classes": 0,
+      "java": 6
+    },
+    {
+      "archive": "SEC-4.0.0-alpha2-reconstruction.zip",
+      "distinct_label": "SEC-4.0.0-alpha2-reconstruction.zip",
+      "size_bytes": 190111,
+      "sha256": "5bcad5e00e7e609020104898df19c42b951f8aaa448a79e874efee49c74e1e91",
+      "zip_crc_ok": true,
+      "entry_count_including_dirs": 103,
+      "files": 62,
+      "classes": 0,
+      "java": 6
+    },
+    {
+      "archive": "SEC-4.0.0-alpha3-source(1).zip",
+      "distinct_label": "SEC-4.0.0-alpha3-source(1).zip",
+      "size_bytes": 391698,
+      "sha256": "4d80dd60e0cdabdd8a4f214fbfa137ed0f1b5d3fc8aa8d896f2cc16b5d43da59",
+      "zip_crc_ok": true,
+      "entry_count_including_dirs": 218,
+      "files": 131,
+      "classes": 0,
+      "java": 16
+    },
+    {
+      "archive": "SEC-4.0.0-alpha3-source.zip",
+      "distinct_label": "SEC-4.0.0-alpha3-source.zip",
+      "size_bytes": 196701,
+      "sha256": "ed4a70714b4d02d44b3b529ddc4f699434d66af8cb0adefd086d5168ef9a5a07",
+      "zip_crc_ok": true,
+      "entry_count_including_dirs": 109,
+      "files": 65,
+      "classes": 0,
+      "java": 8
+    },
+    {
+      "archive": "SEC-4.0.0-alpha4-vscode-bones.zip",
+      "distinct_label": "SEC-4.0.0-alpha4-vscode-bones.zip",
+      "size_bytes": 204431,
+      "sha256": "c28d9a958cea1983af050f44e6c6068a2d11ef8e558e1a5c86d1c673ce3fa64b",
+      "zip_crc_ok": true,
+      "entry_count_including_dirs": 120,
+      "files": 73,
+      "classes": 0,
+      "java": 12
+    },
+    {
+      "archive": "SEC-4.0.0-alpha5-vscode-handoff.zip",
+      "distinct_label": "SEC-4.0.0-alpha5-vscode-handoff.zip",
+      "size_bytes": 218123,
+      "sha256": "cbdc61c21d1a2f984452c6501d81b15c89081ce998d7321e91aa2c0c6c37d6d0",
+      "zip_crc_ok": true,
+      "entry_count_including_dirs": 124,
+      "files": 77,
+      "classes": 0,
+      "java": 15
+    },
+    {
+      "archive": "SEC-3.2.0.jar",
+      "distinct_label": "SEC-3.2.0-owner-supplied-2027.jar",
+      "size_bytes": 2670075,
+      "sha256": "da7f117c4fdbcb9924d738e6c72d7acc786ca878de01cd99e4a964d16c91b31f",
+      "zip_crc_ok": true,
+      "entry_count_including_dirs": 600,
+      "files": 543,
+      "classes": 63,
+      "java": 0
+    }
+  ],
+  "indexed_entries_including_nested_sources_and_binaries": 3446,
+  "captured_text_files": 489
+}
