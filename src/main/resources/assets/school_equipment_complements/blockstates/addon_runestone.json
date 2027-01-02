@@ -1,12 +1,138 @@
 {
   "variants": {
-    "charge=0": {
+    "charge=0,face=none": {
       "model": "school_equipment_complements:block/addon_runestone"
     },
-    "charge=1": {
+    "charge=1,face=none": {
       "model": "school_equipment_complements:block/addon_runestone"
     },
-    "charge=2": {
+    "charge=2,face=none": {
+      "model": "school_equipment_complements:block/addon_runestone_active"
+    },
+    "charge=0,face=fire": {
+      "model": "school_equipment_complements:block/fire_runestone_0"
+    },
+    "charge=1,face=fire": {
+      "model": "school_equipment_complements:block/fire_runestone_1"
+    },
+    "charge=2,face=fire": {
+      "model": "school_equipment_complements:block/fire_runestone_2"
+    },
+    "charge=0,face=ice": {
+      "model": "school_equipment_complements:block/ice_runestone_0"
+    },
+    "charge=1,face=ice": {
+      "model": "school_equipment_complements:block/ice_runestone_1"
+    },
+    "charge=2,face=ice": {
+      "model": "school_equipment_complements:block/ice_runestone_2"
+    },
+    "charge=0,face=lightning": {
+      "model": "school_equipment_complements:block/lightning_runestone_0"
+    },
+    "charge=1,face=lightning": {
+      "model": "school_equipment_complements:block/lightning_runestone_1"
+    },
+    "charge=2,face=lightning": {
+      "model": "school_equipment_complements:block/lightning_runestone_2"
+    },
+    "charge=0,face=holy": {
+      "model": "school_equipment_complements:block/holy_runestone_0"
+    },
+    "charge=1,face=holy": {
+      "model": "school_equipment_complements:block/holy_runestone_1"
+    },
+    "charge=2,face=holy": {
+      "model": "school_equipment_complements:block/holy_runestone_2"
+    },
+    "charge=0,face=blood": {
+      "model": "school_equipment_complements:block/blood_runestone_0"
+    },
+    "charge=1,face=blood": {
+      "model": "school_equipment_complements:block/blood_runestone_1"
+    },
+    "charge=2,face=blood": {
+      "model": "school_equipment_complements:block/blood_runestone_2"
+    },
+    "charge=0,face=evocation": {
+      "model": "school_equipment_complements:block/evocation_runestone_0"
+    },
+    "charge=1,face=evocation": {
+      "model": "school_equipment_complements:block/evocation_runestone_1"
+    },
+    "charge=2,face=evocation": {
+      "model": "school_equipment_complements:block/evocation_runestone_2"
+    },
+    "charge=0,face=ender": {
+      "model": "school_equipment_complements:block/ender_runestone_0"
+    },
+    "charge=1,face=ender": {
+      "model": "school_equipment_complements:block/ender_runestone_1"
+    },
+    "charge=2,face=ender": {
+      "model": "school_equipment_complements:block/ender_runestone_2"
+    },
+    "charge=0,face=nature": {
+      "model": "school_equipment_complements:block/nature_runestone_0"
+    },
+    "charge=1,face=nature": {
+      "model": "school_equipment_complements:block/nature_runestone_1"
+    },
+    "charge=2,face=nature": {
+      "model": "school_equipment_complements:block/nature_runestone_2"
+    },
+    "charge=0,face=eldritch": {
+      "model": "school_equipment_complements:block/eldritch_runestone_0"
+    },
+    "charge=1,face=eldritch": {
+      "model": "school_equipment_complements:block/eldritch_runestone_1"
+    },
+    "charge=2,face=eldritch": {
+      "model": "school_equipment_complements:block/eldritch_runestone_2"
+    },
+    "charge=0,face=wind": {
+      "model": "school_equipment_complements:block/wind_runestone_0"
+    },
+    "charge=1,face=wind": {
+      "model": "school_equipment_complements:block/wind_runestone_1"
+    },
+    "charge=2,face=wind": {
+      "model": "school_equipment_complements:block/wind_runestone_2"
+    },
+    "charge=0,face=arcane": {
+      "model": "school_equipment_complements:block/arcane_runestone_0"
+    },
+    "charge=1,face=arcane": {
+      "model": "school_equipment_complements:block/arcane_runestone_1"
+    },
+    "charge=2,face=arcane": {
+      "model": "school_equipment_complements:block/arcane_runestone_2"
+    },
+    "charge=0,face=cooldown": {
+      "model": "school_equipment_complements:block/cooldown_runestone_0"
+    },
+    "charge=1,face=cooldown": {
+      "model": "school_equipment_complements:block/cooldown_runestone_1"
+    },
+    "charge=2,face=cooldown": {
+      "model": "school_equipment_complements:block/cooldown_runestone_2"
+    },
+    "charge=0,face=protection": {
+      "model": "school_equipment_complements:block/protection_runestone_0"
+    },
+    "charge=1,face=protection": {
+      "model": "school_equipment_complements:block/protection_runestone_1"
+    },
+    "charge=2,face=protection": {
+      "model": "school_equipment_complements:block/protection_runestone_2"
+    },
+    "charge=0,face=generic": {
+      "model": "school_equipment_complements:block/addon_runestone"
+    },
+    "charge=1,face=generic": {
+      "model": "school_equipment_complements:block/addon_runestone"
+    },
+    "charge=2,face=generic": {
       "model": "school_equipment_complements:block/addon_runestone_active"
     }
   }

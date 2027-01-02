@@ -30,9 +30,9 @@ public final class AddonRunestoneItem extends BlockItem {
         super.appendHoverText(stack, level, tooltip, flag);
         ResourceLocation school = boundSchool(stack);
         if (school == null) {
-            tooltip.add(Component.literal("Unbound: accepts registered addon magic schools")
+            tooltip.add(Component.literal("Blank: takes the face of the real rune on its pedestal")
                     .withStyle(ChatFormatting.GRAY));
-            tooltip.add(Component.literal("Hold school-selected chalk and a Blank Rune offhand")
+            tooltip.add(Component.literal("Remove or replace the rune to clear or change the face")
                     .withStyle(ChatFormatting.AQUA));
         } else {
             tooltip.add(Component.literal("Bound school: " + school)

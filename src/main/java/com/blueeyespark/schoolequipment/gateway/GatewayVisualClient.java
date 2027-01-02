@@ -110,6 +110,11 @@ public final class GatewayVisualClient {
         };
     }
 
+    @SubscribeEvent
+    public static void registerAdaptiveRuneRenderer(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(GatewayRunestones.ADDON_RUNESTONE_ENTITY.get(),AdaptiveRuneFaceRenderer::new);
+    }
+
     private GatewayVisualClient() {
     }
 }

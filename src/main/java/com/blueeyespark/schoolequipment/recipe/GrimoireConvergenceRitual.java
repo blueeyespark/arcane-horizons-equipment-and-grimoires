@@ -107,35 +107,41 @@ public final class GrimoireConvergenceRitual {
       result.set(4,center.immutable());
       return List.copyOf(result);
    }
-   /** The updated raised layout moves the Eldritch position from the rear to
-    * exactly one tile outside its front chalk glyph. All other slots remain. */
-   public static final int ELDRITCH_OUTER_SLOT=4;
+   /** Keep the entire original outer ring and append one low Eldritch seal. */
+   public static final int ELDRITCH_OUTER_SLOT=4; // Archived moved-pedestal position only.
+   public static final int FRONT_ELDRITCH_SLOT=21;
    public static List<BlockPos> layoutAddonPositions(BlockPos center,int rotation,boolean raised) {
-      return layoutAddonPositions(center,rotation,raised,true);
+      if(!raised)return addonPositions(center,rotation);
+      var result=new ArrayList<>(layoutAddonPositions(center,rotation,true,false));
+      result.add(frontEldritchPosition(center,rotation));
+      return List.copyOf(result);
    }
-   public static List<BlockPos> layoutAddonPositions(BlockPos center,int rotation,boolean raised,boolean aligned) {
+   public static BlockPos frontEldritchPosition(BlockPos center,int rotation){
+      int x=0,z=6;
+      for(int r=0;r<Math.floorMod(rotation,4);r++){int old=x;x=-z;z=old;}
+      // Same pedestal height as the public-school supports, no bookshelf below.
+      return center.offset(x,0,z);
+   }
+   /** Preserve both earlier 40-pedestal forms for existing saves. */
+   public static List<BlockPos> layoutAddonPositions(BlockPos center,int rotation,boolean raised,boolean moved) {
       if(!raised)return addonPositions(center,rotation);
       var result=new ArrayList<>(addonPositions(center.below(),rotation));
       result.set(0,center.immutable());
-      if(aligned){
-         int x=0,z=6;
-         for(int r=0;r<Math.floorMod(rotation,4);r++){int old=x;x=-z;z=old;}
-         result.set(ELDRITCH_OUTER_SLOT,center.offset(x,1,z));
-      }
+      if(moved)result.set(ELDRITCH_OUTER_SLOT,frontEldritchPosition(center,rotation).above());
       return List.copyOf(result);
    }
-   /** Recognize both the revised scaffold and existing raised-world layouts.
-    * Prefer the front offering if present, otherwise preserve the old rear slot. */
    private static List<BlockPos> outerLayout(ServerLevel level,BlockPos center,int rotation,boolean raised) {
-      var aligned=layoutAddonPositions(center,rotation,raised);
-      if(!raised)return aligned;
+      var revised=layoutAddonPositions(center,rotation,raised);
+      if(!raised)return revised;
+      if(level.getBlockEntity(revised.get(FRONT_ELDRITCH_SLOT)) instanceof PedestalTile)return revised;
+      var moved=layoutAddonPositions(center,rotation,true,true);
       var previous=layoutAddonPositions(center,rotation,true,false);
-      var front=level.getBlockEntity(aligned.get(ELDRITCH_OUTER_SLOT));
+      var front=level.getBlockEntity(moved.get(ELDRITCH_OUTER_SLOT));
       var rear=level.getBlockEntity(previous.get(ELDRITCH_OUTER_SLOT));
-      if(front instanceof PedestalTile f&&!f.getHeldItem().isEmpty())return aligned;
+      if(front instanceof PedestalTile f&&!f.getHeldItem().isEmpty())return moved;
       if(rear instanceof PedestalTile r&&!r.getHeldItem().isEmpty())return previous;
-      if(front instanceof PedestalTile)return aligned;
-      return rear instanceof PedestalTile?previous:aligned;
+      if(front instanceof PedestalTile&&!(rear instanceof PedestalTile))return moved;
+      return previous;
    }
    public static boolean focusChanneling(ServerLevel level,BlockPos center) {
       var pending=PENDING.get(level);
@@ -165,11 +171,14 @@ public final class GrimoireConvergenceRitual {
       return false;
    }
    private static boolean supportsMatch(ServerLevel level,List<BlockPos> positions) {
-      // In the 40-slot combination, indices 9..19 are the middle row;
-      // indices 20..39 are the third row. The standalone third row is 1..20.
-      int first=positions.size()==21?1:9;
-      for(int slot=first;slot<positions.size();slot++)
-         if(!supportMatches(level,positions.get(slot),first==1||slot>=20))return false;
+      // Both saved 40-slot and new 41-slot combinations are accepted.
+      boolean standalone=positions.size()==21||positions.size()==22;
+      boolean extra=positions.size()==22||positions.size()==41;
+      int first=standalone?1:9;
+      for(int slot=first;slot<positions.size();slot++){
+         boolean front=extra&&slot==positions.size()-1;
+         if(!supportMatches(level,positions.get(slot),!front&&(standalone||slot>=20)))return false;
+      }
       return true;
    }
    /** The twenty third-row pedestals from the saved Clockwork structure. */
@@ -188,9 +197,10 @@ public final class GrimoireConvergenceRitual {
       return SchoolAttunement.schoolForRune(held);
    }
    private static Set<ResourceLocation> addonSchools(List<ItemStack> inputs) {
-      if(inputs.size()!=21||!inputs.get(0).is(ModItems.MASTER_GRIMOIRE.get())||inputs.get(0).getCount()!=1)return Set.of();
+      if((inputs.size()!=21&&inputs.size()!=22)||!inputs.get(0).is(ModItems.MASTER_GRIMOIRE.get())||inputs.get(0).getCount()!=1)return Set.of();
       Set<ResourceLocation> schools=new LinkedHashSet<>();
       for(int i=1;i<inputs.size();i++)if(!inputs.get(i).isEmpty()) {
+         if(inputs.size()==22&&i==FRONT_ELDRITCH_SLOT&&!inputs.get(i).is(GatewayRunestones.ELDRITCH_RUNE.get()))return Set.of();
          var school=offeringSchool(inputs.get(i));
          if(school.isEmpty()||!schools.add(school.get())||GrimoireData.page(inputs.get(0).copy(),school.get()).getBoolean("ConvergenceAttuned"))return Set.of();
       }
@@ -220,7 +230,7 @@ public final class GrimoireConvergenceRitual {
    }
    private static boolean permitted(ServerPlayer owner,ServerLevel level,List<BlockPos> positions) {
       if(owner.isRemoved()||!owner.isAlive()||owner.isSpectator()||owner.serverLevel()!=level
-            ||!owner.getAbilities().mayBuild||owner.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(positions.get(positions.size()==21?0:4)))>64)return false;
+            ||!owner.getAbilities().mayBuild||owner.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(positions.get(positions.size()==21||positions.size()==22?0:4)))>64)return false;
       for(var pos:positions)if(!level.mayInteract(owner,pos)||!owner.mayUseItemAt(pos,Direction.UP,ItemStack.EMPTY))return false;
       return true;
    }
@@ -292,13 +302,13 @@ public final class GrimoireConvergenceRitual {
          // against the complete row and remain reserved until the same atomic commit.
          var outer=outerLayout(level,center,rotation,raised);
          Set<ResourceLocation> schools=Set.of();
-         boolean offered=outer.subList(1,21).stream().anyMatch(pos->level.getBlockEntity(pos) instanceof PedestalTile t&&!t.getHeldItem().isEmpty());
+         boolean offered=outer.subList(1,outer.size()).stream().anyMatch(pos->level.getBlockEntity(pos) instanceof PedestalTile t&&!t.getHeldItem().isEmpty());
          if(offered) {
             var offerings=read(level,outer);
-            if(offerings.size()!=21||!supportsMatch(level,outer))continue;
+            if(offerings.size()!=outer.size()||!supportsMatch(level,outer))continue;
             var check=new ArrayList<>(offerings);check.set(0,new ItemStack(ModItems.MASTER_GRIMOIRE.get()));
             schools=addonSchools(check);if(schools.isEmpty())continue;
-            var combined=new ArrayList<>(positions);combined.addAll(outer.subList(1,21));positions=List.copyOf(combined);
+            var combined=new ArrayList<>(positions);combined.addAll(outer.subList(1,outer.size()));positions=List.copyOf(combined);
             inputs=read(level,positions);
          }
          final var reserved=positions;
@@ -335,7 +345,8 @@ public final class GrimoireConvergenceRitual {
                   issues.add(Component.literal("["+pos.below().getX()+", "+pos.below().getY()+", "+pos.below().getZ()+"] Needs a Wisewood Bookshelf or a runestone matching the offered rune."));
             }
          }
-         if(issues.isEmpty()&&outerLayout(level,center,rotation,raised).subList(1,21).stream().anyMatch(pos->level.getBlockEntity(pos) instanceof PedestalTile t&&!t.getHeldItem().isEmpty()))
+         var outer=outerLayout(level,center,rotation,raised);
+         if(issues.isEmpty()&&outer.subList(1,outer.size()).stream().anyMatch(pos->level.getBlockEntity(pos) instanceof PedestalTile t&&!t.getHeldItem().isEmpty()))
             issues.addAll(addonDiagnostics(level,center));
          if(best==null||issues.size()<best.size())best=issues;
       }
@@ -346,11 +357,15 @@ public final class GrimoireConvergenceRitual {
       List<Component> best=null;
       for(int rotation=0;rotation<4;rotation++) {
          List<Component> issues=new ArrayList<>();Set<ResourceLocation> seen=new HashSet<>();int runes=0;
-         for(var pos:outerLayout(level,center,rotation,raised).subList(1,21)) {
+         var outer=outerLayout(level,center,rotation,raised);
+         for(int i=1;i<outer.size();i++) {
+            var pos=outer.get(i);
+            boolean front=outer.size()==22&&i==FRONT_ELDRITCH_SLOT;
             String at="["+pos.getX()+", "+pos.getY()+", "+pos.getZ()+"] ";
             if(!level.hasChunkAt(pos)||!(level.getBlockEntity(pos) instanceof PedestalTile tile)){issues.add(Component.literal(at+"Missing third-ring pedestal."));continue;}
-            if(!supportMatches(level,pos,true))issues.add(Component.literal(at+"Needs a lower Wisewood Bookshelf and a matching rune support or upper bookshelf."));
+            if(!supportMatches(level,pos,!front))issues.add(Component.literal(at+(front?"Needs a matching Eldritch runestone below the pedestal.":"Needs a lower Wisewood Bookshelf and a matching rune support or upper bookshelf.")));
             var held=tile.getHeldItem();if(held.isEmpty())continue;runes++;
+            if(front&&!held.is(GatewayRunestones.ELDRITCH_RUNE.get())){issues.add(Component.literal(at+"The front seal accepts only the Eldritch Rune."));continue;}
             var school=offeringSchool(held);
             if(school.isEmpty())issues.add(Component.literal(at+"No unique addon school matches this focus. Use a supported addon rune."));
             else if(!seen.add(school.get()))issues.add(Component.literal(at+"Repeated addon school: "+school.get()));

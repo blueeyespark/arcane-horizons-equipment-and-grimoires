@@ -30,14 +30,34 @@ import net.minecraftforge.registries.ForgeRegistries;
  * DOES NOT change the fixed Nine-School Gateway validation or grant spells.
  */
 public final class AddonRunestoneBlock extends BaseEntityBlock {
+    public enum RuneFace implements net.minecraft.util.StringRepresentable {
+        NONE(null), FIRE("irons_spellbooks:fire_rune"), ICE("irons_spellbooks:ice_rune"),
+        LIGHTNING("irons_spellbooks:lightning_rune"), HOLY("irons_spellbooks:holy_rune"),
+        BLOOD("irons_spellbooks:blood_rune"), EVOCATION("irons_spellbooks:evocation_rune"),
+        ENDER("irons_spellbooks:ender_rune"), NATURE("irons_spellbooks:nature_rune"),
+        ELDRITCH("school_equipment_complements:eldritch_rune"), WIND("wind_spellbooks:wind_rune"),
+        ARCANE("irons_spellbooks:arcane_rune"), COOLDOWN("irons_spellbooks:cooldown_rune"),
+        PROTECTION("irons_spellbooks:protection_rune"), GENERIC(null);
+        private final ResourceLocation rune;
+        RuneFace(String id){rune=id==null?null:new ResourceLocation(id);}
+        @Override public String getSerializedName(){return name().toLowerCase(java.util.Locale.ROOT);}
+        public static RuneFace fromRune(ItemStack stack){
+            var id=ForgeRegistries.ITEMS.getKey(stack.getItem());
+            for(var face:values())if(face.rune!=null&&face.rune.equals(id))return face;
+            return GENERIC;
+        }
+    }
+    public static final net.minecraft.world.level.block.state.properties.EnumProperty<RuneFace> FACE=
+            net.minecraft.world.level.block.state.properties.EnumProperty.create("face",RuneFace.class);
+
     public AddonRunestoneBlock() {
         super(BlockBehaviour.Properties.copy(Blocks.POLISHED_DEEPSLATE)
                 .strength(4.5F).lightLevel(s -> s.getValue(GatewayRunestones.CHARGE) == 2 ? 15 : 0));
-        registerDefaultState(stateDefinition.any().setValue(GatewayRunestones.CHARGE, 0));
+        registerDefaultState(stateDefinition.any().setValue(GatewayRunestones.CHARGE, 0).setValue(FACE,RuneFace.NONE));
     }
 
     @Override protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
-        builder.add(GatewayRunestones.CHARGE);
+        builder.add(GatewayRunestones.CHARGE,FACE);
     }
 
     @Override public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moving) {
@@ -51,12 +71,19 @@ public final class AddonRunestoneBlock extends BaseEntityBlock {
     }
 
     @Override public void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
-        int charge = 0;
+        int charge=0;
+        RuneFace face=RuneFace.NONE;
         if (level.getBlockEntity(pos.above()) instanceof io.redspace.ironsspellbooks.block.pedestal.PedestalTile pedestal) {
-            if (matchesRune(level, pos, pedestal.getHeldItem())) charge = 2;
-            level.scheduleTick(pos, this, 10);
+            if(matchesRune(level,pos,pedestal.getHeldItem())){
+                charge=2;
+                face=RuneFace.fromRune(pedestal.getHeldItem());
+            }
+            level.scheduleTick(pos,this,10);
         }
-        if (state.getValue(GatewayRunestones.CHARGE) != charge) level.setBlock(pos, state.setValue(GatewayRunestones.CHARGE, charge), 3);
+        // Only the presentation state changes. The block ID, binding, and
+        // real pedestal item survive; replacing/removing a rune clears its old face.
+        if(state.getValue(GatewayRunestones.CHARGE)!=charge||state.getValue(FACE)!=face)
+            level.setBlock(pos,state.setValue(GatewayRunestones.CHARGE,charge).setValue(FACE,face),3);
     }
 
     /** Unbound stones adapt to an actual registered school focus or a utility rune.

@@ -267,9 +267,10 @@ public final class AcademyDevTestCommands {
         if(raised)plan.put(base,com.blueeyespark.schoolequipment.gateway.GatewayRunestones.MANA_FOCUS.get().defaultBlockState());
         for(int slot=1;slot<outer.size();slot++) {
             var pos=outer.get(slot);
-            plan.put(pos.below(2),shelf.defaultBlockState());
+            boolean front=raised&&slot==com.blueeyespark.schoolequipment.recipe.GrimoireConvergenceRitual.FRONT_ELDRITCH_SLOT;
+            if(!front)plan.put(pos.below(2),shelf.defaultBlockState());
             var upper=raised?com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ADDON_RUNESTONE.get():shelf;
-            if(raised&&slot==com.blueeyespark.schoolequipment.recipe.GrimoireConvergenceRitual.ELDRITCH_OUTER_SLOT) {
+            if(front) {
                 upper=blocks.getValue(new net.minecraft.resources.ResourceLocation(
                     com.blueeyespark.schoolequipment.gateway.GatewayRunestones.MODID,"eldritch_runestone"));
                 if(!(upper instanceof com.blueeyespark.schoolequipment.gateway.GatewayRunestones.Stone)) {
@@ -303,7 +304,7 @@ public final class AcademyDevTestCommands {
             if(level.getBlockEntity(entry.getKey()) instanceof io.redspace.ironsspellbooks.block.pedestal.PedestalTile tile)
                 tile.setHeldItem(entry.getValue());
         source.sendSuccess(()->Component.literal((raised?"Redesigned":"Original")
-            +" convergence: 40 pedestals (9 + 11 + 20), center at "+center.toShortString()
+            +" convergence: "+(raised?"41 pedestals (9 + 11 + 20 + 1 Eldritch seal)":"40 pedestals (9 + 11 + 20)")+", center at "+center.toShortString()
             +". Four valid test books and the original core recipe are provided. "
             +(raised?"Sneak-right-click the Mana Focus four times with a staff (150 mana each). "
                 +(chalk?"The optional nine-school chalk circuit is drawn; its Eldritch mark aligns with the front pedestal.":"Sneak-right-click the focus with chalk to guide drawing.")

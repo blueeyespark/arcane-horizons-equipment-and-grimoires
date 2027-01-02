@@ -19,6 +19,12 @@ public final class AddonRunestoneBlockEntity extends BlockEntity {
         super(GatewayRunestones.ADDON_RUNESTONE_ENTITY.get(), pos, state);
     }
 
+    @Override public void onLoad() {
+        super.onLoad();
+        if(level instanceof net.minecraft.server.level.ServerLevel server)
+            server.scheduleTick(worldPosition,getBlockState().getBlock(),1);
+    }
+
     public ResourceLocation schoolId() { return schoolId; }
 
     public void bind(ResourceLocation id) {

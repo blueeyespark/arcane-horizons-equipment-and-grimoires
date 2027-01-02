@@ -182,7 +182,7 @@ public final class ConvergenceRitualGameTests {
   var base=center(h);var raised=base.above();
   var positions=GrimoireConvergenceRitual.layoutPositions(raised,0,true,true);
   var outer=GrimoireConvergenceRitual.layoutAddonPositions(raised,0,true);
-  h.assertTrue(positions.size()==20&&outer.size()==21&&positions.get(4).equals(raised),"Raised center changed the ritual count");
+  h.assertTrue(positions.size()==20&&outer.size()==22&&positions.get(4).equals(raised),"Raised center changed the ritual count");
   h.assertTrue(positions.get(0).equals(savedWorldLayout(h,0).get(0)),"A noncentral pedestal was accidentally raised");
   placeSavedWorld(h,positions);
   level.setBlockAndUpdate(base,com.blueeyespark.schoolequipment.gateway.GatewayRunestones.MANA_FOCUS.get().defaultBlockState());
@@ -214,19 +214,41 @@ public final class ConvergenceRitualGameTests {
   for(int r=0;r<4;r++){
    var previous=GrimoireConvergenceRitual.layoutAddonPositions(raised,r,true,false);
    var aligned=GrimoireConvergenceRitual.layoutAddonPositions(raised,r,true);
-   int slot=GrimoireConvergenceRitual.ELDRITCH_OUTER_SLOT;
-   h.assertTrue(aligned.size()==21&&new HashSet<>(aligned).size()==21,"Addon pedestal count changed");
+   int slot=GrimoireConvergenceRitual.FRONT_ELDRITCH_SLOT;
+   h.assertTrue(aligned.size()==22&&new HashSet<>(aligned).size()==22,"Expected twenty original outer pedestals plus front seal");
    var glyph=com.blueeyespark.schoolequipment.gateway.ConvergenceChalkLayout.marks(base,r).stream()
      .filter(m->m.school()==8&&m.stroke()==com.blueeyespark.schoolequipment.gateway.ChalkStroke.GLYPH).findFirst().orElseThrow().pos();
-   var floor=aligned.get(slot).below(2);
-   h.assertTrue(floor.getY()==glyph.getY()&&Math.abs(floor.getX()-glyph.getX())+Math.abs(floor.getZ()-glyph.getZ())==1,"Eldritch pedestal does not touch its chalk glyph");
+   var floor=aligned.get(slot).below();
+   h.assertTrue(floor.getY()==glyph.getY()&&Math.abs(floor.getX()-glyph.getX())+Math.abs(floor.getZ()-glyph.getZ())==1,"Front pedestal must sit one stone above floor beside its glyph");
    h.assertTrue(floor.distManhattan(base)==glyph.distManhattan(base)+1,"Eldritch pedestal is not outside its chalk glyph");
-   for(int i=0;i<21;i++)if(i!=slot)h.assertTrue(aligned.get(i).equals(previous.get(i)),"An unrelated pedestal moved");
+   for(int i=0;i<previous.size();i++)h.assertTrue(aligned.get(i).equals(previous.get(i)),"An original pedestal moved");
    var all=new HashSet<>(GrimoireConvergenceRitual.layoutPositions(raised,r,true,true));
    all.addAll(aligned.subList(1,aligned.size()));
-   h.assertTrue(all.size()==40,"Ritual no longer has forty distinct pedestals");
+   h.assertTrue(all.size()==41,"Ritual must have forty-one distinct pedestals");
   }
   h.succeed();
  }
-
+ @GameTest(template="ritual_arena",timeoutTicks=80) public static void blankStoneReversiblyMirrorsActualRune(GameTestHelper h){
+  var level=h.getLevel();var pos=center(h);
+  var stone=com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ADDON_RUNESTONE.get();
+  var block=ForgeRegistries.BLOCKS.getValue(new ResourceLocation("irons_spellbooks","pedestal"));
+  level.setBlockAndUpdate(pos,stone.defaultBlockState());level.setBlockAndUpdate(pos.above(),block.defaultBlockState());
+  var pedestal=(PedestalTile)level.getBlockEntity(pos.above());
+  var fire=new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("irons_spellbooks","fire_rune")));
+  var arcane=new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("irons_spellbooks","arcane_rune")));
+  pedestal.setHeldItem(fire.copy());
+  h.runAfterDelay(15,()->{
+   h.assertTrue(level.getBlockState(pos).getValue(com.blueeyespark.schoolequipment.gateway.AddonRunestoneBlock.FACE)==com.blueeyespark.schoolequipment.gateway.AddonRunestoneBlock.RuneFace.FIRE,"Blank stone did not mirror Fire");
+   h.assertTrue(ItemStack.matches(pedestal.getHeldItem(),fire),"Mirroring consumed the rune");pedestal.setHeldItem(arcane.copy());
+  });
+  h.runAfterDelay(30,()->{
+   h.assertTrue(level.getBlockState(pos).getValue(com.blueeyespark.schoolequipment.gateway.AddonRunestoneBlock.FACE)==com.blueeyespark.schoolequipment.gateway.AddonRunestoneBlock.RuneFace.ARCANE,"Same-charge swap did not update glyph");
+   pedestal.setHeldItem(ItemStack.EMPTY);
+  });
+  h.runAfterDelay(45,()->{
+   var state=level.getBlockState(pos);
+   h.assertTrue(state.is(stone)&&state.getValue(com.blueeyespark.schoolequipment.gateway.AddonRunestoneBlock.FACE)==com.blueeyespark.schoolequipment.gateway.AddonRunestoneBlock.RuneFace.NONE&&state.getValue(com.blueeyespark.schoolequipment.gateway.GatewayRunestones.CHARGE)==0,"Removed offering did not restore the original blank stone");
+   h.succeed();
+  });
+ }
 }

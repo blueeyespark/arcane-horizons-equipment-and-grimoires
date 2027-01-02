@@ -17,7 +17,7 @@ import net.minecraftforge.fml.common.Mod;
 import java.util.*;
 
 /**
- * Optional Grand Convergence floor circuit. The 40 real pedestal positions
+ * Optional Grand Convergence floor circuit. The 40 original pedestal positions plus front seal
  * and original recipe remain unchanged; this design occupies free floor tiles.
  * No world edits occur when viewing the guide, and no foreign assets are used.
  */
