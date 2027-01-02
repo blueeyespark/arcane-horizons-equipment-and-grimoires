@@ -121,6 +121,11 @@ public final class GatewayVisualClient {
         event.registerBlockEntityRenderer(GatewayRunestones.SCHOOL_CHALK_ENTITY.get(),AddonChalkRuneRenderer::new);
     }
 
+    @SubscribeEvent
+    public static void registerGlyphReload(net.minecraftforge.client.event.RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> NativeRuneGlyphs.clear());
+    }
+
     private GatewayVisualClient() {
     }
 }

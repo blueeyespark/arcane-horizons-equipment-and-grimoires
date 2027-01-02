@@ -86,14 +86,13 @@ public final class AddonRunestoneBlock extends BaseEntityBlock {
             level.setBlock(pos,state.setValue(GatewayRunestones.CHARGE,charge).setValue(FACE,face),3);
     }
 
-    /** Unbound stones adapt to an actual registered school focus or a utility rune.
+    /** Unbound stones adapt only to an eligible Iron's Spells rune.
      * Bound stones preserve their exact provider identity. No name guessing.
      */
     public static boolean matchesRune(Level level, BlockPos pos, ItemStack held) {
         if (held.isEmpty() || !(level.getBlockEntity(pos) instanceof AddonRunestoneBlockEntity stone)) return false;
-        if (com.blueeyespark.schoolequipment.school.RuneVisualCatalog.isBlank(held)) return false;
-        if (stone.schoolId() == null && com.blueeyespark.schoolequipment.school.RuneVisualCatalog.isRune(held))
-            return true;
+        if (!com.blueeyespark.schoolequipment.school.RuneVisualCatalog.isRune(held)) return false;
+        if (stone.schoolId() == null) return true;
         return com.blueeyespark.schoolequipment.grimoire.SchoolAttunement.schoolForRune(held)
                 .filter(AddonRunestoneBlock::mayBind)
                 .filter(school -> stone.schoolId() == null || school.equals(stone.schoolId()))

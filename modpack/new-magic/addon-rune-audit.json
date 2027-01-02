@@ -242,6 +242,7 @@
     "Echo rune is registered by EchoMod; no blank-rune crafting recipe found.",
     "Do not map rune blades, unrelated utility runes or duplicate Eldritch runes to addon schools by name.",
     "All 224 archives with published URLs matched locked SHA-256; 163 lockfile-only entries could not be inspected. No foreign files were changed.",
-    "Visual-only compatibility follows live provider rune tags, plus audited wither and flight utility runes. This does not make them schools or unlock spells."
+    "Visual eligibility is restricted to the actual Iron's Spells inscribed_rune tag, verified school-and-rune identities, the mod's Eldritch rune, and the audited Dacx Wither rune. No unrelated rune tags or arbitrary focus items.",
+    "32 installed-source symbol sampling profiles reviewed; the Pure rune model points only to Iron's blank rune and has no distinct glyph to display. Unreviewed Iron-tagged items use a conservative standard-frame check; uncertain artwork remains blank. Approved dedicated runestone textures are unchanged. No provider texture files are bundled."
   ]
 }

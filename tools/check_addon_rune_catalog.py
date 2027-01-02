@@ -28,7 +28,15 @@ assert 'literal("addon_runes")' in cmd and 'literal("gallery")' in cmd
 assert '41 pedestals (9 + 11 + 20 + 1 Eldritch seal)' in cmd
 visual = (java / "school/RuneVisualCatalog.java").read_text()
 assert 'tag("irons_spellbooks:inscribed_rune")' in visual
-assert 'tag("botania:runes")' in visual
+assert 'botania:' not in visual and 'stones:' not in visual and 'isProviderRuneGroup' not in visual
+for renderer in ("AdaptiveRuneFaceRenderer.java", "AddonChalkRuneRenderer.java"):
+    source = (java / "gateway" / renderer).read_text()
+    assert "renderStatic" not in source and "NativeRuneGlyphs.draw" in source
+stencils = (java / "gateway/NativeRuneGlyphs.java").read_text()
+assert "finality_rune_glyph" in stencils and "PURE.equals(id)" in stencils
+stencil_ids = set(re.findall(r'entry\("([^"]+)",', stencils))
+assert {r for _, r in pairs} - {"pure_spellbook_and_things:pure_rune"} <= stencil_ids
+assert "standardFrame" in stencils
 assert 'BLANK.equals(id)' in visual
 assert "RuneVisualCatalog.isRune(held)" in (java / "gateway/AddonRunestoneBlock.java").read_text()
 assert "RuneVisualCatalog" not in attune
