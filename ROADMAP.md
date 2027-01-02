@@ -6,6 +6,8 @@ decisions or acceptance records. Consult the current status documents under
 
 ## Latest owner direction — January 1–2, 2027
 
+- [Final SEC/Arcane Horizons historical preservation audit](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/tree/b9d7318bb8c3dce477d39c1f831a70cdc54bfa21/docs/history/post-rebrand-artifacts): verified SEC catalog, original Gateway layouts and early prototypes archived, post-rebrand saved-file inventory indexed. No change to feature scope or gameplay acceptance.
+
 - SEC (School Equipment Complements) was the original project name before the full Arcane Horizons rebrand. See the [pre-rebrand history and original source archive](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/tree/5c7334d586d46a04b672509f18dabf864a64be08/docs/history/sec-pre-rebrand). Preserve the existing product identity and all recovered historical decisions, not outdated runtime behavior by default.
 
 - [SEC / Arcane Horizons magic development master idea index](docs/MAGIC_IDEA_INDEX.md) consolidates recoverable ideas, their statuses and source/archival references. Update it with each new design decision.
