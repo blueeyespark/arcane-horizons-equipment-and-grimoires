@@ -114,3 +114,5 @@ These are **historical records**; status may have changed. Verify individual pro
   installed receipt, current checks and future queue are in
   [modpack/new-magic](../../modpack/new-magic/README.md). It remains development;
   no public pack publication or blanket addon acceptance is implied.
+
+- **2027-01-01–02:** Current owner decision supersedes prior live dimension travel as new development. See [Convergence and addon rune handoff](CONVERGENCE_HANDOFF_2027-01-01.md) and [recovered pinnacle/gear backlog](../equipment/PINNACLE_AND_EQUIPMENT_BACKLOG.md). Older entries remain history.

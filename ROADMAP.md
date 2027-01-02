@@ -4,7 +4,12 @@ This roadmap is a navigation aid, not a replacement for versioned project
 decisions or acceptance records. Consult the current status documents under
 [`docs/testing/`](docs/testing/) before changing priorities.
 
-## Current direction
+## Latest owner direction — January 1–2, 2027
+
+- [Grand Convergence and addon rune handoff](docs/gateway/CONVERGENCE_HANDOFF_2027-01-01.md) is the current experimental design/acceptance record. The Forgotten Realm is deferred to scrap; prioritize Overworld magical structures, retaining save compatibility and chalk/runestones.
+- Finish Phase 1 rune audit/visual validation before Phase 2 structures. The [recovered pinnacle spell and equipment backlog](docs/equipment/PINNACLE_AND_EQUIPMENT_BACKLOG.md) preserves the earlier spell names and gear intentions without claiming they are implemented or approved to merge.
+
+## Current direction (historical baseline)
 
 - Keep one shared Arcane Horizons codebase and preserve the `school_equipment_complements`
   product identity.
