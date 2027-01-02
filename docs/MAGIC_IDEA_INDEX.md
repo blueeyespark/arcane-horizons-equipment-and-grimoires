@@ -2,6 +2,10 @@
 
 **Owner:** blueeyespark · **Updated:** January 1–2, 2027. **Scope:** School Equipment Complements (SEC) and its successor Arcane Horizons: Equipment & Grimoires, plus their relevant magic-system proposals and New Magic Mod Pack plans. This index consolidates recoverable project knowledge and points to dated records and historical evidence. It does not certify every chat, JAR, artwork, source branch, or idea has been recovered. Historical design ideas are not permission to implement, undo newer decisions, publish, or merge separate projects.
 
+## Original product identity and SEC archive
+
+**Owner confirmation (January 1–2, 2027): School Equipment Complements (SEC) was the original name of this same mod before the full rebrand to Arcane Horizons: Equipment & Grimoires.** All pre-rebrand SEC history is part of this project's heritage. Do not treat SEC as another mod to install or merge. Keep its stable mod ID and save-compatible data. [Pre-rebrand historical archive](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/tree/5c7334d586d46a04b672509f18dabf864a64be08/docs/history/sec-pre-rebrand) contains 15 checked historical archives' provenance (versions 1.1.0–4.0.0 Alpha 5), 3,446 entry hashes, 489 original source/document text files, the original 3.2.0 development README and Alpha 5 VS Code design handoff. The historical JARs remain in saved files, including distinct same-named 3.2.0 binaries. The seven-item 3.5.7 was the original behavior baseline; the 3.5.17 variant bundled foreign classes and must not be redistributed. The early orb design specified +350 **flat Max Mana** and +350% general Protection; subsequent historical proposal shorthand differed. This is archive evidence, not new balance guidance. Older tests and partially scrapped spells/armor are not current acceptance.
+
 ## 1. Current product and development decisions
 
 | Topic | Status / direction | Authoritative or historical record |
@@ -58,7 +62,7 @@ References: [latest direction](gateway/CONVERGENCE_HANDOFF_2027-01-01.md), [hist
 - **Further gear concepts:** original school armor, blades, tools, shields, Elytra, horse armor, magical materials, catalysts, relics, sets and companion spellbooks; authored mobs, bosses, NPCs and guardians. Preserve early design concepts without implementing all at once.
 - **Upgrade Orbs:** historical desired no fixed orb slot cap / per-school stack behavior, bounded power/resistance milestones (discussed +100% matching power → +50% matching resistance, up to +350% mana/protection); treat as older proposals, audit current provider/cap behavior and get approval before modifying live math. Verify actual native orbs and absence of provider.
 - Progress beyond historical original spell-level limits and deeper rarity/mastery tiers should preserve provider-defined caps, actual ink types and native learning restrictions; no blanket forced unlock.
-- The older separately discussed Iron Spells Missing Books & Armor track overlaps SEC and Arcane Horizons history but is not blanket approval to merge every old proposal into today's mod.
+- SEC itself is the pre-rebrand name of Arcane Horizons. The older "Iron Spells Missing Books & Armor" proposal thread is relevant to its history, not blanket approval to implement every old idea or merge unrelated mod projects.
 
 References: [Pinnacle and equipment backlog](equipment/PINNACLE_AND_EQUIPMENT_BACKLOG.md); [original Master Armor/SEC archive with visual sheets](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/tree/5dcd87f30679d21700f705062f1d7f000f3859e8/docs/equipment/archive/2027-01-02-master-armor/README.md).
 

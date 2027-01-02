@@ -6,6 +6,8 @@ decisions or acceptance records. Consult the current status documents under
 
 ## Latest owner direction — January 1–2, 2027
 
+- SEC (School Equipment Complements) was the original project name before the full Arcane Horizons rebrand. See the [pre-rebrand history and original source archive](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/tree/5c7334d586d46a04b672509f18dabf864a64be08/docs/history/sec-pre-rebrand). Preserve the existing product identity and all recovered historical decisions, not outdated runtime behavior by default.
+
 - [SEC / Arcane Horizons magic development master idea index](docs/MAGIC_IDEA_INDEX.md) consolidates recoverable ideas, their statuses and source/archival references. Update it with each new design decision.
 
 - [Grand Convergence and addon rune handoff](docs/gateway/CONVERGENCE_HANDOFF_2027-01-01.md) is the current experimental design/acceptance record. The Forgotten Realm is deferred to scrap; prioritize Overworld magical structures, retaining save compatibility and chalk/runestones.
