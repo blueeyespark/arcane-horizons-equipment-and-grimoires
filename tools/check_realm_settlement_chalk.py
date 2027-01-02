@@ -59,7 +59,9 @@ assert "ChalkRitualDefinitions.INSTANCE" in (source/"ArcaneHorizons.java").read_
 # chalk_mark save schema. Explicitly verify the world-facing resources exist.
 assets=root/"src/main/resources/assets"/ns
 addon_state=json.loads((assets/"blockstates/school_chalk_inscription.json").read_text())
-assert addon_state["variants"][""]["model"]==ns+":block/school_chalk_inscription"
+assert addon_state["variants"]["native_glyph=false"]["model"]==ns+":block/school_chalk_inscription"
+assert addon_state["variants"]["native_glyph=true"]["model"]==ns+":block/addon_chalk_stencil"
+assert (assets/"models/block/addon_chalk_stencil.json").exists()
 assert (assets/"models/block/school_chalk_inscription.json").exists()
 assert json.loads((data/"loot_tables/blocks/school_chalk_inscription.json").read_text())["pools"]==[]
 glyph_entity=(source/"gateway/SchoolChalkInscriptionBlockEntity.java").read_text()
