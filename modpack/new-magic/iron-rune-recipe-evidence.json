@@ -1,0 +1,1117 @@
+{
+  "locked_archives": 387,
+  "sha256_verified_archives": 224,
+  "unavailable_archives": 163,
+  "recipe_jsons_with_item_output": 13285,
+  "notes": [
+    "Recipe evidence is not a guarantee of active conditional recipes or runtime orb class. Optional pack recipes are labeled.",
+    "Blank-consuming non-rune results and Botania cross-mod ingredients are separated; neither is automatically eligible.",
+    "Direct or tag inputs are resolved from available archive tags; runtime datapacks can differ.",
+    "The custom Arcane Horizons Eldritch rune is outside this foreign-provider scan."
+  ],
+  "runes": [
+    {
+      "item": "aether_chronicles:aether_rune",
+      "iron_tag": false,
+      "school_profile": "aether_chronicles:aether",
+      "blank_recipes": [
+        {
+          "archive": "aether_chronicles-1.0.1.jar",
+          "recipe": "data/aether_chronicles/recipes/aether_rune.json",
+          "result": "aether_chronicles:aether_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "aether_chronicles-1.0.1.jar",
+          "recipe": "data/aether_chronicles/recipes/aether_upgrade_orb.json",
+          "result": "aether_chronicles:aether_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "alshanex_familiars:sound_rune",
+      "iron_tag": true,
+      "school_profile": "familiarslib:sound",
+      "blank_recipes": [
+        {
+          "archive": "alshanex_familiars-1.20.1_v4.1.2.jar",
+          "recipe": "data/alshanex_familiars/recipes/sound_rune.json",
+          "result": "alshanex_familiars:sound_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "alshanex_familiars-1.20.1_v4.1.2.jar",
+          "recipe": "data/alshanex_familiars/recipes/sound_upgrade_orb.json",
+          "result": "alshanex_familiars:sound_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "ashen_grimoire:occult_rune",
+      "iron_tag": false,
+      "school_profile": "ashen_grimoire:occult",
+      "blank_recipes": [
+        {
+          "archive": "ashen_grimoire-0.4.2-forge-1.20.1.jar",
+          "recipe": "data/ashen_grimoire/recipes/occult_rune.json",
+          "result": "ashen_grimoire:occult_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "ashen_grimoire-0.4.2-forge-1.20.1.jar",
+          "recipe": "data/ashen_grimoire/recipes/occult_upgrade_orb.json",
+          "result": "ashen_grimoire:occult_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "bigeater_magic:glutton_rune",
+      "iron_tag": true,
+      "school_profile": "bigeater_magic:glutton",
+      "blank_recipes": [
+        {
+          "archive": "magic_food_mod-1.23.0-spicystorm.jar",
+          "recipe": "data/bigeater_magic/recipes/glutton_rune.json",
+          "result": "bigeater_magic:glutton_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "magic_food_mod-1.23.0-spicystorm.jar",
+          "recipe": "data/bigeater_magic/recipes/glutton_upgrade_orb.json",
+          "result": "bigeater_magic:glutton_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "cataclysm_spellbooks:abyssal_rune",
+      "iron_tag": false,
+      "school_profile": "cataclysm_spellbooks:abyssal",
+      "blank_recipes": [
+        {
+          "archive": "cataclysm_spellbooks-1.2.9-1.20.1-all.jar",
+          "recipe": "data/cataclysm_spellbooks/recipes/abyssal_rune.json",
+          "result": "cataclysm_spellbooks:abyssal_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "cataclysm_spellbooks-1.2.9-1.20.1-all.jar",
+          "recipe": "data/cataclysm_spellbooks/recipes/abyssal_upgrade_orb.json",
+          "result": "cataclysm_spellbooks:abyssal_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "cataclysm_spellbooks:technomancy_rune",
+      "iron_tag": false,
+      "school_profile": "cataclysm_spellbooks:technomancy",
+      "blank_recipes": [
+        {
+          "archive": "cataclysm_spellbooks-1.2.9-1.20.1-all.jar",
+          "recipe": "data/cataclysm_spellbooks/recipes/technomancy_rune.json",
+          "result": "cataclysm_spellbooks:technomancy_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "cataclysm_spellbooks-1.2.9-1.20.1-all.jar",
+          "recipe": "data/cataclysm_spellbooks/recipes/technomancy_upgrade_orb.json",
+          "result": "cataclysm_spellbooks:technomancy_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "cursed_school:cursed_rune",
+      "iron_tag": false,
+      "school_profile": "cursed_school:cursed",
+      "blank_recipes": [
+        {
+          "archive": "cursed_school-1.20.1-1.0.16.jar",
+          "recipe": "data/cursed_school/recipes/cursed_rune.json",
+          "result": "cursed_school:cursed_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "cursed_school-1.20.1-1.0.16.jar",
+          "recipe": "data/cursed_school/recipes/cursed_upgrade_orb.json",
+          "result": "cursed_school:cursed_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "cursespells:curse_rune",
+      "iron_tag": false,
+      "school_profile": "cursespells:curse",
+      "blank_recipes": [
+        {
+          "archive": "cursespells-1.20.1-1.0.0.jar",
+          "recipe": "data/cursespells/recipes/curse_rune.json",
+          "result": "cursespells:curse_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "cursespells-1.20.1-1.0.0.jar",
+          "recipe": "data/cursespells/recipes/curse_upgrade_orb.json",
+          "result": "cursespells:curse_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "dacxirons:wither_rune",
+      "iron_tag": false,
+      "school_profile": null,
+      "blank_recipes": [
+        {
+          "archive": "dacxirons-1.5.4.jar",
+          "recipe": "data/dacxirons/recipes/wither_rune.json",
+          "result": "dacxirons:wither_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "echo_spellbooks:echo_rune",
+      "iron_tag": false,
+      "school_profile": "echo_spellbooks:echo",
+      "blank_recipes": [],
+      "orb_recipes": [],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "esoteric_spell:esoteric_rune",
+      "iron_tag": true,
+      "school_profile": "esoteric_spell:esoteric",
+      "blank_recipes": [
+        {
+          "archive": "esoteric_spell-1.3.71-all.jar",
+          "recipe": "data/esoteric_spell/recipes/esoteric_rune.json",
+          "result": "esoteric_spell:esoteric_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "esoteric_spell-1.3.71-all.jar",
+          "recipe": "data/esoteric_spell/recipes/esoteric_upgrade_orb.json",
+          "result": "esoteric_spell:esoteric_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "gtbcs_geomancy_plus:geo_rune",
+      "iron_tag": true,
+      "school_profile": "gtbcs_geomancy_plus:geo",
+      "blank_recipes": [
+        {
+          "archive": "gtbcs_geomancy_plus-2.0.0-1.20.1.jar",
+          "recipe": "data/gtbcs_geomancy_plus/recipes/geo_rune.json",
+          "result": "gtbcs_geomancy_plus:geo_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "gtbcs_geomancy_plus-2.0.0-1.20.1.jar",
+          "recipe": "data/gtbcs_geomancy_plus/recipes/geo_upgrade_orb.json",
+          "result": "gtbcs_geomancy_plus:geo_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "hazennstuff:eldritch_rune",
+      "iron_tag": true,
+      "school_profile": null,
+      "blank_recipes": [
+        {
+          "archive": "hazennstuff-watered-down-edition-1.1.2.jar",
+          "recipe": "data/hazennstuff/recipes/eldritch_rune.json",
+          "result": "hazennstuff:eldritch_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "hydromancy:hydro_rune",
+      "iron_tag": true,
+      "school_profile": "hydromancy:hydro",
+      "blank_recipes": [
+        {
+          "archive": "hydromancy-forge-mc1.20.1-0.2.0.jar",
+          "recipe": "data/hydromancy/recipes/hydro_rune.json",
+          "result": "hydromancy:hydro_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "irons_chronomancy:time_rune",
+      "iron_tag": true,
+      "school_profile": "irons_chronomancy:time",
+      "blank_recipes": [
+        {
+          "archive": "Chronomancy-forge-1.20.1-1.5.jar",
+          "recipe": "data/irons_chronomancy/recipes/time_rune.json",
+          "result": "irons_chronomancy:time_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "Chronomancy-forge-1.20.1-1.5.jar",
+          "recipe": "data/irons_chronomancy/recipes/time_upgrade_orb.json",
+          "result": "irons_chronomancy:time_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "irons_spellbooks:arcane_rune",
+      "iron_tag": true,
+      "school_profile": null,
+      "blank_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/arcane_rune.json",
+          "result": "irons_spellbooks:arcane_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/mana_upgrade_orb.json",
+          "result": "irons_spellbooks:mana_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "irons_spellbooks:blood_rune",
+      "iron_tag": true,
+      "school_profile": null,
+      "blank_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/blood_rune.json",
+          "result": "irons_spellbooks:blood_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/blood_upgrade_orb.json",
+          "result": "irons_spellbooks:blood_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "irons_spellbooks:cooldown_rune",
+      "iron_tag": true,
+      "school_profile": null,
+      "blank_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/cooldown_rune.json",
+          "result": "irons_spellbooks:cooldown_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/cooldown_upgrade_orb.json",
+          "result": "irons_spellbooks:cooldown_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "irons_spellbooks:ender_rune",
+      "iron_tag": true,
+      "school_profile": null,
+      "blank_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/ender_rune.json",
+          "result": "irons_spellbooks:ender_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/ender_upgrade_orb.json",
+          "result": "irons_spellbooks:ender_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "irons_spellbooks:evocation_rune",
+      "iron_tag": true,
+      "school_profile": null,
+      "blank_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/evocation_rune.json",
+          "result": "irons_spellbooks:evocation_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/evocation_upgrade_orb.json",
+          "result": "irons_spellbooks:evocation_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "irons_spellbooks:fire_rune",
+      "iron_tag": true,
+      "school_profile": null,
+      "blank_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/fire_rune.json",
+          "result": "irons_spellbooks:fire_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/fire_upgrade_orb.json",
+          "result": "irons_spellbooks:fire_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "irons_spellbooks:holy_rune",
+      "iron_tag": true,
+      "school_profile": null,
+      "blank_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/holy_rune.json",
+          "result": "irons_spellbooks:holy_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/holy_upgrade_orb.json",
+          "result": "irons_spellbooks:holy_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "irons_spellbooks:ice_rune",
+      "iron_tag": true,
+      "school_profile": null,
+      "blank_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/ice_rune.json",
+          "result": "irons_spellbooks:ice_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/ice_upgrade_orb.json",
+          "result": "irons_spellbooks:ice_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "irons_spellbooks:lightning_rune",
+      "iron_tag": true,
+      "school_profile": null,
+      "blank_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/lightning_rune.json",
+          "result": "irons_spellbooks:lightning_rune",
+          "optional_pack": false,
+          "conditional": false
+        },
+        {
+          "archive": "tempest_almanac-1.20.1-0.27.1.jar",
+          "recipe": "data/tempest_almanac/recipes/lightning_rune_from_storm.json",
+          "result": "irons_spellbooks:lightning_rune",
+          "optional_pack": false,
+          "conditional": true
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/lightning_upgrade_orb.json",
+          "result": "irons_spellbooks:lightning_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "irons_spellbooks:nature_rune",
+      "iron_tag": true,
+      "school_profile": null,
+      "blank_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/nature_rune.json",
+          "result": "irons_spellbooks:nature_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/nature_upgrade_orb.json",
+          "result": "irons_spellbooks:nature_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "irons_spellbooks:protection_rune",
+      "iron_tag": true,
+      "school_profile": null,
+      "blank_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/protection_rune.json",
+          "result": "irons_spellbooks:protection_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "irons_spellbooks-1.20.1-3.16.4.jar",
+          "recipe": "data/irons_spellbooks/recipes/protection_upgrade_orb.json",
+          "result": "irons_spellbooks:protection_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "iss_elden_ring:glintstone_rune",
+      "iron_tag": true,
+      "school_profile": "iss_elden_ring:glintstone",
+      "blank_recipes": [
+        {
+          "archive": "iss_elden_ring-1.2.3.jar",
+          "recipe": "data/iss_elden_ring/recipes/glintstone_rune.json",
+          "result": "iss_elden_ring:glintstone_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "iss_elden_ring-1.2.3.jar",
+          "recipe": "data/iss_elden_ring/recipes/glintstone_upgrade_orb.json",
+          "result": "iss_elden_ring:glintstone_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "iss_magicfromtheeast:spirit_rune",
+      "iron_tag": true,
+      "school_profile": "iss_magicfromtheeast:spirit",
+      "blank_recipes": [
+        {
+          "archive": "iss_magicfromtheeast-1.20.1-1.1.3.jar",
+          "recipe": "data/iss_magicfromtheeast/recipes/spirit_rune.json",
+          "result": "iss_magicfromtheeast:spirit_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "iss_magicfromtheeast-1.20.1-1.1.3.jar",
+          "recipe": "data/iss_magicfromtheeast/recipes/spirit_upgrade_orb.json",
+          "result": "iss_magicfromtheeast:spirit_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "iss_magicfromtheeast:symmetry_rune",
+      "iron_tag": true,
+      "school_profile": "iss_magicfromtheeast:symmetry",
+      "blank_recipes": [
+        {
+          "archive": "iss_magicfromtheeast-1.20.1-1.1.3.jar",
+          "recipe": "data/iss_magicfromtheeast/recipes/symmetry_rune.json",
+          "result": "iss_magicfromtheeast:symmetry_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "iss_magicfromtheeast-1.20.1-1.1.3.jar",
+          "recipe": "data/iss_magicfromtheeast/recipes/symmetry_upgrade_orb.json",
+          "result": "iss_magicfromtheeast:symmetry_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "order_quarter_spell:order_quarter_rune",
+      "iron_tag": true,
+      "school_profile": "order_quarter_spell:order_quarter",
+      "blank_recipes": [
+        {
+          "archive": "order_quarter_spell-1.1.0.jar",
+          "recipe": "data/order_quarter_spell/recipes/order_quarter_rune.json",
+          "result": "order_quarter_spell:order_quarter_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "order_quarter_spell-1.1.0.jar",
+          "recipe": "data/order_quarter_spell/recipes/order_quarter_upgrade_orb.json",
+          "result": "order_quarter_spell:order_quarter_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "origin_and_finality:finality_rune",
+      "iron_tag": false,
+      "school_profile": "origin_and_finality:finality",
+      "blank_recipes": [
+        {
+          "archive": "origin_and_finality-0.0.7-fix.jar",
+          "recipe": "data/origin_and_finality/recipes/finality_rune.json",
+          "result": "origin_and_finality:finality_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "origin_and_finality-0.0.7-fix.jar",
+          "recipe": "data/origin_and_finality/recipes/finality_upgrade_orb.json",
+          "result": "origin_and_finality:finality_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "pure_spellbook_and_things:pure_rune",
+      "iron_tag": false,
+      "school_profile": "pure_spellbook_and_things:pure",
+      "blank_recipes": [
+        {
+          "archive": "pure_spellbook_and_things-1.2.2-beta.jar",
+          "recipe": "data/pure_spellbook_and_things/recipes/pure_rune.json",
+          "result": "pure_spellbook_and_things:pure_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "pure_spellbook_and_things-1.2.2-beta.jar",
+          "recipe": "data/pure_spellbook_and_things/recipes/pure_upgrade_orb.json",
+          "result": "pure_spellbook_and_things:pure_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "somakespells:aqua_rune",
+      "iron_tag": true,
+      "school_profile": "somakespells:aqua",
+      "blank_recipes": [
+        {
+          "archive": "somakespells-1.1.0-1.20.1.jar",
+          "recipe": "builtin_resource_packs/standalone_aqua_data/data/somakespells/recipes/aqua_rune.json",
+          "result": "somakespells:aqua_rune",
+          "optional_pack": true,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "somakespells-1.1.0-1.20.1.jar",
+          "recipe": "builtin_resource_packs/standalone_aqua_data/data/somakespells/recipes/aqua_upgrade_orb.json",
+          "result": "somakespells:aqua_upgrade_orb",
+          "optional_pack": true,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "somakespells:eldritch_rune",
+      "iron_tag": true,
+      "school_profile": null,
+      "blank_recipes": [
+        {
+          "archive": "somakespells-1.1.0-1.20.1.jar",
+          "recipe": "data/somakespells/recipes/eldritch_rune.json",
+          "result": "somakespells:eldritch_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "somakespells-1.1.0-1.20.1.jar",
+          "recipe": "data/somakespells/recipes/eldritch_upgrade_orb.json",
+          "result": "somakespells:eldritch_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "somakespells:infernal_fire_rune",
+      "iron_tag": true,
+      "school_profile": null,
+      "blank_recipes": [],
+      "orb_recipes": [],
+      "rune_derivation_recipes": [
+        {
+          "archive": "somakespells-1.1.0-1.20.1.jar",
+          "recipe": "data/somakespells/recipes/pedestal_ritual/infernal_fire_rune_creation.json",
+          "result": "somakespells:infernal_fire_rune",
+          "optional_pack": false,
+          "conditional": true
+        }
+      ]
+    },
+    {
+      "item": "somakespells:soul_fire_rune",
+      "iron_tag": true,
+      "school_profile": null,
+      "blank_recipes": [],
+      "orb_recipes": [],
+      "rune_derivation_recipes": [
+        {
+          "archive": "somakespells-1.1.0-1.20.1.jar",
+          "recipe": "data/somakespells/recipes/pedestal_ritual/soul_fire_rune_creation.json",
+          "result": "somakespells:soul_fire_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ]
+    },
+    {
+      "item": "spirit_mediumship_spell:spirit_mediumship_rune",
+      "iron_tag": true,
+      "school_profile": null,
+      "blank_recipes": [],
+      "orb_recipes": [
+        {
+          "archive": "spirit_mediumship_spell-1.4.1-all.jar",
+          "recipe": "data/spirit_mediumship_spell/recipes/spirit_mediumship_upgrade_orb.json",
+          "result": "spirit_mediumship_spell:spirit_mediumship_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": [
+        {
+          "archive": "spirit_mediumship_spell-1.4.1-all.jar",
+          "recipe": "data/spirit_mediumship_spell/recipes/spirit_mediumship_rune.json",
+          "result": "spirit_mediumship_spell:spirit_mediumship_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ]
+    },
+    {
+      "item": "tickinghours:bloombinding_rune",
+      "iron_tag": false,
+      "school_profile": "tickinghours:bloombinding",
+      "blank_recipes": [
+        {
+          "archive": "fivecelestialpillars-1.27.2-forge-1.20.1.jar",
+          "recipe": "data/tickinghours/recipes/bloombinding_rune.json",
+          "result": "tickinghours:bloombinding_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "tickinghours:chronomancy_rune",
+      "iron_tag": false,
+      "school_profile": "tickinghours:chronomancy",
+      "blank_recipes": [
+        {
+          "archive": "fivecelestialpillars-1.27.2-forge-1.20.1.jar",
+          "recipe": "data/tickinghours/recipes/chronomancy_rune.json",
+          "result": "tickinghours:chronomancy_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "tickinghours:oneiromancy_rune",
+      "iron_tag": false,
+      "school_profile": "tickinghours:oneiromancy",
+      "blank_recipes": [
+        {
+          "archive": "fivecelestialpillars-1.27.2-forge-1.20.1.jar",
+          "recipe": "data/tickinghours/recipes/oneiromancy_rune.json",
+          "result": "tickinghours:oneiromancy_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "tickinghours:resonancy_rune",
+      "iron_tag": false,
+      "school_profile": "tickinghours:resonancy",
+      "blank_recipes": [
+        {
+          "archive": "fivecelestialpillars-1.27.2-forge-1.20.1.jar",
+          "recipe": "data/tickinghours/recipes/resonancy_rune.json",
+          "result": "tickinghours:resonancy_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "tickinghours:unraveling_rune",
+      "iron_tag": false,
+      "school_profile": "tickinghours:unraveling",
+      "blank_recipes": [
+        {
+          "archive": "fivecelestialpillars-1.27.2-forge-1.20.1.jar",
+          "recipe": "data/tickinghours/recipes/unraveling_rune.json",
+          "result": "tickinghours:unraveling_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "traveloptics:aqua_rune",
+      "iron_tag": true,
+      "school_profile": "traveloptics:aqua",
+      "blank_recipes": [
+        {
+          "archive": "somakespells-1.1.0-1.20.1.jar",
+          "recipe": "data/somakespells/recipes/aqua_rune.json",
+          "result": "traveloptics:aqua_rune",
+          "optional_pack": false,
+          "conditional": false
+        },
+        {
+          "archive": "traveloptics-7.2.0-1.20.1.jar",
+          "recipe": "data/traveloptics/recipes/aqua_rune.json",
+          "result": "traveloptics:aqua_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "somakespells-1.1.0-1.20.1.jar",
+          "recipe": "data/somakespells/recipes/aqua_upgrade_orb.json",
+          "result": "traveloptics:aqua_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        },
+        {
+          "archive": "traveloptics-7.2.0-1.20.1.jar",
+          "recipe": "data/traveloptics/recipes/aqua_upgrade_orb.json",
+          "result": "traveloptics:aqua_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    },
+    {
+      "item": "wind_spellbooks:wind_rune",
+      "iron_tag": true,
+      "school_profile": "wind_spellbooks:wind",
+      "blank_recipes": [
+        {
+          "archive": "tempest_almanac-1.20.1-0.27.1.jar",
+          "recipe": "data/tempest_almanac/recipes/wind_rune_from_storm.json",
+          "result": "wind_spellbooks:wind_rune",
+          "optional_pack": false,
+          "conditional": true
+        },
+        {
+          "archive": "wind_spellbooks-1.20.1-1.0.3.jar",
+          "recipe": "data/wind_spellbooks/recipes/wind_rune.json",
+          "result": "wind_spellbooks:wind_rune",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "orb_recipes": [
+        {
+          "archive": "wind_spellbooks-1.20.1-1.0.3.jar",
+          "recipe": "data/wind_spellbooks/recipes/wind_upgrade_orb.json",
+          "result": "wind_spellbooks:wind_upgrade_orb",
+          "optional_pack": false,
+          "conditional": false
+        }
+      ],
+      "rune_derivation_recipes": []
+    }
+  ],
+  "cross_mod_orb_ingredients": {
+    "botania:rune_fire": [
+      {
+        "archive": "ironsbotany-2.1.3.jar",
+        "recipe": "data/ironsbotany/recipes/orb_of_bursting.json",
+        "result": "ironsbotany:orb_of_bursting",
+        "optional_pack": false,
+        "conditional": false
+      }
+    ],
+    "botania:rune_spring": [
+      {
+        "archive": "ironsbotany-2.1.3.jar",
+        "recipe": "data/ironsbotany/recipes/orb_of_flora.json",
+        "result": "ironsbotany:orb_of_flora",
+        "optional_pack": false,
+        "conditional": false
+      }
+    ],
+    "botania:rune_water": [
+      {
+        "archive": "ironsbotany-2.1.3.jar",
+        "recipe": "data/ironsbotany/recipes/orb_of_the_pool.json",
+        "result": "ironsbotany:orb_of_the_pool",
+        "optional_pack": false,
+        "conditional": false
+      }
+    ]
+  },
+  "blank_consuming_non_runes": [
+    {
+      "archive": "arcane_spell_sword-1.0.6.jar",
+      "recipe": "data/arcane_spell_sword/recipes/empty_rune_ingot.json",
+      "result": "arcane_spell_sword:empty_rune_ingot",
+      "optional_pack": false,
+      "conditional": false
+    },
+    {
+      "archive": "dacxirons-1.5.4.jar",
+      "recipe": "data/dacxirons/recipes/divine_mold.json",
+      "result": "dacxirons:divine_mold",
+      "optional_pack": false,
+      "conditional": false
+    },
+    {
+      "archive": "hazennstuff-watered-down-edition-1.1.2.jar",
+      "recipe": "data/hazennstuff/recipes/divine_mold.json",
+      "result": "hazennstuff:divine_mold",
+      "optional_pack": false,
+      "conditional": false
+    },
+    {
+      "archive": "hazennstuff-watered-down-edition-1.1.2.jar",
+      "recipe": "data/minecraft/recipes/atlas_boots.json",
+      "result": "hazennstuff:atlas_boots",
+      "optional_pack": false,
+      "conditional": false
+    },
+    {
+      "archive": "hazennstuff-watered-down-edition-1.1.2.jar",
+      "recipe": "data/minecraft/recipes/atlas_chestplate.json",
+      "result": "hazennstuff:atlas_chestplate",
+      "optional_pack": false,
+      "conditional": false
+    },
+    {
+      "archive": "hazennstuff-watered-down-edition-1.1.2.jar",
+      "recipe": "data/minecraft/recipes/atlas_helmet.json",
+      "result": "hazennstuff:atlas_helmet",
+      "optional_pack": false,
+      "conditional": false
+    },
+    {
+      "archive": "hazennstuff-watered-down-edition-1.1.2.jar",
+      "recipe": "data/minecraft/recipes/atlas_leggings.json",
+      "result": "hazennstuff:atlas_leggings",
+      "optional_pack": false,
+      "conditional": false
+    },
+    {
+      "archive": "hazennstuff-watered-down-edition-1.1.2.jar",
+      "recipe": "data/minecraft/recipes/fireblossom_battlemage_boots.json",
+      "result": "hazennstuff:fireblossom_battlemage_boots",
+      "optional_pack": false,
+      "conditional": false
+    },
+    {
+      "archive": "hazennstuff-watered-down-edition-1.1.2.jar",
+      "recipe": "data/minecraft/recipes/fireblossom_battlemage_chestplate.json",
+      "result": "hazennstuff:fireblossom_battlemage_chestplate",
+      "optional_pack": false,
+      "conditional": false
+    },
+    {
+      "archive": "hazennstuff-watered-down-edition-1.1.2.jar",
+      "recipe": "data/minecraft/recipes/hazefireblossom_battlemage_leggings.json",
+      "result": "hazennstuff:fireblossom_battlemage_leggings",
+      "optional_pack": false,
+      "conditional": false
+    },
+    {
+      "archive": "isa-1.20.1-1.2.jar",
+      "recipe": "data/isa/recipes/items/item_hazenstuff_divine_mold.json",
+      "result": "hazennstuff:divine_mold",
+      "optional_pack": false,
+      "conditional": false
+    },
+    {
+      "archive": "recolor_tablet-1.5.0-1.20.1.jar",
+      "recipe": "data/recolor_tablet/recipes/recolor_tablet.json",
+      "result": "recolor_tablet:recolor_tablet",
+      "optional_pack": false,
+      "conditional": false
+    }
+  ]
+}

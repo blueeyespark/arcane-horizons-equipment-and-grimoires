@@ -224,6 +224,62 @@ public final class AcademyDevTestCommands {
     /** Runtime census of the actual loaded registry, even for owner-local mods.
      * Writes only item/school/mod identifiers and visual eligibility, locally.
      */
+    /** Examine the actual loaded recipe manager, including local-only mods and
+     * custom datapacks. Evidence is diagnostic only; a recipe ingredient is
+     * not automatically an Iron's Spells rune (e.g. Botania crossover orbs). */
+    private static java.util.Map<net.minecraft.resources.ResourceLocation,com.google.gson.JsonObject> runeRecipeEvidence(
+            net.minecraft.commands.CommandSourceStack source,com.google.gson.JsonObject report) {
+        var result=new java.util.HashMap<net.minecraft.resources.ResourceLocation,com.google.gson.JsonObject>();
+        var blank=new net.minecraft.resources.ResourceLocation("irons_spellbooks","blank_rune");
+        var orb=new net.minecraft.resources.ResourceLocation("irons_spellbooks","upgrade_orb");
+        int inspected=0,unsupported=0;
+        for(var recipe:source.getServer().getRecipeManager().getRecipes()) {
+            try {
+                var output=recipe.getResultItem(source.getServer().registryAccess());
+                if(output.isEmpty()) {unsupported++;continue;}
+                var outputId=net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(output.getItem());
+                if(outputId==null)continue;
+                var inputs=new java.util.HashSet<net.minecraft.resources.ResourceLocation>();
+                for(var ingredient:recipe.getIngredients())
+                    for(var option:ingredient.getItems()){
+                        var id=net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(option.getItem());
+                        if(id!=null&&!option.isEmpty())inputs.add(id);
+                    }
+                inspected++;
+                if(inputs.contains(blank)) addRuneRecipeEvidence(result,outputId,"blank_runestone_recipes",recipe.getId(),outputId);
+                if(output.getItem() instanceof io.redspace.ironsspellbooks.item.UpgradeOrbItem && !orb.equals(outputId)) {
+                    for(var input:inputs) {
+                        if(!input.equals(orb)&&!input.equals(blank))
+                            addRuneRecipeEvidence(result,input,"upgrade_orb_recipes",recipe.getId(),outputId);
+                    }
+                }
+                if(com.blueeyespark.schoolequipment.school.RuneVisualCatalog.isRune(output)){
+                    for(var input:inputs){
+                        if(input.equals(outputId)||input.equals(blank))continue;
+                        var item=net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(input);
+                        if(item!=null && com.blueeyespark.schoolequipment.school.RuneVisualCatalog.isRune(new net.minecraft.world.item.ItemStack(item)))
+                            addRuneRecipeEvidence(result,outputId,"rune_derivation_recipes",recipe.getId(),input);
+                    }
+                }
+            }catch(RuntimeException unsupportedRecipe){unsupported++;}
+        }
+        report.addProperty("recipes_inspected",inspected);
+        report.addProperty("recipes_with_unknown_or_dynamic_output",unsupported);
+        return result;
+    }
+
+    private static void addRuneRecipeEvidence(
+            java.util.Map<net.minecraft.resources.ResourceLocation,com.google.gson.JsonObject> evidence,
+            net.minecraft.resources.ResourceLocation item,String kind,net.minecraft.resources.ResourceLocation recipe,
+            net.minecraft.resources.ResourceLocation relatedItem) {
+        var row=evidence.computeIfAbsent(item,ignored->new com.google.gson.JsonObject());
+        if(!row.has(kind))row.add(kind,new com.google.gson.JsonArray());
+        var entry=new com.google.gson.JsonObject();
+        entry.addProperty("recipe",recipe.toString());
+        entry.addProperty("related_item",relatedItem.toString());
+        row.getAsJsonArray(kind).add(entry);
+    }
+
     private static int writeRuneAudit(net.minecraft.commands.CommandSourceStack source) {
         var root=new com.google.gson.JsonObject();
         var mods=new com.google.gson.JsonArray();
@@ -245,17 +301,21 @@ public final class AcademyDevTestCommands {
             schools.add(row);
         }
         root.add("schools",schools);
+        var evidence=runeRecipeEvidence(source,root);
         var items=new com.google.gson.JsonArray();
         int visualCount=0;
         for(var id:net.minecraftforge.registries.ForgeRegistries.ITEMS.getKeys().stream()
                 .sorted(java.util.Comparator.comparing(net.minecraft.resources.ResourceLocation::toString)).toList()) {
             var stack=new net.minecraft.world.item.ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(id));
             boolean supported=com.blueeyespark.schoolequipment.school.RuneVisualCatalog.isRune(stack);
-            if(!supported && !id.getPath().contains("rune"))continue;
+            if(!supported && !id.getPath().contains("rune") && !evidence.containsKey(id))continue;
             if(supported)visualCount++;
             var row=new com.google.gson.JsonObject();
             row.addProperty("item",id.toString());
             row.addProperty("visual_supported",supported);
+            var recipes=evidence.get(id);
+            row.add("recipe_evidence",recipes==null?new com.google.gson.JsonObject():recipes);
+            row.addProperty("iron_inscribed_tag",stack.is(net.minecraft.tags.TagKey.create(net.minecraftforge.registries.ForgeRegistries.ITEMS.getRegistryKey(),new net.minecraft.resources.ResourceLocation("irons_spellbooks","inscribed_rune"))));
             row.addProperty("face",supported?com.blueeyespark.schoolequipment.gateway.AddonRunestoneBlock.RuneFace.fromRune(stack).getSerializedName():"unverified");
             com.blueeyespark.schoolequipment.school.AddonRuneCatalog.byRune(id)
                 .ifPresent(p -> row.addProperty("verified_school",p.school().toString()));
@@ -263,6 +323,7 @@ public final class AcademyDevTestCommands {
         }
         root.add("rune_candidates",items);
         root.addProperty("visual_count",visualCount);
+        root.addProperty("evidence_note","Recipe matches are evidence, not automatic rune eligibility. Dynamic or custom serializers may not expose ingredients. Cross-mod orb ingredients are reported separately by their existing visual_supported flag.");
         var path=source.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
             .resolve("arcane-horizons-rune-audit.json");
         try {
