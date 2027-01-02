@@ -31,6 +31,10 @@ public final class AcademyDevTestCommands {
                     .then(Commands.literal("original").executes(ctx -> buildConvergence(ctx.getSource(), false)))
                     .then(Commands.literal("redesigned").executes(ctx -> buildConvergence(ctx.getSource(), true)))
                     .then(Commands.literal("redesigned_unmarked").executes(ctx -> buildConvergence(ctx.getSource(), true, false))))
+                .then(Commands.literal("runes")
+                    .executes(ctx -> writeRuneAudit(ctx.getSource()))
+                    .then(Commands.literal("audit").executes(ctx -> writeRuneAudit(ctx.getSource())))
+                    .then(Commands.literal("gallery").executes(ctx -> buildAllRuneGallery(ctx.getSource()))))
                 .then(Commands.literal("addon_runes")
                     .executes(ctx -> reportAddonRunes(ctx.getSource()))
                     .then(Commands.literal("gallery").executes(ctx -> buildAddonRuneGallery(ctx.getSource()))))
@@ -217,6 +221,98 @@ public final class AcademyDevTestCommands {
     }
     /** Uses the real ritual coordinates and recipe. Operator-only; no replacement
      * of existing blocks or block entities, no changes to provider mods. */
+    /** Runtime census of the actual loaded registry, even for owner-local mods.
+     * Writes only item/school/mod identifiers and visual eligibility, locally.
+     */
+    private static int writeRuneAudit(net.minecraft.commands.CommandSourceStack source) {
+        var root=new com.google.gson.JsonObject();
+        var mods=new com.google.gson.JsonArray();
+        for(var info:net.minecraftforge.fml.ModList.get().getMods()) {
+            var row=new com.google.gson.JsonObject();
+            row.addProperty("id",info.getModId());
+            row.addProperty("version",info.getVersion().toString());
+            mods.add(row);
+        }
+        root.add("mods",mods);
+        var schools=new com.google.gson.JsonArray();
+        for(var school:com.blueeyespark.schoolequipment.school.SchoolFeatureRegistry.discovered()) {
+            var row=new com.google.gson.JsonObject();
+            row.addProperty("school",school.id().toString());
+            row.addProperty("runestone",school.runestone().name());
+            row.addProperty("chalk",school.chalk().name());
+            var profile=com.blueeyespark.schoolequipment.school.AddonRuneCatalog.bySchool(school.id());
+            profile.ifPresent(p -> {row.addProperty("native_rune",p.rune().toString());row.addProperty("active",p.loaded());});
+            schools.add(row);
+        }
+        root.add("schools",schools);
+        var items=new com.google.gson.JsonArray();
+        int visualCount=0;
+        for(var id:net.minecraftforge.registries.ForgeRegistries.ITEMS.getKeys().stream()
+                .sorted(java.util.Comparator.comparing(net.minecraft.resources.ResourceLocation::toString)).toList()) {
+            var stack=new net.minecraft.world.item.ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(id));
+            boolean supported=com.blueeyespark.schoolequipment.school.RuneVisualCatalog.isRune(stack);
+            if(!supported && !id.getPath().contains("rune"))continue;
+            if(supported)visualCount++;
+            var row=new com.google.gson.JsonObject();
+            row.addProperty("item",id.toString());
+            row.addProperty("visual_supported",supported);
+            row.addProperty("face",supported?com.blueeyespark.schoolequipment.gateway.AddonRunestoneBlock.RuneFace.fromRune(stack).getSerializedName():"unverified");
+            com.blueeyespark.schoolequipment.school.AddonRuneCatalog.byRune(id)
+                .ifPresent(p -> row.addProperty("verified_school",p.school().toString()));
+            items.add(row);
+        }
+        root.add("rune_candidates",items);
+        root.addProperty("visual_count",visualCount);
+        var path=source.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
+            .resolve("arcane-horizons-rune-audit.json");
+        try {
+            java.nio.file.Files.writeString(path,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(root));
+        } catch(java.io.IOException e) {
+            source.sendFailure(Component.literal("Unable to save rune census: "+e.getMessage()));return 0;
+        }
+        final int count=visualCount;
+        source.sendSuccess(()->Component.literal("Rune audit: "+count+" visual-supported items, "+schools.size()
+            +" registered schools. Saved arcane-horizons-rune-audit.json in the current world folder."),false);
+        return visualCount;
+    }
+
+    private static int buildAllRuneGallery(net.minecraft.commands.CommandSourceStack source)
+            throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var player=source.getPlayerOrException();
+        var level=player.serverLevel();
+        var stacks=com.blueeyespark.schoolequipment.school.RuneVisualCatalog.loadedRunes();
+        if(stacks.isEmpty()){source.sendFailure(Component.literal("No supported rune items registered."));return 0;}
+        var pedestal=net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("irons_spellbooks","pedestal"));
+        if(pedestal==null||pedestal==net.minecraft.world.level.block.Blocks.AIR)return 0;
+        var stone=com.blueeyespark.schoolequipment.gateway.GatewayRunestones.ADDON_RUNESTONE.get();
+        var origin=player.blockPosition().south(4);
+        var bases=new java.util.ArrayList<net.minecraft.core.BlockPos>();
+        for(int i=0;i<stacks.size();i++) {
+            var pos=origin.offset((i%8)*3-10,0,(i/8)*3);
+            if(!net.minecraft.world.level.block.Block.canSupportRigidBlock(level,pos.below())) {
+                source.sendFailure(Component.literal("All-rune gallery requires flat solid ground at "+pos.toShortString()));return 0;
+            }
+            for(var target:java.util.List.of(pos,pos.above())) {
+                if(target.getY()<level.getMinBuildHeight()||target.getY()>=level.getMaxBuildHeight()
+                    ||!level.hasChunkAt(target)||!level.getWorldBorder().isWithinBounds(target)
+                    ||!player.mayInteract(level,target)||!level.getBlockState(target).isAir()||level.getBlockEntity(target)!=null) {
+                    source.sendFailure(Component.literal("Gallery blocked/protected at "+target.toShortString()));return 0;
+                }
+            }
+            bases.add(pos);
+        }
+        for(int i=0;i<bases.size();i++) {
+            var pos=bases.get(i);
+            level.setBlockAndUpdate(pos,stone.defaultBlockState());
+            level.setBlockAndUpdate(pos.above(),pedestal.defaultBlockState());
+            if(level.getBlockEntity(pos.above()) instanceof io.redspace.ironsspellbooks.block.pedestal.PedestalTile tile)
+                tile.setHeldItem(stacks.get(i).copy());
+        }
+        source.sendSuccess(()->Component.literal("Generated "+stacks.size()+" real rune display stations. "
+            +"Tagged utility runes are visual only. Remove or swap the offering to check its face."),false);
+        return stacks.size();
+    }
+
     private static int reportAddonRunes(net.minecraft.commands.CommandSourceStack source) {
         var catalog = com.blueeyespark.schoolequipment.school.AddonRuneCatalog.profiles();
         int active=0;

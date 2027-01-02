@@ -91,11 +91,9 @@ public final class AddonRunestoneBlock extends BaseEntityBlock {
      */
     public static boolean matchesRune(Level level, BlockPos pos, ItemStack held) {
         if (held.isEmpty() || !(level.getBlockEntity(pos) instanceof AddonRunestoneBlockEntity stone)) return false;
-        ResourceLocation item = ForgeRegistries.ITEMS.getKey(held.getItem());
-        if (stone.schoolId() == null && item != null) {
-            if (new ResourceLocation(GatewayRunestones.MODID, "eldritch_rune").equals(item)) return true;
-            if (com.blueeyespark.schoolequipment.recipe.GrimoireConvergenceRitual.CORE_RUNES.contains(item)) return true;
-        }
+        if (com.blueeyespark.schoolequipment.school.RuneVisualCatalog.isBlank(held)) return false;
+        if (stone.schoolId() == null && com.blueeyespark.schoolequipment.school.RuneVisualCatalog.isRune(held))
+            return true;
         return com.blueeyespark.schoolequipment.grimoire.SchoolAttunement.schoolForRune(held)
                 .filter(AddonRunestoneBlock::mayBind)
                 .filter(school -> stone.schoolId() == null || school.equals(stone.schoolId()))

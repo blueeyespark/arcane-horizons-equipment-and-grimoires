@@ -34,6 +34,7 @@ public final class AddonRuneCatalog {
         pair("cursespells:curse", "cursespells:curse_rune"),
         pair("echo_spellbooks:echo", "echo_spellbooks:echo_rune"),
         pair("esoteric_spell:esoteric", "esoteric_spell:esoteric_rune"),
+        pair("familiarslib:sound", "alshanex_familiars:sound_rune"),
         pair("gtbcs_geomancy_plus:geo", "gtbcs_geomancy_plus:geo_rune"),
         pair("hydromancy:hydro", "hydromancy:hydro_rune"),
         pair("irons_chronomancy:time", "irons_chronomancy:time_rune"),

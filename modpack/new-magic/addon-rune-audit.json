@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "audited_archive_count": 104,
+  "audited_archive_count": 224,
   "method": "Locked SHA-256 matched for every inspected published archive; inspect Java class identities and registered item or blank-rune recipe evidence. No addons executed or bundled. A profile is active only if BOTH IDs register at runtime.",
   "profiles": [
     {
@@ -74,6 +74,16 @@
       "sha256": "24af57487fb23204591db1c6722746378602104c941adedbc4d50dc7dd618484",
       "school_registration": "com/inolia_zaicek/barrier_spell/registries/BSSchoolRegistry.class",
       "rune_evidence": "data/esoteric_spell/recipes/esoteric_rune.json"
+    },
+    {
+      "school": "familiarslib:sound",
+      "rune": "alshanex_familiars:sound_rune",
+      "archive": "familiarslib-1.20.1-1.11.jar",
+      "sha256": "c49a41f9eebe6272fa630a37d8a9b294a5011371544cf68eb65bee9c879275a7",
+      "school_registration": "net/alshanex/familiarslib/registry/FSchoolRegistry.class",
+      "rune_archive": "alshanex_familiars-1.20.1_v4.1.2.jar",
+      "rune_archive_sha256": "f064b070934492f83896471fc51128dedf5f8e1ea2034c12b1bfff5b4a099c24",
+      "rune_evidence": "data/alshanex_familiars/recipes/sound_rune.json; matching note_block focus tags in both providers; ItemRegistry references familiarslib; real inscribed_rune tag"
     },
     {
       "school": "gtbcs_geomancy_plus:geo",
@@ -230,6 +240,8 @@
     "Owner-provided/local-only archives not accessible from the lockfile URLs are not verified.",
     "Somake Spells aqua rune item is registered independently, but the upstream aqua rune recipe names traveloptics:aqua_rune. No foreign recipe changes.",
     "Echo rune is registered by EchoMod; no blank-rune crafting recipe found.",
-    "Do not map rune blades, unrelated utility runes or duplicate Eldritch runes to addon schools by name."
+    "Do not map rune blades, unrelated utility runes or duplicate Eldritch runes to addon schools by name.",
+    "All 224 archives with published URLs matched locked SHA-256; 163 lockfile-only entries could not be inspected. No foreign files were changed.",
+    "Visual-only compatibility follows live provider rune tags, plus audited wither and flight utility runes. This does not make them schools or unlock spells."
   ]
 }

@@ -9,10 +9,12 @@ audit = json.loads((root / "modpack/new-magic/addon-rune-audit.json").read_text(
 lock = json.loads((root / "modpack/new-magic/pack.lock.json").read_text())["mods"]
 archives = {m["filename"]: m["sha256"] for m in lock}
 pairs = re.findall(r'pair\("([^"]+)", "([^"]+)"\)', catalog)
-assert len(pairs) == len(set(p[0] for p in pairs)) == len(set(p[1] for p in pairs)) == 26
+assert len(pairs) == len(set(p[0] for p in pairs)) == len(set(p[1] for p in pairs)) == 27
 assert set(pairs) == {(p["school"], p["rune"]) for p in audit["profiles"]}
 for p in audit["profiles"]:
     assert archives[p["archive"]] == p["sha256"], p
+    if "rune_archive" in p:
+        assert archives[p["rune_archive"]] == p["rune_archive_sha256"], p
     assert not p["school"].startswith("irons_spellbooks:"), p
 assert "containsKey(school)" in catalog and "containsKey(rune)" in catalog
 attune = (java / "grimoire/SchoolAttunement.java").read_text()
@@ -24,4 +26,19 @@ assert "AddonRuneCatalog.runeForSchool" in (java / "gateway/AddonChalkRuneRender
 cmd = (java / "command/AcademyDevTestCommands.java").read_text()
 assert 'literal("addon_runes")' in cmd and 'literal("gallery")' in cmd
 assert '41 pedestals (9 + 11 + 20 + 1 Eldritch seal)' in cmd
-print("PASS: 26 audited addon profiles; exact native rune priority, absence guards, gallery and unchanged convergence layout.")
+visual = (java / "school/RuneVisualCatalog.java").read_text()
+assert 'tag("irons_spellbooks:inscribed_rune")' in visual
+assert 'tag("botania:runes")' in visual
+assert 'BLANK.equals(id)' in visual
+assert "RuneVisualCatalog.isRune(held)" in (java / "gateway/AddonRunestoneBlock.java").read_text()
+assert "RuneVisualCatalog" not in attune
+assert 'literal("runes")' in cmd and 'literal("audit")' in cmd
+full = json.loads((root / "modpack/new-magic/full-archive-rune-audit.json").read_text())
+assert full["locked_count"] == len(lock)
+assert len(full["archives"]) == len(lock)
+assert {r["archive"]:r["sha256"] for r in full["archives"]} == archives
+assert sum(full["summary"].values()) == len(lock)
+assert full["summary"]["inspected"] == audit["audited_archive_count"]
+assert full["summary"]["hash_mismatch"] == full["summary"]["unreadable"] == 0
+print("PASS: full lock census records scanned and unavailable archives without claiming missing matches.")
+print("PASS: 27 audited addon profiles; exact native rune priority, absence guards, gallery and unchanged convergence layout.")

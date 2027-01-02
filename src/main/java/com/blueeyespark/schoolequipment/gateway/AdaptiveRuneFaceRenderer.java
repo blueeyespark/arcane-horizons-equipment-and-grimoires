@@ -21,7 +21,7 @@ public final class AdaptiveRuneFaceRenderer implements BlockEntityRenderer<Addon
         if(level==null||stone.getBlockState().getValue(AddonRunestoneBlock.FACE)!=AddonRunestoneBlock.RuneFace.GENERIC)return;
         if(!(level.getBlockEntity(stone.getBlockPos().above()) instanceof PedestalTile pedestal))return;
         var stack=pedestal.getHeldItem();
-        if(stack.isEmpty())return;
+        if(stack.isEmpty() || !AddonRunestoneBlock.matchesRune(level,stone.getBlockPos(),stack))return;
         for(int direction=0;direction<4;direction++){
             pose.pushPose();
             pose.translate(.5,.5,.5);
