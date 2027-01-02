@@ -2,9 +2,13 @@
 
 This is a reconstruction of **the owner's previously requested concepts** from August–December 2026, not a finished implementation specification. Earlier planning inventory distinguishes the separate "Iron Spells Missing Books & Armor" / pinnacle spell expansion track from Equipment & Grimoires. The owner asked us to remember these now; confirm scope before merging new spell content into the current mod. Keep the original names, revisions, balance unknowns and optional compatibility. Do not invent missing effects or IDs.
 
+## Recovered Master Armor / historical Pinnacle implementation (January 1–2 addendum)
+
+The owner provided the original armor and trial design sheets plus `SEC-3.2.0.jar`. See the [archived visual references, binary evidence and reuse gates](https://github.com/blueeyespark/arcane-horizons-equipment-and-grimoires/tree/5dcd87f30679d21700f705062f1d7f000f3859e8/docs/equipment/archive/2027-01-02-master-armor) on `scrap`. Static inspection confirms 11 historical Pinnacle school sets, 44 armor pieces and 44 accompanying staff/blade/book/relic items with item model/texture/recipe files, 11 worn armor geometry/texture pairs, 22 fallback layer textures, school-specific Trialbound/keeper assets and progression classes. This corrects the earlier uncertainty: we **did attempt and package** school-themed armor, equipment and trials, rather than only proposing it. No separately master-named armor set was identified. The old archive is not proof of current feature availability, successful gameplay or final approved design. Some ideas were scrapped; exact selection deferred to owner. Do not reintroduce them automatically. Current experimental convergence and addon rune development stays unchanged.
+
 ## Pinnacle spell names and recovered design intent
 
-| School | Original name | Recovered direction (not implemented) |
+| School | Original name | Recovered design direction (not a current implementation specification) |
 |---|---|---|
 | Blood | Necromantic Wrath (later rename/idea: **Army of Darkness**) | Earlier design: sacrifice health, summon blood-bound undead, collapse summons onto marked target; expanded summoning. Final values and exact revised naming need confirmation. |
 | Ender | Dimensional Shift | Intangible, no weapon damage while shifted; remove portal cooldown and grant portal-explosion immunity. Older fracture/detonation idea needs confirmation; must not depend on the now-scrapped Forgotten Realm. |
